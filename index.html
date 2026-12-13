@@ -3866,10 +3866,11 @@ function speakText(text, audioFile) {
     const srcUrl = seg ? seg[0] : audioFile;
     const startAt = seg ? seg[1] : 0;
     const endAt = seg ? seg[2] : null;
-    if (endAt) bgmVoiceDuck(((endAt - startAt) * 1000) + 900);
     const startPlay = () => {
       ttsAudio.currentTime = startAt;
       ttsEndAt = endAt;
+      const stopAt = endAt || (isFinite(ttsAudio.duration) ? ttsAudio.duration : startAt + 12);
+      bgmVoiceDuck(Math.max(1200, (stopAt - startAt) * 1000 + 900));
       ttsAudio.play().catch(() => {});
     };
     if (ttsAudio.getAttribute("data-src") === srcUrl && ttsAudio.readyState >= 1) {
@@ -3897,9 +3898,9 @@ function speakText(text, audioFile) {
 const BGM_VOL = 0.28;          /* comfortable background level */
 const BGM_DUCK_VOL = 0.05;     /* buried under a Korean voice clip */
 const BGM_TRACKS = {
-  tour: "audio/bgm_tour.mp3",     /* 산책·명소: acoustic ballad, gayageum */
-  drive: "audio/bgm_drive.mp3",   /* 바다·드라이브: city-pop groove */
-  market: "audio/bgm_market.mp3"  /* 시장·먹거리: fusion gugak */
+  tour: "audio/bgm_tour.mp3",     /* 산책·명소: 7080 포크·서정 가요풍 (통기타·피아노·하모니카) */
+  drive: "audio/bgm_drive.mp3",   /* 바다·드라이브: 8090 여행가요·세미트로트풍 */
+  market: "audio/bgm_market.mp3"  /* 시장·먹거리: 퓨전 국악·민요풍 (가야금·해금·장구) */
 };
 const BGM_TAB_MOOD = {
   spots: "tour", itinerary: "tour", subway: "tour", stay: "tour",
@@ -3988,7 +3989,7 @@ function bgmStart() {
   bgmOn = true;
   localStorage.setItem("kt_bgm", "1");
   const target = bgmTargetMood();
-  if (bgmMood !== target) { bgmSetMood(target); }
+  if (bgmMood !== target || !bgmAudio.getAttribute("src")) { bgmSetMood(target); }
   else { bgmAudio.volume = BGM_VOL; bgmPlay(); }
   bgmUpdateUI();
 }
@@ -4017,8 +4018,12 @@ function bgmVoiceRelease() {
   if (!bgmVoiceBusy) return;
   bgmVoiceBusy = false;
   bgmDuckUI(false);
-  if (bgmOn && !bgmAudio.paused) bgmFade(BGM_VOL, 340);
-  else if (bgmOn) bgmAudio.volume = BGM_VOL;
+  if (bgmOn) {
+    if (bgmAudio.paused) bgmPlay();
+    bgmFade(BGM_VOL, 340);
+  } else {
+    bgmAudio.volume = BGM_VOL;
+  }
 }
 
 function bgmUpdateUI() {
@@ -4051,9 +4056,9 @@ function bgmSync() {
 (function bgmInit() {
   const btn = document.getElementById("bgmBtn");
   if (btn) btn.onclick = () => bgmToggle();
-  bgmMood = bgmTargetMood();
   bgmUpdateUI();
   if (bgmOn) {
+    bgmMood = bgmTargetMood();
     bgmAudio.src = BGM_TRACKS[bgmMood];
     bgmPlay();      /* browsers may block until a gesture: bgmArmResume handles that */
   }
