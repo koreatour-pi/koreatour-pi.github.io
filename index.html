@@ -3595,13 +3595,13 @@ function openSpotModal(id) {
 
   const mapArea = document.getElementById("mMapArea");
   const gTransitUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(s.nameKo)}&travelmode=transit`;
-  const gNavUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(s.nameKo)}&travelmode=driving&dir_action=navigate`;
+  const gNavUrl = `https://map.kakao.com/link/to/${encodeURIComponent(s.nameKo)},${s.lat},${s.lng}`;
   mapArea.innerHTML = `
     <div class="map-box">
       <iframe class="map-frame" src="https://www.openstreetmap.org/export/embed.html?bbox=${(s.lng-0.012).toFixed(6)}%2C${(s.lat-0.009).toFixed(6)}%2C${(s.lng+0.012).toFixed(6)}%2C${(s.lat+0.009).toFixed(6)}&layer=mapnik&marker=${s.lat.toFixed(6)}%2C${s.lng.toFixed(6)}" title="${s.nameEn}"></iframe>
       <div style="display:grid;grid-template-columns:1fr 1fr 1fr;border-top:1px solid var(--line);">
         <a class="map-link" href="${gTransitUrl}" style="border-top:0;border-right:1px solid var(--line);font-size:12px;" target="_blank" rel="noopener noreferrer">🚌 ${ko ? "구글 대중교통" : "G. Transit"}</a>
-        <a class="map-link" href="${gNavUrl}" style="border-top:0;border-right:1px solid var(--line);font-size:12px;" target="_blank" rel="noopener noreferrer">🚗 ${ko ? "구글 내비" : "G. Drive"}</a>
+        <a class="map-link" href="${gNavUrl}" style="border-top:0;border-right:1px solid var(--line);font-size:12px;" target="_blank" rel="noopener noreferrer">🚗 ${ko ? "한국 내비(자동차)" : "Korea Navi"}</a>
         <a class="map-link" href="${s.mapsUrl}" style="border-top:0;font-size:12px;" target="_blank" rel="noopener noreferrer">🇰🇷 ${ko ? "한국 지도" : "Korea Map"}</a>
       </div>
     </div>
@@ -3809,7 +3809,7 @@ function renderCustomRoute() {
     krMapEl.classList.add("disabled");
     walkEl.textContent = ko ? "🚶 구글 도보" : "🚶 Walk";
     transitEl.textContent = ko ? "🚌 구글 대중교통" : "🚌 Transit";
-    driveEl.textContent = ko ? "🚗 구글 내비" : "🚗 Drive";
+    driveEl.textContent = ko ? "🚗 한국 내비" : "🚗 Korea Navi";
     krMapEl.textContent = ko ? "🇰🇷 한국 지도" : "🇰🇷 Korea Map";
     navNoteEl.textContent = ko ? "목적지를 입력하면 지도 앱·한국 지도 버튼이 활성화돼요." : "Enter a destination to enable map links.";
   } else {
@@ -3828,11 +3828,11 @@ function renderCustomRoute() {
     }
     walkEl.href = `https://www.google.com/maps/dir/?${pWalk.toString()}`;
     transitEl.href = `https://www.google.com/maps/dir/?${pTransit.toString()}`;
-    driveEl.href = `https://www.google.com/maps/dir/?${pDrive.toString()}`;
+    driveEl.href = `https://map.kakao.com/link/search/${encodeURIComponent(destClean)}`;
     krMapEl.href = `https://map.kakao.com/link/search/${encodeURIComponent(destClean)}`;
     walkEl.textContent = ko ? "🚶 구글 도보" : "🚶 Google Walk";
     transitEl.textContent = ko ? "🚌 구글 대중교통" : "🚌 Google Transit";
-    driveEl.textContent = ko ? "🚗 구글 내비" : "🚗 Google Drive";
+    driveEl.textContent = ko ? "🚗 한국 내비" : "🚗 Korea Navi";
     krMapEl.textContent = ko ? "🇰🇷 한국 지도" : "🇰🇷 Korea Map";
     navNoteEl.textContent = ko
       ? "※ 네 버튼 모두 API 비용 0원! 구글 대중교통에서는 버스·지하철 노선과 도착시간까지 바로 확인할 수 있어요."
