@@ -95,10 +95,31 @@
     color: var(--ink);
     background: var(--surface);
     border: 1px solid var(--line);
+    border-width: 1.5px;
+    box-shadow: 0 2px 6px rgba(29, 27, 24, 0.06);
     padding: 9px 12px; border-radius: 999px;
     cursor: pointer;
   }
-  .hl-pill:hover { border-color: var(--jade); color: var(--jade); }
+  /* 상단 4칸 — 칸마다 은은한 색 포인트 (명소·맛집·교통·가이드) */
+  .hl-pill[data-jump="spots"]  { background: var(--jade-soft);      border-color: rgba(22, 107, 94, 0.35); }
+  .hl-pill[data-jump="food"]   { background: var(--dancheong-soft); border-color: rgba(200, 75, 49, 0.35); }
+  .hl-pill[data-jump="airsea"] { background: rgba(37, 99, 235, 0.10); border-color: rgba(37, 99, 235, 0.35); }
+  .hl-pill[data-jump="stay"]   { background: var(--pi-bg);          border-color: rgba(184, 122, 8, 0.38); }
+  .hl-pill[data-jump="spots"]:hover  { border-color: rgba(22, 107, 94, 0.62);  color: var(--jade); }
+  .hl-pill[data-jump="food"]:hover   { border-color: rgba(200, 75, 49, 0.62);  color: var(--dancheong); }
+  .hl-pill[data-jump="airsea"]:hover { border-color: rgba(37, 99, 235, 0.62);  color: #2563EB; }
+  .hl-pill[data-jump="stay"]:hover   { border-color: rgba(184, 122, 8, 0.62);  color: var(--pi); }
+  @media (prefers-color-scheme: dark) {
+    .hl-pill { box-shadow: 0 2px 8px rgba(0, 0, 0, 0.30); }
+    .hl-pill[data-jump="spots"]  { border-color: rgba(61, 181, 162, 0.45); }
+    .hl-pill[data-jump="food"]   { border-color: rgba(229, 107, 82, 0.46); }
+    .hl-pill[data-jump="airsea"] { background: rgba(96, 165, 250, 0.16); border-color: rgba(96, 165, 250, 0.45); }
+    .hl-pill[data-jump="stay"]   { border-color: rgba(217, 155, 38, 0.48); }
+    .hl-pill[data-jump="spots"]:hover  { border-color: rgba(61, 181, 162, 0.72); }
+    .hl-pill[data-jump="food"]:hover   { border-color: rgba(229, 107, 82, 0.72); }
+    .hl-pill[data-jump="airsea"]:hover { border-color: rgba(96, 165, 250, 0.72); color: #60A5FA; }
+    .hl-pill[data-jump="stay"]:hover   { border-color: rgba(217, 155, 38, 0.72); }
+  }
   .brand { min-width: 0; }
   .domain-pill {
     display: inline-flex; align-items: center; gap: 6px;
@@ -651,7 +672,8 @@
     .card:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(29,27,24,.10); }
     .hl-pill:hover { transform: translateY(-1px); }
   }
-  .hl-pill { transition: transform .18s ease, border-color .18s ease, color .18s ease; }
+  .hl-pill { transition: transform .18s ease, border-color .18s ease, color .18s ease, box-shadow .18s ease; }
+  .hl-pill:active { transform: scale(0.98); }
   .curio {
     display:flex; align-items:center; gap:9px; width:100%; text-align:left;
     background: linear-gradient(100deg, var(--jade-soft), var(--surface) 58%, var(--dancheong-soft));
