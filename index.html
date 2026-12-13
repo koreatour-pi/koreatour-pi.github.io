@@ -652,6 +652,7 @@
   }
   .tm-opt-row b { font-family:"JetBrains Mono", monospace; }
   .tm-opt-row.selected { border-color:var(--jade); background:var(--jade-soft); color:var(--jade); }
+  div.tm-opt-row { border-color:transparent; background:transparent; padding:2px 0; cursor:default; }
   .tm-note { font-size:11px; color:var(--muted); margin-top:2px; }
   @media (prefers-reduced-motion: reduce) {
     .hdr-sky, .hdr-sky .cloud, .hdr-sky::after, .hdr-sky .sun, .live-dot, .curio-enter { animation:none !important; }
@@ -4968,6 +4969,7 @@ function render() {
 
   renderCurio(false);
   renderCustomRoute();
+  if (lastRouteWeather) showRouteWeather(lastRouteWeather, lastRouteWxQuery);
   renderFood();
   renderItinerary();
   renderSpeak();
@@ -5949,6 +5951,7 @@ let headerWeather = (window.initialData && window.initialData.weather) ? window.
 let wxCache = {};
 let routeWxTimer = null;
 let lastRouteWxQuery = "";
+let lastRouteWeather = null;
 
 function escHtml(str) {
   return String(str == null ? "" : str)
@@ -6204,6 +6207,34 @@ function scheduleRouteWeather(destText, delay = 550) {
   routeWxTimer = setTimeout(() => loadRouteWeather(q), delay);
 }
 
+function routeWxCardHtml(w) {
+  const ko = lang === "ko";
+  const n = w.now || {};
+  const td = w.today || {};
+  const aq = w.air_quality ? ` · ${ko ? "미세먼지" : "PM10"} ${escHtml(w.air_quality.pm10_grade || "-")}` : "";
+  return `
+    <div class="wx-card" style="margin-bottom:0;">
+      <div class="wx-card-head" style="margin-bottom:4px;">
+        <div style="font-weight:800;font-size:14px;min-width:0;">${n.icon || "🌤️"} ${escHtml(w.label)} ${n.temp_c ?? "--"}°C (${escHtml(wxCondText(n))})</div>
+        <button type="button" class="chip" id="routeWxDetailBtn" style="padding:4px 10px;font-size:11.5px;">${ko ? "주간예보 보기" : "Weekly"}</button>
+      </div>
+      <div style="font-size:12px;color:var(--muted);">
+        ${ko ? "최저" : "L"} ${td.low_c ?? "-"}° / ${ko ? "최고" : "H"} ${td.high_c ?? "-"}° · ${ko ? "강수" : "Rain"} ${td.pop ?? 0}%${aq}
+      </div>
+      ${renderWxAttributionHtml(w)}
+    </div>
+  `;
+}
+
+function showRouteWeather(w, q) {
+  const area = document.getElementById("routeWxArea");
+  if (!area || !w) return;
+  lastRouteWeather = w;
+  area.innerHTML = routeWxCardHtml(w);
+  const btn = document.getElementById("routeWxDetailBtn");
+  if (btn) btn.onclick = () => openWeatherModal({ q: q || w.label, weather: w });
+}
+
 async function loadRouteWeather(q) {
   const area = document.getElementById("routeWxArea");
   if (!area || !q) return;
@@ -6213,24 +6244,9 @@ async function loadRouteWeather(q) {
   try {
     const w = await fetchWeatherApi({ q, label: q });
     if (customDest.trim() !== q) return;
-    const n = w.now || {};
-    const td = w.today || {};
-    const aq = w.air_quality ? ` · ${ko ? "미세먼지" : "PM10"} ${escHtml(w.air_quality.pm10_grade || "-")}` : "";
-    area.innerHTML = `
-      <div class="wx-card" style="margin-bottom:0;">
-        <div class="wx-card-head" style="margin-bottom:4px;">
-          <div style="font-weight:800;font-size:14px;">${n.icon || "🌤️"} ${escHtml(w.label)} ${n.temp_c ?? "--"}°C (${escHtml(wxCondText(n))})</div>
-          <button type="button" class="chip" id="routeWxDetailBtn" style="padding:4px 10px;font-size:11.5px;">${ko ? "주간예보 보기" : "Weekly"}</button>
-        </div>
-        <div style="font-size:12px;color:var(--muted);">
-          ${ko ? "최저" : "L"} ${td.low_c ?? "-"}° / ${ko ? "최고" : "H"} ${td.high_c ?? "-"}° · ${ko ? "강수" : "Rain"} ${td.pop ?? 0}%${aq}
-        </div>
-        ${renderWxAttributionHtml(w)}
-      </div>
-    `;
-    const btn = document.getElementById("routeWxDetailBtn");
-    if (btn) btn.onclick = () => openWeatherModal({ q, weather: w });
+    showRouteWeather(w, q);
   } catch (e) {
+    lastRouteWeather = null;
     if (customDest.trim() === q) {
       area.innerHTML = `<div class="wx-card" style="margin-bottom:0;font-size:12px;color:var(--muted);">${ko ? `'${escHtml(q)}' 날씨를 찾지 못했어요. (예: 서울역, 부산 해운대, 강릉)` : `Could not find weather for '${escHtml(q)}'.`}</div>`;
     }
