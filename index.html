@@ -864,7 +864,9 @@
       <div class="taxi-card" id="allergyShowCard"></div>
     </div>
     <div class="chips" id="foodCityChips" style="margin-bottom:10px;"></div>
-    <div class="grid" id="foodGrid"></div>
+    <div class="spots-viewport" id="foodViewport">
+      <div class="grid" id="foodGrid"></div>
+    </div>
   </section>
 
   <!-- ITINERARY -->
@@ -938,7 +940,9 @@
       <div class="chips" id="airSeaModeChips" style="margin-bottom:4px;"></div>
       <div class="chips" id="ferryPortChips" style="margin-bottom:0;"></div>
     </div>
-    <div class="grid" id="airSeaGrid"></div>
+    <div class="spots-viewport" id="airseaViewport">
+      <div class="grid" id="airSeaGrid"></div>
+    </div>
   </section>
 
   <!-- HIGHWAYS & REST AREAS -->
@@ -976,7 +980,9 @@
         <a class="route-btn-link" id="stayKoreaMapLink" href="https://map.kakao.com" style="margin-top:0;font-size:12.5px;background:var(--surface-2);color:var(--jade);border:1.5px solid var(--jade);" target="_blank" rel="noopener noreferrer"></a>
       </div>
     </div>
-    <div class="grid" id="stayGrid"></div>
+    <div class="spots-viewport" id="stayViewport">
+      <div class="grid" id="stayGrid"></div>
+    </div>
   </section>
 
   <!-- TIPS -->
@@ -6723,14 +6729,26 @@ render = function() {
 render();
 initWeather();
 
-// === GENTLE AUTO-FLOW FOR SPOTS CARDS (moves cards upward inside #spotsViewport; pauses on touch/modal) ===
+// === GENTLE AUTO-FLOW FOR THE TOP-4 PANEL CARD LISTS ===
+/* 상단 4칸이 가리키는 네 패널(명소·먹거리·항공/배·숙박)의 카드 목록이 모두 같은 방식으로
+   위로 천천히 흐른다. 화면에 보이는(활성 탭의) 목록칸만 움직이고, 손대면 잠시 멈춘다. */
 let spotsAutoFlow = true;
-(function initSpotsAutoFlow() {
-  let pausedUntil = 0;
-  let ty = 0;
-  const gridEl = document.getElementById("spotsGrid");
-  const vp = document.getElementById("spotsViewport");
+const FLOW_VIEWPORTS = [
+  { id: "spotsViewport", tab: "spots", gridId: "spotsGrid" },
+  { id: "foodViewport", tab: "food", gridId: "foodGrid" },
+  { id: "airseaViewport", tab: "airsea", gridId: "airSeaGrid" },
+  { id: "stayViewport", tab: "stay", gridId: "stayGrid" }
+];
+let panelFlowStates = [];   /* initPanelAutoFlow가 채운다 (탭 전환 시 되감기에 쓴다) */
+(function initPanelAutoFlow() {
   const flowBtn = document.getElementById("autoFlowBtn");
+  const states = FLOW_VIEWPORTS.map(cfg => {
+    const vp = document.getElementById(cfg.id);
+    const grid = document.getElementById(cfg.gridId);
+    return { id: cfg.id, tab: cfg.tab, vp: vp, grid: grid, pausedUntil: 0, ty: 0 };
+  }).filter(st => st.vp);
+  panelFlowStates = states;
+
   const updateFlowBtn = () => {
     if (!flowBtn) return;
     const ko = lang === "ko";
@@ -6740,94 +6758,127 @@ let spotsAutoFlow = true;
     flowBtn.classList.toggle("active", spotsAutoFlow);
   };
   updateFlowBtn();
+
+  /* 스크롤 대신 카드를 살짝 띄워 올렸을 때의 보정값을 되돌린다 */
+  const clearOffset = (st) => {
+    st.ty = 0;
+    if (st.grid) st.grid.style.transform = "";
+  };
+
   if (flowBtn) {
     flowBtn.onclick = () => {
       spotsAutoFlow = !spotsAutoFlow;
-      pausedUntil = 0;
-      if (!spotsAutoFlow && gridEl) {
-        gridEl.style.transform = "";
-        ty = 0;
-      }
+      states.forEach(st => { st.pausedUntil = 0; });
+      if (!spotsAutoFlow) states.forEach(clearOffset);
       updateFlowBtn();
     };
   }
+
   const _prevRender2 = render;
   render = function() {
     _prevRender2();
     updateFlowBtn();
-    if (gridEl) {
-      gridEl.style.transform = "";
-      ty = 0;
-    }
+    states.forEach(clearOffset);
   };
 
-  const pause = (ms = 4000) => {
-    pausedUntil = Date.now() + ms;
-    if (gridEl && ty > 0) {
-      gridEl.style.transform = "";
-      ty = 0;
-    }
+  const pause = (st, ms) => {
+    st.pausedUntil = Date.now() + (ms || 4000);
+    if (st.ty > 0) clearOffset(st);
   };
-  if (vp) {
-    vp.addEventListener("touchstart", () => pause(4000), { passive: true });
-    vp.addEventListener("wheel", () => pause(4000), { passive: true });
-    vp.addEventListener("mousedown", () => pause(4000));
-  }
+
+  states.forEach(st => {
+    st.vp.addEventListener("touchstart", () => pause(st, 4000), { passive: true });
+    st.vp.addEventListener("wheel", () => pause(st, 4000), { passive: true });
+    st.vp.addEventListener("mousedown", () => pause(st, 4000));
+    st.vp.addEventListener("click", () => pause(st, 4000));
+  });
 
   setInterval(() => {
-    if (!vp || !gridEl || !spotsAutoFlow || activeTab !== "spots" || modalState || Date.now() < pausedUntil) return;
-    const maxY = Math.max(0, gridEl.scrollHeight - vp.clientHeight);
-    if (maxY <= 20) return;
+    if (!spotsAutoFlow || document.hidden || modalState) return;
+    const now = Date.now();
+    states.forEach(st => {
+      const vp = st.vp;
+      const grid = st.grid;
+      if (!vp || !grid) return;
+      if (now < st.pausedUntil) return;
+      if (st.tab !== activeTab) return;          /* 활성 탭의 목록칸만 흐른다 */
+      if (vp.offsetParent === null) return;      /* 숨은 패널 */
+      if (vp.scrollHeight <= vp.clientHeight) return;
 
-    const before = vp.scrollTop;
-    if (before >= maxY - 3) {
-      pausedUntil = Date.now() + 1000;
-      vp.scrollTop = 0;
-      ty = 0;
-      gridEl.style.transform = "";
-      return;
-    }
-    vp.scrollTop = before + 2;
-    if (vp.scrollTop === before) {
-      ty += 2;
-      if (ty >= maxY) {
-        pausedUntil = Date.now() + 1000;
-        ty = 0;
+      const maxY = Math.max(0, vp.scrollHeight - vp.clientHeight);
+      if (maxY <= 20) return;
+
+      const before = vp.scrollTop;
+      if (before >= maxY - 3) {                  /* 바닥에 닿으면 잠깐 쉬고 맨 위부터 다시 */
+        st.pausedUntil = now + 1000;
+        vp.scrollTop = 0;
+        clearOffset(st);
+        return;
       }
-      gridEl.style.transform = `translateY(-${ty}px)`;
-    } else if (ty > 0) {
-      ty = 0;
-      gridEl.style.transform = "";
-    }
+      vp.scrollTop = before + 2;
+      if (vp.scrollTop === before) {             /* 스크롤이 막히면 카드를 살짝 띄워 올린다 */
+        st.ty += 2;
+        if (st.ty >= maxY) {
+          st.pausedUntil = now + 1000;
+          st.ty = 0;
+        }
+        grid.style.transform = `translateY(-${st.ty}px)`;
+      } else if (st.ty > 0) {
+        clearOffset(st);
+      }
+    });
   }, 35);
 })();
 
-/* 화면 쓸어올리기: 명소 카드 위에서 손가락을 위로 밀면, 헤더가 화면에 남아 있는 동안은
-   명소칸 내부 스크롤 대신 바깥 페이지를 먼저 올려 명소칸이 화면 위까지 올라오게 한다.
-   헤더가 올라간 뒤에는 평소처럼 명소칸(#spotsViewport) 안에서 스크롤된다. */
-(function initSpotsPullUp() {
-  const vp = document.getElementById("spotsViewport");
+/* 탭을 옮기면 그 탭의 카드 목록이 맨 위에서부터 다시 천천히 흐르게 한다. */
+function resetPanelFlowForTab(tab) {
+  if (!tab) return;
+  panelFlowStates.forEach(st => {
+    if (st.tab !== tab || !st.vp) return;
+    clearPanelFlowOffset(st);
+    try { st.vp.scrollTop = 0; } catch (e) {}
+    st.pausedUntil = Date.now() + 700;
+  });
+}
+function clearPanelFlowOffset(st) {
+  st.ty = 0;
+  if (st.grid) st.grid.style.transform = "";
+}
+document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
+  b.addEventListener("click", () => {
+    resetPanelFlowForTab(b.dataset.tab || b.dataset.jump);
+  });
+});
+
+/* 화면 쓸어올리기: 네 패널의 카드 목록 위에서 손가락을 위로 밀면, 헤더가 화면에 남아 있는 동안은
+   목록칸 내부 스크롤 대신 바깥 페이지를 먼저 올려 목록칸이 화면 위까지 올라오게 한다.
+   헤더가 올라간 뒤에는 평소처럼 목록칸(#spotsViewport·#foodViewport·#airseaViewport·#stayViewport)
+   안에서 스크롤된다. */
+(function initPanelPullUp() {
   const hdr = document.querySelector("header");
-  if (!vp) return;
-  let lastY = null;
-  vp.addEventListener("touchstart", (e) => {
-    lastY = e.touches && e.touches.length ? e.touches[0].clientY : null;
-  }, { passive: true });
-  vp.addEventListener("touchmove", (e) => {
-    if (lastY === null || !e.touches || !e.touches.length) return;
-    const y = e.touches[0].clientY;
-    const dy = lastY - y;          /* 손가락이 위로 움직이면 양수 */
-    lastY = y;
-    if (dy <= 0) return;           /* 아래로 미는 중이면 명소칸 내부 스크롤 그대로 */
-    if (hdr && hdr.getBoundingClientRect().bottom <= 2) return;   /* 헤더가 이미 올라갔으면 내부 스크롤 */
-    const doc = document.scrollingElement || document.documentElement;
-    if (doc.scrollTop >= (doc.scrollHeight - window.innerHeight) - 1) return; /* 페이지 끝이면 내부 스크롤 */
-    e.preventDefault();            /* 명소칸 내부 대신 바깥 페이지를 먼저 올린다 */
-    window.scrollBy(0, dy);
-  }, { passive: false });
-  const reset = () => { lastY = null; };
-  vp.addEventListener("touchend", reset, { passive: true });
-  vp.addEventListener("touchcancel", reset, { passive: true });
+  FLOW_VIEWPORTS.forEach(cfg => {
+    const vp = document.getElementById(cfg.id);
+    if (!vp) return;
+    let lastY = null;
+    vp.addEventListener("touchstart", (e) => {
+      lastY = e.touches && e.touches.length ? e.touches[0].clientY : null;
+    }, { passive: true });
+    vp.addEventListener("touchmove", (e) => {
+      if (lastY === null || !e.touches || !e.touches.length) return;
+      const y = e.touches[0].clientY;
+      const dy = lastY - y;          /* 손가락이 위로 움직이면 양수 */
+      lastY = y;
+      if (dy <= 0) return;           /* 아래로 미는 중이면 목록칸 내부 스크롤 그대로 */
+      if (hdr && hdr.getBoundingClientRect().bottom <= 2) return;   /* 헤더가 이미 올라갔으면 내부 스크롤 */
+      const doc = document.scrollingElement || document.documentElement;
+      if (doc.scrollTop >= (doc.scrollHeight - window.innerHeight) - 1) return; /* 페이지 끝이면 내부 스크롤 */
+      e.preventDefault();            /* 목록칸 내부 대신 바깥 페이지를 먼저 올린다 */
+      window.scrollBy(0, dy);
+    }, { passive: false });
+    const reset = () => { lastY = null; };
+    vp.addEventListener("touchend", reset, { passive: true });
+    vp.addEventListener("touchcancel", reset, { passive: true });
+  });
 })();
 
 (function initTabAutoFlow() {
