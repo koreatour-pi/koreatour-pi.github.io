@@ -3511,6 +3511,270 @@ let customDest = localStorage.getItem("kt_custom_dest") || "서울특별시 종�
 let customMode = sessionStorage.getItem("kt_custom_mode") || "train";
 let customGpsCoords = "";
 
+// === Accurate Korean place lookup (cities, stations, districts) ===
+// Korean city names are ambiguous on global geocoders (부산 -> a Chungju mountain,
+// 강릉 -> North Korea), so every known place resolves from this table first.
+const CITY_COORDS = {
+  "서울": [37.5665, 126.9780], "인천": [37.4563, 126.7052], "김포": [37.6152, 126.7156],
+  "고양": [37.6584, 126.8320], "일산": [37.6584, 126.8320], "파주": [37.7599, 126.7802],
+  "남양주": [37.6360, 127.2165], "부천": [37.5034, 126.7660], "시흥": [37.3800, 126.8030],
+  "오이도": [37.3456, 126.6908], "수원": [37.2636, 127.0286], "평택": [36.9921, 127.1129],
+  "천안": [36.8151, 127.1139], "아산": [36.7898, 127.0018], "서산": [36.7845, 126.4503],
+  "청주": [36.6424, 127.4890], "대전": [36.3504, 127.3845], "정읍": [35.5699, 126.8559],
+  "남원": [35.4164, 127.3904], "광주": [35.1595, 126.8526], "목포": [34.8118, 126.3922],
+  "순천": [34.9506, 127.4872], "광양": [34.9407, 127.6959], "부산": [35.1796, 129.0756],
+  "울산": [35.5384, 129.3114], "경주": [35.8562, 129.2247], "감포": [35.8036, 129.5050],
+  "포항": [36.0190, 129.3435], "대구": [35.8714, 128.6014], "구미": [36.1195, 128.3446],
+  "강원": [37.7519, 128.8761], "강릉": [37.7519, 128.8761], "주문진": [37.8920, 128.8260],
+  "속초": [38.2070, 128.5918], "진해": [35.1490, 128.6596], "마산": [35.1972, 128.5701],
+  "창원": [35.2279, 128.6811], "제주": [33.4996, 126.5312], "제주시": [33.4996, 126.5312],
+  "서귀포": [33.2541, 126.5618], "성산": [33.4586, 126.9360], "성산포": [33.4700, 126.9330],
+  "애월": [33.4635, 126.3180], "중문": [33.2487, 126.4120], "한림": [33.4110, 126.2660],
+  "협재": [33.3940, 126.2390], "전주": [35.8242, 127.1480], "여수": [34.7604, 127.6622],
+  "평창": [37.3705, 128.3902], "양양": [38.0755, 128.6190],
+  // major stations
+  "서울역": [37.5547, 126.9707], "부산역": [35.1150, 129.0403], "동대구역": [35.8796, 128.6285],
+  "대전역": [36.3324, 127.4343], "광주송정역": [35.1375, 126.7900], "강릉역": [37.7637, 128.8994],
+  "용산역": [37.5299, 126.9648], "수서역": [37.4874, 127.1013], "광명역": [37.4150, 126.8844],
+  "목포역": [34.7910, 126.3870], "여수엑스포역": [34.7490, 127.7470], "천안아산역": [36.7945, 127.1041],
+  "오송역": [36.6240, 127.3280], "수원역": [37.2655, 126.9997], "울산역": [35.5540, 129.1380],
+  "포항역": [36.0580, 129.3780], "익산역": [35.9410, 126.9450], "전주역": [35.8490, 127.1620],
+  "청량리역": [37.5803, 127.0467], "영등포역": [37.5157, 126.9075], "김천구미역": [36.1000, 128.1800],
+  "창원중앙역": [35.2410, 128.6500], "진주역": [35.1830, 128.1080], "신경주역": [35.7980, 129.1350],
+  "정동진역": [37.6900, 129.0330],
+  // airports
+  "인천공항": [37.4602, 126.4407], "김포공항": [37.5583, 126.7906], "김해공항": [35.1795, 128.9382],
+  "제주공항": [33.5104, 126.4914], "대구공항": [35.8941, 128.6589], "청주공항": [36.7166, 127.4994],
+  "양양공항": [38.0613, 128.6692],
+  // neighbourhoods & landmarks
+  "해운대": [35.1587, 129.1604], "광안리": [35.1532, 129.1186], "남포동": [35.0983, 129.0304],
+  "자갈치": [35.0969, 129.0306], "감천문화마을": [35.0974, 129.0106], "서면": [35.1578, 129.0596],
+  "명동": [37.5636, 126.9869], "홍대": [37.5563, 126.9236], "강남": [37.4979, 127.0276],
+  "종로": [37.5704, 126.9920], "경복궁": [37.5796, 126.9770], "북촌": [37.5826, 126.9850],
+  "인사동": [37.5744, 126.9853], "남산": [37.5512, 126.9882], "N서울타워": [37.5512, 126.9882],
+  "이태원": [37.5345, 126.9946], "여의도": [37.5219, 126.9245], "잠실": [37.5133, 127.1000],
+  "석촌호수": [37.5088, 127.1025], "동대문": [37.5714, 127.0098], "성수동": [37.5445, 127.0557],
+  "연남동": [37.5630, 126.9250], "서촌": [37.5770, 126.9700], "광화문": [37.5720, 126.9769],
+  "대학로": [37.5822, 127.0020], "신촌": [37.5551, 126.9368], "건대": [37.5403, 127.0695],
+  "한강공원": [37.5285, 126.9330], "반포": [37.5045, 126.9950], "용산": [37.5320, 126.9800],
+  "사당": [37.4765, 126.9816], "판교": [37.3947, 127.1112], "일산호수공원": [37.6580, 126.7670],
+  "전주한옥마을": [35.8150, 127.1530], "불국사": [35.7900, 129.3320], "석굴암": [35.7950, 129.3490],
+  "안압지": [35.8340, 129.2270], "동궁과월지": [35.8340, 129.2270], "설악산": [38.1190, 128.4650],
+  "경포대": [37.8050, 128.9080], "경포해변": [37.8070, 128.9100], "안목": [37.7710, 128.9470],
+  "대관령": [37.6870, 128.7520], "알펜시아": [37.6620, 128.6780], "용평": [37.6420, 128.6830],
+  "오죽헌": [37.7790, 128.8820], "주문진항": [37.8930, 128.8290],
+  "협재해변": [33.3940, 126.2390], "성산일출봉": [33.4586, 126.9420], "우도": [33.5050, 126.9540],
+  "한라산": [33.3617, 126.5292], "천지연": [33.2470, 126.5590], "주상절리": [33.2380, 126.4270],
+  "오설록": [33.3060, 126.2890], "카멜리아힐": [33.2890, 126.3690], "비자림": [33.4876, 126.5352],
+  "만장굴": [33.5280, 126.7720], "동문시장": [33.5120, 126.5260], "월정리": [33.5570, 126.7960],
+  "김녕": [33.5440, 126.7370], "표선": [33.3270, 126.8370], "대정": [33.2220, 126.2500]
+};
+const CITY_ALIASES = {
+  "seoul": "서울", "incheon": "인천", "gimpo": "김포", "goyang": "고양", "ilsan": "일산",
+  "paju": "파주", "namyangju": "남양주", "bucheon": "부천", "siheung": "시흥", "oido": "오이도",
+  "suwon": "수원", "pyeongtaek": "평택", "cheonan": "천안", "asan": "아산", "seosan": "서산",
+  "cheongju": "청주", "daejeon": "대전", "jeongeup": "정읍", "namwon": "남원", "gwangju": "광주",
+  "mokpo": "목포", "suncheon": "순천", "gwangyang": "광양", "busan": "부산", "ulsan": "울산",
+  "gyeongju": "경주", "gampo": "감포", "pohang": "포항", "daegu": "대구", "gumi": "구미",
+  "gangwon": "강원", "gangneung": "강릉", "jumunjin": "주문진", "sokcho": "속초", "jinhae": "진해",
+  "masan": "마산", "changwon": "창원", "jeju": "제주", "jeju city": "제주", "seogwipo": "서귀포",
+  "seongsan": "성산", "aewol": "애월", "jungmun": "중문", "hallim": "한림", "hyeopjae": "협재",
+  "jeonju": "전주", "yeosu": "여수", "pyeongchang": "평창", "yangyang": "양양",
+  "seoul station": "서울역", "busan station": "부산역", "dongdaegu": "동대구역", "dongdaegu station": "동대구역",
+  "daejeon station": "대전역", "gwangju songjeong": "광주송정역", "gangneung station": "강릉역",
+  "yongsan station": "용산역", "suseo station": "수서역", "gwangmyeong station": "광명역",
+  "mokpo station": "목포역", "incheon airport": "인천공항", "incheon intl airport": "인천공항",
+  "gimpo airport": "김포공항", "gimhae airport": "김해공항", "jeju airport": "제주공항",
+  "haeundae": "해운대", "gwangalli": "광안리", "nampo": "남포동", "nampo-dong": "남포동",
+  "jagalchi": "자갈치", "gamcheon": "감천문화마을", "gamcheon village": "감천문화마을",
+  "myeongdong": "명동", "hongdae": "홍대", "gangnam": "강남", "jongno": "종로",
+  "gyeongbokgung": "경복궁", "bukchon": "북촌", "bukchon hanok": "북촌", "insadong": "인사동",
+  "namsan": "남산", "n seoul tower": "N서울타워", "namsan tower": "N서울타워", "itaewon": "이태원",
+  "yeouido": "여의도", "jamsil": "잠실", "seokchon": "석촌호수", "seokchon lake": "석촌호수",
+  "dongdaemun": "동대문", "seongsu": "성수동", "yeonnam": "연남동", "seochon": "서촌",
+  "gwanghwamun": "광화문", "daehangno": "대학로", "sinchon": "신촌", "kondae": "건대",
+  "banpo": "반포", "yongsan": "용산", "sadang": "사당", "pangyo": "판교",
+  "bulguksa": "불국사", "seokguram": "석굴암", "anapji": "안압지", "seoraksan": "설악산",
+  "gyeongpo": "경포대", "gyeongpo beach": "경포해변", "anmok": "안목", "daegwallyeong": "대관령",
+  "alpensia": "알펜시아", "yongpyong": "용평", "ojukheon": "오죽헌",
+  "seongsan ilchulbong": "성산일출봉", "udo": "우도", "hallasan": "한라산", "cheonjiyeon": "천지연",
+  "jusangjeolli": "주상절리", "osulloc": "오설록", "camellia hill": "카멜리아힐", "bijarim": "비자림",
+  "manjanggul": "만장굴", "dongmun market": "동문시장", "jeonju hanok village": "전주한옥마을"
+};
+const KOREA_BBOX = { latMin: 33.0, latMax: 38.7, lngMin: 124.3, lngMax: 132.2 };
+
+function _placeNorm(q) {
+  return String(q == null ? "" : q).replace(/\s+/g, " ").trim();
+}
+function _placeHit(key, raw) {
+  const c = CITY_COORDS[key];
+  if (!c) return null;
+  return { lat: c[0], lng: c[1], label: raw || key, key };
+}
+function findCityCoords(q) {
+  const raw = _placeNorm(q);
+  if (!raw) return null;
+  const compact = raw.replace(/\s+/g, "");
+  if (CITY_COORDS[raw]) return _placeHit(raw, raw);
+  if (CITY_COORDS[compact]) return _placeHit(compact, raw);
+  const lower = raw.toLowerCase();
+  const alias = CITY_ALIASES[lower] || CITY_ALIASES[compact.toLowerCase()] || CITY_ALIASES[raw];
+  if (alias) return _placeHit(alias, raw);
+  // longest known name contained in the query ("부산 해운대 해수욕장" -> 해운대)
+  let best = null;
+  Object.keys(CITY_COORDS).forEach(k => {
+    const kk = k.replace(/\s+/g, "");
+    if (kk.length >= 2 && compact.indexOf(kk) !== -1 && (!best || kk.length > best.len)) best = { k, len: kk.length };
+  });
+  if (best) return _placeHit(best.k, raw);
+  const lowComp = compact.toLowerCase();
+  Object.keys(CITY_ALIASES).forEach(a => {
+    const aa = a.replace(/\s+/g, "");
+    if (aa.length >= 3 && lowComp.indexOf(aa) !== -1 && (!best || aa.length > best.len)) best = { k: CITY_ALIASES[a], len: aa.length };
+  });
+  if (best) return _placeHit(best.k, raw);
+  // spot names (Korean or English)
+  const spot = SPOTS.find(s =>
+    s.nameKo.replace(/\s+/g, "") === compact ||
+    s.nameEn.toLowerCase().replace(/[^a-z0-9]/g, "") === lowComp.replace(/[^a-z0-9]/g, "") ||
+    compact.indexOf(s.nameKo.replace(/\s+/g, "").split("·")[0]) === 0
+  );
+  if (spot) return { lat: spot.lat, lng: spot.lng, label: raw, key: spot.id };
+  return null;
+}
+function isInKorea(lat, lng) {
+  return lat >= KOREA_BBOX.latMin && lat <= KOREA_BBOX.latMax &&
+         lng >= KOREA_BBOX.lngMin && lng <= KOREA_BBOX.lngMax;
+}
+async function resolvePlaceAsync(q) {
+  const hit = findCityCoords(q);
+  if (hit) return hit;
+  const geo = await geocodeFallback(q);
+  return geo;
+}
+
+// === Weather condition wording in every supported language ===
+const WX_COND = {
+  clear:   { ko: "맑음", en: "Clear", ja: "晴れ", zh: "晴", zhTW: "晴", vi: "Nắng", id: "Cerah", ms: "Cerah", th: "แดดจัด", hi: "साफ़", fil: "Maaliwalas" },
+  partly:  { ko: "구름 조금", en: "Partly cloudy", ja: "晴れ時々曇り", zh: "多云转晴", zhTW: "多雲轉晴", vi: "Ít mây", id: "Berawan sebagian", ms: "Berawan sedikit", th: "มีเมฆบางส่วน", hi: "कुछ बादल", fil: "Bahagyang maulap" },
+  cloudy:  { ko: "구름 많음", en: "Mostly cloudy", ja: "曇り", zh: "多云", zhTW: "多雲", vi: "Nhiều mây", id: "Berawan", ms: "Berawan", th: "เมฆมาก", hi: "घने बादल", fil: "Maulap" },
+  fog:     { ko: "안개", en: "Fog", ja: "霧", zh: "雾", zhTW: "霧", vi: "Sương mù", id: "Kabut", ms: "Kabut", th: "หมอก", hi: "कोहरा", fil: "Nagyelo ng hamog" },
+  rain:    { ko: "비", en: "Rain", ja: "雨", zh: "雨", zhTW: "雨", vi: "Mưa", id: "Hujan", ms: "Hujan", th: "ฝนตก", hi: "बारिश", fil: "Ulan" },
+  shower:  { ko: "소나기", en: "Showers", ja: "にわか雨", zh: "阵雨", zhTW: "陣雨", vi: "Mưa rào", id: "Hujan lokal", ms: "Hujan lebat", th: "ฝนซู่", hi: "बौछारें", fil: "Mga pag-ulan" },
+  snow:    { ko: "눈", en: "Snow", ja: "雪", zh: "雪", zhTW: "雪", vi: "Tuyết", id: "Salju", ms: "Salji", th: "หิมะ", hi: "बर्फ़", fil: "Niyebe" },
+  thunder: { ko: "천둥번개", en: "Thunderstorms", ja: "雷雨", zh: "雷雨", zhTW: "雷雨", vi: "Dông sét", id: "Badai petir", ms: "Ribut petir", th: "พายุฝนฟ้าคะนอง", hi: "तूफ़ान", fil: "Bagyo" }
+};
+const WX_COND_ICON = { clear: "☀️", partly: "🌤️", cloudy: "⛅", fog: "🌫️", rain: "🌧️", shower: "🌦️", snow: "❄️", thunder: "⛈️" };
+function wxCondKeyFromCode(code) {
+  const c = Number(code);
+  if (!isFinite(c)) return "clear";
+  if (c === 0) return "clear";
+  if (c <= 2) return "partly";
+  if (c === 3) return "cloudy";
+  if (c <= 48) return "fog";
+  if (c <= 57) return "shower";
+  if (c <= 67) return "rain";
+  if (c <= 77) return "snow";
+  if (c <= 82) return "shower";
+  if (c <= 86) return "snow";
+  return "thunder";
+}
+function wxCondKeyFromText(t) {
+  const s = String(t || "").toLowerCase();
+  if (!s) return "clear";
+  if (s.indexOf("thunder") !== -1 || s.indexOf("\ucc9c\ub465") !== -1) return "thunder";
+  if (s.indexOf("snow") !== -1 || s.indexOf("flurr") !== -1 || s.indexOf("\ub208") !== -1) return "snow";
+  if (s.indexOf("shower") !== -1 || s.indexOf("drizzle") !== -1 || s.indexOf("\uc18c\ub098\uae30") !== -1) return "shower";
+  if (s.indexOf("rain") !== -1 || s.indexOf("\ube44") !== -1) return "rain";
+  if (s.indexOf("fog") !== -1 || s.indexOf("haze") !== -1 || s.indexOf("\uc548\uac1c") !== -1 || s.indexOf("\uc5f0\ubb34") !== -1) return "fog";
+  if (s.indexOf("cloud") !== -1 || s.indexOf("overcast") !== -1 || s.indexOf("\uad6c\ub984") !== -1 || s.indexOf("\ud750\ub9bc") !== -1) return "cloudy";
+  return "clear";
+}
+function wxCondText(obj) {
+  if (!obj) return "";
+  const key = obj.cond || wxCondKeyFromText(lang === "ko" ? obj.cond_ko : obj.cond_en);
+  const m = WX_COND[key];
+  if (m) return m[lang] || m.en;
+  return lang === "ko" ? (obj.cond_ko || "") : (obj.cond_en || "");
+}
+function kstTimeStr() {
+  try {
+    const f = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Seoul", hour: "2-digit", minute: "2-digit", hour12: false });
+    return f.format(new Date()) + " KST";
+  } catch (e) {
+    const d = new Date();
+    return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0") + " KST";
+  }
+}
+
+// === Transport comparison labels (taxi / bus / self-drive) ===
+const TXN = {
+  ko: { title: "🚕🚌🚗 교통편 한눈에 비교", taxi: "택시", regular: "일반택시", deluxe: "모범택시", bus: "버스·대중교통", car: "자가운전", about: "약", min: "분", taxiNote: "심야 22~04시 할증", city: "시내버스·환승 1회", metro: "광역버스 기준", intercity: "시외·고속버스 별도", fuel: "유류비", carNote: "고속도로·공영주차 확인", transitLink: "구글 대중교통", driveLink: "한국 내비(카카오)", gps: "📍 내 위치 거리", tapDriver: "택시 종류를 누르면 기사님께 보여줄 한국어 카드가 열려요.", driverCard: "기사님께 보여줄 한국어 목적지", disclaimer: "※ 서울 낮 기준 참고값이에요. 실제 요금·시간은 지역·교통·심야 할증에 따라 달라집니다.", routeWalk: "도보 약 {m}분 · 무료", distance: "선택 거리" },
+  en: { title: "🚕🚌🚗 All Transport at a Glance", taxi: "Taxi", regular: "Regular", deluxe: "Deluxe", bus: "Bus & Transit", car: "Self-drive", about: "~", min: " min", taxiNote: "Night 22:00–04:00 surcharge", city: "City bus · 1 transfer", metro: "Metro / express bus", intercity: "Intercity bus extra", fuel: "Fuel", carNote: "Highway · parking check", transitLink: "Google Transit", driveLink: "Korea Navi (Kakao)", gps: "📍 From My GPS", tapDriver: "Tap a taxi type to open the Korean card for your driver.", driverCard: "Show this to the taxi driver", disclaimer: "※ Reference estimate from Seoul daytime rates; actual fare and time vary by city, traffic and late-night surcharge.", routeWalk: "Walk ~{m} min · free", distance: "Distance" },
+  ja: { title: "🚕🚌🚗 交通手段をまとめて比較", taxi: "タクシー", regular: "一般タクシー", deluxe: "模範タクシー", bus: "バス・公共交通", car: "自家用車", about: "約", min: "分", taxiNote: "深夜22~04時 割増", city: "市内バス・乗換1回", metro: "広域バス基準", intercity: "市外・高速バス別", fuel: "燃料費", carNote: "高速道路・駐車場を確認", transitLink: "Google 公共交通", driveLink: "韓国ナビ(カカオ)", gps: "📍 現在地からの距離", tapDriver: "タクシー種類を押すと運転手に見せる韓国語カードが開きます。", driverCard: "運転手に見せる韓国語の目的地", disclaimer: "※ ソウル昼間料金を基準にした目安です。実際の料金・時間は地域・交通・深夜割増で変わります。", routeWalk: "徒歩 約{m}分 · 無料", distance: "距離" },
+  zh: { title: "🚕🚌🚗 交通方式一览对比", taxi: "出租车", regular: "普通出租车", deluxe: "高级出租车", bus: "公交·公共交通", car: "自驾", about: "约", min: "分钟", taxiNote: "夜间22–04时加价", city: "市内公交·换乘1次", metro: "广域公交标准", intercity: "市外·高速巴士另计", fuel: "油费", carNote: "确认高速与停车场", transitLink: "谷歌公交", driveLink: "韩国导航(카카오)", gps: "📍 从我当前位置", tapDriver: "点击车型即可打开给司机的韩语卡片。", driverCard: "给司机看的韩语目的地", disclaimer: "※ 以首尔白天费率为参考，实际费用与时间会因地区、路况及夜间加价而不同。", routeWalk: "步行约{m}分钟 · 免费", distance: "距离" },
+  zhTW: { title: "🚕🚌🚗 交通方式一覽比較", taxi: "計程車", regular: "一般計程車", deluxe: "模範計程車", bus: "公車·大眾運輸", car: "自駕", about: "約", min: "分鐘", taxiNote: "夜間22–04時加價", city: "市內公車·轉乘1次", metro: "廣域公車標準", intercity: "市外·高速巴士另計", fuel: "油費", carNote: "確認高速與停車場", transitLink: "Google 大眾運輸", driveLink: "韓國導航(카카오)", gps: "📍 從我的位置", tapDriver: "點選車型即可開啟給司機的韓語卡片。", driverCard: "給司機看的韓語目的地", disclaimer: "※ 以首爾日間費率為參考，實際費用與時間依地區、路況與夜間加價而異。", routeWalk: "步行約{m}分鐘 · 免費", distance: "距離" },
+  vi: { title: "🚕🚌🚗 So sánh mọi phương tiện", taxi: "Taxi", regular: "Taxi thường", deluxe: "Taxi cao cấp", bus: "Xe buýt · công cộng", car: "Tự lái", about: "~", min: " phút", taxiNote: "Phụ phí 22–04 giờ", city: "Buýt nội thành · 1 lần chuyển", metro: "Buýt tốc hành", intercity: "Buýt liên tỉnh riêng", fuel: "Tiền xăng", carNote: "Kiểm tra cao tốc · bãi đỗ", transitLink: "Google Transit", driveLink: "Korea Navi (Kakao)", gps: "📍 Từ vị trí của tôi", tapDriver: "Chạm loại taxi để mở thẻ tiếng Hàn cho tài xế.", driverCard: "Đưa tài xế xem địa điểm bằng tiếng Hàn", disclaimer: "※ Giá tham khảo theo giờ ban ngày ở Seoul; giá và thời gian thực tế thay đổi theo khu vực, giao thông và phụ phí đêm.", routeWalk: "Đi bộ ~{m} phút · miễn phí", distance: "Khoảng cách" },
+  id: { title: "🚕🚌🚗 Bandingkan Semua Transportasi", taxi: "Taksi", regular: "Taksi Biasa", deluxe: "Taksi Mewah", bus: "Bus · Transportasi Umum", car: "Berkendara Sendiri", about: "~", min: " mnt", taxiNote: "Biaya malam 22–04", city: "Bus kota · 1 transit", metro: "Bus ekspres", intercity: "Bus antarkota terpisah", fuel: "Biaya BBM", carNote: "Cek tol · parkir", transitLink: "Google Transit", driveLink: "Korea Navi (Kakao)", gps: "📍 Dari Lokasi Saya", tapDriver: "Ketuk jenis taksi untuk membuka kartu bahasa Korea bagi pengemudi.", driverCard: "Tunjukkan ini ke pengemudi", disclaimer: "※ Perkiraan tarif siang Seoul; tarif dan waktu sebenarnya bergantung pada kota, lalu lintas, dan biaya malam.", routeWalk: "Jalan kaki ~{m} mnt · gratis", distance: "Jarak" },
+  ms: { title: "🚕🚌🚗 Banding Semua Pengangkutan", taxi: "Teksi", regular: "Teksi Biasa", deluxe: "Teksi Mewah", bus: "Bas · Pengangkutan Awam", car: "Memandu Sendiri", about: "~", min: " min", taxiNote: "Caj malam 22–04", city: "Bas bandar · 1 transit", metro: "Bas ekspres", intercity: "Bas antara bandar berasingan", fuel: "Kos bahan api", carNote: "Semak lebuh raya · parkir", transitLink: "Google Transit", driveLink: "Korea Navi (Kakao)", gps: "📍 Dari Lokasi Saya", tapDriver: "Ketik jenis teksi untuk membuka kad bahasa Korea untuk pemandu.", driverCard: "Tunjukkan ini kepada pemandu", disclaimer: "※ Anggaran tarif waktu siang Seoul; tarif dan masa sebenar bergantung pada bandar, trafik dan caj malam.", routeWalk: "Jalan kaki ~{m} min · percuma", distance: "Jarak" },
+  th: { title: "🚕🚌🚗 เปรียบเทียบทุกการเดินทาง", taxi: "แท็กซี่", regular: "แท็กซี่ทั่วไป", deluxe: "แท็กซี่หรู", bus: "รถเมล์ · ขนส่งสาธารณะ", car: "ขับรถเอง", about: "ประมาณ", min: " นาที", taxiNote: "เพิ่มราคา 22–04 น.", city: "รถเมล์ในเมือง · ต่อ 1 ครั้ง", metro: "รถเมล์ด่วน", intercity: "รถทัวร์ต่างจังหวัดแยก", fuel: "ค่าน้ำมัน", carNote: "ตรวจทางด่วน · ที่จอดรถ", transitLink: "Google ขนส่งสาธารณะ", driveLink: "Korea Navi (Kakao)", gps: "📍 จากตำแหน่งของฉัน", tapDriver: "แตะประเภทแท็กซี่เพื่อเปิดการ์ดภาษาเกาหลีให้คนขับ", driverCard: "ให้คนขับดูจุดหมายภาษาเกาหลี", disclaimer: "※ ราคาอ้างอิงช่วงกลางวันของโซล ราคาจริงและเวลาขึ้นอยู่กับเมือง การจราจร และค่าธรรมเนียมกลางคืน", routeWalk: "เดินประมาณ {m} นาที · ฟรี", distance: "ระยะทาง" },
+  hi: { title: "🚕🚌🚗 सभी साधन एक नज़र में", taxi: "टैक्सी", regular: "साधारण टैक्सी", deluxe: "डीलक्स टैक्सी", bus: "बस · सार्वजनिक परिवहन", car: "स्वयं ड्राइव", about: "~", min: " मिनट", taxiNote: "रात 22–04 अतिरिक्त", city: "सिटी बस · 1 बदलाव", metro: "एक्सप्रेस बस", intercity: "इंटरसिटी बस अलग", fuel: "ईंधन खर्च", carNote: "हाईवे · पार्किंग जाँचें", transitLink: "Google ट्रांज़िट", driveLink: "कोरिया नेवी (काकाओ)", gps: "📍 मेरी लोकेशन से", tapDriver: "टैक्सी प्रकार दबाएँ तो ड्राइवर के लिए कोरियाई कार्ड खुलेगा।", driverCard: "ड्राइवर को दिखाने के लिए कोरियाई पता", disclaimer: "※ सियोल के दिन के किराए पर आधारित अनुमान; वास्तविक किराया और समय शहर, ट्रैफ़िक और रात के अतिरिक्त शुल्क पर निर्भर है।", routeWalk: "पैदल ~{m} मिनट · मुफ़्त", distance: "दूरी" },
+  fil: { title: "🚕🚌🚗 Lahat ng Sasakyan sa Isang Tingin", taxi: "Taksi", regular: "Regular na Taksi", deluxe: "Deluxe na Taksi", bus: "Bus · Pampublikong Sasakyan", car: "Sariling Maneho", about: "~", min: " min", taxiNote: "Night 22–04 dagdag", city: "City bus · 1 lipat", metro: "Express bus", intercity: "Intercity bus hiwalay", fuel: "Gastos sa gasolina", carNote: "Highway · paradahan", transitLink: "Google Transit", driveLink: "Korea Navi (Kakao)", gps: "📍 Mula sa Aking Lokasyon", tapDriver: "Pindutin ang uri ng taksi para buksan ang Korean card para sa driver.", driverCard: "Ipakita ito sa driver", disclaimer: "※ Tantiya sa daytime rate ng Seoul; nagbabago ang totoong bayad at oras ayon sa lungsod, trapiko at night surcharge.", routeWalk: "Lakad ~{m} min · libre", distance: "Distansya" }
+};
+function txn() { return TXN[lang] || TXN.en; }
+
+// --- distance / transport state (kept separate per screen) ---
+let spotDistKm = 5;
+let spotGpsStatus = "";
+const DIST_TICKS_SPOT = [3, 5, 8, 20];
+const DIST_TICKS_ROUTE = [1, 3, 5, 8, 15];
+
+function busFareFor(km) {
+  if (km <= 12) return { fare: 1500, note: "city" };
+  if (km <= 30) return { fare: 2800, note: "metro" };
+  return { fare: 3000, note: "intercity" };
+}
+function transportCompareHtml(km, opts) {
+  const o = opts || {};
+  const X = txn();
+  const { reg, dlx } = calcFares(km);
+  const taxiMin = Math.max(4, Math.round(km / 24 * 60));
+  const busMin = Math.max(8, Math.round(km / 16 * 60) + 8);
+  const carMin = Math.max(4, Math.round(km / 30 * 60) + 3);
+  const fuel = Math.max(1000, Math.round(km * 150 / 100) * 100);
+  const bus = busFareFor(km);
+  const chosen = o.chosen || "";
+  return `
+    <div class="tm-grid">
+      <div class="tm-card taxi">
+        <div class="tm-head">🚕 ${X.taxi}</div>
+        ${o.interactiveTaxi ? `
+        <button type="button" class="tm-opt-row ${chosen === "regular" ? "selected" : ""}" data-taxi="regular">
+          <span>${X.regular}</span><b>~₩${reg.toLocaleString()}</b>
+        </button>
+        <button type="button" class="tm-opt-row ${chosen === "deluxe" ? "selected" : ""}" data-taxi="deluxe">
+          <span>${X.deluxe}</span><b>~₩${dlx.toLocaleString()}</b>
+        </button>` : `
+        <div class="tm-opt-row"><span>${X.regular}</span><b>~₩${reg.toLocaleString()}</b></div>
+        <div class="tm-opt-row"><span>${X.deluxe}</span><b>~₩${dlx.toLocaleString()}</b></div>`}
+        <div class="tm-meta">${X.about} ${taxiMin}${X.min} · ${X.taxiNote}</div>
+      </div>
+      <div class="tm-card bus">
+        <div class="tm-head">🚌 ${X.bus}</div>
+        <div class="tm-big">~₩${bus.fare.toLocaleString()}</div>
+        <div class="tm-meta">${X.about} ${busMin}${X.min} · ${X[bus.note]}</div>
+        ${o.transitHref ? `<a class="tm-link" href="${o.transitHref}" target="_blank" rel="noopener noreferrer">${X.transitLink} ›</a>` : ""}
+      </div>
+      <div class="tm-card car">
+        <div class="tm-head">🚗 ${X.car}</div>
+        <div class="tm-big">${X.fuel} ~₩${fuel.toLocaleString()}</div>
+        <div class="tm-meta">${X.about} ${carMin}${X.min} · ${X.carNote}</div>
+        ${o.driveHref ? `<a class="tm-link" href="${o.driveHref}" target="_blank" rel="noopener noreferrer">${X.driveLink} ›</a>` : ""}
+      </div>
+    </div>`;
+}
+
+
 function isFav(id) { return localStorage.getItem("kt_fav_" + id) === "1"; }
 function toggleFav(id) {
   if (isFav(id)) localStorage.removeItem("kt_fav_" + id);
@@ -4565,8 +4829,8 @@ function renderCurio(advance) {
   const s = pool[curioI];
   const ko = lang === "ko";
   const T = tr();
-  const emoji = (s.seasonKo || "").match(/[🌸☀️🍁❄️]/);
-  document.getElementById("curioIcon").textContent = emoji ? emoji[0] : "🏯";
+  const emoji = ["🌸", "☀️", "🍁", "❄️"].find(e => (s.seasonKo || "").indexOf(e) !== -1);
+  document.getElementById("curioIcon").textContent = emoji || "🏯";
   document.getElementById("curioLabel").textContent = T.curio || "";
   document.getElementById("curioName").textContent = ko ? s.nameKo : s.nameEn;
   document.getElementById("curioSub").textContent = `${ko ? s.cityKo : s.cityEn} · ${ko ? s.seasonKo : s.seasonEn}`;
