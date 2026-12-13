@@ -75,6 +75,7 @@
     display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
   }
   .hdr-highlights {
+    position: sticky; top: 6px; z-index: 30;
     display: grid; grid-template-columns: repeat(2, 1fr); align-items: stretch; gap: 8px;
     margin: 10px 0 8px;
     padding: 10px;
@@ -6790,7 +6791,7 @@ let spotsAutoFlow = true;
     const dy = lastY - y;          /* 손가락이 위로 움직이면 양수 */
     lastY = y;
     if (dy <= 0) return;           /* 아래로 미는 중이면 명소칸 내부 스크롤 그대로 */
-    if (hdr && hdr.getBoundingClientRect().bottom <= 8) return;   /* 헤더가 이미 올라갔으면 내부 스크롤 */
+    if (hdr && hdr.getBoundingClientRect().bottom <= 2) return;   /* 헤더가 이미 올라갔으면 내부 스크롤 */
     const doc = document.scrollingElement || document.documentElement;
     if (doc.scrollTop >= (doc.scrollHeight - window.innerHeight) - 1) return; /* 페이지 끝이면 내부 스크롤 */
     e.preventDefault();            /* 명소칸 내부 대신 바깥 페이지를 먼저 올린다 */
