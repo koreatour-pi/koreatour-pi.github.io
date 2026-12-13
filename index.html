@@ -75,21 +75,22 @@
     display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
   }
   .hdr-highlights {
-    display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+    display: grid; grid-template-columns: repeat(2, 1fr); align-items: stretch; gap: 8px;
     margin: 10px 0 8px;
-    padding: 8px 10px;
+    padding: 10px;
     background: var(--surface);
     border: 1px solid var(--line);
     border-radius: 14px;
     box-shadow: 0 1px 2px rgba(29, 27, 24, 0.05);
   }
   .hl-pill {
-    display: inline-flex; align-items: center; gap: 4px;
-    font-size: 11.5px; font-weight: 700;
+    display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+    width: 100%; text-align: center;
+    font-size: 13.5px; font-weight: 700;
     color: var(--ink);
     background: var(--surface);
     border: 1px solid var(--line);
-    padding: 4px 9px; border-radius: 999px;
+    padding: 9px 12px; border-radius: 999px;
     cursor: pointer;
   }
   .hl-pill:hover { border-color: var(--jade); color: var(--jade); }
