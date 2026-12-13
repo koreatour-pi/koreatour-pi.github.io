@@ -675,10 +675,10 @@
 
       <div id="routeModeDetail"></div>
       <div class="route-btn-row">
-        <a class="route-btn-link" id="customWalkLink" href="https://www.google.com/maps" style="margin-top:0;background:var(--surface-2);color:var(--ink);border:1.5px solid var(--line);"></a>
-        <a class="route-btn-link" id="customTransitLink" href="https://www.google.com/maps" style="margin-top:0;background:var(--surface-2);color:var(--ink);border:1.5px solid var(--line);"></a>
-        <a class="route-btn-link" id="customDriveLink" href="https://www.google.com/maps" style="margin-top:0;"></a>
-        <a class="route-btn-link" id="customKoreaMapLink" href="https://map.kakao.com" style="margin-top:0;background:var(--surface-2);color:var(--jade);border:1.5px solid var(--jade);"></a>
+        <a class="route-btn-link" id="customWalkLink" href="https://www.google.com/maps" style="margin-top:0;background:var(--surface-2);color:var(--ink);border:1.5px solid var(--line);" target="_blank" rel="noopener noreferrer"></a>
+        <a class="route-btn-link" id="customTransitLink" href="https://www.google.com/maps" style="margin-top:0;background:var(--surface-2);color:var(--ink);border:1.5px solid var(--line);" target="_blank" rel="noopener noreferrer"></a>
+        <a class="route-btn-link" id="customDriveLink" href="https://www.google.com/maps" style="margin-top:0;" target="_blank" rel="noopener noreferrer"></a>
+        <a class="route-btn-link" id="customKoreaMapLink" href="https://map.kakao.com" style="margin-top:0;background:var(--surface-2);color:var(--jade);border:1.5px solid var(--jade);" target="_blank" rel="noopener noreferrer"></a>
       </div>
       <div id="routeNavNote" style="font-size:11.5px;color:var(--muted);margin-top:8px;"></div>
     </div>
@@ -727,8 +727,8 @@
       </div>
       <div class="taxi-card" id="transResultCard" style="display:none;"></div>
       <div style="display:flex;gap:8px;margin-top:10px;">
-        <a class="route-btn-link" id="googleTransLink" href="https://translate.google.com" style="flex:1;margin-top:0;background:var(--surface-2);color:var(--ink);border:1.5px solid var(--line);"></a>
-        <a class="route-btn-link" id="papagoTransLink" href="https://papago.naver.com" style="flex:1;margin-top:0;background:var(--surface-2);color:var(--jade);border:1.5px solid var(--jade);"></a>
+        <a class="route-btn-link" id="googleTransLink" href="https://translate.google.com" style="flex:1;margin-top:0;background:var(--surface-2);color:var(--ink);border:1.5px solid var(--line);" target="_blank" rel="noopener noreferrer"></a>
+        <a class="route-btn-link" id="papagoTransLink" href="https://papago.naver.com" style="flex:1;margin-top:0;background:var(--surface-2);color:var(--jade);border:1.5px solid var(--jade);" target="_blank" rel="noopener noreferrer"></a>
       </div>
     </div>
     <div class="chips" id="speakCatChips" style="margin-bottom:10px;"></div>
@@ -802,8 +802,8 @@
         </div>
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-        <a class="route-btn-link" id="stayGoogleLink" href="https://www.google.com/travel/hotels" style="margin-top:0;font-size:12.5px;"></a>
-        <a class="route-btn-link" id="stayKoreaMapLink" href="https://map.kakao.com" style="margin-top:0;font-size:12.5px;background:var(--surface-2);color:var(--jade);border:1.5px solid var(--jade);"></a>
+        <a class="route-btn-link" id="stayGoogleLink" href="https://www.google.com/travel/hotels" style="margin-top:0;font-size:12.5px;" target="_blank" rel="noopener noreferrer"></a>
+        <a class="route-btn-link" id="stayKoreaMapLink" href="https://map.kakao.com" style="margin-top:0;font-size:12.5px;background:var(--surface-2);color:var(--jade);border:1.5px solid var(--jade);" target="_blank" rel="noopener noreferrer"></a>
       </div>
     </div>
     <div class="grid" id="stayGrid"></div>
@@ -3600,9 +3600,9 @@ function openSpotModal(id) {
     <div class="map-box">
       <iframe class="map-frame" src="https://www.openstreetmap.org/export/embed.html?bbox=${(s.lng-0.012).toFixed(6)}%2C${(s.lat-0.009).toFixed(6)}%2C${(s.lng+0.012).toFixed(6)}%2C${(s.lat+0.009).toFixed(6)}&layer=mapnik&marker=${s.lat.toFixed(6)}%2C${s.lng.toFixed(6)}" title="${s.nameEn}"></iframe>
       <div style="display:grid;grid-template-columns:1fr 1fr 1fr;border-top:1px solid var(--line);">
-        <a class="map-link" href="${gTransitUrl}" style="border-top:0;border-right:1px solid var(--line);font-size:12px;">🚌 ${ko ? "구글 대중교통" : "G. Transit"}</a>
-        <a class="map-link" href="${gNavUrl}" style="border-top:0;border-right:1px solid var(--line);font-size:12px;">🚗 ${ko ? "구글 내비" : "G. Drive"}</a>
-        <a class="map-link" href="${s.mapsUrl}" style="border-top:0;font-size:12px;">🇰🇷 ${ko ? "한국 지도" : "Korea Map"}</a>
+        <a class="map-link" href="${gTransitUrl}" style="border-top:0;border-right:1px solid var(--line);font-size:12px;" target="_blank" rel="noopener noreferrer">🚌 ${ko ? "구글 대중교통" : "G. Transit"}</a>
+        <a class="map-link" href="${gNavUrl}" style="border-top:0;border-right:1px solid var(--line);font-size:12px;" target="_blank" rel="noopener noreferrer">🚗 ${ko ? "구글 내비" : "G. Drive"}</a>
+        <a class="map-link" href="${s.mapsUrl}" style="border-top:0;font-size:12px;" target="_blank" rel="noopener noreferrer">🇰🇷 ${ko ? "한국 지도" : "Korea Map"}</a>
       </div>
     </div>
   `;
@@ -3631,7 +3631,7 @@ function openSpotModal(id) {
     const trDiv = document.createElement("div");
     trDiv.className = "detail-row";
     const gUrl = `https://translate.google.com/?sl=en&tl=${encodeURIComponent(tr().gtl)}&text=${encodeURIComponent(`${s.nameEn}: ${s.descEn} | Tip: ${s.tipEn}`)}&op=translate`;
-    trDiv.innerHTML = `<a class="route-btn-link" href="${gUrl}" style="margin-top:0;">🌐 Google Translate (${escHtml(lang.toUpperCase())})</a>`;
+    trDiv.innerHTML = `<a class="route-btn-link" href="${gUrl}" style="margin-top:0;" target="_blank" rel="noopener noreferrer">🌐 Google Translate (${escHtml(lang.toUpperCase())})</a>`;
     list.appendChild(trDiv);
   }
   document.getElementById("mCloseBtn").textContent = tr().wxClose;
@@ -3932,7 +3932,7 @@ function renderFood() {
     card.innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
         <span class="badge">${ko ? f.cityKo : f.cityEn}</span>
-        ${f.mapsUrl ? `<a href="${f.mapsUrl}" style="font-size:11.5px;font-weight:700;color:var(--jade);text-decoration:none;">📍 ${ko ? "지도 보기" : "Map"}</a>` : ""}
+        ${f.mapsUrl ? `<a href="${f.mapsUrl}" style="font-size:11.5px;font-weight:700;color:var(--jade);text-decoration:none;" target="_blank" rel="noopener noreferrer">📍 ${ko ? "지도 보기" : "Map"}</a>` : ""}
       </div>
       <h3 style="margin:6px 0 4px;font-size:16.5px;">${ko ? f.nameKo : f.nameEn}</h3>
       ${f.addressKo ? `<div style="font-size:11.5px;color:var(--muted);margin-bottom:4px;">📌 ${f.addressKo}</div>` : ""}
@@ -4008,8 +4008,8 @@ function renderItinerary() {
       <div style="font-size:12.5px;font-weight:700;color:var(--ink);margin-bottom:4px;">🚉 ${ko ? x.stationKo : x.stationEn}</div>
       <p>${ko ? x.descKo : x.descEn}</p>
       <div style="display:flex;gap:8px;margin-top:8px;">
-        <a class="route-btn-link" href="${gTransit}" style="flex:1;margin-top:0;font-size:12px;">🚌 ${ko ? "구글 대중교통" : "Google Transit"}</a>
-        <a class="route-btn-link" href="${kMap}" style="flex:1;margin-top:0;background:var(--surface-2);color:var(--ink);border:1.5px solid var(--line);font-size:12px;">🇰🇷 ${ko ? "한국 지도" : "Korea Map"}</a>
+        <a class="route-btn-link" href="${gTransit}" style="flex:1;margin-top:0;font-size:12px;" target="_blank" rel="noopener noreferrer">🚌 ${ko ? "구글 대중교통" : "Google Transit"}</a>
+        <a class="route-btn-link" href="${kMap}" style="flex:1;margin-top:0;background:var(--surface-2);color:var(--ink);border:1.5px solid var(--line);font-size:12px;" target="_blank" rel="noopener noreferrer">🇰🇷 ${ko ? "한국 지도" : "Korea Map"}</a>
       </div>
     `;
     subGrid.appendChild(card);
@@ -4810,8 +4810,8 @@ function renderAirSea() {
         <h2>${ko ? a.ko : a.en}</h2>
         <p>${ko ? a.routesKo : a.routesEn}</p>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px;">
-          <a class="route-btn-link" href="${a.liveUrl}" style="margin-top:0;font-size:12px;">🕒 ${ko ? "실시간 출도착" : "Live Status"}</a>
-          <a class="route-btn-link" href="${a.bookUrl}" style="margin-top:0;font-size:12px;background:var(--surface-2);color:var(--ink);border:1.5px solid var(--line);">🎫 ${ko ? "항공권 예매현황" : "Book / Fares"}</a>
+          <a class="route-btn-link" href="${a.liveUrl}" style="margin-top:0;font-size:12px;" target="_blank" rel="noopener noreferrer">🕒 ${ko ? "실시간 출도착" : "Live Status"}</a>
+          <a class="route-btn-link" href="${a.bookUrl}" style="margin-top:0;font-size:12px;background:var(--surface-2);color:var(--ink);border:1.5px solid var(--line);" target="_blank" rel="noopener noreferrer">🎫 ${ko ? "항공권 예매현황" : "Book / Fares"}</a>
         </div>
       `;
       grid.appendChild(card);
@@ -4825,8 +4825,8 @@ function renderAirSea() {
       <div class="card-top"><span class="badge" style="color:var(--jade);background:var(--jade-soft);">${ko ? "실시간 열차 시간표 · 좌석 예매" : "Live KTX / SRT Schedules & Booking"}</span></div>
       <p style="margin:0;font-size:13px;">${ko ? "KTX·ITX는 레츠코레일(철도 공식 앱), SRT는 수서고속철도 공식 예매에서 실시간 잔여 좌석과 시간표를 바로 확인·예매할 수 있어요." : "Check live train schedules and seat availability via Korail (KTX) or SRT official booking."}</p>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px;">
-        <a class="route-btn-link" href="https://www.letskorail.com/" style="margin-top:0;font-size:12.5px;">🚄 ${ko ? "코레일 KTX 예매·시간표" : "Korail KTX Booking"}</a>
-        <a class="route-btn-link" href="https://etk.srail.kr/" style="margin-top:0;font-size:12.5px;background:var(--surface-2);color:var(--ink);border:1.5px solid var(--line);">🚅 ${ko ? "SRT 수서발 예매·시간표" : "SRT Booking"}</a>
+        <a class="route-btn-link" href="https://www.letskorail.com/" style="margin-top:0;font-size:12.5px;" target="_blank" rel="noopener noreferrer">🚄 ${ko ? "코레일 KTX 예매·시간표" : "Korail KTX Booking"}</a>
+        <a class="route-btn-link" href="https://etk.srail.kr/" style="margin-top:0;font-size:12.5px;background:var(--surface-2);color:var(--ink);border:1.5px solid var(--line);" target="_blank" rel="noopener noreferrer">🚅 ${ko ? "SRT 수서발 예매·시간표" : "SRT Booking"}</a>
       </div>
     `;
     grid.appendChild(topCard);
@@ -4843,8 +4843,8 @@ function renderAirSea() {
         <h2>${ko ? st.ko : st.en}</h2>
         <p>${ko ? st.descKo : st.descEn}</p>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px;">
-          <a class="route-btn-link" href="${st.bookUrl}" style="margin-top:0;font-size:12px;">🎫 ${ko ? "시간표·예매" : "Schedule & Book"}</a>
-          <a class="route-btn-link" href="https://map.kakao.com/link/search/${encodeURIComponent(st.ko.split(" ")[0])}" style="margin-top:0;font-size:12px;background:var(--surface-2);color:var(--ink);border:1.5px solid var(--line);">🗺️ ${ko ? "역 위치·주변" : "Station Map"}</a>
+          <a class="route-btn-link" href="${st.bookUrl}" style="margin-top:0;font-size:12px;" target="_blank" rel="noopener noreferrer">🎫 ${ko ? "시간표·예매" : "Schedule & Book"}</a>
+          <a class="route-btn-link" href="https://map.kakao.com/link/search/${encodeURIComponent(st.ko.split(" ")[0])}" style="margin-top:0;font-size:12px;background:var(--surface-2);color:var(--ink);border:1.5px solid var(--line);" target="_blank" rel="noopener noreferrer">🗺️ ${ko ? "역 위치·주변" : "Station Map"}</a>
         </div>
       `;
       grid.appendChild(card);
@@ -4858,8 +4858,8 @@ function renderAirSea() {
       <div class="card-top"><span class="badge" style="color:var(--dancheong);background:var(--dancheong-soft);">${ko ? "실시간 여객선 예매 · 통제 확인" : "Live Ferry Booking & Weather Control"}</span></div>
       <p style="margin:0;font-size:13px;">${ko ? "여객선은 해상 기상(풍랑주의보·안개)에 따라 당일 결항·통제가 잦습니다. 출항 전 아래 공식 사이트에서 실시간 운항 여부와 잔여 좌석을 꼭 확인하세요." : "Ferry sailings change daily with sea weather. Check official live status & seats below before heading to the terminal."}</p>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px;">
-        <a class="route-btn-link" href="https://island.haewoon.co.kr/" style="margin-top:0;font-size:12.5px;">🚢 ${ko ? "가보고싶은섬 예매·운항" : "Island Ferry Booking"}</a>
-        <a class="route-btn-link" href="https://train.moneydog.co.kr/ferry" style="margin-top:0;font-size:12.5px;background:var(--surface-2);color:var(--ink);border:1.5px solid var(--line);">🌊 ${ko ? "전국 항로 통제현황" : "Daily Control Status"}</a>
+        <a class="route-btn-link" href="https://island.haewoon.co.kr/" style="margin-top:0;font-size:12.5px;" target="_blank" rel="noopener noreferrer">🚢 ${ko ? "가보고싶은섬 예매·운항" : "Island Ferry Booking"}</a>
+        <a class="route-btn-link" href="https://train.moneydog.co.kr/ferry" style="margin-top:0;font-size:12.5px;background:var(--surface-2);color:var(--ink);border:1.5px solid var(--line);" target="_blank" rel="noopener noreferrer">🌊 ${ko ? "전국 항로 통제현황" : "Daily Control Status"}</a>
       </div>
     `;
     grid.appendChild(topCard);
@@ -4877,7 +4877,7 @@ function renderAirSea() {
         <p style="margin:0;font-size:12.5px;color:var(--muted);">⛴️ ${escHtml(f.ship)}</p>
         <p style="margin:2px 0 0;font-size:12.5px;">${ko ? f.statusKo : f.statusEn}</p>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px;">
-          <a class="route-btn-link" href="https://island.haewoon.co.kr/" style="margin-top:0;font-size:12px;">🎫 ${ko ? "시간표·예매" : "Book / Times"}</a>
+          <a class="route-btn-link" href="https://island.haewoon.co.kr/" style="margin-top:0;font-size:12px;" target="_blank" rel="noopener noreferrer">🎫 ${ko ? "시간표·예매" : "Book / Times"}</a>
           <a class="route-btn-link" href="tel:${f.tel}" style="margin-top:0;font-size:12px;background:var(--surface-2);color:var(--ink);border:1.5px solid var(--line);">📞 ${f.tel}</a>
         </div>
       `;
@@ -5076,9 +5076,9 @@ function renderBreakAlertBox() {
       </div>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
-      <a class="route-btn-link" href="https://map.kakao.com/link/search/고속도로 휴게소" style="margin-top:0;font-size:12px;padding:7px 12px;">📍 ${ko ? "가까운 휴게소 찾기" : "Nearest Rest Area"}</a>
-      <a class="route-btn-link" href="https://map.kakao.com/link/search/졸음쉼터" style="margin-top:0;font-size:12px;padding:7px 12px;background:var(--surface-2);color:var(--ink);border:1.5px solid var(--line);">💤 ${ko ? "가까운 졸음쉼터" : "Sleep Shelter"}</a>
-      <a class="route-btn-link" href="https://map.kakao.com/link/search/수소충전소" style="margin-top:0;font-size:12px;padding:7px 12px;background:var(--surface-2);color:var(--ink);border:1.5px solid var(--line);">⛽ ${ko ? "주변 수소충전소" : "H2 Station"}</a>
+      <a class="route-btn-link" href="https://map.kakao.com/link/search/고속도로 휴게소" style="margin-top:0;font-size:12px;padding:7px 12px;" target="_blank" rel="noopener noreferrer">📍 ${ko ? "가까운 휴게소 찾기" : "Nearest Rest Area"}</a>
+      <a class="route-btn-link" href="https://map.kakao.com/link/search/졸음쉼터" style="margin-top:0;font-size:12px;padding:7px 12px;background:var(--surface-2);color:var(--ink);border:1.5px solid var(--line);" target="_blank" rel="noopener noreferrer">💤 ${ko ? "가까운 졸음쉼터" : "Sleep Shelter"}</a>
+      <a class="route-btn-link" href="https://map.kakao.com/link/search/수소충전소" style="margin-top:0;font-size:12px;padding:7px 12px;background:var(--surface-2);color:var(--ink);border:1.5px solid var(--line);" target="_blank" rel="noopener noreferrer">⛽ ${ko ? "주변 수소충전소" : "H2 Station"}</a>
     </div>
   `;
 
@@ -5304,7 +5304,7 @@ function renderHighway() {
       </div>
       <p style="margin:0;font-size:13px;">${ko ? "전 구간 원활(초록)·서행(노랑)·정체(빨강) 지도와 실시간 CCTV, 사고·공사 속보는 도로공사 로드플러스에서 바로 확인할 수 있어요." : "Check live color-coded traffic map, CCTV cameras, and incident alerts on Korea Expressway RoadPlus."}</p>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px;">
-        <a class="route-btn-link" href="https://www.roadplus.co.kr/" style="margin-top:0;font-size:12.5px;">🟢 ${ko ? "로드플러스 실시간 지도·CCTV" : "RoadPlus Live Map"}</a>
+        <a class="route-btn-link" href="https://www.roadplus.co.kr/" style="margin-top:0;font-size:12.5px;" target="_blank" rel="noopener noreferrer">🟢 ${ko ? "로드플러스 실시간 지도·CCTV" : "RoadPlus Live Map"}</a>
         <a class="route-btn-link" href="tel:1588-2504" style="margin-top:0;font-size:12.5px;background:var(--surface-2);color:var(--ink);border:1.5px solid var(--line);">📞 ${ko ? "도로공사 콜센터 1588-2504" : "Call 1588-2504"}</a>
       </div>
     `;
@@ -5322,7 +5322,7 @@ function renderHighway() {
         <p style="margin-bottom:4px;">${ko ? h.routeKo : h.routeEn}</p>
         <p style="font-size:12px;color:var(--dancheong);margin-bottom:8px;">⚠️ ${ko ? h.bottleneckKo : h.bottleneckEn}</p>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px;">
-          <a class="route-btn-link" href="https://map.kakao.com/link/search/${encodeURIComponent(h.mapSearch)}" style="margin-top:0;font-size:12px;">🚦 ${ko ? "실시간 소통 보기" : "Live Traffic"}</a>
+          <a class="route-btn-link" href="https://map.kakao.com/link/search/${encodeURIComponent(h.mapSearch)}" style="margin-top:0;font-size:12px;" target="_blank" rel="noopener noreferrer">🚦 ${ko ? "실시간 소통 보기" : "Live Traffic"}</a>
           <button type="button" class="route-btn-link hw-rest-jump" data-line="${h.id}" style="margin-top:0;font-size:12px;background:var(--surface-2);color:var(--ink);border:1.5px solid var(--line);cursor:pointer;">☕ ${ko ? "이 노선 휴게소" : "Rest Areas"}</button>
         </div>
       `;
@@ -5343,7 +5343,7 @@ function renderHighway() {
     h2Top.innerHTML = `
       <div class="card-top"><span class="badge" style="color:var(--jade);background:var(--jade-soft);">${ko ? "고속도로 내 + IC 주변 경유지 수소충전소" : "Highway & Near-IC Hydrogen Waypoints"}</span></div>
       <p style="margin:0;font-size:13px;">${ko ? "휴게소 안 충전소뿐만 아니라 고속도로 IC 진출입 5~10분 이내 경유지 수소충전소도 함께 모았어요. 충전 가능 대수·압력은 출발 전 내비/지도로 확인하세요." : "Includes both rest area and near-IC hydrogen stations as driving waypoints."}</p>
-      <a class="route-btn-link" href="https://map.kakao.com/link/search/수소충전소" style="margin-top:6px;font-size:12.5px;">⛽ ${ko ? "현재 내 주변 수소충전소 전체 검색" : "Search All Nearby H2 Stations"}</a>
+      <a class="route-btn-link" href="https://map.kakao.com/link/search/수소충전소" style="margin-top:6px;font-size:12.5px;" target="_blank" rel="noopener noreferrer">⛽ ${ko ? "현재 내 주변 수소충전소 전체 검색" : "Search All Nearby H2 Stations"}</a>
     `;
     grid.appendChild(h2Top);
     HYDROGEN_STATIONS_DATA.forEach(s => {
@@ -5357,7 +5357,7 @@ function renderHighway() {
         </div>
         <h2>${ko ? s.nameKo : s.nameEn}</h2>
         <p style="font-size:12.5px;margin-bottom:8px;">${escHtml(s.noteKo)}</p>
-        <a class="route-btn-link" href="https://map.kakao.com/link/search/${encodeURIComponent(s.search)}" style="margin-top:0;font-size:12px;">🗺️ ${ko ? "경유지 길찾기 · 영업확인" : "Route & Status"}</a>
+        <a class="route-btn-link" href="https://map.kakao.com/link/search/${encodeURIComponent(s.search)}" style="margin-top:0;font-size:12px;" target="_blank" rel="noopener noreferrer">🗺️ ${ko ? "경유지 길찾기 · 영업확인" : "Route & Status"}</a>
       `;
       grid.appendChild(card);
     });
@@ -5374,7 +5374,7 @@ function renderHighway() {
         <p style="margin-bottom:4px;">${ko ? n.routeKo : n.routeEn}</p>
         <p style="font-size:12px;color:var(--jade);margin-bottom:8px;">✨ ${escHtml(n.highlightKo)}</p>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px;">
-          <a class="route-btn-link" href="https://map.kakao.com/link/search/${encodeURIComponent(n.mapSearch)}" style="margin-top:0;font-size:12px;">🚦 ${ko ? "국도 소통 · 지도" : "Map & Traffic"}</a>
+          <a class="route-btn-link" href="https://map.kakao.com/link/search/${encodeURIComponent(n.mapSearch)}" style="margin-top:0;font-size:12px;" target="_blank" rel="noopener noreferrer">🚦 ${ko ? "국도 소통 · 지도" : "Map & Traffic"}</a>
           <button type="button" class="route-btn-link nat-food-jump" data-road="${n.id}" style="margin-top:0;font-size:12px;background:var(--surface-2);color:var(--ink);border:1.5px solid var(--line);cursor:pointer;">🍲 ${ko ? "이 국도 맛집" : "Roadside Food"}</button>
         </div>
       `;
@@ -5410,7 +5410,7 @@ function renderHighway() {
         <h2>${escHtml(f.nameKo)}</h2>
         <p style="margin-bottom:4px;">🍽️ <b>${ko ? "대표 메뉴" : "Menu"}:</b> ${escHtml(f.menuKo)}</p>
         <p style="font-size:12px;color:var(--muted);margin-bottom:8px;">${escHtml(f.descKo)}</p>
-        <a class="route-btn-link" href="https://map.kakao.com/link/search/${encodeURIComponent(f.search)}" style="margin-top:0;font-size:12px;">🗺️ ${ko ? "위치 · 길찾기" : "Map & Directions"}</a>
+        <a class="route-btn-link" href="https://map.kakao.com/link/search/${encodeURIComponent(f.search)}" style="margin-top:0;font-size:12px;" target="_blank" rel="noopener noreferrer">🗺️ ${ko ? "위치 · 길찾기" : "Map & Directions"}</a>
       `;
       grid.appendChild(card);
     });
@@ -5427,7 +5427,7 @@ function renderHighway() {
         <h2>${ko ? r.nameKo : r.nameEn}</h2>
         <p style="margin-bottom:4px;">🍽️ <b>${ko ? "대표 먹거리" : "Signature"}:</b> ${escHtml(r.foodKo)}</p>
         <p style="font-size:12px;color:var(--muted);margin-bottom:8px;">🔌 ${escHtml(r.facKo)}</p>
-        <a class="route-btn-link" href="https://map.kakao.com/link/search/${encodeURIComponent(r.search)}" style="margin-top:0;font-size:12px;">🗺️ ${ko ? "위치 · 길찾기" : "Map & Directions"}</a>
+        <a class="route-btn-link" href="https://map.kakao.com/link/search/${encodeURIComponent(r.search)}" style="margin-top:0;font-size:12px;" target="_blank" rel="noopener noreferrer">🗺️ ${ko ? "위치 · 길찾기" : "Map & Directions"}</a>
       `;
       grid.appendChild(card);
     });
@@ -5494,7 +5494,7 @@ function renderStay() {
       <div class="card-top"><span class="badge">${escHtml(a.city)}</span></div>
       <h2>${ko ? a.ko : a.en}</h2>
       <p>${ko ? a.descKo : a.descEn}</p>
-      <a class="route-btn-link" href="https://www.google.com/travel/hotels?q=${encodeURIComponent(a.query)}" style="margin-top:4px;font-size:12px;">🔍 ${ko ? "이 동네 숙소 보기" : "Check Hotels Here"}</a>
+      <a class="route-btn-link" href="https://www.google.com/travel/hotels?q=${encodeURIComponent(a.query)}" style="margin-top:4px;font-size:12px;" target="_blank" rel="noopener noreferrer">🔍 ${ko ? "이 동네 숙소 보기" : "Check Hotels Here"}</a>
     `;
     grid.appendChild(card);
   });
@@ -5542,10 +5542,10 @@ function escHtml(str) {
 function renderWxAttributionHtml(w) {
   if (!w) return "";
   const aqAttr = w.air_quality
-    ? `<a href="https://www.airkorea.or.kr/">AirKorea · 한국환경공단</a>`
+    ? `<a href="https://www.airkorea.or.kr/" target="_blank" rel="noopener noreferrer">AirKorea · 한국환경공단</a>`
     : "";
   return `<div class="wx-attr">
-    <a href="https://developer.apple.com/weatherkit/data-source-attribution/">&#xF8FF; Weather</a>
+    <a href="https://developer.apple.com/weatherkit/data-source-attribution/" target="_blank" rel="noopener noreferrer">&#xF8FF; Weather</a>
     ${aqAttr}
     <span>${escHtml(w.fetched_at || "")} 기준</span>
   </div>`;
