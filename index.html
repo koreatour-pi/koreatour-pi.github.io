@@ -4036,7 +4036,8 @@ function bgmUpdateUI() {
   const t = document.getElementById("bgmTxt");
   if (t) t.textContent = bgmOn ? L.on : L.off;
   const m = document.getElementById("bgmMood");
-  if (m) m.textContent = L[bgmMood || bgmTargetMood()] || L.tour;
+  const moodKey = bgmOn ? (bgmMood || bgmTargetMood()) : bgmTargetMood();
+  if (m) m.textContent = L[moodKey] || L.tour;
 }
 
 function bgmDuckUI(d) {
