@@ -74,10 +74,14 @@
     position: relative; z-index: 1;
     display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
   }
+  .sticky-nav {
+    position: sticky; top: 0; z-index: 30;
+    background: var(--bg);
+    padding: 6px 0 2px;
+  }
   .hdr-highlights {
-    position: sticky; top: 6px; z-index: 30;
     display: grid; grid-template-columns: repeat(2, 1fr); align-items: stretch; gap: 8px;
-    margin: 10px 0 8px;
+    margin: 0 0 8px;
     padding: 10px;
     background: var(--surface);
     border: 1px solid var(--line);
@@ -236,7 +240,7 @@
   }
   .wx-attr a { color: var(--jade); text-decoration: none; font-weight: 600; }
   .tabs {
-    display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px;
+    display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 6px;
     scrollbar-width: none;
     scroll-behavior: auto;
   }
@@ -752,27 +756,29 @@
     </div>
   </header>
 
-  <div class="hdr-highlights" id="hdrHighlights">
-    <button type="button" class="hl-pill" data-jump="spots"></button>
-    <button type="button" class="hl-pill" data-jump="food"></button>
-    <button type="button" class="hl-pill" data-jump="airsea"></button>
-    <button type="button" class="hl-pill" data-jump="stay"></button>
-  </div>
+  <div class="sticky-nav" id="stickyNav">
+    <div class="hdr-highlights" id="hdrHighlights">
+      <button type="button" class="hl-pill" data-jump="spots"></button>
+      <button type="button" class="hl-pill" data-jump="food"></button>
+      <button type="button" class="hl-pill" data-jump="airsea"></button>
+      <button type="button" class="hl-pill" data-jump="stay"></button>
+    </div>
 
-  <div class="tabs">
-    <button class="tab-btn active" data-tab="spots" id="tabSpots"></button>
-    <button class="tab-btn" data-tab="route" id="tabRoute"></button>
-    <button class="tab-btn" data-tab="food" id="tabFood"></button>
-    <button class="tab-btn" data-tab="itinerary" id="tabItinerary"></button>
-    <button class="tab-btn" data-tab="subway" id="tabSubway"></button>
-    <button class="tab-btn" data-tab="airsea" id="tabAirSea"></button>
-    <button class="tab-btn" data-tab="highway" id="tabHighway"></button>
-    <button class="tab-btn" data-tab="stay" id="tabStay"></button>
-    <button class="tab-btn" data-tab="speak" id="tabSpeak"></button>
-    <button class="tab-btn" data-tab="sos" id="tabSos"></button>
-    <button class="tab-btn" data-tab="tips" id="tabTips"></button>
-    <button class="tab-btn hidden" data-tab="feedback" id="tabFeedback"></button>
-    <button class="tab-btn" data-tab="pi" id="tabPi"></button>
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="spots" id="tabSpots"></button>
+      <button class="tab-btn" data-tab="route" id="tabRoute"></button>
+      <button class="tab-btn" data-tab="food" id="tabFood"></button>
+      <button class="tab-btn" data-tab="itinerary" id="tabItinerary"></button>
+      <button class="tab-btn" data-tab="subway" id="tabSubway"></button>
+      <button class="tab-btn" data-tab="airsea" id="tabAirSea"></button>
+      <button class="tab-btn" data-tab="highway" id="tabHighway"></button>
+      <button class="tab-btn" data-tab="stay" id="tabStay"></button>
+      <button class="tab-btn" data-tab="speak" id="tabSpeak"></button>
+      <button class="tab-btn" data-tab="sos" id="tabSos"></button>
+      <button class="tab-btn" data-tab="tips" id="tabTips"></button>
+      <button class="tab-btn hidden" data-tab="feedback" id="tabFeedback"></button>
+      <button class="tab-btn" data-tab="pi" id="tabPi"></button>
+    </div>
   </div>
 
   <!-- SPOTS -->
