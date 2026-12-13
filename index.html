@@ -150,6 +150,38 @@
   .wx-hint {
     font-size: 10.5px; color: var(--jade); font-weight: 700; line-height: 1.1;
   }
+  .bgm-pill {
+    display: flex; align-items: center; gap: 6px;
+    border: 1px solid var(--line);
+    background: var(--surface-2); color: var(--muted);
+    padding: 5px 10px; border-radius: 999px;
+    font-family: "Pretendard", -apple-system, sans-serif;
+    font-size: 11.5px; font-weight: 700; line-height: 1.2;
+    cursor: pointer; max-width: 178px;
+    transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+  }
+  .bgm-pill:hover { border-color: var(--jade); }
+  .bgm-pill.on {
+    border-color: var(--jade); color: var(--jade); background: var(--jade-soft);
+  }
+  .bgm-pill .bgm-ico { font-size: 12px; line-height: 1; }
+  .bgm-pill .bgm-txt { white-space: nowrap; }
+  .bgm-bars { display: inline-flex; align-items: flex-end; gap: 1.5px; height: 10px; }
+  .bgm-bars i {
+    width: 2px; height: 3px; background: currentColor; border-radius: 1px; opacity: 0.45;
+    transition: height 0.2s ease, opacity 0.2s ease;
+  }
+  .bgm-pill.on .bgm-bars i { animation: bgmBar 0.9s ease-in-out infinite; opacity: 0.9; }
+  .bgm-pill.on .bgm-bars i:nth-child(2) { animation-delay: 0.18s; }
+  .bgm-pill.on .bgm-bars i:nth-child(3) { animation-delay: 0.36s; }
+  .bgm-pill.ducked .bgm-bars i { animation: none; height: 2px; opacity: 0.3; }
+  .bgm-pill .bgm-mood {
+    font-size: 10px; font-weight: 600; color: var(--muted);
+    padding-left: 6px; border-left: 1px solid var(--line);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 84px;
+  }
+  .bgm-pill.on .bgm-mood { color: var(--jade); opacity: 0.85; }
+  @keyframes bgmBar { 0%, 100% { height: 3px; } 50% { height: 10px; } }
   .wx-card {
     background: var(--surface-2);
     border: 1px solid var(--line);
@@ -699,6 +731,12 @@
           <option value="hi">🇮🇳 हिन्दी (Hindi)</option>
           <option value="fil">🇵🇭 Filipino</option>
         </select>
+        <button class="bgm-pill" id="bgmBtn" type="button" aria-pressed="false" aria-label="배경음악 켜기">
+          <span class="bgm-ico">🎵</span>
+          <span class="bgm-txt" id="bgmTxt">BGM 켜기</span>
+          <span class="bgm-bars" id="bgmBars" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="bgm-mood" id="bgmMood">산책·명소</span>
+        </button>
         <button class="hdr-talk-btn" id="hdrTalkBtn" type="button">🗣️ 대화·통역</button>
         <button class="wx-box" id="wxHeaderBox" type="button">
           <span class="wx-top">🌤️ --°C · 서울</span>
@@ -3813,9 +3851,13 @@ ttsAudio.addEventListener("timeupdate", () => {
   if (ttsEndAt !== null && ttsAudio.currentTime >= ttsEndAt) {
     ttsAudio.pause();
     ttsEndAt = null;
+    bgmVoiceRelease();
   }
 });
+ttsAudio.addEventListener("ended", () => bgmVoiceRelease());
+ttsAudio.addEventListener("error", () => bgmVoiceRelease());
 function speakText(text, audioFile) {
+  bgmVoiceDuck(9000);
   ttsAudio.pause();
   ttsEndAt = null;
   if (audioFile) {
@@ -3824,6 +3866,7 @@ function speakText(text, audioFile) {
     const srcUrl = seg ? seg[0] : audioFile;
     const startAt = seg ? seg[1] : 0;
     const endAt = seg ? seg[2] : null;
+    if (endAt) bgmVoiceDuck(((endAt - startAt) * 1000) + 900);
     const startPlay = () => {
       ttsAudio.currentTime = startAt;
       ttsEndAt = endAt;
@@ -3839,13 +3882,182 @@ function speakText(text, audioFile) {
     }
     return;
   }
-  if (!("speechSynthesis" in window)) return;
+  if (!("speechSynthesis" in window)) { bgmVoiceDuck(1500); return; }
   window.speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text);
   u.lang = "ko-KR";
   u.rate = 0.9;
+  u.onend = () => bgmVoiceRelease();
+  u.onerror = () => bgmVoiceRelease();
+  bgmVoiceDuck(Math.max(2000, (text || "").length * 110));
   window.speechSynthesis.speak(u);
 }
+
+/* ---------- Situational BGM: 3 original Korean-style instrumentals ---------- */
+const BGM_VOL = 0.28;          /* comfortable background level */
+const BGM_DUCK_VOL = 0.05;     /* buried under a Korean voice clip */
+const BGM_TRACKS = {
+  tour: "audio/bgm_tour.mp3",     /* 산책·명소: acoustic ballad, gayageum */
+  drive: "audio/bgm_drive.mp3",   /* 바다·드라이브: city-pop groove */
+  market: "audio/bgm_market.mp3"  /* 시장·먹거리: fusion gugak */
+};
+const BGM_TAB_MOOD = {
+  spots: "tour", itinerary: "tour", subway: "tour", stay: "tour",
+  sos: "tour", tips: "tour", feedback: "tour", pi: "tour",
+  route: "drive", airsea: "drive", highway: "drive",
+  food: "market", speak: "market"
+};
+const BGM_I18N = {
+  ko: { off: "BGM 켜기", on: "BGM 끄기", ariaOff: "배경음악 켜기", ariaOn: "배경음악 끄기",
+        tour: "산책·명소", drive: "바다·드라이브", market: "시장·먹거리" },
+  en: { off: "BGM On", on: "BGM Off", ariaOff: "Turn background music on", ariaOn: "Turn background music off",
+        tour: "Walk · Sights", drive: "Sea · Drive", market: "Market · Food" },
+  ja: { off: "BGM オン", on: "BGM オフ", ariaOff: "BGMをオンにする", ariaOn: "BGMをオフにする",
+        tour: "散策・名所", drive: "海・ドライブ", market: "市場・グルメ" },
+  zh: { off: "BGM 开", on: "BGM 关", ariaOff: "开启背景音乐", ariaOn: "关闭背景音乐",
+        tour: "散步·名胜", drive: "海边·自驾", market: "市场·美食" },
+  zhTW: { off: "BGM 開", on: "BGM 關", ariaOff: "開啟背景音樂", ariaOn: "關閉背景音樂",
+        tour: "散步·名勝", drive: "海邊·自駕", market: "市場·美食" },
+  vi: { off: "BGM Bật", on: "BGM Tắt", ariaOff: "Bật nhạc nền", ariaOn: "Tắt nhạc nền",
+        tour: "Dạo bộ · Danh thắng", drive: "Biển · Lái xe", market: "Chợ · Ẩm thực" },
+  id: { off: "BGM Nyala", on: "BGM Mati", ariaOff: "Nyalakan musik latar", ariaOn: "Matikan musik latar",
+        tour: "Jalan · Wisata", drive: "Laut · Berkendara", market: "Pasar · Kuliner" },
+  ms: { off: "BGM Hidup", on: "BGM Tutup", ariaOff: "Hidupkan muzik latar", ariaOn: "Tutup muzik latar",
+        tour: "Jalan · Tarikan", drive: "Laut · Memandu", market: "Pasar · Makanan" },
+  th: { off: "BGM เปิด", on: "BGM ปิด", ariaOff: "เปิดเพลงประกอบ", ariaOn: "ปิดเพลงประกอบ",
+        tour: "เดินเล่น·สถานที่", drive: "ทะเล·ขับรถ", market: "ตลาด·อาหาร" },
+  hi: { off: "BGM चालू", on: "BGM बंद", ariaOff: "बैकग्राउंड संगीत चालू करें", ariaOn: "बैकग्राउंड संगीत बंद करें",
+        tour: "टहलना · दर्शनीय", drive: "समुद्र · ड्राइव", market: "बाज़ार · खाना" },
+  fil: { off: "BGM On", on: "BGM Off", ariaOff: "Buksan ang background music", ariaOn: "Patayin ang background music",
+        tour: "Lakad · Tanawin", drive: "Dagat · Drive", market: "Palenke · Pagkain" }
+};
+
+const bgmAudio = new Audio();
+bgmAudio.loop = true;
+bgmAudio.preload = "none";
+bgmAudio.volume = BGM_VOL;
+let bgmOn = localStorage.getItem("kt_bgm") === "1";
+let bgmMood = null;
+let bgmVoiceBusy = false;
+let bgmFadeIv = null;
+let bgmVoiceTimer = null;
+
+function bgmLabel() { return BGM_I18N[lang] || BGM_I18N.en; }
+function bgmTargetMood() { return BGM_TAB_MOOD[activeTab] || "tour"; }
+
+function bgmFade(target, ms) {
+  if (bgmFadeIv) { clearInterval(bgmFadeIv); bgmFadeIv = null; }
+  const from = bgmAudio.volume;
+  const steps = Math.max(1, Math.round(ms / 40));
+  let i = 0;
+  bgmFadeIv = setInterval(() => {
+    i++;
+    const v = from + ((target - from) * (i / steps));
+    try { bgmAudio.volume = Math.min(1, Math.max(0, v)); } catch (e) {}
+    if (i >= steps) { clearInterval(bgmFadeIv); bgmFadeIv = null; }
+  }, 40);
+}
+
+function bgmPlay() {
+  try {
+    const p = bgmAudio.play();
+    if (p && p.catch) p.catch(() => { bgmArmResume(); });
+  } catch (e) { bgmArmResume(); }
+}
+
+function bgmArmResume() {
+  const resume = () => {
+    document.removeEventListener("pointerdown", resume, true);
+    document.removeEventListener("keydown", resume, true);
+    if (bgmOn && bgmAudio.paused) bgmPlay();
+  };
+  document.addEventListener("pointerdown", resume, true);
+  document.addEventListener("keydown", resume, true);
+}
+
+function bgmSetMood(mood) {
+  if (!BGM_TRACKS[mood]) mood = "tour";
+  bgmMood = mood;
+  try { bgmAudio.src = BGM_TRACKS[mood]; } catch (e) {}
+  bgmAudio.volume = bgmVoiceBusy ? BGM_DUCK_VOL : BGM_VOL;
+  bgmUpdateUI();
+  if (bgmOn && !bgmVoiceBusy) bgmPlay();
+}
+
+function bgmStart() {
+  bgmOn = true;
+  localStorage.setItem("kt_bgm", "1");
+  const target = bgmTargetMood();
+  if (bgmMood !== target) { bgmSetMood(target); }
+  else { bgmAudio.volume = BGM_VOL; bgmPlay(); }
+  bgmUpdateUI();
+}
+
+function bgmStop() {
+  bgmOn = false;
+  localStorage.setItem("kt_bgm", "0");
+  try { bgmAudio.pause(); } catch (e) {}
+  bgmUpdateUI();
+}
+
+function bgmToggle() { bgmOn ? bgmStop() : bgmStart(); }
+
+function bgmVoiceDuck(ms) {
+  if (!bgmOn) return;
+  bgmVoiceBusy = true;
+  bgmDuckUI(true);
+  bgmFade(BGM_DUCK_VOL, 180);
+  if (bgmVoiceTimer) clearTimeout(bgmVoiceTimer);
+  bgmVoiceTimer = setTimeout(() => bgmVoiceRelease(), Math.max(1200, ms || 6000));
+}
+
+function bgmVoiceRelease() {
+  if (bgmVoiceTimer) clearTimeout(bgmVoiceTimer);
+  bgmVoiceTimer = null;
+  if (!bgmVoiceBusy) return;
+  bgmVoiceBusy = false;
+  bgmDuckUI(false);
+  if (bgmOn && !bgmAudio.paused) bgmFade(BGM_VOL, 340);
+  else if (bgmOn) bgmAudio.volume = BGM_VOL;
+}
+
+function bgmUpdateUI() {
+  const btn = document.getElementById("bgmBtn");
+  if (!btn) return;
+  const L = bgmLabel();
+  btn.classList.toggle("on", bgmOn);
+  btn.setAttribute("aria-pressed", bgmOn ? "true" : "false");
+  btn.setAttribute("aria-label", bgmOn ? L.ariaOn : L.ariaOff);
+  const t = document.getElementById("bgmTxt");
+  if (t) t.textContent = bgmOn ? L.on : L.off;
+  const m = document.getElementById("bgmMood");
+  if (m) m.textContent = L[bgmMood || bgmTargetMood()] || L.tour;
+}
+
+function bgmDuckUI(d) {
+  const btn = document.getElementById("bgmBtn");
+  if (btn) btn.classList.toggle("ducked", !!d);
+}
+
+/* Called on every render: swaps the mood when the user changes tabs. */
+function bgmSync() {
+  if (bgmOn) {
+    const target = bgmTargetMood();
+    if (target !== bgmMood) { bgmSetMood(target); return; }
+  }
+  bgmUpdateUI();
+}
+
+(function bgmInit() {
+  const btn = document.getElementById("bgmBtn");
+  if (btn) btn.onclick = () => bgmToggle();
+  bgmMood = bgmTargetMood();
+  bgmUpdateUI();
+  if (bgmOn) {
+    bgmAudio.src = BGM_TRACKS[bgmMood];
+    bgmPlay();      /* browsers may block until a gesture: bgmArmResume handles that */
+  }
+})();
 
 function updateModalFav(id) {
   const ko = lang === "ko";
@@ -4891,6 +5103,9 @@ function render() {
   document.getElementById("panelFeedback").classList.toggle("hidden", !ENABLE_FEEDBACK || activeTab !== "feedback");
   const _tbFb = document.getElementById("tabFeedback"); if (_tbFb) _tbFb.classList.toggle("hidden", !ENABLE_FEEDBACK);
   document.getElementById("panelPi").classList.toggle("hidden", activeTab !== "pi");
+
+  /* Situational BGM follows the active tab (tour / drive / market) */
+  try { bgmSync(); } catch (e) {}
 
   // Spots panel
   const favCount = SPOTS.filter(s => isFav(s.id)).length;
