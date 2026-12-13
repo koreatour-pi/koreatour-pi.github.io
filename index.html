@@ -3954,7 +3954,8 @@ const bgmAudio = new Audio();
 bgmAudio.loop = false;          /* 한 곡이 끝나면 다음 곡으로 넘어간다 */
 bgmAudio.preload = "none";
 bgmAudio.volume = BGM_VOL;
-let bgmOn = localStorage.getItem("kt_bgm") === "1";
+const savedBgm = localStorage.getItem("kt_bgm");
+let bgmOn = savedBgm === null ? true : savedBgm === "1";   /* 첫 방문·아직 끄지 않은 방문자는 기본 켜짐, 직접 끄면 "0" 저장 */
 let bgmMood = null;             /* 지금 탭의 분위기: drive | market */
 let bgmTrack = null;            /* 지금 재생 중인 곡 키 */
 let bgmLoaded = null;           /* bgmAudio 에 실제로 물려 있는 파일 */
@@ -3989,12 +3990,19 @@ function bgmPlay() {
 }
 
 function bgmArmResume() {
-  const resume = () => {
+  const resume = (e) => {
     document.removeEventListener("pointerdown", resume, true);
+    document.removeEventListener("touchstart", resume, true);
+    document.removeEventListener("click", resume, true);
     document.removeEventListener("keydown", resume, true);
+    /* 방문객이 BGM 버튼을 직접 눌렀을 때는 여기서 켜지 않고 버튼 동작에 맡긴다 */
+    const t = e && e.target;
+    if (t && t.closest && t.closest("#bgmBtn")) return;
     if (bgmOn && bgmAudio.paused) bgmPlay();
   };
   document.addEventListener("pointerdown", resume, true);
+  document.addEventListener("touchstart", resume, true);
+  document.addEventListener("click", resume, true);
   document.addEventListener("keydown", resume, true);
 }
 
