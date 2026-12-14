@@ -794,9 +794,36 @@
   .tm-opt-row.selected { border-color:var(--jade); background:var(--jade-soft); color:var(--jade); }
   div.tm-opt-row { border-color:transparent; background:transparent; padding:2px 0; cursor:default; }
   .tm-note { font-size:11px; color:var(--muted); margin-top:2px; }
+  /* === 선택한 이동수단 카드 즉시 강조 (한눈에 비교) === */
+  .tm-card { position:relative; }
+  .tm-grid.five { grid-template-columns:1fr 1fr; }
+  @media (min-width:560px) { .tm-grid.five { grid-template-columns:repeat(auto-fit,minmax(146px,1fr)); } }
+  .tm-card[data-mode] { cursor:pointer; }
+  .tm-card.tm-active {
+    border-width:2.5px; border-color:var(--jade); background:var(--jade-soft);
+    box-shadow:0 6px 18px rgba(22,107,94,.20), 0 0 0 3px rgba(22,107,94,.08);
+    animation:tmPop .34s ease both;
+  }
+  .tm-card.tm-active .tm-head, .tm-card.tm-active .tm-big { color:var(--jade); }
+  .tm-card.tm-active.taxi { border-color:var(--dancheong); background:var(--dancheong-soft); box-shadow:0 6px 18px rgba(200,75,49,.20), 0 0 0 3px rgba(200,75,49,.08); }
+  .tm-card.tm-active.taxi .tm-head, .tm-card.tm-active.taxi .tm-big { color:var(--dancheong); }
+  .tm-sel {
+    position:absolute; top:-9px; right:8px; padding:2px 8px; border-radius:999px;
+    background:var(--jade); color:#fff; font-size:10px; font-weight:900; letter-spacing:.02em;
+    box-shadow:0 2px 8px rgba(22,107,94,.32); white-space:nowrap;
+  }
+  .tm-card.tm-active.taxi .tm-sel { background:var(--dancheong); }
+  .tm-live { margin-top:6px; border-top:1px dashed rgba(22,107,94,.36); padding-top:6px; }
+  .tm-live-t { font-size:11.5px; font-weight:800; color:var(--ink); line-height:1.4; }
+  .tm-live-link {
+    display:block; margin-top:6px; text-align:center; font-size:11.5px; font-weight:900;
+    color:#fff; background:var(--jade); border-radius:9px; padding:8px; text-decoration:none;
+    box-shadow:0 3px 10px rgba(22,107,94,.28);
+  }
+  @keyframes tmPop { 0% { transform:scale(.975); } 55% { transform:scale(1.015); } 100% { transform:scale(1); } }
   @media (prefers-reduced-motion: reduce) {
     .hdr-sky, .hdr-sky .cloud, .hdr-sky::after, .hdr-sky .sun, .live-dot, .curio-enter { animation:none !important; }
-    .card, .tm-card, .hl-pill, .tm-card:hover { transition:none !important; transform:none !important; }
+    .card, .tm-card, .hl-pill, .tm-card:hover { transition:none !important; transform:none !important; animation:none !important; }
   }
 </style>
 <style id="seo-readability">.hdr-bg-art{opacity:.18 !important;filter:saturate(.6) brightness(1.04);}.hdr-sky{opacity:.55;}.hdr-main{z-index:2;}.brand{position:relative;isolation:isolate;}.brand::before{content:"";position:absolute;inset:-6px -10px -4px -8px;z-index:-1;border-radius:14px;background:linear-gradient(100deg,rgba(255,255,255,.90),rgba(255,255,255,.70) 55%,rgba(255,255,255,.34));box-shadow:0 0 0 1px rgba(29,27,24,.05);}.brand h1{text-shadow:0 1px 0 rgba(255,255,255,.75);}.brand .sub{text-shadow:0 1px 0 rgba(255,255,255,.6);}.must-pill .must-spark{margin-right:-1px;}.must-pill .must-ico,.must-pill .bgm-ico{position:relative;z-index:2;margin-left:-1px;}.must-pill .bgm-txt{position:relative;z-index:2;font-weight:900 !important;font-size:12.5px;letter-spacing:.01em;color:#0b2e2e !important;}.must-pill::after{background:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.42) 50%,rgba(255,255,255,0) 100%);}@media (prefers-color-scheme:dark){.brand::before{background:linear-gradient(100deg,rgba(16,15,13,.90),rgba(16,15,13,.72) 55%,rgba(16,15,13,.36));box-shadow:0 0 0 1px rgba(243,239,230,.08);}.brand h1{text-shadow:0 1px 3px rgba(0,0,0,.6);}.brand .sub{text-shadow:0 1px 3px rgba(0,0,0,.55);}.must-pill .bgm-txt{color:#eafff9 !important;}}</style></head>
@@ -1000,8 +1027,7 @@
       </div>
       <div class="taxi-card" id="transResultCard" style="display:none;"></div>
       <div style="display:flex;gap:8px;margin-top:10px;">
-        <a class="route-btn-link" id="googleTransLink" href="https://translate.google.com" style="flex:1;margin-top:0;background:var(--surface-2);color:var(--ink);border:1.5px solid var(--line);" target="_blank" rel="noopener noreferrer"></a>
-        <a class="route-btn-link" id="papagoTransLink" href="https://papago.naver.com" style="flex:1;margin-top:0;background:var(--surface-2);color:var(--jade);border:1.5px solid var(--jade);" target="_blank" rel="noopener noreferrer"></a>
+        <a class="route-btn-link" id="papagoTransLink" href="https://papago.naver.com" style="flex:1;margin-top:0;background:var(--jade);color:#fff;border:1.5px solid var(--jade);font-weight:900;" target="_blank" rel="noopener noreferrer"></a>
       </div>
     </div>
     <div class="chips" id="speakCatChips" style="margin-bottom:10px;"></div>
@@ -1076,9 +1102,8 @@
           <input class="text-input" id="stayCheckOut" type="date">
         </div>
       </div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-        <a class="route-btn-link" id="stayGoogleLink" href="https://www.google.com/travel/hotels" style="margin-top:0;font-size:12.5px;" target="_blank" rel="noopener noreferrer"></a>
-        <a class="route-btn-link" id="stayKoreaMapLink" href="https://map.kakao.com" style="margin-top:0;font-size:12.5px;background:var(--surface-2);color:var(--jade);border:1.5px solid var(--jade);" target="_blank" rel="noopener noreferrer"></a>
+      <div style="display:grid;grid-template-columns:1fr;gap:8px;">
+        <a class="route-btn-link" id="stayMapLink" href="https://map.kakao.com" style="margin-top:0;font-size:12.5px;font-weight:900;" target="_blank" rel="noopener noreferrer"></a>
       </div>
     </div>
     <div class="spots-viewport" id="stayViewport">
@@ -4109,17 +4134,17 @@ function subwayTransitUrl(lineKo) {
 
 // === Transport comparison labels (taxi / bus / self-drive) ===
 const TXN = {
-  ko: { title: "🚕🚌🚗 교통편 한눈에 비교", taxi: "택시", regular: "일반택시", deluxe: "모범택시", bus: "버스·대중교통", car: "자가운전", about: "약", min: "분", taxiNote: "심야 22~04시 할증", city: "시내버스·환승 1회", metro: "광역버스 기준", intercity: "시외·고속버스 별도", fuel: "유류비", carNote: "고속도로·공영주차 확인", transitLink: "카카오 대중교통", driveLink: "카카오내비", gps: "📍 내 위치 거리", tapDriver: "택시 종류를 누르면 기사님께 보여줄 한국어 카드가 열려요.", driverCard: "기사님께 보여줄 한국어 목적지", disclaimer: "※ 서울 낮 기준 참고값이에요. 실제 요금·시간은 지역·교통·심야 할증에 따라 달라집니다.", routeWalk: "도보 약 {m}분 · 무료", distance: "선택 거리" },
-  en: { title: "🚕🚌🚗 All Transport at a Glance", taxi: "Taxi", regular: "Regular", deluxe: "Deluxe", bus: "Bus & Transit", car: "Self-drive", about: "~", min: " min", taxiNote: "Night 22:00–04:00 surcharge", city: "City bus · 1 transfer", metro: "Metro / express bus", intercity: "Intercity bus extra", fuel: "Fuel", carNote: "Highway · parking check", transitLink: "Kakao Transit", driveLink: "KakaoNavi (Kakao)", gps: "📍 From My GPS", tapDriver: "Tap a taxi type to open the Korean card for your driver.", driverCard: "Show this to the taxi driver", disclaimer: "※ Reference estimate from Seoul daytime rates; actual fare and time vary by city, traffic and late-night surcharge.", routeWalk: "Walk ~{m} min · free", distance: "Distance" },
-  ja: { title: "🚕🚌🚗 交通手段をまとめて比較", taxi: "タクシー", regular: "一般タクシー", deluxe: "模範タクシー", bus: "バス・公共交通", car: "自家用車", about: "約", min: "分", taxiNote: "深夜22~04時 割増", city: "市内バス・乗換1回", metro: "広域バス基準", intercity: "市外・高速バス別", fuel: "燃料費", carNote: "高速道路・駐車場を確認", transitLink: "カカオ公共交通", driveLink: "カカオナビ", gps: "📍 現在地からの距離", tapDriver: "タクシー種類を押すと運転手に見せる韓国語カードが開きます。", driverCard: "運転手に見せる韓国語の目的地", disclaimer: "※ ソウル昼間料金を基準にした目安です。実際の料金・時間は地域・交通・深夜割増で変わります。", routeWalk: "徒歩 約{m}分 · 無料", distance: "距離" },
-  zh: { title: "🚕🚌🚗 交通方式一览对比", taxi: "出租车", regular: "普通出租车", deluxe: "高级出租车", bus: "公交·公共交通", car: "自驾", about: "约", min: "分钟", taxiNote: "夜间22–04时加价", city: "市内公交·换乘1次", metro: "广域公交标准", intercity: "市外·高速巴士另计", fuel: "油费", carNote: "确认高速与停车场", transitLink: "Kakao 公交", driveLink: "Kakao 导航", gps: "📍 从我当前位置", tapDriver: "点击车型即可打开给司机的韩语卡片。", driverCard: "给司机看的韩语目的地", disclaimer: "※ 以首尔白天费率为参考，实际费用与时间会因地区、路况及夜间加价而不同。", routeWalk: "步行约{m}分钟 · 免费", distance: "距离" },
-  zhTW: { title: "🚕🚌🚗 交通方式一覽比較", taxi: "計程車", regular: "一般計程車", deluxe: "模範計程車", bus: "公車·大眾運輸", car: "自駕", about: "約", min: "分鐘", taxiNote: "夜間22–04時加價", city: "市內公車·轉乘1次", metro: "廣域公車標準", intercity: "市外·高速巴士另計", fuel: "油費", carNote: "確認高速與停車場", transitLink: "Kakao 大眾運輸", driveLink: "Kakao 導航", gps: "📍 從我的位置", tapDriver: "點選車型即可開啟給司機的韓語卡片。", driverCard: "給司機看的韓語目的地", disclaimer: "※ 以首爾日間費率為參考，實際費用與時間依地區、路況與夜間加價而異。", routeWalk: "步行約{m}分鐘 · 免費", distance: "距離" },
-  vi: { title: "🚕🚌🚗 So sánh mọi phương tiện", taxi: "Taxi", regular: "Taxi thường", deluxe: "Taxi cao cấp", bus: "Xe buýt · công cộng", car: "Tự lái", about: "~", min: " phút", taxiNote: "Phụ phí 22–04 giờ", city: "Buýt nội thành · 1 lần chuyển", metro: "Buýt tốc hành", intercity: "Buýt liên tỉnh riêng", fuel: "Tiền xăng", carNote: "Kiểm tra cao tốc · bãi đỗ", transitLink: "Kakao Transit", driveLink: "KakaoNavi (Kakao)", gps: "📍 Từ vị trí của tôi", tapDriver: "Chạm loại taxi để mở thẻ tiếng Hàn cho tài xế.", driverCard: "Đưa tài xế xem địa điểm bằng tiếng Hàn", disclaimer: "※ Giá tham khảo theo giờ ban ngày ở Seoul; giá và thời gian thực tế thay đổi theo khu vực, giao thông và phụ phí đêm.", routeWalk: "Đi bộ ~{m} phút · miễn phí", distance: "Khoảng cách" },
-  id: { title: "🚕🚌🚗 Bandingkan Semua Transportasi", taxi: "Taksi", regular: "Taksi Biasa", deluxe: "Taksi Mewah", bus: "Bus · Transportasi Umum", car: "Berkendara Sendiri", about: "~", min: " mnt", taxiNote: "Biaya malam 22–04", city: "Bus kota · 1 transit", metro: "Bus ekspres", intercity: "Bus antarkota terpisah", fuel: "Biaya BBM", carNote: "Cek tol · parkir", transitLink: "Kakao Transit", driveLink: "KakaoNavi (Kakao)", gps: "📍 Dari Lokasi Saya", tapDriver: "Ketuk jenis taksi untuk membuka kartu bahasa Korea bagi pengemudi.", driverCard: "Tunjukkan ini ke pengemudi", disclaimer: "※ Perkiraan tarif siang Seoul; tarif dan waktu sebenarnya bergantung pada kota, lalu lintas, dan biaya malam.", routeWalk: "Jalan kaki ~{m} mnt · gratis", distance: "Jarak" },
-  ms: { title: "🚕🚌🚗 Banding Semua Pengangkutan", taxi: "Teksi", regular: "Teksi Biasa", deluxe: "Teksi Mewah", bus: "Bas · Pengangkutan Awam", car: "Memandu Sendiri", about: "~", min: " min", taxiNote: "Caj malam 22–04", city: "Bas bandar · 1 transit", metro: "Bas ekspres", intercity: "Bas antara bandar berasingan", fuel: "Kos bahan api", carNote: "Semak lebuh raya · parkir", transitLink: "Kakao Transit", driveLink: "KakaoNavi (Kakao)", gps: "📍 Dari Lokasi Saya", tapDriver: "Ketik jenis teksi untuk membuka kad bahasa Korea untuk pemandu.", driverCard: "Tunjukkan ini kepada pemandu", disclaimer: "※ Anggaran tarif waktu siang Seoul; tarif dan masa sebenar bergantung pada bandar, trafik dan caj malam.", routeWalk: "Jalan kaki ~{m} min · percuma", distance: "Jarak" },
-  th: { title: "🚕🚌🚗 เปรียบเทียบทุกการเดินทาง", taxi: "แท็กซี่", regular: "แท็กซี่ทั่วไป", deluxe: "แท็กซี่หรู", bus: "รถเมล์ · ขนส่งสาธารณะ", car: "ขับรถเอง", about: "ประมาณ", min: " นาที", taxiNote: "เพิ่มราคา 22–04 น.", city: "รถเมล์ในเมือง · ต่อ 1 ครั้ง", metro: "รถเมล์ด่วน", intercity: "รถทัวร์ต่างจังหวัดแยก", fuel: "ค่าน้ำมัน", carNote: "ตรวจทางด่วน · ที่จอดรถ", transitLink: "Kakao ขนส่งสาธารณะ", driveLink: "KakaoNavi (Kakao)", gps: "📍 จากตำแหน่งของฉัน", tapDriver: "แตะประเภทแท็กซี่เพื่อเปิดการ์ดภาษาเกาหลีให้คนขับ", driverCard: "ให้คนขับดูจุดหมายภาษาเกาหลี", disclaimer: "※ ราคาอ้างอิงช่วงกลางวันของโซล ราคาจริงและเวลาขึ้นอยู่กับเมือง การจราจร และค่าธรรมเนียมกลางคืน", routeWalk: "เดินประมาณ {m} นาที · ฟรี", distance: "ระยะทาง" },
-  hi: { title: "🚕🚌🚗 सभी साधन एक नज़र में", taxi: "टैक्सी", regular: "साधारण टैक्सी", deluxe: "डीलक्स टैक्सी", bus: "बस · सार्वजनिक परिवहन", car: "स्वयं ड्राइव", about: "~", min: " मिनट", taxiNote: "रात 22–04 अतिरिक्त", city: "सिटी बस · 1 बदलाव", metro: "एक्सप्रेस बस", intercity: "इंटरसिटी बस अलग", fuel: "ईंधन खर्च", carNote: "हाईवे · पार्किंग जाँचें", transitLink: "Kakao ट्रांज़िट", driveLink: "KakaoNavi", gps: "📍 मेरी लोकेशन से", tapDriver: "टैक्सी प्रकार दबाएँ तो ड्राइवर के लिए कोरियाई कार्ड खुलेगा।", driverCard: "ड्राइवर को दिखाने के लिए कोरियाई पता", disclaimer: "※ सियोल के दिन के किराए पर आधारित अनुमान; वास्तविक किराया और समय शहर, ट्रैफ़िक और रात के अतिरिक्त शुल्क पर निर्भर है।", routeWalk: "पैदल ~{m} मिनट · मुफ़्त", distance: "दूरी" },
-  fil: { title: "🚕🚌🚗 Lahat ng Sasakyan sa Isang Tingin", taxi: "Taksi", regular: "Regular na Taksi", deluxe: "Deluxe na Taksi", bus: "Bus · Pampublikong Sasakyan", car: "Sariling Maneho", about: "~", min: " min", taxiNote: "Night 22–04 dagdag", city: "City bus · 1 lipat", metro: "Express bus", intercity: "Intercity bus hiwalay", fuel: "Gastos sa gasolina", carNote: "Highway · paradahan", transitLink: "Kakao Transit", driveLink: "KakaoNavi (Kakao)", gps: "📍 Mula sa Aking Lokasyon", tapDriver: "Pindutin ang uri ng taksi para buksan ang Korean card para sa driver.", driverCard: "Ipakita ito sa driver", disclaimer: "※ Tantiya sa daytime rate ng Seoul; nagbabago ang totoong bayad at oras ayon sa lungsod, trapiko at night surcharge.", routeWalk: "Lakad ~{m} min · libre", distance: "Distansya" }
+  ko: { title: "🚕🚌🚗 교통편 한눈에 비교", taxi: "택시", regular: "일반택시", deluxe: "모범택시", bus: "버스·대중교통", car: "자가운전", about: "약", min: "분", taxiNote: "심야 22~04시 할증", city: "시내버스·환승 1회", metro: "광역버스 기준", intercity: "시외·고속버스 별도", fuel: "유류비", carNote: "고속도로·공영주차 확인", transitLink: "카카오 대중교통", driveLink: "카카오내비", gps: "📍 내 위치 거리", tapDriver: "택시 종류를 누르면 기사님께 보여줄 한국어 카드가 열려요.", driverCard: "기사님께 보여줄 한국어 목적지", disclaimer: "※ 서울 낮 기준 참고값이에요. 실제 요금·시간은 지역·교통·심야 할증에 따라 달라집니다.", routeWalk: "도보 약 {m}분 · 무료", walk: "🚶 도보", train: "🚆 열차", free: "무료", walkNote: "걷기만 · 교통비 0원", trainNote: "지하철·기차 기준", trainLong: "KTX·기차 별도", sel: "선택", liveBus: "🖹 실시간 버스 번호 · 몇 번 출구 · 환승 경로 보기", liveBusLink: "🚌 카카오 대중교통 (실시간 버스·환승)", noDest: "목적지를 넣기 전에는 {km}km 기준 예상값이에요. 목적지를 넣으면 실제 거리로 바로 다시 계산해요.", distance: "선택 거리" },
+  en: { title: "🚕🚌🚗 All Transport at a Glance", taxi: "Taxi", regular: "Regular", deluxe: "Deluxe", bus: "Bus & Transit", car: "Self-drive", about: "~", min: " min", taxiNote: "Night 22:00–04:00 surcharge", city: "City bus · 1 transfer", metro: "Metro / express bus", intercity: "Intercity bus extra", fuel: "Fuel", carNote: "Highway · parking check", transitLink: "Kakao Transit", driveLink: "KakaoNavi (Kakao)", gps: "📍 From My GPS", tapDriver: "Tap a taxi type to open the Korean card for your driver.", driverCard: "Show this to the taxi driver", disclaimer: "※ Reference estimate from Seoul daytime rates; actual fare and time vary by city, traffic and late-night surcharge.", routeWalk: "Walk ~{m} min · free", walk: "🚶 Walk", train: "🚆 Train", free: "Free", walkNote: "on foot · no fare", trainNote: "subway · rail", trainLong: "KTX/rail separate", sel: "SELECTED", liveBus: "🖹 Live bus number · exit number · transfer route", liveBusLink: "🚌 Kakao Transit (live bus & transfers)", noDest: "These are estimates for {km}km until you add a destination. Add one and it recalculates with the real distance.", distance: "Distance" },
+  ja: { title: "🚕🚌🚗 交通手段をまとめて比較", taxi: "タクシー", regular: "一般タクシー", deluxe: "模範タクシー", bus: "バス・公共交通", car: "自家用車", about: "約", min: "分", taxiNote: "深夜22~04時 割増", city: "市内バス・乗換1回", metro: "広域バス基準", intercity: "市外・高速バス別", fuel: "燃料費", carNote: "高速道路・駐車場を確認", transitLink: "カカオ公共交通", driveLink: "カカオナビ", gps: "📍 現在地からの距離", tapDriver: "タクシー種類を押すと運転手に見せる韓国語カードが開きます。", driverCard: "運転手に見せる韓国語の目的地", disclaimer: "※ ソウル昼間料金を基準にした目安です。実際の料金・時間は地域・交通・深夜割増で変わります。", routeWalk: "徒歩 約{m}分 · 無料", walk: "🚶 徒歩", train: "🚆 列車", free: "無料", walkNote: "徒歩のみ·運賃0", trainNote: "地下鉄·列車基準", trainLong: "KTX·列車は別", sel: "選択中", liveBus: "🖹 リアルタイムのバス番号·出口番号·乗換ルート", liveBusLink: "🚌 カカオ交通（リアルタイムバス·乗換）", noDest: "目的地を入れるまでは{km}km基準の目安です。入力すると実際の距離で再計算します。", distance: "距離" },
+  zh: { title: "🚕🚌🚗 交通方式一览对比", taxi: "出租车", regular: "普通出租车", deluxe: "高级出租车", bus: "公交·公共交通", car: "自驾", about: "约", min: "分钟", taxiNote: "夜间22–04时加价", city: "市内公交·换乘1次", metro: "广域公交标准", intercity: "市外·高速巴士另计", fuel: "油费", carNote: "确认高速与停车场", transitLink: "Kakao 公交", driveLink: "Kakao 导航", gps: "📍 从我当前位置", tapDriver: "点击车型即可打开给司机的韩语卡片。", driverCard: "给司机看的韩语目的地", disclaimer: "※ 以首尔白天费率为参考，实际费用与时间会因地区、路况及夜间加价而不同。", routeWalk: "步行约{m}分钟 · 免费", walk: "🚶 步行", train: "🚆 列车", free: "免费", walkNote: "仅步行·0元", trainNote: "地铁·列车标准", trainLong: "KTX·列车另计", sel: "已选择", liveBus: "🖹 实时公交线路·出口号·换乘路线", liveBusLink: "🚌 Kakao 公交（实时公交·换乘）", noDest: "尚未填写目的地，以下为{km}公里的参考值。填写后会按实际距离重新计算。", distance: "距离" },
+  zhTW: { title: "🚕🚌🚗 交通方式一覽比較", taxi: "計程車", regular: "一般計程車", deluxe: "模範計程車", bus: "公車·大眾運輸", car: "自駕", about: "約", min: "分鐘", taxiNote: "夜間22–04時加價", city: "市內公車·轉乘1次", metro: "廣域公車標準", intercity: "市外·高速巴士另計", fuel: "油費", carNote: "確認高速與停車場", transitLink: "Kakao 大眾運輸", driveLink: "Kakao 導航", gps: "📍 從我的位置", tapDriver: "點選車型即可開啟給司機的韓語卡片。", driverCard: "給司機看的韓語目的地", disclaimer: "※ 以首爾日間費率為參考，實際費用與時間依地區、路況與夜間加價而異。", routeWalk: "步行約{m}分鐘 · 免費", walk: "🚶 步行", train: "🚆 列車", free: "免費", walkNote: "僅步行·0元", trainNote: "捷運·列車標準", trainLong: "KTX·列車另計", sel: "已選擇", liveBus: "🖹 即時公車路線·出口號·轉乘路線", liveBusLink: "🚌 Kakao 大眾運輸（即時公車·轉乘）", noDest: "尚未填寫目的地，以下為{km}公里的參考值。填寫後會依實際距離重新計算。", distance: "距離" },
+  vi: { title: "🚕🚌🚗 So sánh mọi phương tiện", taxi: "Taxi", regular: "Taxi thường", deluxe: "Taxi cao cấp", bus: "Xe buýt · công cộng", car: "Tự lái", about: "~", min: " phút", taxiNote: "Phụ phí 22–04 giờ", city: "Buýt nội thành · 1 lần chuyển", metro: "Buýt tốc hành", intercity: "Buýt liên tỉnh riêng", fuel: "Tiền xăng", carNote: "Kiểm tra cao tốc · bãi đỗ", transitLink: "Kakao Transit", driveLink: "KakaoNavi (Kakao)", gps: "📍 Từ vị trí của tôi", tapDriver: "Chạm loại taxi để mở thẻ tiếng Hàn cho tài xế.", driverCard: "Đưa tài xế xem địa điểm bằng tiếng Hàn", disclaimer: "※ Giá tham khảo theo giờ ban ngày ở Seoul; giá và thời gian thực tế thay đổi theo khu vực, giao thông và phụ phí đêm.", routeWalk: "Đi bộ ~{m} phút · miễn phí", walk: "🚶 Đi bộ", train: "🚆 Tàu", free: "Miễn phí", walkNote: "chỉ đi bộ · 0 đồng", trainNote: "tàu điện · đường sắt", trainLong: "KTX/tàu riêng", sel: "ĐÃ CHỌN", liveBus: "🖹 Số xe buýt trực tiếp · số cổng ra · lộ trình chuyển tuyến", liveBusLink: "🚌 Kakao Transit (xe buýt & chuyển tuyến trực tiếp)", noDest: "Đây là giá trị ước tính cho {km}km khi chưa có điểm đến. Nhập điểm đến để tính lại theo khoảng cách thực.", distance: "Khoảng cách" },
+  id: { title: "🚕🚌🚗 Bandingkan Semua Transportasi", taxi: "Taksi", regular: "Taksi Biasa", deluxe: "Taksi Mewah", bus: "Bus · Transportasi Umum", car: "Berkendara Sendiri", about: "~", min: " mnt", taxiNote: "Biaya malam 22–04", city: "Bus kota · 1 transit", metro: "Bus ekspres", intercity: "Bus antarkota terpisah", fuel: "Biaya BBM", carNote: "Cek tol · parkir", transitLink: "Kakao Transit", driveLink: "KakaoNavi (Kakao)", gps: "📍 Dari Lokasi Saya", tapDriver: "Ketuk jenis taksi untuk membuka kartu bahasa Korea bagi pengemudi.", driverCard: "Tunjukkan ini ke pengemudi", disclaimer: "※ Perkiraan tarif siang Seoul; tarif dan waktu sebenarnya bergantung pada kota, lalu lintas, dan biaya malam.", routeWalk: "Jalan kaki ~{m} mnt · gratis", walk: "🚶 Jalan kaki", train: "🚆 Kereta", free: "Gratis", walkNote: "hanya jalan · tanpa tarif", trainNote: "kereta bawah tanah", trainLong: "KTX/kereta terpisah", sel: "DIPILIH", liveBus: "🖹 Nomor bus langsung · nomor pintu keluar · rute transit", liveBusLink: "🚌 Kakao Transit (bus & transit langsung)", noDest: "Ini perkiraan untuk {km}km sebelum tujuan diisi. Isi tujuan untuk menghitung ulang sesuai jarak sebenarnya.", distance: "Jarak" },
+  ms: { title: "🚕🚌🚗 Banding Semua Pengangkutan", taxi: "Teksi", regular: "Teksi Biasa", deluxe: "Teksi Mewah", bus: "Bas · Pengangkutan Awam", car: "Memandu Sendiri", about: "~", min: " min", taxiNote: "Caj malam 22–04", city: "Bas bandar · 1 transit", metro: "Bas ekspres", intercity: "Bas antara bandar berasingan", fuel: "Kos bahan api", carNote: "Semak lebuh raya · parkir", transitLink: "Kakao Transit", driveLink: "KakaoNavi (Kakao)", gps: "📍 Dari Lokasi Saya", tapDriver: "Ketik jenis teksi untuk membuka kad bahasa Korea untuk pemandu.", driverCard: "Tunjukkan ini kepada pemandu", disclaimer: "※ Anggaran tarif waktu siang Seoul; tarif dan masa sebenar bergantung pada bandar, trafik dan caj malam.", routeWalk: "Jalan kaki ~{m} min · percuma", walk: "🚶 Jalan kaki", train: "🚆 Kereta", free: "Percuma", walkNote: "hanya berjalan · tanpa tambang", trainNote: "LRT/MRT · kereta", trainLong: "KTX/kereta berasingan", sel: "DIPILIH", liveBus: "🖹 Nombor bas langsung · nombor pintu keluar · laluan transit", liveBusLink: "🚌 Kakao Transit (bas & transit langsung)", noDest: "Ini anggaran untuk {km}km sebelum destinasi diisi. Isi destinasi untuk kira semula ikut jarak sebenar.", distance: "Jarak" },
+  th: { title: "🚕🚌🚗 เปรียบเทียบทุกการเดินทาง", taxi: "แท็กซี่", regular: "แท็กซี่ทั่วไป", deluxe: "แท็กซี่หรู", bus: "รถเมล์ · ขนส่งสาธารณะ", car: "ขับรถเอง", about: "ประมาณ", min: " นาที", taxiNote: "เพิ่มราคา 22–04 น.", city: "รถเมล์ในเมือง · ต่อ 1 ครั้ง", metro: "รถเมล์ด่วน", intercity: "รถทัวร์ต่างจังหวัดแยก", fuel: "ค่าน้ำมัน", carNote: "ตรวจทางด่วน · ที่จอดรถ", transitLink: "Kakao ขนส่งสาธารณะ", driveLink: "KakaoNavi (Kakao)", gps: "📍 จากตำแหน่งของฉัน", tapDriver: "แตะประเภทแท็กซี่เพื่อเปิดการ์ดภาษาเกาหลีให้คนขับ", driverCard: "ให้คนขับดูจุดหมายภาษาเกาหลี", disclaimer: "※ ราคาอ้างอิงช่วงกลางวันของโซล ราคาจริงและเวลาขึ้นอยู่กับเมือง การจราจร และค่าธรรมเนียมกลางคืน", routeWalk: "เดินประมาณ {m} นาที · ฟรี", walk: "🚶 เดิน", train: "🚆 รถไฟ", free: "ฟรี", walkNote: "เดินเท่านั้น · ไม่มีค่าโดยสาร", trainNote: "รถไฟใต้ดิน · รถไฟ", trainLong: "KTX/รถไฟแยก", sel: "เลือกแล้ว", liveBus: "🖹 สายรถเมล์แบบเรียลไทม์ · เลขทางออก · เส้นทางต่อรถ", liveBusLink: "🚌 Kakao ขนส่งสาธารณะ (รถเมล์·ต่อรถแบบเรียลไทม์)", noDest: "นี่คือค่าประมาณสำหรับ {km} กม. ก่อนใส่จุดหมาย ใส่จุดหมายแล้วจะคำนวณใหม่ตามระยะจริง", distance: "ระยะทาง" },
+  hi: { title: "🚕🚌🚗 सभी साधन एक नज़र में", taxi: "टैक्सी", regular: "साधारण टैक्सी", deluxe: "डीलक्स टैक्सी", bus: "बस · सार्वजनिक परिवहन", car: "स्वयं ड्राइव", about: "~", min: " मिनट", taxiNote: "रात 22–04 अतिरिक्त", city: "सिटी बस · 1 बदलाव", metro: "एक्सप्रेस बस", intercity: "इंटरसिटी बस अलग", fuel: "ईंधन खर्च", carNote: "हाईवे · पार्किंग जाँचें", transitLink: "Kakao ट्रांज़िट", driveLink: "KakaoNavi", gps: "📍 मेरी लोकेशन से", tapDriver: "टैक्सी प्रकार दबाएँ तो ड्राइवर के लिए कोरियाई कार्ड खुलेगा।", driverCard: "ड्राइवर को दिखाने के लिए कोरियाई पता", disclaimer: "※ सियोल के दिन के किराए पर आधारित अनुमान; वास्तविक किराया और समय शहर, ट्रैफ़िक और रात के अतिरिक्त शुल्क पर निर्भर है।", routeWalk: "पैदल ~{m} मिनट · मुफ़्त", walk: "🚶 पैदल", train: "🚆 ट्रेन", free: "मुफ़्त", walkNote: "केवल पैदल · कोई किराया नहीं", trainNote: "मेट्रो · रेल", trainLong: "KTX/रेल अलग", sel: "चुना गया", liveBus: "🖹 लाइव बस नंबर · एग्ज़िट नंबर · ट्रांसफ़र मार्ग", liveBusLink: "🚌 Kakao ट्रांज़िट (लाइव बस · ट्रांसफ़र)", noDest: "गंतव्य डालने से पहले ये {km} किमी का अनुमान है। गंतव्य डालें तो असली दूरी से फिर गणना होगी।", distance: "दूरी" },
+  fil: { title: "🚕🚌🚗 Lahat ng Sasakyan sa Isang Tingin", taxi: "Taksi", regular: "Regular na Taksi", deluxe: "Deluxe na Taksi", bus: "Bus · Pampublikong Sasakyan", car: "Sariling Maneho", about: "~", min: " min", taxiNote: "Night 22–04 dagdag", city: "City bus · 1 lipat", metro: "Express bus", intercity: "Intercity bus hiwalay", fuel: "Gastos sa gasolina", carNote: "Highway · paradahan", transitLink: "Kakao Transit", driveLink: "KakaoNavi (Kakao)", gps: "📍 Mula sa Aking Lokasyon", tapDriver: "Pindutin ang uri ng taksi para buksan ang Korean card para sa driver.", driverCard: "Ipakita ito sa driver", disclaimer: "※ Tantiya sa daytime rate ng Seoul; nagbabago ang totoong bayad at oras ayon sa lungsod, trapiko at night surcharge.", routeWalk: "Lakad ~{m} min · libre", walk: "🚶 Lakad", train: "🚆 Tren", free: "Libre", walkNote: "lakad lang · walang bayad", trainNote: "subway · tren", trainLong: "KTX/tren hiwalay", sel: "NAPILI", liveBus: "🖹 Live na bus number · exit number · ruta ng transfer", liveBusLink: "🚌 Kakao Transit (live na bus at transfer)", noDest: "Tantiya ito para sa {km}km bago maglagay ng destinasyon. Ilagay ito para muling kalkulahin sa totoong distansya.", distance: "Distansya" }
 };
 function txn() { return TXN[lang] || TXN.en; }
 
@@ -4134,6 +4159,10 @@ function busFareFor(km) {
   if (km <= 30) return { fare: 2800, note: "metro" };
   return { fare: 3000, note: "intercity" };
 }
+function trainFareFor(km) {
+  if (km <= 40) return { fare: 1400 + 100 * Math.max(0, Math.ceil((km - 10) / 5)), note: "trainNote" };
+  return { fare: 0, note: "trainLong" };
+}
 function transportCompareHtml(km, opts) {
   const o = opts || {};
   const X = txn();
@@ -4141,40 +4170,70 @@ function transportCompareHtml(km, opts) {
   const taxiMin = Math.max(4, Math.round(km / 24 * 60));
   const busMin = Math.max(8, Math.round(km / 16 * 60) + 8);
   const carMin = Math.max(4, Math.round(km / 30 * 60) + 3);
+  const walkMin = Math.max(2, Math.round(km / 4 * 60));
+  const trainMin = Math.max(5, Math.round(km / 45 * 60) + 8);
   const fuel = Math.max(1000, Math.round(km * 150 / 100) * 100);
   const bus = busFareFor(km);
+  const train = trainFareFor(km);
   const chosen = o.chosen || "";
+  const active = o.activeMode || "";
+  const five = !!o.withWalkTrain;
+  const hv = (m) => (active === m ? " tm-active" : "");
+  const dm = (m) => (five ? ` data-mode="${m}"` : "");
+  const badge = (m) => (active === m ? `<span class="tm-sel">${X.sel}</span>` : "");
+  const live = (m) => {
+    if (active !== m || (m !== "bus" && m !== "train")) return "";
+    const href = o.transitHref || cityTransitUrl("");
+    return `<div class="tm-live"><div class="tm-live-t">${X.liveBus}</div>` +
+      `<a class="tm-live-link" href="${href}" target="_blank" rel="noopener noreferrer">${X.liveBusLink} \u203a</a></div>`;
+  };
   return `
-    <div class="tm-grid">
-      <div class="tm-card taxi">
-        <div class="tm-head">🚕 ${X.taxi}</div>
+    <div class="tm-grid${five ? " five" : ""}">
+      ${five ? `
+      <div class="tm-card walk${hv("walk")}"${dm("walk")}>
+        ${badge("walk")}
+        <div class="tm-head">${X.walk}</div>
+        <div class="tm-big">${X.free}</div>
+        <div class="tm-meta">${X.about} ${walkMin}${X.min} \u00b7 ${X.walkNote}</div>
+      </div>
+      <div class="tm-card train${hv("train")}"${dm("train")}>
+        ${badge("train")}
+        <div class="tm-head">${X.train}</div>
+        <div class="tm-big">${train.fare ? "~\u20a9" + train.fare.toLocaleString() : X.trainLong}</div>
+        <div class="tm-meta">${X.about} ${trainMin}${X.min} \u00b7 ${X[train.note]}</div>
+        ${live("train")}
+      </div>` : ""}
+      <div class="tm-card bus${hv("bus")}"${dm("bus")}>
+        ${badge("bus")}
+        <div class="tm-head">\U0001F68C ${X.bus}</div>
+        <div class="tm-big">~\u20a9${bus.fare.toLocaleString()}</div>
+        <div class="tm-meta">${X.about} ${busMin}${X.min} \u00b7 ${X[bus.note]}</div>
+        ${live("bus")}
+        ${o.transitHref && active !== "bus" ? `<a class="tm-link" href="${o.transitHref}" target="_blank" rel="noopener noreferrer">${X.transitLink} \u203a</a>` : ""}
+      </div>
+      <div class="tm-card taxi${hv("taxi")}"${dm("taxi")}>
+        ${badge("taxi")}
+        <div class="tm-head">\U0001F695 ${X.taxi}</div>
         ${o.interactiveTaxi ? `
         <button type="button" class="tm-opt-row ${chosen === "regular" ? "selected" : ""}" data-taxi="regular">
-          <span>${X.regular}</span><b>~₩${reg.toLocaleString()}</b>
+          <span>${X.regular}</span><b>~\u20a9${reg.toLocaleString()}</b>
         </button>
         <button type="button" class="tm-opt-row ${chosen === "deluxe" ? "selected" : ""}" data-taxi="deluxe">
-          <span>${X.deluxe}</span><b>~₩${dlx.toLocaleString()}</b>
+          <span>${X.deluxe}</span><b>~\u20a9${dlx.toLocaleString()}</b>
         </button>` : `
-        <div class="tm-opt-row"><span>${X.regular}</span><b>~₩${reg.toLocaleString()}</b></div>
-        <div class="tm-opt-row"><span>${X.deluxe}</span><b>~₩${dlx.toLocaleString()}</b></div>`}
-        <div class="tm-meta">${X.about} ${taxiMin}${X.min} · ${X.taxiNote}</div>
+        <div class="tm-opt-row"><span>${X.regular}</span><b>~\u20a9${reg.toLocaleString()}</b></div>
+        <div class="tm-opt-row"><span>${X.deluxe}</span><b>~\u20a9${dlx.toLocaleString()}</b></div>`}
+        <div class="tm-meta">${X.about} ${taxiMin}${X.min} \u00b7 ${X.taxiNote}</div>
       </div>
-      <div class="tm-card bus">
-        <div class="tm-head">🚌 ${X.bus}</div>
-        <div class="tm-big">~₩${bus.fare.toLocaleString()}</div>
-        <div class="tm-meta">${X.about} ${busMin}${X.min} · ${X[bus.note]}</div>
-        ${o.transitHref ? `<a class="tm-link" href="${o.transitHref}" target="_blank" rel="noopener noreferrer">${X.transitLink} ›</a>` : ""}
-      </div>
-      <div class="tm-card car">
-        <div class="tm-head">🚗 ${X.car}</div>
-        <div class="tm-big">${X.fuel} ~₩${fuel.toLocaleString()}</div>
-        <div class="tm-meta">${X.about} ${carMin}${X.min} · ${X.carNote}</div>
-        ${o.driveHref ? `<a class="tm-link" href="${o.driveHref}" target="_blank" rel="noopener noreferrer">${X.driveLink} ›</a>` : ""}
+      <div class="tm-card car${hv("car")}"${dm("car")}>
+        ${badge("car")}
+        <div class="tm-head">\U0001F697 ${X.car}</div>
+        <div class="tm-big">${X.fuel} ~\u20a9${fuel.toLocaleString()}</div>
+        <div class="tm-meta">${X.about} ${carMin}${X.min} \u00b7 ${X.carNote}</div>
+        ${o.driveHref ? `<a class="tm-link" href="${o.driveHref}" target="_blank" rel="noopener noreferrer">${X.driveLink} \u203a</a>` : ""}
       </div>
     </div>`;
 }
-
-
 function isFav(id) { return localStorage.getItem("kt_fav_" + id) === "1"; }
 function toggleFav(id) {
   if (isFav(id)) localStorage.removeItem("kt_fav_" + id);
@@ -4731,6 +4790,22 @@ function closeModal() {
   document.getElementById("detailModal").classList.add("hidden");
 }
 
+function focusCompareCard(mode) {
+  const host = document.getElementById("routeModeDetail");
+  if (!host) return;
+  const card = host.querySelector(".tm-card.tm-active") || host.querySelector(".tm-wrap");
+  if (!card) return;
+  try { card.scrollIntoView({ block: "center", behavior: "smooth" }); }
+  catch (e) { try { card.scrollIntoView(); } catch (e2) {} }
+}
+function pickCompareMode(mode) {
+  if (!mode || mode === customMode) return;
+  customMode = mode;
+  try { sessionStorage.setItem("kt_custom_mode", customMode); } catch (e) {}
+  renderCustomRoute();
+  focusCompareCard(mode);
+}
+
 function renderCustomRoute() {
   const ko = lang === "ko";
   document.getElementById("routeBadge").textContent = ko ? "맞춤 길안내" : "Custom Address Route";
@@ -4788,6 +4863,7 @@ function renderCustomRoute() {
       customMode = m.id;
       sessionStorage.setItem("kt_custom_mode", customMode);
       renderCustomRoute();
+      focusCompareCard(m.id);
     };
     mGrid.appendChild(b);
   });
@@ -4826,7 +4902,7 @@ function renderCustomRoute() {
   const routeQuery = destClean || "";
   const routeHit = routeQuery ? findCityCoords(routeQuery) : null;
   const routeCity = cityFromHit(routeHit, routeQuery);
-  const transitHref = routeQuery ? cityTransitUrl(routeCity) : "";
+  const transitHref = cityTransitUrl(routeCity);
   const driveHref = routeQuery
     ? (routeHit ? geoKakaoUrl(routeQuery, routeQuery, routeHit.lat, routeHit.lng)
                 : `https://map.kakao.com/link/search/${encodeURIComponent(routeQuery)}`)
@@ -4840,8 +4916,9 @@ function renderCustomRoute() {
           <button type="button" class="dist-chip ${refKm === d ? "active" : ""}" data-rkm="${d}">${d}km</button>
         `).join("")}
       </div>
-      ${transportCompareHtml(refKm, { transitHref, driveHref })}
+      ${transportCompareHtml(refKm, { transitHref, driveHref, activeMode: customMode, withWalkTrain: true })}
       <div class="tm-note">${X.routeWalk.replace("{m}", String(walkMin))}</div>
+      ${!destClean ? `<div class="tm-note" style="margin-top:6px;color:var(--jade);font-weight:800;">📍 ${X.noDest.replace("{km}", String(refKm))}</div>` : ""}
     </div>
     <div class="detail-row" style="margin-bottom:8px;">
       <strong>${ko ? "선택한 수단 안내" : "Mode Guidance"}</strong>
@@ -4859,6 +4936,12 @@ function renderCustomRoute() {
     btn.onclick = () => {
       routeDistKm = Number(btn.dataset.rkm);
       renderCustomRoute();
+    };
+  });
+  detailEl.querySelectorAll(".tm-card[data-mode]").forEach(card => {
+    card.onclick = (ev) => {
+      if (ev.target && ev.target.closest && ev.target.closest("a")) return;
+      pickCompareMode(card.dataset.mode);
     };
   });
 
@@ -5404,10 +5487,8 @@ function renderSpeak() {
   });
 
   const q = encodeURIComponent(document.getElementById("transInput").value || "Hello");
-  document.getElementById("googleTransLink").href = `https://translate.google.com/?sl=auto&tl=ko&text=${q}&op=translate`;
-  document.getElementById("googleTransLink").textContent = ko ? "🌐 다국어 번역 웹 열기" : "🌐 Google Translate";
   document.getElementById("papagoTransLink").href = `https://papago.naver.com/?sk=auto&tk=ko&st=${q}`;
-  document.getElementById("papagoTransLink").textContent = ko ? "🦜 네이버 한영 번역 웹 열기" : "🦜 Naver Papago";
+  document.getElementById("papagoTransLink").textContent = ko ? "🦜 파파고 번역 (Papago)" : "🦜 Papago Translate";
 }
 
 function runTranslate(audioFile) {
@@ -5427,7 +5508,6 @@ function runTranslate(audioFile) {
   resCard.onclick = () => speakText(val, audioFile);
 
   const q = encodeURIComponent(val);
-  document.getElementById("googleTransLink").href = `https://translate.google.com/?sl=auto&tl=ko&text=${q}&op=translate`;
   document.getElementById("papagoTransLink").href = `https://papago.naver.com/?sk=auto&tk=ko&st=${q}`;
 }
 
@@ -6835,15 +6915,24 @@ function renderStay() {
     cEl.appendChild(b);
   });
 
+  const STAY_MAP_LABEL = {
+    ko: "🗺️ 카카오맵 숙소 찾기",
+    en: "🗺️ Find stays on KakaoMap",
+    ja: "🗺️ カカオマップで宿を探す",
+    zh: "🗺️ 在Kakao地图找住宿",
+    zhTW: "🗺️ 在Kakao地圖找住宿",
+    vi: "🗺️ Tìm chỗ ở trên KakaoMap",
+    id: "🗺️ Cari penginapan di KakaoMap",
+    ms: "🗺️ Cari penginapan di KakaoMap",
+    th: "🗺️ หาที่พักใน KakaoMap",
+    hi: "🗺️ KakaoMap पर ठहरने की जगह खोजें",
+    fil: "🗺️ Maghanap ng tutuluyan sa KakaoMap"
+  };
   const updateStayLinks = () => {
-    const q = `${activeStayCity} 호텔`;
-    const ci = inEl.value;
-    const co = outEl.value;
-    const gUrl = `https://www.google.com/travel/hotels?q=${encodeURIComponent(q)}&dates=${encodeURIComponent(ci + "," + co)}`;
-    document.getElementById("stayGoogleLink").href = gUrl;
-    document.getElementById("stayGoogleLink").textContent = ko ? `🏨 ${activeStayCity} 숙소 실시간 검색` : `🏨 Search ${activeStayCity} Hotels`;
-    document.getElementById("stayKoreaMapLink").href = `https://map.kakao.com/link/search/${encodeURIComponent(activeStayCity + " 숙소")}`;
-    document.getElementById("stayKoreaMapLink").textContent = ko ? `🗺️ 카카오맵 숙소` : `🗺️ KakaoMap Stays`;
+    const mapEl = document.getElementById("stayMapLink");
+    if (!mapEl) return;
+    mapEl.href = `https://map.kakao.com/link/search/${encodeURIComponent(activeStayCity + " 숙소")}`;
+    mapEl.textContent = STAY_MAP_LABEL[lang] || STAY_MAP_LABEL.en;
   };
   inEl.onchange = updateStayLinks;
   outEl.onchange = updateStayLinks;
@@ -6860,7 +6949,7 @@ function renderStay() {
       <div class="card-top"><span class="badge">${escHtml(a.city)}</span></div>
       <h2>${ko ? a.ko : a.en}</h2>
       <p>${ko ? a.descKo : a.descEn}</p>
-      <a class="route-btn-link" href="https://www.google.com/travel/hotels?q=${encodeURIComponent(a.query)}" style="margin-top:4px;font-size:12px;" target="_blank" rel="noopener noreferrer">🔍 ${ko ? "이 동네 숙소 보기" : "Check Hotels Here"}</a>
+      <a class="route-btn-link" href="https://map.kakao.com/link/search/${encodeURIComponent(a.query)}" style="margin-top:4px;font-size:12px;" target="_blank" rel="noopener noreferrer">🔍 ${STAY_MAP_LABEL[lang] || STAY_MAP_LABEL.en}</a>
     `;
     grid.appendChild(card);
   });
