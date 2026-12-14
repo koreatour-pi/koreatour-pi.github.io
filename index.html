@@ -3988,7 +3988,7 @@ const BGM_I18N = {
 
 const bgmAudio = new Audio();
 bgmAudio.loop = false;          /* 한 곡이 끝나면 다음 곡으로 넘어간다 */
-bgmAudio.preload = "none";
+bgmAudio.preload = "auto";       /* 열리자마자 소리가 나도록 미리 받아 둔다 */
 bgmAudio.volume = BGM_VOL;
 const savedBgm = localStorage.getItem("kt_bgm");
 let bgmOn = savedBgm === null ? true : savedBgm === "1";   /* 첫 방문·아직 끄지 않은 방문자는 기본 켜짐, 직접 끄면 "0" 저장 */
@@ -4018,28 +4018,87 @@ function bgmFade(target, ms) {
   }, 40);
 }
 
-function bgmPlay() {
-  try {
-    const p = bgmAudio.play();
-    if (p && p.catch) p.catch(() => { bgmArmResume(); });
-  } catch (e) { bgmArmResume(); }
+/* ── 자동재생: 페이지가 열리는 순간 소리부터 ─────────────────────────
+   브라우저의 자동재생 정책은 손짓 전의 소리 있는 play()를 막는다. 그래서
+   ① 페이지가 열리자마자 그대로 재생을 시도하고,
+   ② 막히면 무음(muted)으로 먼저 재생을 걸어 두고(무음 재생은 대부분 허용),
+   ③ 방문자가 화면을 처음 스치는 그 순간(pointerdown·touchstart·touchend·
+      click·keydown·wheel·scroll) 지연 없이 음소거만 풀어 소리를 낸다.
+   리스너는 소리가 실제로 나는 것이 확인될 때까지 유지하고, 그때만 해제한다. */
+let bgmResumeArmed = false;      /* 첫 손짓 리스너가 걸려 있는지 */
+let bgmMutedStart = false;       /* 무음으로 먼저 재생을 걸어 둔 상태인지 */
+let bgmLastTry = 0;              /* 같은 손짓에서 겹치는 이벤트를 한 번만 처리하려는 시각 */
+
+const BGM_GESTURE_OPTS = { capture: true, passive: true };
+const BGM_GESTURES = ["pointerdown", "touchstart", "touchend", "click", "keydown", "wheel", "scroll"];
+
+function bgmDisarmResume() {
+  if (!bgmResumeArmed) return;
+  bgmResumeArmed = false;
+  BGM_GESTURES.forEach((n) => document.removeEventListener(n, bgmResumeGesture, BGM_GESTURE_OPTS));
 }
 
 function bgmArmResume() {
-  const resume = (e) => {
-    document.removeEventListener("pointerdown", resume, true);
-    document.removeEventListener("touchstart", resume, true);
-    document.removeEventListener("click", resume, true);
-    document.removeEventListener("keydown", resume, true);
-    /* 방문객이 BGM 버튼을 직접 눌렀을 때는 여기서 켜지 않고 버튼 동작에 맡긴다 */
-    const t = e && e.target;
-    if (t && t.closest && t.closest("#bgmBtn")) return;
-    if (bgmOn && bgmAudio.paused) bgmPlay();
-  };
-  document.addEventListener("pointerdown", resume, true);
-  document.addEventListener("touchstart", resume, true);
-  document.addEventListener("click", resume, true);
-  document.addEventListener("keydown", resume, true);
+  if (bgmResumeArmed) return;      /* 중복 등록 금지 */
+  bgmResumeArmed = true;
+  BGM_GESTURES.forEach((n) => document.addEventListener(n, bgmResumeGesture, BGM_GESTURE_OPTS));
+}
+
+/* 첫 손짓 안에서: 무음으로 틀어 둔 곡의 음소거만 풀면 소리가 곧바로 난다. */
+function bgmResumeGesture(e) {
+  /* 방문객이 BGM 버튼을 직접 눌렀을 때는 버튼 동작에 맡긴다 */
+  const t = e && e.target;
+  if (t && t.closest && t.closest("#bgmBtn")) return;
+  if (!bgmOn) return;
+  const type = e && e.type;
+  if (type === "scroll" || type === "wheel") {
+    const now = Date.now();
+    if (now - bgmLastTry < 200) return;  /* 쏟아지는 스크롤 이벤트는 200ms에 한 번만 시도 */
+    bgmLastTry = now;
+  }
+  const wasMuted = bgmMutedStart || bgmAudio.muted;
+  if (wasMuted) { try { bgmAudio.muted = false; } catch (err) {} }
+  let p = null;
+  try { p = bgmAudio.play(); } catch (err) { p = null; }
+  if (!p || !p.then) { bgmMutedStart = false; bgmDisarmResume(); return; }
+  p.then(() => {
+    if (bgmAudio.muted) { bgmMutedStart = true; return; }  /* 아직 무음이면 계속 기다린다 */
+    bgmMutedStart = false;
+    bgmDisarmResume();                                     /* 소리가 실제로 났을 때만 해제 */
+  }).catch(() => {
+    if (wasMuted) {          /* 음소거 해제가 막히면 무음으로 이어 두고 다음 손짓을 기다린다 */
+      try { bgmAudio.muted = true; } catch (err) {}
+      bgmMutedStart = true;
+      try { const q = bgmAudio.play(); if (q && q.catch) q.catch(() => {}); } catch (err) {}
+    }
+    bgmArmResume();
+  });
+}
+
+/* 손짓 없이 재생을 시도한다(페이지 로드·곡 넘김·탭 전환). */
+function bgmPlay() {
+  if (bgmMutedStart) {   /* 이미 무음으로 재생 중이면 그대로 이어 둔다 */
+    try { const p = bgmAudio.play(); if (p && p.catch) p.catch(() => {}); } catch (e) {}
+    return;
+  }
+  let p = null;
+  try { p = bgmAudio.play(); } catch (e) { bgmMutedFallback(); return; }
+  if (!p || !p.then) { bgmDisarmResume(); return; }
+  p.then(() => {
+    if (bgmAudio.muted) return;
+    bgmDisarmResume();   /* 소리가 실제로 났을 때만 해제 */
+  }).catch(() => { bgmMutedFallback(); });
+}
+
+/* 소리 있는 재생이 막혔을 때: 무음으로 먼저 틀어 두고 첫 손짓만 기다린다. */
+function bgmMutedFallback() {
+  bgmArmResume();        /* 손짓이 올 때까지 리스너 유지 */
+  if (bgmMutedStart) return;
+  try {
+    bgmAudio.muted = true;
+    const p = bgmAudio.play();
+    if (p && p.then) p.then(() => { bgmMutedStart = true; }).catch(() => {});
+  } catch (e) {}
 }
 
 /* 분위기의 첫 곡부터 시작하는 순환 목록을 만든다: drive → drive·arirang·gongu·market… */
@@ -4090,7 +4149,10 @@ function bgmStart() {
 function bgmStop() {
   bgmOn = false;
   localStorage.setItem("kt_bgm", "0");
+  bgmMutedStart = false;
+  bgmDisarmResume();     /* 직접 끌 때는 첫 손짓 장치를 즉시 해제 */
   try { bgmAudio.pause(); } catch (e) {}
+  try { bgmAudio.muted = false; } catch (e) {}
   bgmUpdateUI();
 }
 
@@ -4165,7 +4227,13 @@ bgmAudio.addEventListener("error", () => {
   bgmUpdateUI();
   if (bgmOn) {
     bgmSetMood(bgmTargetMood());
-    bgmPlay();      /* browsers may block until a gesture: bgmArmResume handles that */
+    bgmPlay();      /* 페이지가 열리는 즉시 재생 시도 */
+    /* 일부 브라우저는 문서 로드·화면 표시 직후에 재생을 허용한다: 한 번 더 시도 */
+    window.addEventListener("load", () => { if (bgmOn && bgmAudio.paused) bgmPlay(); });
+    document.addEventListener("visibilitychange", () => {
+      if (bgmOn && !document.hidden && bgmAudio.paused) bgmPlay();
+    });
+    setTimeout(() => { if (bgmOn && bgmAudio.paused) bgmPlay(); }, 500);
   }
 })();
 
