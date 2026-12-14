@@ -6754,10 +6754,14 @@ setInterval(() => {
 
 // === FEEDBACK / COMMUNITY CHANNEL ===
 const ENABLE_FEEDBACK = false;
+let fbLastTry = 0;
 let fbItems = JSON.parse(localStorage.getItem("kt_fb_local") || "[]");
 let fbLoadedFromApi = false;
 
 async function loadFeedbackList() {
+  if (!ENABLE_FEEDBACK) return;                  /* the static build has no feedback backend */
+  if (Date.now() - fbLastTry < 30000) return;    /* one attempt per half minute, not one per render */
+  fbLastTry = Date.now();
   try {
     const res = await fetch("api/feedback");
     if (res.ok) {
@@ -6802,6 +6806,7 @@ function renderFeedbackCards() {
 }
 
 function renderFeedback() {
+  if (!ENABLE_FEEDBACK) return;
   const ko = lang === "ko";
   document.getElementById("fbBadge").textContent = ko ? "열린 소통 창구 · 여행자 제보함" : "Open Feedback & Traveler Tips";
   document.getElementById("fbTitle").textContent = ko ? "💬 소통 · 제보 · 아이디어 창구" : "💬 Feedback & Suggestions";
