@@ -6886,8 +6886,8 @@ function renderStay() {
   document.getElementById("stayBadge").textContent = ko ? "여행자 숙박 편의" : "Traveler Stay Guide";
   document.getElementById("stayTitle").textContent = ko ? "숙소 찾기 · 권역 추천 · 프런트 카드" : "Find Stays · Best Areas · Front Desk Cards";
   document.getElementById("staySub").textContent = ko
-    ? "도시와 날짜를 고르면 실시간 숙소 가격·빈방 검색이 바로 열리고, 한국 숙소 이용 팁과 프런트 한국어 카드도 쓸 수 있어요."
-    : "Pick a city & dates to check live hotel availability, plus local stay tips and Korean front-desk cards.";
+    ? "도시를 고르면 카카오맵에서 그 지역 숙소를 바로 찾아 드리고, 한국 숙소 이용 팁과 프런트 한국어 카드도 쓸 수 있어요."
+    : "Pick a city to open that area's stays on KakaoMap, plus local stay tips and Korean front-desk cards.";
   document.getElementById("stayInLabel").textContent = ko ? "체크인 날짜" : "Check-in";
   document.getElementById("stayOutLabel").textContent = ko ? "체크아웃 날짜" : "Check-out";
 
@@ -6949,7 +6949,7 @@ function renderStay() {
       <div class="card-top"><span class="badge">${escHtml(a.city)}</span></div>
       <h2>${ko ? a.ko : a.en}</h2>
       <p>${ko ? a.descKo : a.descEn}</p>
-      <a class="route-btn-link" href="https://map.kakao.com/link/search/${encodeURIComponent(a.query)}" style="margin-top:4px;font-size:12px;" target="_blank" rel="noopener noreferrer">🔍 ${STAY_MAP_LABEL[lang] || STAY_MAP_LABEL.en}</a>
+      <a class="route-btn-link" href="https://map.kakao.com/link/search/${encodeURIComponent(a.query)}" style="margin-top:4px;font-size:12px;" target="_blank" rel="noopener noreferrer">${STAY_MAP_LABEL[lang] || STAY_MAP_LABEL.en}</a>
     `;
     grid.appendChild(card);
   });
