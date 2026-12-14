@@ -4888,8 +4888,8 @@ function renderCustomRoute() {
       en: "Opens driving route for taxi. Show the Korean card below directly to your driver."
     },
     car: {
-      ko: "자가용·렌터카 도로 경로를 확인합니다. 도심 관광지나 골목은 주차가 좁을 수 있으니 인근 공영주차장을 함께 확인하세요.",
-      en: "Opens driving navigation. Check nearby public parking lots before entering narrow city streets."
+      ko: "자가용·렌터카 도로 경로를 확인합니다. 도심 관광지나 골목은 주차가 좁을 수 있으니 인근 공영주차장을 함께 확인하세요. 내비게이션은 카카오내비와 티맵(TMAP)을 함께 써 보세요 — 티맵은 실시간 교통·주차장·충전소 안내가 강해요.",
+      en: "Opens driving navigation. Check nearby public parking lots before entering narrow city streets. Use KakaoNavi and TMAP side by side — TMAP is strong on live traffic, parking and chargers."
     }
   }[customMode];
 
@@ -5211,6 +5211,26 @@ const MUST_APPS = [
     ]
   },
   {
+    icon: "🚗",
+    title: { ko: "티맵 · 렌터카 내비", en: "TMAP · driving in Korea", ja: "TMAP（ティーマップ）・レンタカー", zh: "TMAP · 自驾导航", zhTW: "TMAP · 自駕導航", vi: "TMAP · lái xe", id: "TMAP · berkendara", ms: "TMAP · memandu", th: "TMAP · ขับรถเที่ยว", hi: "TMAP · ड्राइविंग", fil: "TMAP · pagmamaneho" },
+    desc: {
+      ko: "한국 운전자 1위 토종 내비게이션! 렌터카 여행에서 실시간 교통·우회 경로·주차장·전기차 충전소를 한 번에 확인할 수 있어요. 화면은 한국어 중심이라, 다른 앱에서 찾은 한국어 주소나 장소명을 복사해 붙여 넣으면 그대로 안내해 드립니다.",
+      en: "Korea's most-used home-grown navigation. On a rental-car trip it shows live traffic, detours, parking and EV chargers in one place. Its screen is Korean-first, so paste the Korean address or place name you found in another app and it guides you there.",
+      ja: "韓国の運転手が最も使う国内製ナビ。レンタカー旅行でリアルタイム交通・迂回ルート・駐車場・EV充電所をまとめて確認できます。画面は韓国語中心なので、他のアプリで見つけた韓国語の住所や地名をコピーして貼り付ければそのまま案内します。",
+      zh: "韩国司机使用最多的本土导航。租车旅行时可一次查看实时路况、绕行路线、停车场和电动车充电站。界面以韩语为主，把在其他应用里找到的韩语地址或地名复制粘贴进去即可导航。",
+      zhTW: "韓國駕駛最常使用的本土導航。租車旅行時可一次查看即時路況、替代路線、停車場與電動車充電站。介面以韓語為主，把在其他應用程式找到的韓語地址或地名複製貼上即可導航。",
+      vi: "Ứng dụng dẫn đường nội địa được tài xế Hàn Quốc dùng nhiều nhất. Khi thuê xe, bạn xem được giao thông trực tiếp, đường vòng, bãi đỗ và trạm sạc xe điện trên một màn hình. Giao diện chủ yếu tiếng Hàn, hãy dán địa chỉ hoặc tên địa điểm tiếng Hàn tìm ở ứng dụng khác để được dẫn đường.",
+      id: "Navigasi lokal yang paling banyak dipakai pengemudi Korea. Saat menyewa mobil, Anda bisa melihat lalu lintas langsung, jalur alternatif, parkir dan pengisi daya listrik dalam satu layar. Tampilannya terutama bahasa Korea, jadi tempel alamat atau nama tempat berbahasa Korea dari aplikasi lain untuk dipandu.",
+      ms: "Navigasi tempatan yang paling banyak digunakan pemandu Korea. Bila menyewa kereta, anda boleh lihat trafik langsung, laluan alternatif, parkir dan pengecas EV dalam satu skrin. Paparannya tertumpu bahasa Korea, jadi tampal alamat atau nama tempat bahasa Korea daripada apl lain untuk dipandu.",
+      th: "แอปนำทางสัญชาติเกาหลีที่คนขับใช้มากที่สุด ระหว่างเที่ยวด้วยรถเช่า ดูสภาพจราจรสด เส้นทางเลี่ยง ที่จอดรถ และสถานีชาร์จ EV ได้ในหน้าเดียว หน้าจอเน้นภาษาเกาหลี ให้คัดลอกที่อยู่หรือชื่อสถานที่ภาษาเกาหลีจากแอปอื่นมาวาง แล้วนำทางได้เลย",
+      hi: "कोरियाई ड्राइवरों द्वारा सबसे ज़्यादा इस्तेमाल किया जाने वाला स्थानीय नेविगेशन। किराए की गाड़ी की यात्रा में लाइव ट्रैफ़िक, बाइपास मार्ग, पार्किंग और EV चार्जिंग स्टेशन एक ही जगह देखें। स्क्रीन मुख्यतः कोरियाई है, इसलिए किसी दूसरे ऐप से मिला कोरियाई पता या जगह का नाम पेस्ट करें और नेविगेशन चालू करें।",
+      fil: "Ang lokal na navigation na pinakaginagamit ng mga driver sa Korea. Sa rental car trip, makikita sa isang screen ang live na trapiko, alternatibong ruta, paradahan at EV charging station. Korean-first ang screen, kaya i-paste ang Korean address o pangalan ng lugar mula sa ibang app para mag-navigate."
+    },
+    apps: [
+      { name: "🚗 티맵 (TMAP)", featured: true, play: "https://play.google.com/store/search?q=TMAP&c=apps", ios: "https://apps.apple.com/kr/app/id431589174" }
+    ]
+  },
+  {
     icon: "🚕",
     title: { ko: "택시 부르기", en: "Calling a taxi", ja: "タクシー配車", zh: "打车", zhTW: "叫車", vi: "Gọi taxi", id: "Pesan taksi", ms: "Panggil teksi", th: "เรียกแท็กซี่", hi: "टैक्सी बुलाएँ", fil: "Tumawag ng taksi" },
     descKo: "한국 길거리에서 빈 택시 잡기 어려울 때 필수! 해외 카드 등록 또는 기사님께 직접 결제 가능합니다.",
@@ -5303,7 +5323,7 @@ function renderMustApps() {
     }).join("");
     card.innerHTML = `
       <div class="card-top"><span class="badge" style="color:var(--jade);background:var(--jade-soft);">${g.icon} ${title}</span></div>
-      <p style="margin:7px 0 4px;font-size:12.5px;line-height:1.55;">${ko ? g.descKo : g.descEn}</p>
+      <p style="margin:7px 0 4px;font-size:12.5px;line-height:1.55;">${g.desc ? (g.desc[lang] || g.desc.en) : (ko ? g.descKo : g.descEn)}</p>
       ${rows}
     `;
     grid.appendChild(card);
