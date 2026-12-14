@@ -3816,7 +3816,7 @@ const CITY_COORDS = {
   "창원중앙역": [35.2410, 128.6500], "진주역": [35.1830, 128.1080], "신경주역": [35.7980, 129.1350],
   "정동진역": [37.6900, 129.0330],
   // airports
-  "인천공항": [37.4602, 126.4407], "김포공항": [37.5583, 126.7906], "김해공항": [35.1795, 128.9382],
+  "인천공항": [37.4602, 126.4407], "인천국제공항": [37.4487, 126.4512], "김포공항": [37.5583, 126.7906], "김해공항": [35.1795, 128.9382],
   "제주공항": [33.5104, 126.4914], "대구공항": [35.8941, 128.6589], "청주공항": [36.7166, 127.4994],
   "양양공항": [38.0613, 128.6692],
   // neighbourhoods & landmarks
@@ -3888,31 +3888,45 @@ function findCityCoords(q) {
   const raw = _placeNorm(q);
   if (!raw) return null;
   const compact = raw.replace(/\s+/g, "");
+  const lowComp = compact.toLowerCase();
+
+  // 1. Exact match with registered spots (Korean or English)
+  const spotExact = SPOTS.find(s =>
+    s.nameKo.replace(/\s+/g, "") === compact ||
+    s.nameEn.toLowerCase().replace(/[^a-z0-9]/g, "") === lowComp.replace(/[^a-z0-9]/g, "")
+  );
+  if (spotExact) return { lat: spotExact.lat, lng: spotExact.lng, label: raw, key: spotExact.id };
+
+  // 2. Exact match with CITY_COORDS or CITY_ALIASES
   if (CITY_COORDS[raw]) return _placeHit(raw, raw);
   if (CITY_COORDS[compact]) return _placeHit(compact, raw);
   const lower = raw.toLowerCase();
-  const alias = CITY_ALIASES[lower] || CITY_ALIASES[compact.toLowerCase()] || CITY_ALIASES[raw];
+  const alias = CITY_ALIASES[lower] || CITY_ALIASES[lowComp] || CITY_ALIASES[raw];
   if (alias) return _placeHit(alias, raw);
-  // longest known name contained in the query ("부산 해운대 해수욕장" -> 해운대)
+
+  // 3. Substring match ONLY for specific stations, airports, landmarks (NOT broad city/region names)
+  const BROAD_CITIES = new Set([
+    "서울","인천","김포","고양","일산","파주","남양주","부천","시흥","오이도","수원","평택",
+    "천안","아산","서산","청주","대전","정읍","남원","광주","목포","순천","광양","부산",
+    "울산","경주","감포","포항","대구","구미","강원","강릉","주문진","속초","진해","마산",
+    "창원","제주","제주시","서귀포","성산","성산포","애월","중문","한림","협재","전주",
+    "여수","평창","양양","종로","강남","용산","반포","사당","판교","서면","안목","김녕","표선","대정"
+  ]);
   let best = null;
   Object.keys(CITY_COORDS).forEach(k => {
+    if (BROAD_CITIES.has(k)) return;
     const kk = k.replace(/\s+/g, "");
     if (kk.length >= 2 && compact.indexOf(kk) !== -1 && (!best || kk.length > best.len)) best = { k, len: kk.length };
   });
   if (best) return _placeHit(best.k, raw);
-  const lowComp = compact.toLowerCase();
-  Object.keys(CITY_ALIASES).forEach(a => {
-    const aa = a.replace(/\s+/g, "");
-    if (aa.length >= 3 && lowComp.indexOf(aa) !== -1 && (!best || aa.length > best.len)) best = { k: CITY_ALIASES[a], len: aa.length };
+
+  // 4. Exact main-name match with compound spot name (e.g. "경복궁" matching "경복궁 · 광화문")
+  const spotPrefix = SPOTS.find(s => {
+    const mainKo = s.nameKo.replace(/\s+/g, "").split("·")[0];
+    return mainKo && compact === mainKo;
   });
-  if (best) return _placeHit(best.k, raw);
-  // spot names (Korean or English)
-  const spot = SPOTS.find(s =>
-    s.nameKo.replace(/\s+/g, "") === compact ||
-    s.nameEn.toLowerCase().replace(/[^a-z0-9]/g, "") === lowComp.replace(/[^a-z0-9]/g, "") ||
-    compact.indexOf(s.nameKo.replace(/\s+/g, "").split("·")[0]) === 0
-  );
-  if (spot) return { lat: spot.lat, lng: spot.lng, label: raw, key: spot.id };
+  if (spotPrefix) return { lat: spotPrefix.lat, lng: spotPrefix.lng, label: raw, key: spotPrefix.id };
+
   return null;
 }
 function isInKorea(lat, lng) {
