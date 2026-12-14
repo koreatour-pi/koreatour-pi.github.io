@@ -7936,5 +7936,23 @@ document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
       scrollBelowNav(document.getElementById("panelSpeak"), 10);
     };
   }
+  var mustBtn = document.getElementById("mustAppBtn");
+  if (mustBtn) {
+    mustBtn.onclick = function () {
+      try {
+        activeTab = "mustapp";
+        sessionStorage.setItem("kt_tab", activeTab);
+        if (typeof markMustSeen === "function") markMustSeen();
+        render();
+      } catch (e) {}
+      scrollBelowNav(document.getElementById("panelMustApp"), 10);
+    };
+  }
+  var mustTab = document.getElementById("tabMustApp");
+  if (mustTab) {
+    mustTab.addEventListener("click", function () {
+      setTimeout(function () { scrollBelowNav(document.getElementById("panelMustApp"), 10); }, 0);
+    });
+  }
 })();</script></body>
 </html>
