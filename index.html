@@ -425,11 +425,60 @@
     padding: 5px 10px; border-radius: 999px;
   }
   .must-store:hover { border-color: var(--jade); }
+  /* 📲 필수앱 — 첫 화면에서 눈에 띄는 은은한 황금빛·청록빛 반짝임 */
+  @keyframes mustGlow {
+    0%, 100% {
+      border-color: rgba(22, 107, 94, 0.40);
+      box-shadow: 0 0 0 0 rgba(184, 122, 8, 0.00), 0 1px 6px rgba(22, 107, 94, 0.10);
+    }
+    50% {
+      border-color: rgba(184, 122, 8, 0.55);
+      box-shadow: 0 0 0 3px rgba(184, 122, 8, 0.12), 0 2px 12px rgba(22, 107, 94, 0.28);
+    }
+  }
+  @keyframes mustShine {
+    0%   { transform: translateX(-140%) skewX(-18deg); opacity: 0; }
+    12%  { opacity: 0.85; }
+    45%  { transform: translateX(240%) skewX(-18deg); opacity: 0; }
+    100% { transform: translateX(240%) skewX(-18deg); opacity: 0; }
+  }
+  @keyframes mustSparkle {
+    0%, 100% { opacity: 0.55; transform: scale(0.9) rotate(-10deg); }
+    50%      { opacity: 1;    transform: scale(1.18) rotate(10deg); }
+  }
   .must-pill {
-    border-color: rgba(22, 107, 94, 0.35) !important;
+    position: relative; overflow: hidden;
+    border-color: rgba(22, 107, 94, 0.40) !important;
     color: var(--jade) !important; background: var(--jade-soft) !important;
+    animation: mustGlow 3.8s ease-in-out infinite;
+  }
+  .must-pill::after {
+    content: ""; position: absolute; top: -60%; left: 0;
+    width: 34%; height: 220%; pointer-events: none;
+    background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.80) 50%, rgba(255,255,255,0) 100%);
+    animation: mustShine 4.8s ease-in-out infinite;
   }
   .must-pill .bgm-txt { font-weight: 800; }
+  .must-pill .must-spark {
+    font-size: 10px; line-height: 1;
+    animation: mustSparkle 2.4s ease-in-out infinite;
+  }
+  .tab-btn[data-tab="mustapp"] {
+    position: relative; overflow: hidden;
+    animation: mustGlow 4.2s ease-in-out infinite;
+  }
+  .tab-btn[data-tab="mustapp"]::after {
+    content: ""; position: absolute; top: -60%; left: 0;
+    width: 30%; height: 220%; pointer-events: none;
+    background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.55) 50%, rgba(255,255,255,0) 100%);
+    animation: mustShine 5.6s ease-in-out infinite;
+  }
+  .must-seen, .tab-btn[data-tab="mustapp"].must-seen { animation: none; box-shadow: none; }
+  .must-seen::after, .tab-btn[data-tab="mustapp"].must-seen::after { animation: none; opacity: 0; }
+  @media (prefers-reduced-motion: reduce) {
+    .must-pill, .must-pill::after, .must-pill .must-spark,
+    .tab-btn[data-tab="mustapp"], .tab-btn[data-tab="mustapp"]::after { animation: none !important; }
+  }
   .must-app-row {
     display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
     padding: 6px 0; border-top: 1px dashed var(--line);
@@ -796,6 +845,7 @@
         <button class="bgm-pill must-pill" id="mustAppBtn" type="button">
           <span class="bgm-ico">📲</span>
           <span class="bgm-txt" id="mustAppTxt">외국인 필수앱</span>
+          <span class="must-spark" aria-hidden="true">✨</span>
         </button>
       </div>
     </div>
@@ -5848,14 +5898,32 @@ document.querySelectorAll(".tab-btn").forEach(b => {
   b.onclick = () => {
     activeTab = b.dataset.tab;
     sessionStorage.setItem("kt_tab", activeTab);
+    if (activeTab === "mustapp") markMustSeen();
     render();
   };
 });
+
+function markMustSeen() {
+  try { sessionStorage.setItem("kt_must_seen", "1"); } catch (e) {}
+  const tab = document.getElementById("tabMustApp");
+  const pill = document.getElementById("mustAppBtn");
+  if (tab) tab.classList.add("must-seen");
+  if (pill) pill.classList.add("must-seen");
+}
+try {
+  if (sessionStorage.getItem("kt_must_seen") === "1") {
+    const tab0 = document.getElementById("tabMustApp");
+    const pill0 = document.getElementById("mustAppBtn");
+    if (tab0) tab0.classList.add("must-seen");
+    if (pill0) pill0.classList.add("must-seen");
+  }
+} catch (e) {}
 const _mustAppBtn = document.getElementById("mustAppBtn");
 if (_mustAppBtn) {
   _mustAppBtn.onclick = () => {
     activeTab = "mustapp";
     sessionStorage.setItem("kt_tab", activeTab);
+    markMustSeen();
     render();
     try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (e) {}
   };
