@@ -484,6 +484,13 @@
     padding: 6px 0; border-top: 1px dashed var(--line);
   }
   .must-app-row:first-child { border-top: 0; }
+  .must-app-row.featured {
+    background: var(--jade-soft);
+    border: 1.5px solid rgba(22, 107, 94, 0.35);
+    border-radius: 12px; padding: 10px; margin: 4px 0 2px;
+  }
+  .must-app-row.featured .must-app-name { font-size: 14px; font-weight: 900; color: var(--jade); }
+  .must-store-lg { font-size: 12.5px !important; padding: 9px 15px !important; font-weight: 800 !important; }
   .must-app-name { flex: 1 1 100%; font-size: 12.5px; font-weight: 800; }
   .route-btn-link {
     display: block; text-align: center; text-decoration: none;
@@ -905,7 +912,6 @@
       <label class="field-label" for="originInput" id="originLabel"></label>
       <div class="input-row">
         <input class="text-input" id="originInput" type="text">
-        <button type="button" class="gps-btn" id="routeGpsBtn"></button>
       </div>
       <div id="routeGpsNote" style="font-size:12px;color:var(--jade);margin-top:4px;"></div>
 
@@ -3691,6 +3697,8 @@ let customOrigin = localStorage.getItem("kt_custom_origin") || "";
 let customDest = localStorage.getItem("kt_custom_dest") || "서울특별시 종로구 사직로 161";
 let customMode = sessionStorage.getItem("kt_custom_mode") || "train";
 let customGpsCoords = "";
+let originAuto = /^(내 위치|내 현재 위치|My location|My Current Location)/.test(localStorage.getItem("kt_custom_origin") || "");
+let originManual = false;   /* the traveler typed a start themselves — never overwrite it */
 
 // === Accurate Korean place lookup (cities, stations, districts) ===
 // Korean city names are ambiguous on global geocoders (부산 -> a Chungju mountain,
@@ -3950,6 +3958,35 @@ function kakaoTransitUrl(nameKo, nameEn, lat, lng) {
     return `https://map.kakao.com/link/to/${encodeURIComponent(nameKo)},${lat},${lng}`;
   }
   return `https://map.kakao.com/link/search/${encodeURIComponent(nameKo)}`;
+}
+/* Fill the starting point with the traveler's position, without them pressing anything. */
+function applyAutoOrigin(ko) {
+  const input = document.getElementById("originInput");
+  const note = document.getElementById("routeGpsNote");
+  if (!input) return;
+  if (originManual) return;
+  if (customOrigin && !originAuto) return;      /* the traveler typed their own start — leave it */
+  const g = geoFresh();
+  if (g) {
+    const label = ko
+      ? `내 위치 (${g.lat.toFixed(4)}, ${g.lng.toFixed(4)})`
+      : `My location (${g.lat.toFixed(4)}, ${g.lng.toFixed(4)})`;
+    customOrigin = label;
+    customGpsCoords = `${g.lat},${g.lng}`;
+    originAuto = true;
+    input.value = label;
+    try { localStorage.setItem("kt_custom_origin", customOrigin); } catch (e) {}
+    if (note) note.textContent = ko ? "📍 현재 위치가 출발지로 자동 입력됐어요." : "📍 Your location was filled in as the start.";
+    return;
+  }
+  if (!customOrigin) {
+    input.value = "";
+    if (note) {
+      note.textContent = geoState === "unsupported"
+        ? (ko ? "이 환경에서는 위치를 쓸 수 없어 출발지를 직접 입력해 주세요." : "Location is unavailable here — type a starting point.")
+        : (ko ? "위치를 켜면 출발지가 자동으로 채워져요. 지금은 목적지만 넣어도 길찾기가 열립니다." : "Turn on location and the start fills in by itself. For now just enter a destination.");
+    }
+  }
 }
 function geoNoteHtml(ko) {
   const g = geoFresh();
@@ -4666,10 +4703,10 @@ function renderCustomRoute() {
   document.getElementById("routeSub").textContent = ko
     ? "가시는 주소나 장소 이름을 넣으시면 수단별 안내와 지도 길찾기를 바로 열어 드려요."
     : "Enter any Korean address or landmark to get mode-specific guidance and map routing.";
-  document.getElementById("originLabel").textContent = ko ? "출발지 (비워 두면 내 현재 위치 기준)" : "Starting Point (leave blank for current GPS)";
-  document.getElementById("originInput").placeholder = ko ? "예: 서울역, 인천공항 제1터미널" : "e.g. Seoul Station, Incheon Airport";
+  document.getElementById("originLabel").textContent = ko ? "출발지 (내 위치 자동 입력)" : "Starting Point (your location, filled in)";
+  document.getElementById("originInput").placeholder = ko ? "내 위치 (자동)" : "My location (automatic)";
   document.getElementById("originInput").value = customOrigin;
-  document.getElementById("routeGpsBtn").textContent = ko ? "📍 내 위치 넣기" : "📍 Use My GPS";
+  applyAutoOrigin(ko);
 
   document.getElementById("destLabel").textContent = ko ? "목적지 주소 또는 장소명" : "Destination Address or Place";
   document.getElementById("destInput").placeholder = ko ? "예: 서울 종로구 사직로 161, 부산 해운대..." : "e.g. 161 Sajik-ro, Jongno-gu, Seoul";
@@ -5053,11 +5090,11 @@ const MUST_APPS = [
   {
     icon: "🚕",
     title: { ko: "택시 부르기", en: "Calling a taxi", ja: "タクシー配車", zh: "打车", zhTW: "叫車", vi: "Gọi taxi", id: "Pesan taksi", ms: "Panggil teksi", th: "เรียกแท็กซี่", hi: "टैक्सी बुलाएँ", fil: "Tumawag ng taksi" },
-    descKo: "길에서 택시를 잡기 어려울 때는 앱 호출이 훨씬 빠릅니다. 해외 카드 등록과 현장 결제가 모두 되어 한국 번호가 없어도 됩니다.",
-    descEn: "An app taxi is far easier than hailing one on the street. Overseas cards and in-car payment both work, so you do not need a Korean phone number.",
+    descKo: "한국 길거리에서 빈 택시 잡기 어려울 때 필수! 해외 카드 등록 또는 기사님께 직접 결제 가능합니다.",
+    descEn: "Essential when it is hard to hail an empty taxi on a Korean street — register an overseas card or pay the driver directly.",
     apps: [
-      { name: "카카오 T · Kakao T", play: "https://play.google.com/store/search?q=Kakao%20T&c=apps", ios: "https://apps.apple.com/kr/app/id981110422" },
-      { name: "Uber", play: "https://play.google.com/store/search?q=Uber&c=apps", ios: "https://apps.apple.com/kr/app/id368677368" }
+      { name: { ko: "🚕 카카오 T (택시 부르기)", en: "🚕 Kakao T (Taxi Call)" }, featured: true, play: "https://play.google.com/store/search?q=Kakao%20T&c=apps", ios: "https://apps.apple.com/kr/app/id981110422" },
+      { name: { ko: "Uber (우버)", en: "Uber" }, play: "https://play.google.com/store/search?q=Uber&c=apps", ios: "https://apps.apple.com/kr/app/id368677368" }
     ]
   },
   {
@@ -5130,14 +5167,16 @@ function renderMustApps() {
     card.className = "card";
     const title = g.title[lang] || g.title.en;
     const rows = g.apps.map(a => {
+      const cls = a.featured ? "must-store must-store-lg" : "must-store";
+      const appName = typeof a.name === "string" ? a.name : (a.name[lang] || a.name.en);
       const links = [];
       if (a.play) {
         const playLabel = a.tel ? "🌐 VisitKorea" : "▶ Google Play";
-        links.push(`<a class="must-store" href="${a.play}" target="_blank" rel="noopener noreferrer">${playLabel}</a>`);
+        links.push(`<a class="${cls}" href="${a.play}" target="_blank" rel="noopener noreferrer">${playLabel}</a>`);
       }
-      if (a.ios) links.push(`<a class="must-store" href="${a.ios}" target="_blank" rel="noopener noreferrer"> App Store</a>`);
-      if (a.tel) links.push(`<a class="must-store" href="tel:${a.tel}">📞 ${a.tel}</a>`);
-      return `<div class="must-app-row"><span class="must-app-name">${a.name}</span>${links.join("")}</div>`;
+      if (a.ios) links.push(`<a class="${cls}" href="${a.ios}" target="_blank" rel="noopener noreferrer">App Store</a>`);
+      if (a.tel) links.push(`<a class="${cls}" href="tel:${a.tel}">📞 ${a.tel}</a>`);
+      return `<div class="must-app-row${a.featured ? " featured" : ""}"><span class="must-app-name">${appName}</span>${links.join("")}</div>`;
     }).join("");
     card.innerHTML = `
       <div class="card-top"><span class="badge" style="color:var(--jade);background:var(--jade-soft);">${g.icon} ${title}</span></div>
@@ -5938,6 +5977,7 @@ if (_favFilterBtn) {
 document.getElementById("originInput").oninput = (e) => {
   customOrigin = e.target.value;
   customGpsCoords = "";
+  originManual = true;
   localStorage.setItem("kt_custom_origin", customOrigin);
   renderCustomRoute();
 };
@@ -5946,28 +5986,6 @@ document.getElementById("destInput").oninput = (e) => {
   localStorage.setItem("kt_custom_dest", customDest);
   renderCustomRoute();
   scheduleRouteWeather(customDest);
-};
-document.getElementById("routeGpsBtn").onclick = () => {
-  const ko = lang === "ko";
-  const note = document.getElementById("routeGpsNote");
-  if (!navigator.geolocation) {
-    note.textContent = ko ? "이 기기에서는 GPS가 지원되지 않아요." : "GPS not supported here.";
-    return;
-  }
-  note.textContent = ko ? "현재 위치 확인 중..." : "Checking location...";
-  navigator.geolocation.getCurrentPosition(
-    (pos) => {
-      customGpsCoords = `${pos.coords.latitude.toFixed(6)},${pos.coords.longitude.toFixed(6)}`;
-      customOrigin = ko ? "내 현재 위치 (GPS)" : "My Current Location (GPS)";
-      localStorage.setItem("kt_custom_origin", customOrigin);
-      note.textContent = ko ? `현재 위치 적용됨 (${customGpsCoords})` : `GPS applied (${customGpsCoords})`;
-      renderCustomRoute();
-    },
-    () => {
-      note.textContent = ko ? "위치 권한이 꺼져 있어 직접 출발지를 입력하거나 비워 두시면 됩니다." : "Location denied; type an origin or leave blank.";
-    },
-    { timeout: 6000 }
-  );
 };
 document.getElementById("piDemoBtn").onclick = () => {
   const el = document.getElementById("piStatus");
@@ -7446,7 +7464,16 @@ document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
 /* Warm the traveler's position once, and refresh any map link right before it opens. */
 (function initGeoWarm() {
   try { geoFresh(); } catch (e) {}
-  setTimeout(() => { try { geoWarm(); } catch (e) {} }, 1200);
+  setTimeout(() => {
+    try {
+      geoWarm(() => {
+        try {
+          applyAutoOrigin(lang === "ko");
+          if (activeTab === "route") renderCustomRoute();
+        } catch (e) {}
+      });
+    } catch (e) {}
+  }, 1200);
   document.addEventListener("click", (e) => {
     const t = e.target;
     const a = t && t.closest ? t.closest("a[data-glat]") : null;
