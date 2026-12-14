@@ -3990,8 +3990,12 @@ const bgmAudio = new Audio();
 bgmAudio.loop = false;          /* 한 곡이 끝나면 다음 곡으로 넘어간다 */
 bgmAudio.preload = "auto";       /* 열리자마자 소리가 나도록 미리 받아 둔다 */
 bgmAudio.volume = BGM_VOL;
-const savedBgm = localStorage.getItem("kt_bgm");
-let bgmOn = savedBgm === null ? true : savedBgm === "1";   /* 첫 방문·아직 끄지 않은 방문자는 기본 켜짐, 직접 끄면 "0" 저장 */
+try { localStorage.removeItem("kt_bgm"); } catch (e) {}   /* 예전 영구 저장값("0")을 지워 영원히 꺼지던 문제를 없앤다 */
+let bgmOn = true;   /* 새로 방문하면 무조건 기본 켜짐! */
+try {
+  const s = sessionStorage.getItem("kt_bgm_session");
+  if (s === "0") bgmOn = false;   /* 같은 방문 세션 안에서 방문객이 직접 껐을 때만 끔 */
+} catch (e) {}
 let bgmMood = null;             /* 지금 탭의 분위기: drive | market */
 let bgmTrack = null;            /* 지금 재생 중인 곡 키 */
 let bgmLoaded = null;           /* bgmAudio 에 실제로 물려 있는 파일 */
@@ -4136,7 +4140,7 @@ function bgmSetMood(mood) {
 
 function bgmStart() {
   bgmOn = true;
-  localStorage.setItem("kt_bgm", "1");
+  try { sessionStorage.setItem("kt_bgm_session", "1"); } catch (e) {}
   try { bgmAudio.muted = false; } catch (e) {}   /* 남아 있는 무음 상태를 반드시 풀고 시작 */
   const target = bgmTargetMood();
   if (bgmMood !== target || !bgmTrack) { bgmSetMood(target); }
@@ -4146,7 +4150,7 @@ function bgmStart() {
 
 function bgmStop() {
   bgmOn = false;
-  localStorage.setItem("kt_bgm", "0");
+  try { sessionStorage.setItem("kt_bgm_session", "0"); } catch (e) {}
   bgmDisarmResume();     /* 직접 끌 때는 첫 손짓 장치를 즉시 해제 */
   try { bgmAudio.pause(); } catch (e) {}
   try { bgmAudio.muted = false; } catch (e) {}
