@@ -3997,6 +3997,23 @@ function geoFresh() {
   } catch (e) {}
   return null;
 }
+function activeGeo() {
+  const g = geoFresh();
+  if (g) return g;
+  const m = String(typeof customGpsCoords !== "undefined" ? customGpsCoords : "").match(/(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)/);
+  if (m) {
+    const o = { lat: parseFloat(m[1]), lng: parseFloat(m[2]), ts: Date.now() };
+    if (_geoOk(o)) return o;
+  }
+  try {
+    const raw = localStorage.getItem("kt_last_geo");
+    if (raw) {
+      const o = JSON.parse(raw);
+      if (_geoOk(o) && Date.now() - (o.ts || 0) < 24 * 60 * 60 * 1000) return o;
+    }
+  } catch (e) {}
+  return null;
+}
 function geoWarm(cb) {
   const call = (pos, st) => { geoState = st; if (cb) { try { cb(pos, st); } catch (e) {} } };
   if (!navigator.geolocation) { call(null, "unsupported"); return; }
@@ -4011,7 +4028,7 @@ function geoWarm(cb) {
       (p) => {
         const g = { lat: Math.round(p.coords.latitude * 1e6) / 1e6, lng: Math.round(p.coords.longitude * 1e6) / 1e6, ts: Date.now() };
         geoPos = g;
-        try { sessionStorage.setItem(GEO_KEY, JSON.stringify(g)); } catch (e) {}
+        try { sessionStorage.setItem(GEO_KEY, JSON.stringify(g)); localStorage.setItem("kt_last_geo", JSON.stringify(g)); } catch (e) {}
         settle(g, "ok");
       },
       () => settle(null, "denied"),
@@ -4041,10 +4058,8 @@ function kakaoWalkUrl(fromName, fromLat, fromLng, toName, toLat, toLng) {
 }
 /* Start point for walking directions: the cached position first, then a start the traveler typed. */
 function walkStartPoint(originText) {
-  const m = String(customGpsCoords || "").match(/(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)/);
-  if (m) return { lat: parseFloat(m[1]), lng: parseFloat(m[2]), gps: true };
-  const g = geoFresh();
-  if (g && (!originText || /^(\uB0B4 \uC704\uCE58|My location|\u73FE\u5728\u5730)/.test(originText))) return { lat: g.lat, lng: g.lng, gps: true };
+  const g = activeGeo();
+  if (g && (!originManual || !originText || /^(\uB0B4 \uC704\uCE58|My location|\u73FE\u5728\u5730|\u6211\u7684\u4F4D\u7F6E|Vị trí|Lokasi|ตำแหน่ง|मेरा|Lokasyon)/.test(originText))) return { lat: g.lat, lng: g.lng, gps: true };
   const typed = String(originText || "").trim();
   if (typed) {
     const hit = findCityCoords(typed);
@@ -4068,7 +4083,7 @@ function foodMapUrl(nameKo, addressKo) {
 }
 /* Korean map links: with a cached position the route starts at "My Location" (Kakao link API). */
 function geoKakaoUrl(nameKo, nameEn, lat, lng) {
-  const g = geoFresh();
+  const g = activeGeo();
   if (g && isFinite(lat) && isFinite(lng)) {
     return `https://map.kakao.com/link/by/car/${_kakaoPt(_walkPick(WALK_FROM), g.lat, g.lng)}/${_kakaoPt(nameKo || nameEn, lat, lng)}`;
   }
@@ -4079,13 +4094,13 @@ function geoKakaoUrl(nameKo, nameEn, lat, lng) {
 }
 /* Public-transport directions in Kakao Map: opens the 대중교통 tab, from the traveler's own position when known. */
 function kakaoTransitUrl(nameKo, nameEn, lat, lng) {
-  const g = geoFresh();
+  const g = activeGeo();
   if (isFinite(lat) && isFinite(lng)) {
     const dest = _kakaoPt(nameKo || nameEn, lat, lng);
-    if (g) return `https://map.kakao.com/link/by/traffic/My Location,${g.lat},${g.lng}/${dest}`;
+    if (g) return `https://map.kakao.com/link/by/traffic/${_kakaoPt(_walkPick(WALK_FROM), g.lat, g.lng)}/${dest}`;
     return `https://map.kakao.com/link/to/${dest}`;
   }
-  return `https://map.kakao.com/link/search/${encodeURIComponent(nameKo)}`;
+  return `https://map.kakao.com/link/search/${encodeURIComponent(nameKo || nameEn || "")}`;
 }
 /* Fill the starting point with the traveler's position, without them pressing anything. */
 function applyAutoOrigin(ko) {
@@ -4155,18 +4170,29 @@ const CITY_TRANSIT = {
 /* Embedded map frame: the mini-app build uses the app's own map embed. */
 function mapFrameSrc(s) {
   let cLat = s.lat, cLng = s.lng, dLat = 0.009, dLng = 0.012;
-  const g = geoFresh();
+  let mLat = s.lat, mLng = s.lng;
+  const g = activeGeo();
   if (g) {
+    cLat = g.lat;
+    cLng = g.lng;
     const nearKm = haversineKm(g.lat, g.lng, s.lat, s.lng);
-    if (nearKm <= 60) {
-      cLat = (g.lat + s.lat) / 2;
-      cLng = (g.lng + s.lng) / 2;
-      dLat = Math.max(Math.abs(g.lat - s.lat) / 2 + 0.006, 0.008);
-      dLng = Math.max(Math.abs(g.lng - s.lng) / 2 + 0.008, 0.010);
+    if (nearKm <= 25) {
+      dLat = Math.max(Math.abs(g.lat - s.lat) + 0.008, 0.012);
+      dLng = Math.max(Math.abs(g.lng - s.lng) + 0.010, 0.015);
+    } else {
+      dLat = 0.014;
+      dLng = 0.018;
+      mLat = g.lat;
+      mLng = g.lng;
     }
   }
   const bbox = `${(cLng - dLng).toFixed(6)}%2C${(cLat - dLat).toFixed(6)}%2C${(cLng + dLng).toFixed(6)}%2C${(cLat + dLat).toFixed(6)}`;
-  return `https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&layer=mapnik&marker=${s.lat.toFixed(6)}%2C${s.lng.toFixed(6)}`;
+  return `https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&layer=mapnik&marker=${mLat.toFixed(6)}%2C${mLng.toFixed(6)}`;
+}
+function kakaoCenterMapUrl(fallbackUrl) {
+  const g = activeGeo();
+  if (g) return `https://map.kakao.com/link/map/${_kakaoPt(_walkPick(WALK_FROM), g.lat, g.lng)}`;
+  return fallbackUrl || "https://map.kakao.com/";
 }
 function cityTransitUrl(cityId) {
   const k = String(cityId || "").trim().toLowerCase();
@@ -4836,9 +4862,9 @@ function openSpotModal(id) {
     <div class="map-box">
       <iframe class="map-frame" src="${mapFrameSrc(s)}" title="${s.nameEn}"></iframe>
       <div style="display:grid;grid-template-columns:1fr 1fr 1fr;border-top:1px solid var(--line);">
-        <a class="map-link" href="${kakaoTransitUrl(s.nameKo, s.nameEn, s.lat, s.lng)}" ${geoLink} style="border-top:0;border-right:1px solid var(--line);font-size:12px;" target="_blank" rel="noopener noreferrer">🚌 ${ko ? "카카오 대중교통" : "Kakao Transit"}</a>
-        <a class="map-link" href="${geoKakaoUrl(s.nameKo, s.nameEn, s.lat, s.lng)}" ${geoLink} style="border-top:0;border-right:1px solid var(--line);font-size:12px;" target="_blank" rel="noopener noreferrer">🚗 ${ko ? "카카오내비(자동차)" : "KakaoNavi"}</a>
-        <a class="map-link" href="${s.mapsUrl}" ${geoLink} style="border-top:0;font-size:12px;" target="_blank" rel="noopener noreferrer">🗺️ ${ko ? "카카오맵" : "KakaoMap"}</a>
+        <a class="map-link" href="${kakaoTransitUrl(s.nameKo, s.nameEn, s.lat, s.lng)}" ${geoLink} data-gmode="transit" style="border-top:0;border-right:1px solid var(--line);font-size:12px;" target="_blank" rel="noopener noreferrer">🚌 ${ko ? "카카오 대중교통" : "Kakao Transit"}</a>
+        <a class="map-link" href="${geoKakaoUrl(s.nameKo, s.nameEn, s.lat, s.lng)}" ${geoLink} data-gmode="car" style="border-top:0;border-right:1px solid var(--line);font-size:12px;" target="_blank" rel="noopener noreferrer">🚗 ${ko ? "카카오내비(자동차)" : "KakaoNavi"}</a>
+        <a class="map-link" href="${kakaoCenterMapUrl(s.mapsUrl)}" data-gmode="center" data-fallback="${escHtml(s.mapsUrl || "")}" style="border-top:0;font-size:12px;" target="_blank" rel="noopener noreferrer">🗺️ ${ko ? "카카오맵" : "KakaoMap"}</a>
       </div>
       <div id="mGeoNote" style="font-size:11px;line-height:1.5;color:var(--muted);padding:7px 10px;border-top:1px dashed var(--line);">${geoNoteHtml(ko)}</div>
     </div>
@@ -4852,11 +4878,12 @@ function openSpotModal(id) {
       const want = mapFrameSrc(s);
       if (frameEl.getAttribute("src") !== want) frameEl.setAttribute("src", want);
     }
-    const tr = document.querySelector("#mMapArea a.map-link");
-    if (tr) tr.setAttribute("href", kakaoTransitUrl(s.nameKo, s.nameEn, s.lat, s.lng));
     document.querySelectorAll("#mMapArea a[data-glat]").forEach(a => {
-      a.setAttribute("href", geoKakaoUrl(s.nameKo, s.nameEn, s.lat, s.lng));
+      const gm = a.getAttribute("data-gmode");
+      a.setAttribute("href", gm === "transit" ? kakaoTransitUrl(s.nameKo, s.nameEn, s.lat, s.lng) : geoKakaoUrl(s.nameKo, s.nameEn, s.lat, s.lng));
     });
+    const mc = document.querySelector('#mMapArea a[data-gmode="center"]');
+    if (mc) mc.setAttribute("href", kakaoCenterMapUrl(mc.getAttribute("data-fallback")));
   });
 
   loadSpotWeather(s);
@@ -7734,16 +7761,14 @@ document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
 /* Warm the traveler's position once, and refresh any map link right before it opens. */
 (function initGeoWarm() {
   try { geoFresh(); } catch (e) {}
-  setTimeout(() => {
-    try {
-      geoWarm(() => {
-        try {
-          applyAutoOrigin(lang === "ko");
-          if (activeTab === "route") renderCustomRoute();
-        } catch (e) {}
-      });
-    } catch (e) {}
-  }, 1200);
+  try {
+    geoWarm(() => {
+      try {
+        applyAutoOrigin(lang === "ko");
+        if (activeTab === "route") renderCustomRoute();
+      } catch (e) {}
+    });
+  } catch (e) {}
   document.addEventListener("click", (e) => {
     const t = e.target;
     const a = t && t.closest ? t.closest("a[data-glat]") : null;
@@ -7751,8 +7776,11 @@ document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
     const lat = Number(a.getAttribute("data-glat"));
     const lng = Number(a.getAttribute("data-glng"));
     const nm = a.getAttribute("data-gname") || "";
-    if (!geoFresh()) { try { geoWarm(); } catch (err) {} return; }
-    if (isFinite(lat) && isFinite(lng)) a.setAttribute("href", geoKakaoUrl(nm, nm, lat, lng));
+    const gm = a.getAttribute("data-gmode");
+    if (!geoFresh()) { try { geoWarm(); } catch (err) {} }
+    if (isFinite(lat) && isFinite(lng)) {
+      a.setAttribute("href", gm === "transit" ? kakaoTransitUrl(nm, nm, lat, lng) : geoKakaoUrl(nm, nm, lat, lng));
+    }
   }, true);
 })();
 
