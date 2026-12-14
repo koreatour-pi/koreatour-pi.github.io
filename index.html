@@ -460,7 +460,9 @@
   }
   .must-pill .bgm-txt { font-weight: 800; }
   .must-pill .must-spark {
+    flex: 0 0 auto;
     font-size: 10px; line-height: 1;
+    margin-right: -2px;
     animation: mustSparkle 2.4s ease-in-out infinite;
   }
   .tab-btn[data-tab="mustapp"] {
@@ -850,9 +852,9 @@
           <span class="bgm-mood" id="bgmMood">바다·드라이브</span>
         </button>
         <button class="bgm-pill must-pill" id="mustAppBtn" type="button">
+          <span class="must-spark" aria-hidden="true">✨</span>
           <span class="bgm-ico">📲</span>
           <span class="bgm-txt" id="mustAppTxt">외국인 필수앱</span>
-          <span class="must-spark" aria-hidden="true">✨</span>
         </button>
       </div>
     </div>
