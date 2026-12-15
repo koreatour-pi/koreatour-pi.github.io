@@ -868,6 +868,30 @@
     .hdr-sky, .hdr-sky .cloud, .hdr-sky::after, .hdr-sky .sun, .live-dot, .curio-enter { animation:none !important; }
     .card, .tm-card, .hl-pill, .tm-card:hover { transition:none !important; transform:none !important; animation:none !important; }
   }
+
+  /* ── 맨 아래 : 카피바라 우주 대작전 (상단 4칸·탭은 그대로 둔다) ── */
+  .kt-more { margin: 16px 0 2px; }
+  .kt-more-link {
+    display: flex; align-items: center; gap: 11px;
+    padding: 11px 14px; border-radius: 14px;
+    background: var(--surface); border: 1px solid var(--line);
+    box-shadow: var(--shadow); text-decoration: none; color: var(--ink);
+    transition: border-color .18s ease, transform .18s ease;
+  }
+  .kt-more-link:hover { border-color: var(--dancheong); }
+  .kt-more-link:active { transform: scale(0.99); }
+  .kt-more-ico { font-size: 20px; line-height: 1; flex-shrink: 0; }
+  .kt-more-txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; text-align: left; }
+  .kt-more-txt b { font-size: 13.5px; font-weight: 800; line-height: 1.3; }
+  .kt-more-txt i {
+    font-style: normal; font-size: 11.5px; color: var(--muted); line-height: 1.3;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .kt-more-go { font-size: 18px; line-height: 1; color: var(--muted); flex-shrink: 0; }
+  @media (prefers-color-scheme: dark) {
+    .kt-more-link { box-shadow: 0 2px 8px rgba(0, 0, 0, 0.30); }
+  }
+
 </style>
 <style id="seo-readability">.hdr-bg-art{opacity:.18 !important;filter:saturate(.6) brightness(1.04);}.hdr-sky{opacity:.55;}.hdr-main{z-index:2;}.brand{position:relative;isolation:isolate;}.brand::before{content:"";position:absolute;inset:-6px -10px -4px -8px;z-index:-1;border-radius:14px;background:linear-gradient(100deg,rgba(255,255,255,.90),rgba(255,255,255,.70) 55%,rgba(255,255,255,.34));box-shadow:0 0 0 1px rgba(29,27,24,.05);}.brand h1{text-shadow:0 1px 0 rgba(255,255,255,.75);}.brand .sub{text-shadow:0 1px 0 rgba(255,255,255,.6);}.must-pill .must-spark{margin-right:-1px;}.must-pill .must-ico,.must-pill .bgm-ico{position:relative;z-index:2;margin-left:-1px;}.must-pill .bgm-txt{position:relative;z-index:2;font-weight:900 !important;font-size:12.5px;letter-spacing:.01em;color:#0b2e2e !important;}.must-pill::after{background:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.42) 50%,rgba(255,255,255,0) 100%);}@media (prefers-color-scheme:dark){.brand::before{background:linear-gradient(100deg,rgba(16,15,13,.90),rgba(16,15,13,.72) 55%,rgba(16,15,13,.36));box-shadow:0 0 0 1px rgba(243,239,230,.08);}.brand h1{text-shadow:0 1px 3px rgba(0,0,0,.6);}.brand .sub{text-shadow:0 1px 3px rgba(0,0,0,.55);}.must-pill .bgm-txt{color:#eafff9 !important;}}</style><style id="kt-community-css">
   /* === 방문자 카운트 · 여행자 댓글란 (신설) === */
@@ -1346,6 +1370,14 @@
     </div>
     <a class="action-link" href="prompt:코리아투어(koreatour.pi) 미니앱에 새 지역이나 기능을 추가하고 싶어요." id="askLink"></a>
   </section>
+
+  <footer class="kt-more">
+    <a class="kt-more-link" id="capyLink" href="https://capybara3586.pinet.com" target="_top" rel="noopener noreferrer" aria-label="카피바라 우주 대작전">
+      <span class="kt-more-ico" aria-hidden="true">🚀</span>
+      <span class="kt-more-txt"><b id="capyLinkTitle">카피바라 우주 대작전</b><i id="capyLinkSub">여행 중 한 판 · 잠깐 쉬어 가는 우주 슈팅</i></span>
+      <span class="kt-more-go" aria-hidden="true">›</span>
+    </a>
+  </footer>
 
 </div>
 
@@ -5924,7 +5956,10 @@ const I18N = {
     wxHourly: "⏰ 시간별 예보", wxWeekly: "📅 주간 날씨 예보", wxToday: "오늘",
     wxHum: "습도", wxWind: "바람", wxRain: "강수확률", wxFeels: "체감",
     wxLow: "최저", wxHigh: "최고", wxDust: "😷 에어코리아 미세먼지",
-    wxWeeklyBtn: "주간예보 보기", wxClose: "닫기", wxGtl: "google_tl", gtl: "ko"
+    wxWeeklyBtn: "주간예보 보기", wxClose: "닫기", wxGtl: "google_tl", gtl: "ko",
+    capyTitle: "카피바라 우주 대작전",
+    capySub: "여행 중 한 판 · 잠깐 쉬어 가는 우주 슈팅",
+    capyAria: "카피바라 우주 대작전 · 여행 중 한 판, 게임 열기"
   },
   en: {
     appTitle: "KoreaTour · Visit Korea Guide",
@@ -5945,7 +5980,10 @@ const I18N = {
     wxHourly: "⏰ Hourly Forecast", wxWeekly: "📅 Weekly Forecast", wxToday: "Today",
     wxHum: "Humidity", wxWind: "Wind", wxRain: "Rain", wxFeels: "Feels",
     wxLow: "L", wxHigh: "H", wxDust: "😷 AirKorea Air Quality",
-    wxWeeklyBtn: "Weekly", wxClose: "Close", gtl: "en"
+    wxWeeklyBtn: "Weekly", wxClose: "Close", gtl: "en",
+    capyTitle: "Capybara Space Mission",
+    capySub: "One quick round on your trip · a little space shooter",
+    capyAria: "Open Capybara Space Mission · one quick round on your trip"
   },
   ja: {
     appTitle: "KoreaTour · 韓国旅行ガイド",
@@ -5966,7 +6004,10 @@ const I18N = {
     wxHourly: "⏰ 時間別予報", wxWeekly: "📅 週間天気予報", wxToday: "今日",
     wxHum: "湿度", wxWind: "風", wxRain: "降水確率", wxFeels: "体感",
     wxLow: "最低", wxHigh: "最高", wxDust: "😷 AirKorea 大気質",
-    wxWeeklyBtn: "週間予報", wxClose: "閉じる", gtl: "ja"
+    wxWeeklyBtn: "週間予報", wxClose: "閉じる", gtl: "ja",
+    capyTitle: "カピバラ宇宙大作戦",
+    capySub: "旅の合間に1プレイ · ちょっと休める宇宙シューティング",
+    capyAria: "カピバラ宇宙大作戦 · 旅の合間に1プレイ、ゲームを開く"
   },
   zh: {
     appTitle: "KoreaTour · 韩国旅游指南",
@@ -5987,7 +6028,10 @@ const I18N = {
     wxHourly: "⏰ 逐小时预报", wxWeekly: "📅 一周天气预报", wxToday: "今天",
     wxHum: "湿度", wxWind: "风速", wxRain: "降水概率", wxFeels: "体感",
     wxLow: "最低", wxHigh: "最高", wxDust: "😷 AirKorea 空气质量",
-    wxWeeklyBtn: "一周预报", wxClose: "关闭", gtl: "zh-CN"
+    wxWeeklyBtn: "一周预报", wxClose: "关闭", gtl: "zh-CN",
+    capyTitle: "水豚宇宙大作战",
+    capySub: "旅途中来一局 · 轻松一下的太空射击",
+    capyAria: "打开水豚宇宙大作战 · 旅途中来一局"
   },
   zhTW: {
     appTitle: "KoreaTour · 韓國旅遊指南",
@@ -6008,7 +6052,10 @@ const I18N = {
     wxHourly: "⏰ 逐小時預報", wxWeekly: "📅 一週天氣預報", wxToday: "今天",
     wxHum: "濕度", wxWind: "風速", wxRain: "降雨機率", wxFeels: "體感",
     wxLow: "最低", wxHigh: "最高", wxDust: "😷 AirKorea 空氣品質",
-    wxWeeklyBtn: "一週預報", wxClose: "關閉", gtl: "zh-TW"
+    wxWeeklyBtn: "一週預報", wxClose: "關閉", gtl: "zh-TW",
+    capyTitle: "水豚宇宙大作戰",
+    capySub: "旅途中來一局 · 輕鬆一下的太空射擊",
+    capyAria: "開啟水豚宇宙大作戰 · 旅途中來一局"
   },
   vi: {
     appTitle: "KoreaTour · Cẩm nang Du lịch Hàn Quốc",
@@ -6029,7 +6076,10 @@ const I18N = {
     wxHourly: "⏰ Theo giờ", wxWeekly: "📅 Dự báo tuần", wxToday: "Hôm nay",
     wxHum: "Độ ẩm", wxWind: "Gió", wxRain: "Mưa", wxFeels: "Cảm giác",
     wxLow: "Thấp", wxHigh: "Cao", wxDust: "😷 Chất lượng không khí",
-    wxWeeklyBtn: "Xem tuần", wxClose: "Đóng", gtl: "vi"
+    wxWeeklyBtn: "Xem tuần", wxClose: "Đóng", gtl: "vi",
+    capyTitle: "Capybara Đại Chiến Vũ Trụ",
+    capySub: "Một ván giữa chuyến đi · game bắn súng không gian nhẹ nhàng",
+    capyAria: "Mở Capybara Đại Chiến Vũ Trụ · một ván giữa chuyến đi"
   },
   id: {
     appTitle: "KoreaTour · Panduan Wisata Korea",
@@ -6050,7 +6100,10 @@ const I18N = {
     wxHourly: "⏰ Per Jam", wxWeekly: "📅 Prakiraan Mingguan", wxToday: "Hari ini",
     wxHum: "Kelembaban", wxWind: "Angin", wxRain: "Hujan", wxFeels: "Terasa",
     wxLow: "Min", wxHigh: "Maks", wxDust: "😷 Kualitas Udara",
-    wxWeeklyBtn: "Mingguan", wxClose: "Tutup", gtl: "id"
+    wxWeeklyBtn: "Mingguan", wxClose: "Tutup", gtl: "id",
+    capyTitle: "Capybara Misi Antariksa",
+    capySub: "Satu ronde di tengah jalan-jalan · tembak-tembakan antariksa singkat",
+    capyAria: "Buka Capybara Misi Antariksa · satu ronde di tengah jalan-jalan"
   },
   ms: {
     appTitle: "KoreaTour · Panduan Pelancongan Korea",
@@ -6071,7 +6124,10 @@ const I18N = {
     wxHourly: "⏰ Mengikut Jam", wxWeekly: "📅 Ramalan Mingguan", wxToday: "Hari ini",
     wxHum: "Kelembapan", wxWind: "Angin", wxRain: "Hujan", wxFeels: "Rasa",
     wxLow: "Min", wxHigh: "Maks", wxDust: "😷 Kualiti Udara",
-    wxWeeklyBtn: "Mingguan", wxClose: "Tutup", gtl: "ms"
+    wxWeeklyBtn: "Mingguan", wxClose: "Tutup", gtl: "ms",
+    capyTitle: "Capybara Misi Angkasa",
+    capySub: "Satu pusingan di tengah perjalanan · permainan tembak angkasa ringkas",
+    capyAria: "Buka Capybara Misi Angkasa · satu pusingan di tengah perjalanan"
   },
   th: {
     appTitle: "KoreaTour · คู่มือเที่ยวเกาหลี",
@@ -6092,7 +6148,10 @@ const I18N = {
     wxHourly: "⏰ รายชั่วโมง", wxWeekly: "📅 พยากรณ์รายสัปดาห์", wxToday: "วันนี้",
     wxHum: "ความชื้น", wxWind: "ลม", wxRain: "โอกาสฝน", wxFeels: "รู้สึกเหมือน",
     wxLow: "ต่ำสุด", wxHigh: "สูงสุด", wxDust: "😷 คุณภาพอากาศ",
-    wxWeeklyBtn: "รายสัปดาห์", wxClose: "ปิด", gtl: "th"
+    wxWeeklyBtn: "รายสัปดาห์", wxClose: "ปิด", gtl: "th",
+    capyTitle: "คาปิบารา ปฏิบัติการอวกาศ",
+    capySub: "เล่นสักรอบระหว่างเดินทาง · เกมยิงอวกาศพักสายตา",
+    capyAria: "เปิดคาปิบารา ปฏิบัติการอวกาศ · เล่นสักรอบระหว่างเดินทาง"
   },
   hi: {
     appTitle: "KoreaTour · कोरिया यात्रा गाइड",
@@ -6113,7 +6172,10 @@ const I18N = {
     wxHourly: "⏰ प्रति घंटा", wxWeekly: "📅 साप्ताहिक मौसम", wxToday: "आज",
     wxHum: "नमी", wxWind: "हवा", wxRain: "बारिश", wxFeels: "महसूस",
     wxLow: "न्यूनतम", wxHigh: "अधिकतम", wxDust: "😷 वायु गुणवत्ता",
-    wxWeeklyBtn: "साप्ताहिक", wxClose: "बंद करें", gtl: "hi"
+    wxWeeklyBtn: "साप्ताहिक", wxClose: "बंद करें", gtl: "hi",
+    capyTitle: "कैपीबारा अंतरिक्ष मिशन",
+    capySub: "यात्रा के बीच एक राउंड · हल्का अंतरिक्ष शूटिंग गेम",
+    capyAria: "कैपीबारा अंतरिक्ष मिशन खोलें · यात्रा के बीच एक राउंड"
   },
   fil: {
     appTitle: "KoreaTour · Gabay sa Korea",
@@ -6134,7 +6196,10 @@ const I18N = {
     wxHourly: "⏰ Bawat Oras", wxWeekly: "📅 Lingguhang Panahon", wxToday: "Ngayon",
     wxHum: "Halumigmig", wxWind: "Hangin", wxRain: "Ulan", wxFeels: "Pakiramdam",
     wxLow: "Pinakamababa", wxHigh: "Pinakamataas", wxDust: "😷 Kalidad ng Hangin",
-    wxWeeklyBtn: "Lingguhan", wxClose: "Isara", gtl: "tl"
+    wxWeeklyBtn: "Lingguhan", wxClose: "Isara", gtl: "tl",
+    capyTitle: "Capybara Misyon sa Kalawakan",
+    capySub: "Isang rundang pahinga sa biyahe · maliit na space shooter",
+    capyAria: "Buksan ang Capybara Misyon sa Kalawakan · isang rundang pahinga sa biyahe"
   }
 };
 function tr() { return I18N[lang] || I18N.en; }
@@ -6178,6 +6243,13 @@ function render() {
   document.documentElement.lang = lang;
   document.getElementById("appTitle").textContent = T.appTitle;
   document.getElementById("appSub").textContent = T.appSub;
+  /* 맨 아래 카피바라 우주 대작전 연결 카드 (11개 언어) */
+  const capyLink = document.getElementById("capyLink");
+  if (capyLink) {
+    if (T.capyTitle) document.getElementById("capyLinkTitle").textContent = T.capyTitle;
+    if (T.capySub) document.getElementById("capyLinkSub").textContent = T.capySub;
+    capyLink.setAttribute("aria-label", T.capyAria || T.capyTitle || "Capybara Space Mission");
+  }
 
   const pillEls = document.querySelectorAll("#hdrHighlights .hl-pill");
   if (pillEls.length) {
