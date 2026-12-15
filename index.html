@@ -888,16 +888,36 @@
   .kt-comm-strip .kt-cs-dot { color: var(--muted); font-weight: 700; }
   .kt-comm-strip .kt-cs-go { color: var(--jade); font-weight: 900; margin-left: 2px; }
   .kt-gb {
-    margin-top: 18px; padding: 16px;
-    border: 1.5px solid var(--line); border-radius: 16px;
+    margin: 0 0 10px; padding: 10px 12px;
+    border: 1.5px solid var(--line); border-radius: 14px;
     background: var(--surface); box-shadow: var(--shadow);
-    scroll-margin-top: 180px;
+    scroll-margin-top: 10px;
   }
-  .kt-gb-head h2 {
-    margin: 0; font-family: "Do Hyeon", "Pretendard", sans-serif;
-    font-size: 18px; letter-spacing: -0.01em; line-height: 1.3;
+  /* 댓글란 머리줄 — 누르면 펼쳐지고, 입력칸은 화면 위쪽에 놓인다 */
+  .kt-gb-top {
+    display: flex; align-items: center; gap: 8px; width: 100%;
+    margin: 0; padding: 2px; border: 0; background: transparent;
+    font-family: "Pretendard", -apple-system, sans-serif;
+    color: var(--ink); text-align: left; cursor: pointer;
   }
-  .kt-gb-head p { margin: 6px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+  .kt-gb-title {
+    font-family: "Do Hyeon", "Pretendard", sans-serif;
+    font-size: 16px; letter-spacing: -0.01em; line-height: 1.3;
+  }
+  .kt-gb-num {
+    font-size: 12px; font-weight: 900; color: var(--jade);
+    font-variant-numeric: tabular-nums;
+    background: var(--jade-soft); border-radius: 999px; padding: 2px 8px;
+  }
+  .kt-gb-toggle-t {
+    margin-left: auto; white-space: nowrap;
+    font-size: 12.5px; font-weight: 900; color: var(--jade);
+    background: var(--jade-soft); border: 1.5px solid rgba(22, 107, 94, 0.35);
+    border-radius: 999px; padding: 5px 11px;
+  }
+  .kt-gb-body { padding-top: 2px; }
+  .kt-gb-body[hidden] { display: none; }
+  .kt-gb-sub { margin: 8px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.55; }
   .kt-gb-form { display: grid; gap: 8px; margin-top: 12px; }
   .kt-gb-nick, .kt-gb-msg {
     width: 100%; padding: 10px 12px;
@@ -949,6 +969,7 @@
   .kt-gb-note { margin: 12px 0 0; font-size: 11px; color: var(--muted); line-height: 1.5; }
   @media (prefers-color-scheme: dark) {
     .kt-comm-strip { box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35); }
+    .kt-gb-toggle-t { border-color: rgba(61, 181, 162, 0.45); }
   }
 </style>
 </head>
@@ -1021,6 +1042,29 @@
       <span class="kt-cs-go" aria-hidden="true">›</span>
     </button>
   </header>
+
+  <!-- TRAVELER GUESTBOOK — 화면 위쪽 배치: 입력칸이 문자판(키보드)에 가리지 않는다 -->
+  <section class="kt-gb" id="ktGuestbook" aria-labelledby="ktGbTitle">
+    <button class="kt-gb-top" id="ktGbToggle" type="button" aria-expanded="false" aria-controls="ktGbBody">
+      <span class="kt-gb-title" id="ktGbTitle" role="heading" aria-level="2">💬 여행자 댓글란</span>
+      <b class="kt-gb-num" id="ktGbNum">0</b>
+      <span class="kt-gb-toggle-t" id="ktGbToggleTxt">✍️ 쓰기</span>
+    </button>
+    <div class="kt-gb-body" id="ktGbBody" hidden>
+      <p class="kt-gb-sub" id="ktGbSub">다녀가신 여행자분의 한 줄 후기나 궁금한 점을 남겨 주세요.</p>
+      <div class="kt-gb-form">
+        <input class="kt-gb-nick" id="ktGbNick" type="text" maxlength="20" autocomplete="off" placeholder="닉네임 (선택)" />
+        <textarea class="kt-gb-msg" id="ktGbMsg" rows="2" maxlength="200" placeholder="한 줄 댓글을 남겨 주세요 (최대 200자)"></textarea>
+        <div class="kt-gb-row">
+          <span class="kt-gb-count" id="ktGbCount">0/200</span>
+          <button class="kt-gb-submit" id="ktGbSubmit" type="button">등록</button>
+        </div>
+        <div class="kt-gb-status" id="ktGbStatus" role="status"></div>
+      </div>
+      <ul class="kt-gb-list" id="ktGbList"></ul>
+      <p class="kt-gb-note" id="ktGbNote"></p>
+    </div>
+  </section>
 
   <div class="sticky-nav" id="stickyNav">
     <div class="hdr-highlights" id="hdrHighlights">
@@ -1303,24 +1347,6 @@
     <a class="action-link" href="prompt:코리아투어(koreatour.pi) 미니앱에 새 지역이나 기능을 추가하고 싶어요." id="askLink"></a>
   </section>
 
-  <!-- TRAVELER GUESTBOOK (visitor counter strip lives in the header) -->
-  <section class="kt-gb" id="ktGuestbook" aria-labelledby="ktGbTitle">
-    <div class="kt-gb-head">
-      <h2 id="ktGbTitle">💬 여행자 댓글란</h2>
-      <p id="ktGbSub">다녀가신 여행자분의 한 줄 후기나 궁금한 점을 남겨 주세요.</p>
-    </div>
-    <div class="kt-gb-form">
-      <input class="kt-gb-nick" id="ktGbNick" type="text" maxlength="20" autocomplete="off" placeholder="닉네임 (선택)" />
-      <textarea class="kt-gb-msg" id="ktGbMsg" rows="2" maxlength="200" placeholder="한 줄 댓글을 남겨 주세요 (최대 200자)"></textarea>
-      <div class="kt-gb-row">
-        <span class="kt-gb-count" id="ktGbCount">0/200</span>
-        <button class="kt-gb-submit" id="ktGbSubmit" type="button">등록</button>
-      </div>
-      <div class="kt-gb-status" id="ktGbStatus" role="status"></div>
-    </div>
-    <ul class="kt-gb-list" id="ktGbList"></ul>
-    <p class="kt-gb-note" id="ktGbNote"></p>
-  </section>
 </div>
 
 <div class="modal-backdrop hidden" id="detailModal">
@@ -8174,6 +8200,26 @@ document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
   function T() {
     try { return COMM[lang] || COMM.en; } catch (e) { return COMM.en; }
   }
+
+  /* 펼치기/접기 단추 글자 (11개 언어) */
+  var GBT = {
+    ko: { open: "✍️ 쓰기", close: "접기" },
+    en: { open: "✍️ Write", close: "Close" },
+    ja: { open: "✍️ 書く", close: "閉じる" },
+    zh: { open: "✍️ 写留言", close: "收起" },
+    zhTW: { open: "✍️ 寫留言", close: "收合" },
+    vi: { open: "✍️ Viết", close: "Thu gọn" },
+    id: { open: "✍️ Tulis", close: "Tutup" },
+    ms: { open: "✍️ Tulis", close: "Tutup" },
+    th: { open: "✍️ เขียน", close: "ย่อ" },
+    hi: { open: "✍️ लिखें", close: "बंद करें" },
+    fil: { open: "✍️ Sumulat", close: "Isara" }
+  };
+  function gbLabel() {
+    var m = null;
+    try { m = GBT[lang] || GBT.en; } catch (e) { m = null; }
+    return m || GBT.en;
+  }
   function byId(id) { return document.getElementById(id); }
   function fmtNum(n) {
     var s = String(n == null ? 0 : n);
@@ -8335,6 +8381,8 @@ document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
     }
     var cn = byId("ktCmtNum");
     if (cn) cn.textContent = fmtNum(gbItems.length);
+    var num = byId("ktGbNum");
+    if (num) num.textContent = fmtNum(gbItems.length);
   }
 
   function gbPost() {
@@ -8382,24 +8430,79 @@ document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
     if (msg) { msg.placeholder = t.msgPh; msg.setAttribute("aria-label", t.msgPh); }
     var btn = byId("ktGbSubmit"); if (btn) btn.textContent = t.submit;
     var note = byId("ktGbNote"); if (note) note.textContent = t.note;
+    gbToggleLabel();
     gbCount();
     gbRender();
     paintVisits();
   }
 
-  function goGuestbook() {
+  /* ---------- 펼치기·접기 + 문자판(키보드) 가림 방지 ---------- */
+  function gbIsOpen() {
+    var body = byId("ktGbBody");
+    return !!(body && !body.hasAttribute("hidden"));
+  }
+
+  function gbToggleLabel() {
+    var t = byId("ktGbToggleTxt");
+    var b = byId("ktGbToggle");
+    var m = gbLabel();
+    var open = gbIsOpen();
+    if (t) t.textContent = open ? m.close : m.open;
+    if (b) b.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+
+  /* 고정된 상단 바(.sticky-nav)가 화면 위에 붙어 있으면 그 높이만큼 비켜 준다 */
+  function gbNavClear() {
+    var nav = byId("stickyNav") || document.querySelector(".sticky-nav");
+    if (!nav) return 8;
+    var vv = window.visualViewport;
+    var vTop = vv ? vv.offsetTop : 0;
+    var r = nav.getBoundingClientRect();
+    if (r.top <= vTop + 1 && r.bottom > vTop) {
+      return Math.min(Math.round(r.bottom - vTop), 220) + 8;
+    }
+    return 8;
+  }
+
+  /* 댓글란을 화면 맨 위로 올린다 → 입력칸·등록 단추가 위쪽 절반에 놓여
+     문자판이 화면 아래를 차지해도 가리지 않는다. */
+  function gbBringToTop() {
     var sec = byId("ktGuestbook");
     if (!sec) return;
-    try { sec.scrollIntoView({ behavior: "smooth", block: "start" }); }
-    catch (e) { try { sec.scrollIntoView(); } catch (e2) {} }
-    var msg = byId("ktGbMsg");
-    if (msg) {
-      setTimeout(function () {
-        try { msg.focus({ preventScroll: true }); }
-        catch (e) { try { msg.focus(); } catch (e2) {} }
-      }, 420);
+    var cur = window.pageYOffset || document.documentElement.scrollTop || 0;
+    var y = cur + sec.getBoundingClientRect().top - gbNavClear();
+    if (y < 0) y = 0;
+    try { window.scrollTo({ top: Math.round(y), behavior: "auto" }); }
+    catch (e) { try { window.scrollTo(0, Math.round(y)); } catch (e2) {} }
+  }
+
+  function gbFocusSettle() {
+    var act = document.activeElement;
+    if (!act || (act.id !== "ktGbNick" && act.id !== "ktGbMsg")) return;
+    gbBringToTop();
+  }
+
+  function gbSetOpen(open, opts) {
+    var body = byId("ktGbBody");
+    if (!body) return;
+    opts = opts || {};
+    if (open) body.removeAttribute("hidden");
+    else body.setAttribute("hidden", "");
+    gbToggleLabel();
+    if (!open) return;
+    if (opts.scroll) gbBringToTop();
+    if (opts.focus) {
+      var el = byId("ktGbMsg");
+      if (el) {
+        try { el.focus({ preventScroll: true }); }
+        catch (e) { try { el.focus(); } catch (e2) {} }
+      }
+      setTimeout(gbBringToTop, 120);
+      setTimeout(gbBringToTop, 420);
     }
   }
+
+  function goGuestbook() { gbSetOpen(true, { scroll: true, focus: true }); }
 
   try { gbLoad(); } catch (e) { gbItems = []; }
 
@@ -8421,6 +8524,36 @@ document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
   }
   var stripBtn = byId("ktCommStrip");
   if (stripBtn) stripBtn.onclick = goGuestbook;
+
+  var toggleBtn = byId("ktGbToggle");
+  if (toggleBtn) toggleBtn.onclick = function () {
+    var next = !gbIsOpen();
+    gbSetOpen(next, { scroll: next, focus: next });
+  };
+
+  /* 손가락으로 입력칸을 눌렀을 때: 댓글란을 화면 위로 올려 문자판에 가리지 않게 한다 */
+  var gbSec = byId("ktGuestbook");
+  if (gbSec) {
+    gbSec.addEventListener("focusin", function (e) {
+      var t = e.target;
+      if (!t || (t.id !== "ktGbNick" && t.id !== "ktGbMsg")) return;
+      if (!gbIsOpen()) gbSetOpen(true, {});
+      gbBringToTop();
+      setTimeout(gbFocusSettle, 160);
+      setTimeout(gbFocusSettle, 420);
+    });
+  }
+  if (window.visualViewport && window.visualViewport.addEventListener) {
+    var vvTimer = 0;
+    window.visualViewport.addEventListener("resize", function () {
+      if (!gbIsOpen()) return;
+      clearTimeout(vvTimer);
+      vvTimer = setTimeout(gbFocusSettle, 130);
+    });
+  }
+
+  /* 처음 화면은 접힌 머리줄만 — 누르면 바로 위에서 펼쳐진다 */
+  gbSetOpen(false, {});
 
   var baseRender = window.render;
   if (typeof baseRender === "function") {
