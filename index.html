@@ -869,7 +869,89 @@
     .card, .tm-card, .hl-pill, .tm-card:hover { transition:none !important; transform:none !important; animation:none !important; }
   }
 </style>
-<style id="seo-readability">.hdr-bg-art{opacity:.18 !important;filter:saturate(.6) brightness(1.04);}.hdr-sky{opacity:.55;}.hdr-main{z-index:2;}.brand{position:relative;isolation:isolate;}.brand::before{content:"";position:absolute;inset:-6px -10px -4px -8px;z-index:-1;border-radius:14px;background:linear-gradient(100deg,rgba(255,255,255,.90),rgba(255,255,255,.70) 55%,rgba(255,255,255,.34));box-shadow:0 0 0 1px rgba(29,27,24,.05);}.brand h1{text-shadow:0 1px 0 rgba(255,255,255,.75);}.brand .sub{text-shadow:0 1px 0 rgba(255,255,255,.6);}.must-pill .must-spark{margin-right:-1px;}.must-pill .must-ico,.must-pill .bgm-ico{position:relative;z-index:2;margin-left:-1px;}.must-pill .bgm-txt{position:relative;z-index:2;font-weight:900 !important;font-size:12.5px;letter-spacing:.01em;color:#0b2e2e !important;}.must-pill::after{background:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.42) 50%,rgba(255,255,255,0) 100%);}@media (prefers-color-scheme:dark){.brand::before{background:linear-gradient(100deg,rgba(16,15,13,.90),rgba(16,15,13,.72) 55%,rgba(16,15,13,.36));box-shadow:0 0 0 1px rgba(243,239,230,.08);}.brand h1{text-shadow:0 1px 3px rgba(0,0,0,.6);}.brand .sub{text-shadow:0 1px 3px rgba(0,0,0,.55);}.must-pill .bgm-txt{color:#eafff9 !important;}}</style></head>
+<style id="seo-readability">.hdr-bg-art{opacity:.18 !important;filter:saturate(.6) brightness(1.04);}.hdr-sky{opacity:.55;}.hdr-main{z-index:2;}.brand{position:relative;isolation:isolate;}.brand::before{content:"";position:absolute;inset:-6px -10px -4px -8px;z-index:-1;border-radius:14px;background:linear-gradient(100deg,rgba(255,255,255,.90),rgba(255,255,255,.70) 55%,rgba(255,255,255,.34));box-shadow:0 0 0 1px rgba(29,27,24,.05);}.brand h1{text-shadow:0 1px 0 rgba(255,255,255,.75);}.brand .sub{text-shadow:0 1px 0 rgba(255,255,255,.6);}.must-pill .must-spark{margin-right:-1px;}.must-pill .must-ico,.must-pill .bgm-ico{position:relative;z-index:2;margin-left:-1px;}.must-pill .bgm-txt{position:relative;z-index:2;font-weight:900 !important;font-size:12.5px;letter-spacing:.01em;color:#0b2e2e !important;}.must-pill::after{background:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.42) 50%,rgba(255,255,255,0) 100%);}@media (prefers-color-scheme:dark){.brand::before{background:linear-gradient(100deg,rgba(16,15,13,.90),rgba(16,15,13,.72) 55%,rgba(16,15,13,.36));box-shadow:0 0 0 1px rgba(243,239,230,.08);}.brand h1{text-shadow:0 1px 3px rgba(0,0,0,.6);}.brand .sub{text-shadow:0 1px 3px rgba(0,0,0,.55);}.must-pill .bgm-txt{color:#eafff9 !important;}}</style><style id="kt-community-css">
+  /* === 방문자 카운트 · 여행자 댓글란 (신설) === */
+  .kt-comm-strip {
+    position: relative; z-index: 2;
+    display: flex; align-items: center; justify-content: center; gap: 7px; flex-wrap: wrap;
+    width: 100%; margin: 0; padding: 8px 12px;
+    border: 1.5px solid var(--line); border-radius: 12px;
+    background: var(--surface); color: var(--ink);
+    font-family: "Pretendard", -apple-system, sans-serif;
+    font-size: 12.5px; font-weight: 800; line-height: 1.3;
+    cursor: pointer; box-shadow: 0 1px 2px rgba(29, 27, 24, 0.06);
+  }
+  .kt-comm-strip:hover { border-color: var(--jade); }
+  .kt-comm-strip .kt-cs-num {
+    color: var(--jade); font-weight: 900; font-variant-numeric: tabular-nums;
+  }
+  .kt-comm-strip .kt-cs-dot { color: var(--muted); font-weight: 700; }
+  .kt-comm-strip .kt-cs-go { color: var(--jade); font-weight: 900; margin-left: 2px; }
+  .kt-gb {
+    margin-top: 18px; padding: 16px;
+    border: 1.5px solid var(--line); border-radius: 16px;
+    background: var(--surface); box-shadow: var(--shadow);
+    scroll-margin-top: 180px;
+  }
+  .kt-gb-head h2 {
+    margin: 0; font-family: "Do Hyeon", "Pretendard", sans-serif;
+    font-size: 18px; letter-spacing: -0.01em; line-height: 1.3;
+  }
+  .kt-gb-head p { margin: 6px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+  .kt-gb-form { display: grid; gap: 8px; margin-top: 12px; }
+  .kt-gb-nick, .kt-gb-msg {
+    width: 100%; padding: 10px 12px;
+    border: 1.5px solid var(--line); border-radius: 10px;
+    background: var(--surface-2); color: var(--ink);
+    font-family: "Pretendard", -apple-system, sans-serif;
+    font-size: 13px; line-height: 1.45;
+  }
+  .kt-gb-msg { resize: vertical; min-height: 54px; }
+  .kt-gb-nick:focus, .kt-gb-msg:focus {
+    outline: none; border-color: var(--jade); background: var(--surface);
+  }
+  .kt-gb-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .kt-gb-count { font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .kt-gb-submit {
+    border: none; border-radius: 10px; padding: 10px 22px; cursor: pointer;
+    background: var(--jade); color: #fff;
+    font-family: "Pretendard", -apple-system, sans-serif;
+    font-size: 13px; font-weight: 900;
+    box-shadow: 0 3px 10px rgba(22, 107, 94, 0.24);
+  }
+  .kt-gb-submit:active { transform: scale(0.98); }
+  .kt-gb-status { font-size: 12px; color: var(--jade); font-weight: 700; }
+  .kt-gb-status.err { color: var(--dancheong); }
+  .kt-gb-list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; }
+  .kt-gb-item {
+    padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px;
+    background: var(--surface-2);
+  }
+  .kt-gb-meta { display: flex; align-items: center; gap: 8px; margin-bottom: 3px; }
+  .kt-gb-who {
+    font-size: 12px; font-weight: 900; color: var(--jade);
+    max-width: 55%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .kt-gb-time { font-size: 10.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .kt-gb-del {
+    margin-left: auto; border: none; background: transparent; cursor: pointer;
+    color: var(--muted); font-size: 12px; line-height: 1; padding: 3px 4px;
+  }
+  .kt-gb-del:hover { color: var(--dancheong); }
+  .kt-gb-text {
+    margin: 0; font-size: 13px; line-height: 1.55; color: var(--ink);
+    white-space: pre-wrap; word-break: break-word;
+  }
+  .kt-gb-empty {
+    margin: 0; padding: 12px; border: 1px dashed var(--line); border-radius: 12px;
+    font-size: 12.5px; color: var(--muted); text-align: center; line-height: 1.5;
+  }
+  .kt-gb-note { margin: 12px 0 0; font-size: 11px; color: var(--muted); line-height: 1.5; }
+  @media (prefers-color-scheme: dark) {
+    .kt-comm-strip { box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35); }
+  }
+</style>
+</head>
 <body>
 <div class="wrap">
   <header>
@@ -928,6 +1010,16 @@
         </button>
       </div>
     </div>
+    <button class="kt-comm-strip" id="ktCommStrip" type="button">
+      <span aria-hidden="true">👀</span>
+      <span id="ktVisitLbl">방문자</span>
+      <b class="kt-cs-num" id="ktVisitNum">–</b>
+      <span class="kt-cs-dot" aria-hidden="true">·</span>
+      <span aria-hidden="true">💬</span>
+      <span id="ktCmtLbl">여행자 댓글</span>
+      <b class="kt-cs-num" id="ktCmtNum">0</b>
+      <span class="kt-cs-go" aria-hidden="true">›</span>
+    </button>
   </header>
 
   <div class="sticky-nav" id="stickyNav">
@@ -1209,6 +1301,25 @@
       </p>
     </div>
     <a class="action-link" href="prompt:코리아투어(koreatour.pi) 미니앱에 새 지역이나 기능을 추가하고 싶어요." id="askLink"></a>
+  </section>
+
+  <!-- TRAVELER GUESTBOOK (visitor counter strip lives in the header) -->
+  <section class="kt-gb" id="ktGuestbook" aria-labelledby="ktGbTitle">
+    <div class="kt-gb-head">
+      <h2 id="ktGbTitle">💬 여행자 댓글란</h2>
+      <p id="ktGbSub">다녀가신 여행자분의 한 줄 후기나 궁금한 점을 남겨 주세요.</p>
+    </div>
+    <div class="kt-gb-form">
+      <input class="kt-gb-nick" id="ktGbNick" type="text" maxlength="20" autocomplete="off" placeholder="닉네임 (선택)" />
+      <textarea class="kt-gb-msg" id="ktGbMsg" rows="2" maxlength="200" placeholder="한 줄 댓글을 남겨 주세요 (최대 200자)"></textarea>
+      <div class="kt-gb-row">
+        <span class="kt-gb-count" id="ktGbCount">0/200</span>
+        <button class="kt-gb-submit" id="ktGbSubmit" type="button">등록</button>
+      </div>
+      <div class="kt-gb-status" id="ktGbStatus" role="status"></div>
+    </div>
+    <ul class="kt-gb-list" id="ktGbList"></ul>
+    <p class="kt-gb-note" id="ktGbNote"></p>
   </section>
 </div>
 
@@ -7954,5 +8065,374 @@ document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
       setTimeout(function () { scrollBelowNav(document.getElementById("panelMustApp"), 10); }, 0);
     });
   }
-})();</script></body>
+})();</script><script id="kt-community">
+/* === 방문자 카운트 · 여행자 댓글란 (신설) ===
+   로그인·개인정보 수집·비용 없이 동작한다.
+   방문자 수: 무료 무인증 카운터(abacus)에서 읽고, 막히면 이 기기 카운트로 대체한다.
+   댓글: 이 기기의 localStorage 에만 저장하고, 화면에는 textContent 로만 그린다. */
+(function () {
+  var USE_NET_VISITS = true;      /* the mini-app build flips this to false (its page runs offline) */
+  var VISIT_API = "https://abacus.jasoncameron.dev";
+  var VISIT_NS = "koreatour-pi";
+  var VISIT_KEY = "visits";
+  var GB_KEY = "kt_guestbook_v1";
+  var NICK_KEY = "kt_gb_nick";
+  var GB_MAX = 200;
+  var GB_KEEP = 60;
+
+  var COMM = {
+    ko: { visit: "방문자", comments: "여행자 댓글", title: "💬 여행자 댓글란",
+      sub: "다녀가신 여행자분의 한 줄 후기나 궁금한 점을 남겨 주세요. 닉네임은 비워 두셔도 괜찮아요.",
+      nickPh: "닉네임 (선택 · 예: 여행자)", msgPh: "한 줄 댓글을 남겨 주세요 (최대 200자)",
+      submit: "등록", empty: "아직 댓글이 없어요. 첫 번째 여행자 후기를 남겨 보세요!",
+      needMsg: "댓글 내용을 먼저 적어 주세요.", saved: "댓글이 등록되었어요. 고맙습니다!",
+      removed: "댓글을 지웠어요.", anon: "익명 여행자",
+      note: "이 방명록은 보신 기기에 저장돼요. 로그인도, 개인정보 수집도 없습니다.",
+      go: "여행자 댓글란으로 이동" },
+    en: { visit: "Visitors", comments: "Traveler comments", title: "💬 Traveler Guestbook",
+      sub: "Leave a one-line review or a question for other travelers. A nickname is optional.",
+      nickPh: "Nickname (optional)", msgPh: "Write a one-line comment (up to 200 characters)",
+      submit: "Post", empty: "No comments yet. Be the first to leave a travel note!",
+      needMsg: "Please write a comment first.", saved: "Your comment is posted. Thank you!",
+      removed: "Comment deleted.", anon: "Anonymous traveler",
+      note: "This guestbook is saved on your own device. No sign-in and no personal data collected.",
+      go: "Go to the traveler guestbook" },
+    ja: { visit: "訪問者", comments: "旅行者コメント", title: "💬 旅行者コメント欄",
+      sub: "訪れた方のひとこと感想や質問をお寄せください。ニックネームは任意です。",
+      nickPh: "ニックネーム（任意）", msgPh: "ひとことコメントを入力（200文字まで）",
+      submit: "投稿", empty: "まだコメントはありません。最初の旅行記念を残してみましょう！",
+      needMsg: "コメント内容を入力してください。", saved: "コメントを投稿しました。ありがとうございます！",
+      removed: "コメントを削除しました。", anon: "匿名の旅行者",
+      note: "このコメント欄はご利用の端末に保存されます。ログインや個人情報の収集はありません。",
+      go: "旅行者コメント欄へ移動" },
+    zh: { visit: "访客", comments: "游客留言", title: "💬 游客留言板",
+      sub: "欢迎留下一句旅行感想或疑问，昵称可以不填。",
+      nickPh: "昵称（可选）", msgPh: "写一句留言（最多200字）",
+      submit: "发布", empty: "还没有留言，来写下第一条旅行感想吧！",
+      needMsg: "请先填写留言内容。", saved: "留言已发布，谢谢！",
+      removed: "留言已删除。", anon: "匿名游客",
+      note: "本留言板保存在您的设备上，无需登录，不收集个人信息。",
+      go: "前往游客留言板" },
+    zhTW: { visit: "訪客", comments: "旅客留言", title: "💬 旅客留言板",
+      sub: "歡迎留下一句旅行心得或疑問，暱稱可以不填。",
+      nickPh: "暱稱（選填）", msgPh: "寫一句留言（最多200字）",
+      submit: "張貼", empty: "還沒有留言，來留下第一則旅行心得吧！",
+      needMsg: "請先填寫留言內容。", saved: "留言已張貼，謝謝！",
+      removed: "留言已刪除。", anon: "匿名旅客",
+      note: "本留言板保存在您的裝置上，免登入、不收集個人資料。",
+      go: "前往旅客留言板" },
+    vi: { visit: "Lượt truy cập", comments: "Bình luận du khách", title: "💬 Sổ lưu bút du khách",
+      sub: "Hãy để lại một dòng cảm nhận hoặc câu hỏi cho du khách khác. Biệt danh không bắt buộc.",
+      nickPh: "Biệt danh (không bắt buộc)", msgPh: "Viết một dòng bình luận (tối đa 200 ký tự)",
+      submit: "Gửi", empty: "Chưa có bình luận nào. Hãy là người đầu tiên để lại cảm nhận!",
+      needMsg: "Vui lòng nhập nội dung bình luận.", saved: "Đã gửi bình luận. Cảm ơn bạn!",
+      removed: "Đã xóa bình luận.", anon: "Du khách ẩn danh",
+      note: "Sổ lưu bút này được lưu trên thiết bị của bạn. Không cần đăng nhập, không thu thập thông tin cá nhân.",
+      go: "Đi tới sổ lưu bút du khách" },
+    id: { visit: "Pengunjung", comments: "Komentar pelancong", title: "💬 Buku tamu pelancong",
+      sub: "Tinggalkan satu baris ulasan atau pertanyaan untuk pelancong lain. Nama panggilan opsional.",
+      nickPh: "Nama panggilan (opsional)", msgPh: "Tulis satu baris komentar (maks. 200 karakter)",
+      submit: "Kirim", empty: "Belum ada komentar. Jadilah yang pertama meninggalkan catatan!",
+      needMsg: "Silakan tulis komentar terlebih dahulu.", saved: "Komentar terkirim. Terima kasih!",
+      removed: "Komentar dihapus.", anon: "Pelancong anonim",
+      note: "Buku tamu ini disimpan di perangkat Anda. Tanpa login dan tanpa mengumpulkan data pribadi.",
+      go: "Buka buku tamu pelancong" },
+    ms: { visit: "Pelawat", comments: "Komen pelancong", title: "💬 Buku tetamu pelancong",
+      sub: "Tinggalkan satu baris ulasan atau soalan untuk pelancong lain. Nama samaran pilihan.",
+      nickPh: "Nama samaran (pilihan)", msgPh: "Tulis satu baris komen (maksimum 200 aksara)",
+      submit: "Hantar", empty: "Belum ada komen. Jadilah orang pertama meninggalkan catatan!",
+      needMsg: "Sila tulis komen dahulu.", saved: "Komen dihantar. Terima kasih!",
+      removed: "Komen dipadam.", anon: "Pelancong tanpa nama",
+      note: "Buku tetamu ini disimpan pada peranti anda. Tiada log masuk dan tiada pengumpulan data peribadi.",
+      go: "Pergi ke buku tetamu pelancong" },
+    th: { visit: "ผู้เข้าชม", comments: "ความคิดเห็นนักท่องเที่ยว", title: "💬 สมุดเยี่ยมชมนักท่องเที่ยว",
+      sub: "ฝากความประทับใจหนึ่งบรรทัดหรือคำถามถึงนักท่องเที่ยวคนอื่นได้เลย ไม่ต้องใส่ชื่อเล่นก็ได้",
+      nickPh: "ชื่อเล่น (ไม่บังคับ)", msgPh: "เขียนความคิดเห็นหนึ่งบรรทัด (ไม่เกิน 200 ตัวอักษร)",
+      submit: "ส่ง", empty: "ยังไม่มีความคิดเห็น มาเป็นคนแรกที่ฝากข้อความกันเถอะ!",
+      needMsg: "กรุณาพิมพ์ข้อความก่อนส่ง", saved: "ส่งความคิดเห็นแล้ว ขอบคุณค่ะ!",
+      removed: "ลบความคิดเห็นแล้ว", anon: "นักท่องเที่ยวไม่ระบุชื่อ",
+      note: "สมุดเยี่ยมชมนี้บันทึกไว้ในเครื่องของคุณ ไม่ต้องเข้าสู่ระบบ และไม่เก็บข้อมูลส่วนตัว",
+      go: "ไปที่สมุดเยี่ยมชมนักท่องเที่ยว" },
+    hi: { visit: "आगंतुक", comments: "यात्री टिप्पणियाँ", title: "💬 यात्री अतिथि-पुस्तिका",
+      sub: "एक पंक्ति की समीक्षा या सवाल छोड़ें। उपनाम देना ज़रूरी नहीं है।",
+      nickPh: "उपनाम (वैकल्पिक)", msgPh: "एक पंक्ति की टिप्पणी लिखें (अधिकतम 200 अक्षर)",
+      submit: "पोस्ट करें", empty: "अभी कोई टिप्पणी नहीं है। पहली यात्रा-टिप्पणी आप लिखें!",
+      needMsg: "कृपया पहले टिप्पणी लिखें।", saved: "टिप्पणी पोस्ट हो गई। धन्यवाद!",
+      removed: "टिप्पणी हटा दी गई।", anon: "अज्ञात यात्री",
+      note: "यह अतिथि-पुस्तिका आपके ही डिवाइस में सहेजी जाती है। कोई लॉगिन नहीं और कोई व्यक्तिगत जानकारी नहीं ली जाती।",
+      go: "यात्री अतिथि-पुस्तिका पर जाएँ" },
+    fil: { visit: "Bisita", comments: "Komento ng manlalakbay", title: "💬 Guestbook ng Manlalakbay",
+      sub: "Mag-iwan ng isang linyang review o tanong para sa ibang manlalakbay. Opsyonal ang palayaw.",
+      nickPh: "Palayaw (opsyonal)", msgPh: "Sumulat ng isang linyang komento (hanggang 200 karakter)",
+      submit: "I-post", empty: "Wala pang komento. Ikaw ang maunang mag-iwan ng tala!",
+      needMsg: "Pakilagay muna ang komento.", saved: "Naipost na ang komento. Salamat!",
+      removed: "Nabura ang komento.", anon: "Hindi kilalang manlalakbay",
+      note: "Naka-save ang guestbook na ito sa iyong device. Walang login at walang kinokolektang personal na impormasyon.",
+      go: "Pumunta sa guestbook ng manlalakbay" }
+  };
+
+  function T() {
+    try { return COMM[lang] || COMM.en; } catch (e) { return COMM.en; }
+  }
+  function byId(id) { return document.getElementById(id); }
+  function fmtNum(n) {
+    var s = String(n == null ? 0 : n);
+    return s.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  }
+  function readNum(key, dflt) {
+    try {
+      var v = parseInt(localStorage.getItem(key) || "", 10);
+      return isNaN(v) ? dflt : v;
+    } catch (e) { return dflt; }
+  }
+  function writeNum(key, value) {
+    try { localStorage.setItem(key, String(value)); } catch (e) {}
+  }
+  function sessionSet(key, value) {
+    try { sessionStorage.setItem(key, value); } catch (e) {}
+  }
+  function sessionGet(key) {
+    try { return sessionStorage.getItem(key); } catch (e) { return null; }
+  }
+  function stamp(ms) {
+    var d = new Date(ms || Date.now());
+    var p = function (v) { return (v < 10 ? "0" : "") + v; };
+    return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) +
+      " " + p(d.getHours()) + ":" + p(d.getMinutes());
+  }
+  function oneLine(s, max) {
+    return String(s == null ? "" : s).replace(/\s+/g, " ").trim().slice(0, max);
+  }
+
+  /* ---------- visitor counter ---------- */
+  var visitsValue = null;
+
+  function paintVisits() {
+    var t = T();
+    var vl = byId("ktVisitLbl"); if (vl) vl.textContent = t.visit;
+    var cl = byId("ktCmtLbl"); if (cl) cl.textContent = t.comments;
+    var vn = byId("ktVisitNum");
+    if (vn) vn.textContent = (visitsValue == null ? "–" : fmtNum(visitsValue));
+    var cn = byId("ktCmtNum");
+    if (cn) cn.textContent = fmtNum(gbItems.length);
+    var strip = byId("ktCommStrip");
+    if (strip) {
+      strip.title = t.go;
+      strip.setAttribute("aria-label", t.visit + " " + (visitsValue == null ? "-" : fmtNum(visitsValue)) +
+        " · " + t.comments + " " + gbItems.length + " · " + t.go);
+    }
+  }
+
+  function deviceVisit(alreadyCounted) {
+    if (!alreadyCounted) {
+      visitsValue = readNum("kt_visits_local", 0) + 1;
+      writeNum("kt_visits_local", visitsValue);
+      sessionSet("kt_v_counted", "1");
+    } else {
+      visitsValue = readNum("kt_visits_local", 1);
+    }
+    paintVisits();
+  }
+
+  function loadVisits() {
+    var cached = readNum("kt_visits_net", -1);
+    if (cached >= 0) visitsValue = cached;
+    if (!USE_NET_VISITS) { deviceVisit(sessionGet("kt_v_counted") === "1"); return; }
+    paintVisits();
+    var counted = sessionGet("kt_v_counted") === "1";
+    var url = VISIT_API + "/" + (counted ? "get" : "hit") + "/" + VISIT_NS + "/" + VISIT_KEY;
+    var ctrl = null;
+    var timer = 0;
+    try {
+      ctrl = new AbortController();
+      timer = setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, 7000);
+    } catch (e) { ctrl = null; }
+    var opts = { method: "GET", cache: "no-store" };
+    if (ctrl) opts.signal = ctrl.signal;
+    fetch(url, opts)
+      .then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json(); })
+      .then(function (j) {
+        if (!j || typeof j.value !== "number" || !isFinite(j.value)) throw new Error("bad payload");
+        visitsValue = j.value;
+        writeNum("kt_visits_net", visitsValue);
+        sessionSet("kt_v_counted", "1");
+        paintVisits();
+      })
+      .catch(function () { deviceVisit(counted); })
+      .then(function () { if (timer) clearTimeout(timer); });
+  }
+
+  /* ---------- traveler guestbook ---------- */
+  var gbItems = [];
+
+  function gbLoad() {
+    var raw = null;
+    try { raw = localStorage.getItem(GB_KEY); } catch (e) { raw = null; }
+    var arr = [];
+    try { arr = JSON.parse(raw || "[]"); } catch (e) { arr = []; }
+    if (!Array.isArray(arr)) arr = [];
+    gbItems = arr.filter(function (x) {
+      return x && typeof x.msg === "string" && x.msg.length > 0;
+    });
+  }
+
+  function gbSave() {
+    try { localStorage.setItem(GB_KEY, JSON.stringify(gbItems.slice(0, GB_KEEP))); } catch (e) {}
+  }
+
+  function gbStatus(text, isErr) {
+    var st = byId("ktGbStatus");
+    if (!st) return;
+    st.className = isErr ? "kt-gb-status err" : "kt-gb-status";
+    st.textContent = text || "";
+  }
+
+  function gbCount() {
+    var el = byId("ktGbCount");
+    var msg = byId("ktGbMsg");
+    if (!el) return;
+    el.textContent = String((msg && msg.value ? msg.value : "").length) + "/" + GB_MAX;
+  }
+
+  function gbRender() {
+    var ul = byId("ktGbList");
+    if (!ul) return;
+    var t = T();
+    ul.innerHTML = "";
+    if (!gbItems.length) {
+      var empty = document.createElement("li");
+      empty.className = "kt-gb-empty";
+      empty.textContent = t.empty;
+      ul.appendChild(empty);
+    } else {
+      gbItems.forEach(function (item) {
+        var li = document.createElement("li");
+        li.className = "kt-gb-item";
+        var meta = document.createElement("div");
+        meta.className = "kt-gb-meta";
+        var who = document.createElement("b");
+        who.className = "kt-gb-who";
+        who.textContent = item.nick || t.anon;
+        var when = document.createElement("span");
+        when.className = "kt-gb-time";
+        when.textContent = stamp(item.ts);
+        var del = document.createElement("button");
+        del.type = "button";
+        del.className = "kt-gb-del";
+        del.textContent = "✕";
+        del.setAttribute("aria-label", t.removed);
+        del.onclick = function () { gbRemove(item.id); };
+        meta.appendChild(who);
+        meta.appendChild(when);
+        meta.appendChild(del);
+        var body = document.createElement("p");
+        body.className = "kt-gb-text";
+        body.textContent = item.msg;
+        li.appendChild(meta);
+        li.appendChild(body);
+        ul.appendChild(li);
+      });
+    }
+    var cn = byId("ktCmtNum");
+    if (cn) cn.textContent = fmtNum(gbItems.length);
+  }
+
+  function gbPost() {
+    var t = T();
+    var nickEl = byId("ktGbNick");
+    var msgEl = byId("ktGbMsg");
+    var msg = oneLine(msgEl && msgEl.value ? msgEl.value : "", GB_MAX);
+    if (!msg) {
+      gbStatus(t.needMsg, true);
+      if (msgEl) { try { msgEl.focus(); } catch (e) {} }
+      return;
+    }
+    var nick = oneLine(nickEl && nickEl.value ? nickEl.value : "", 20);
+    gbItems.unshift({
+      id: "c" + Date.now() + Math.random().toString(36).slice(2, 7),
+      nick: nick,
+      msg: msg,
+      ts: Date.now()
+    });
+    gbSave();
+    try { localStorage.setItem(NICK_KEY, nick); } catch (e) {}
+    if (msgEl) msgEl.value = "";
+    gbCount();
+    gbRender();
+    paintVisits();
+    gbStatus(t.saved, false);
+  }
+
+  function gbRemove(id) {
+    gbItems = gbItems.filter(function (x) { return x.id !== id; });
+    gbSave();
+    gbRender();
+    paintVisits();
+    gbStatus(T().removed, false);
+  }
+
+  /* ---------- wiring ---------- */
+  function communityRender() {
+    var t = T();
+    var title = byId("ktGbTitle"); if (title) title.textContent = t.title;
+    var sub = byId("ktGbSub"); if (sub) sub.textContent = t.sub;
+    var nick = byId("ktGbNick");
+    if (nick) { nick.placeholder = t.nickPh; nick.setAttribute("aria-label", t.nickPh); }
+    var msg = byId("ktGbMsg");
+    if (msg) { msg.placeholder = t.msgPh; msg.setAttribute("aria-label", t.msgPh); }
+    var btn = byId("ktGbSubmit"); if (btn) btn.textContent = t.submit;
+    var note = byId("ktGbNote"); if (note) note.textContent = t.note;
+    gbCount();
+    gbRender();
+    paintVisits();
+  }
+
+  function goGuestbook() {
+    var sec = byId("ktGuestbook");
+    if (!sec) return;
+    try { sec.scrollIntoView({ behavior: "smooth", block: "start" }); }
+    catch (e) { try { sec.scrollIntoView(); } catch (e2) {} }
+    var msg = byId("ktGbMsg");
+    if (msg) {
+      setTimeout(function () {
+        try { msg.focus({ preventScroll: true }); }
+        catch (e) { try { msg.focus(); } catch (e2) {} }
+      }, 420);
+    }
+  }
+
+  try { gbLoad(); } catch (e) { gbItems = []; }
+
+  var nickInit = "";
+  try { nickInit = localStorage.getItem(NICK_KEY) || ""; } catch (e) { nickInit = ""; }
+  if (nickInit) {
+    var nickBox = byId("ktGbNick");
+    if (nickBox) nickBox.value = oneLine(nickInit, 20);
+  }
+
+  var submitBtn = byId("ktGbSubmit");
+  if (submitBtn) submitBtn.onclick = gbPost;
+  var msgBox = byId("ktGbMsg");
+  if (msgBox) {
+    msgBox.addEventListener("input", gbCount);
+    msgBox.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); gbPost(); }
+    });
+  }
+  var stripBtn = byId("ktCommStrip");
+  if (stripBtn) stripBtn.onclick = goGuestbook;
+
+  var baseRender = window.render;
+  if (typeof baseRender === "function") {
+    window.render = function () {
+      var out = baseRender.apply(this, arguments);
+      try { communityRender(); } catch (e) {}
+      return out;
+    };
+  }
+
+  try { communityRender(); } catch (e) {}
+  try { loadVisits(); } catch (e) {}
+})();
+</script></body>
 </html>
