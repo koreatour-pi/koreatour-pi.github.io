@@ -1705,13 +1705,26 @@ function migrateIdsV2(){
     if(moved) saveKingdoms();
   }
 }
+/* ── [실사이트 배포판] 새 방문자 기본 아이디 ──
+   a0001~a0022 는 창근님·미슬리 전용(관리자 예약) 아이디라 공개 사이트에서는 쓰지 않는다.
+   이 브라우저에 저장된 아이디가 없는 첫 방문자에게는 capy + 무작위 4자리(capy4821)를 바로 붙여 준다. */
+var GUEST_PREFIX='capy';
+function newGuestId(){
+  for(var gi=0;gi<200;gi++){
+    var gid=GUEST_PREFIX+pad4(Math.floor(Math.random()*10000));
+    if(!idTakenBy(gid,'')) return gid;      /* 순위표·왕국 명단에 이미 있는 번호는 피한다 */
+  }
+  return GUEST_PREFIX+pad4(Math.floor(Math.random()*10000));
+}
 function loadNick(){
   var raw=idClean(store(NICK_KEY));
   var done=store(ID_V2_KEY)==='1';
   var n=idCanon(raw)||MY_ID;
   if(!done){
-    /* '창근' · 빈 값 · 옛 기본 이름은 창근님 전용 아이디로 한 번만 옮긴다 (새 아이디로 바꿔 둔 경우는 그대로) */
-    if(!raw||raw==='창근'||raw==='카피조종사') n=MY_ID;
+    /* 저장된 아이디가 없던 첫 방문자는 공개판 기본 아이디 capyXXXX 를 받는다.
+       (이미 a0001 등을 저장해 둔 사람·직접 입력한 사람의 아이디는 그대로 유지) */
+    if(!raw) n=newGuestId();
+    else if(raw==='창근'||raw==='카피조종사') n=MY_ID;
     migrateIdsV2();
     store(ID_V2_KEY,'1');
   }
