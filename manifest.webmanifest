@@ -1,0 +1,22 @@
+{
+  "id": "./",
+  "name": "코리아투어 · KoreaTour",
+  "short_name": "코리아투어",
+  "description": "한국을 찾는 여행객을 위한 실전 여행 가이드. 전국 명소·맛집·교통·숙박·안전 정보를 11개 언어로. 홈 화면에 설치하면 주소창 없이 전체 화면으로 열려요.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "fullscreen"],
+  "orientation": "portrait",
+  "theme_color": "#FAF7F2",
+  "background_color": "#FAF7F2",
+  "categories": ["travel", "navigation", "reference"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

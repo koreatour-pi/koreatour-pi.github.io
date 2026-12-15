@@ -2,7 +2,17 @@
 <html lang="ko" data-wide>
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><!-- PWA head -->
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+<link rel="apple-touch-icon" sizes="192x192" href="icon-192.png">
+<meta name="theme-color" content="#FAF7F2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141311" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="코리아투어">
 <title>코리아투어 (KoreaTour) · 한국 여행 가이드 | koreatour.pi</title><meta name="description" content="한국을 찾는 외국인 여행객을 위한 실전 한국 여행 가이드 코리아투어(koreatour.pi). 전국 309개 명소, 맛집 133곳 대표 메뉴 399개 통역 음성, 공항·KTX·여객선 시간표, 도시별 지하철 노선도, 외국인 필수앱 총정리."><meta name="keywords" content="코리아투어, koreatour, koreatour.pi, korea travel guide, visit korea, pi network, pi browser, seoul tour, busan travel, ktx schedule, korea taxi, k.ride, tmoney"><meta name="author" content="koreatour.pi"><meta name="robots" content="index, follow"><link rel="canonical" href="https://koreatour-pi.github.io/"><meta property="og:title" content="코리아투어 (KoreaTour) · 한국 여행 가이드 | koreatour.pi"><meta property="og:description" content="한국을 찾는 외국인 여행객을 위한 실전 한국 여행 가이드 코리아투어(koreatour.pi). 전국 309개 명소, 맛집 133곳 대표 메뉴 399개 통역 음성, 공항·KTX·여객선 시간표, 도시별 지하철 노선도, 외국인 필수앱 총정리."><meta property="og:type" content="website"><meta property="og:url" content="https://koreatour-pi.github.io/"><meta property="og:site_name" content="KoreaTour (코리아투어)"><meta property="og:locale" content="ko_KR"><meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="ja_JP"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="zh_TW"><meta property="og:locale:alternate" content="vi_VN"><meta property="og:locale:alternate" content="id_ID"><meta property="og:locale:alternate" content="ms_MY"><meta property="og:locale:alternate" content="th_TH"><meta property="og:locale:alternate" content="hi_IN"><meta property="og:locale:alternate" content="tl_PH"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TouristInformationCenter", "name": "KoreaTour (코리아투어)", "alternateName": "koreatour.pi", "url": "https://koreatour-pi.github.io/", "description": "Essential Korea travel guide for global travelers.", "inLanguage": ["ko", "en", "ja", "zh", "vi", "id", "ms", "th", "hi", "tl"]}</script>
 <style>
   :root {
@@ -892,6 +902,25 @@
     .kt-more-link { box-shadow: 0 2px 8px rgba(0, 0, 0, 0.30); }
   }
 
+
+  /* ── 📲 홈 화면 앱 설치 (맨 아래 안내 줄) ── */
+  .kt-install {
+    display: flex; align-items: center; gap: 12px; width: 100%;
+    margin: 0 0 10px; padding: 12px 14px; text-align: left;
+    border-radius: 16px; border: 1px dashed var(--jade);
+    background: var(--jade-soft); color: var(--ink);
+    font: inherit; cursor: pointer;
+  }
+  .kt-install:hover { background: rgba(22, 107, 94, 0.18); }
+  .kt-install-ico { font-size: 20px; line-height: 1; }
+  .kt-install-txt { flex: 1 1 auto; min-width: 0; }
+  .kt-install-txt b { display: block; font-size: 13.5px; font-weight: 800; }
+  .kt-install-txt i { display: block; font-size: 11.5px; font-style: normal; color: var(--muted); margin-top: 2px; }
+  .kt-install-go { font-size: 20px; color: var(--jade); font-weight: 800; }
+  .kt-install-tip {
+    margin: 0 0 10px; padding: 10px 12px; border-radius: 12px;
+    background: var(--surface-2); color: var(--ink); font-size: 12.5px; line-height: 1.6;
+  }
 </style>
 <style id="seo-readability">.hdr-bg-art{opacity:.18 !important;filter:saturate(.6) brightness(1.04);}.hdr-sky{opacity:.55;}.hdr-main{z-index:2;}.brand{position:relative;isolation:isolate;}.brand::before{content:"";position:absolute;inset:-6px -10px -4px -8px;z-index:-1;border-radius:14px;background:linear-gradient(100deg,rgba(255,255,255,.90),rgba(255,255,255,.70) 55%,rgba(255,255,255,.34));box-shadow:0 0 0 1px rgba(29,27,24,.05);}.brand h1{text-shadow:0 1px 0 rgba(255,255,255,.75);}.brand .sub{text-shadow:0 1px 0 rgba(255,255,255,.6);}.must-pill .must-spark{margin-right:-1px;}.must-pill .must-ico,.must-pill .bgm-ico{position:relative;z-index:2;margin-left:-1px;}.must-pill .bgm-txt{position:relative;z-index:2;font-weight:900 !important;font-size:12.5px;letter-spacing:.01em;color:#0b2e2e !important;}.must-pill::after{background:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.42) 50%,rgba(255,255,255,0) 100%);}@media (prefers-color-scheme:dark){.brand::before{background:linear-gradient(100deg,rgba(16,15,13,.90),rgba(16,15,13,.72) 55%,rgba(16,15,13,.36));box-shadow:0 0 0 1px rgba(243,239,230,.08);}.brand h1{text-shadow:0 1px 3px rgba(0,0,0,.6);}.brand .sub{text-shadow:0 1px 3px rgba(0,0,0,.55);}.must-pill .bgm-txt{color:#eafff9 !important;}}</style><style id="kt-community-css">
   /* === 방문자 카운트 · 여행자 댓글란 (신설) === */
@@ -1212,7 +1241,13 @@
       <h2 id="mustTitle" style="margin:6px 0 4px;font-size:18px;"></h2>
       <p id="mustSub" style="margin:0;font-size:13px;line-height:1.55;color:var(--muted);"></p>
     </div>
-    <div class="grid" id="mustGrid"></div>
+
+    <button type="button" class="kt-install" style="margin:0 0 12px;" data-pwa-install hidden>
+      <span class="kt-install-ico" aria-hidden="true">📲</span>
+      <span class="kt-install-txt"><b class="pwa-t">홈 화면에 앱으로 추가</b><i class="pwa-s">주소창 없이 전체 화면으로 크게 써요</i></span>
+      <span class="kt-install-go" aria-hidden="true">›</span>
+    </button>
+        <div class="grid" id="mustGrid"></div>
     <div class="panel-card" id="mustCardTip" style="margin-top:12px;"></div>
     <p id="mustNote" style="margin:10px 0 0;font-size:11.5px;line-height:1.6;color:var(--muted);"></p>
   </section>
@@ -1372,6 +1407,12 @@
   </section>
 
   <footer class="kt-more">
+
+    <button type="button" class="kt-install" data-pwa-install hidden>
+      <span class="kt-install-ico" aria-hidden="true">📲</span>
+      <span class="kt-install-txt"><b class="pwa-t">홈 화면에 앱으로 추가</b><i class="pwa-s">주소창 없이 전체 화면으로 크게 써요</i></span>
+      <span class="kt-install-go" aria-hidden="true">›</span>
+    </button>
     <a class="kt-more-link" id="capyLink" href="https://capybara3586.pinet.com" target="_top" rel="noopener noreferrer" aria-label="카피바라 우주 대작전">
       <span class="kt-more-ico" aria-hidden="true">🚀</span>
       <span class="kt-more-txt"><b id="capyLinkTitle">카피바라 우주 대작전</b><i id="capyLinkSub">여행 중 한 판 · 잠깐 쉬어 가는 우주 슈팅</i></span>
@@ -8639,5 +8680,98 @@ document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
   try { communityRender(); } catch (e) {}
   try { loadVisits(); } catch (e) {}
 })();
-</script></body>
+</script>
+<script>
+/* ═══ 📲 홈 화면 앱 설치(PWA) — 코리아투어 ═══
+   · 바닥 footer 안내와 '필수앱·준비' 탭 안내가 같은 동작을 한다.
+   · 홈 화면 앱(standalone)으로 열렸거나 iframe 안(미니앱·파이 브라우저)이면 숨긴다. */
+(function () {
+  var TXT = {
+    ko: ["홈 화면에 앱으로 추가", "주소창 없이 전체 화면으로 크게 써요", "크롬·삼성 인터넷 메뉴(⋮)에서 '홈 화면에 추가'를 누르면 주소창 없는 전체 화면 앱으로 열려요."],
+    en: ["Add to Home screen", "Use it full screen, without the address bar", "In Chrome or Samsung Internet, open the menu (⋮) and tap 'Add to Home screen' to open it full screen with no address bar."],
+    ja: ["ホーム画面に追加", "アドレスバーのない全画面で使えます", "Chrome・Samsung Internet のメニュー（⋮）から「ホーム画面に追加」を選ぶと、アドレスバーのない全画面アプリとして開きます。"],
+    zh: ["添加到主屏幕", "全屏使用，没有地址栏", "在 Chrome 或三星浏览器中打开菜单（⋮）→「添加到主屏幕」，就能以没有地址栏的全屏应用打开。"],
+    zhTW: ["加到主畫面", "全螢幕使用，沒有網址列", "在 Chrome 或三星瀏覽器開啟選單（⋮）→「加到主畫面」，就能以沒有網址列的全螢幕應用程式開啟。"],
+    vi: ["Thêm vào màn hình chính", "Dùng toàn màn hình, không có thanh địa chỉ", "Trong Chrome hoặc Samsung Internet, mở menu (⋮) → 'Thêm vào màn hình chính' để mở toàn màn hình, không có thanh địa chỉ."],
+    id: ["Tambah ke layar utama", "Pakai layar penuh tanpa bilah alamat", "Di Chrome atau Samsung Internet, buka menu (⋮) → 'Tambahkan ke layar utama' untuk membukanya layar penuh tanpa bilah alamat."],
+    ms: ["Tambah ke skrin utama", "Guna skrin penuh tanpa bar alamat", "Dalam Chrome atau Samsung Internet, buka menu (⋮) → 'Tambah ke skrin utama' untuk membukanya skrin penuh tanpa bar alamat."],
+    th: ["เพิ่มไปยังหน้าจอหลัก", "ใช้แบบเต็มจอ ไม่มีแถบที่อยู่", "ใน Chrome หรือ Samsung Internet เปิดเมนู (⋮) → 'เพิ่มไปยังหน้าจอหลัก' เพื่อเปิดแบบเต็มจอโดยไม่มีแถบที่อยู่"],
+    hi: ["होम स्क्रीन पर जोड़ें", "पता-पट्टी के बिना पूरी स्क्रीन में चलाएँ", "Chrome या Samsung Internet में मेन्यू (⋮) → 'होम स्क्रीन पर जोड़ें' दबाएँ, फिर बिना पता-पट्टी के पूरी स्क्रीन में खुलेगा।"],
+    fil: ["Idagdag sa home screen", "Gamitin nang full screen, walang address bar", "Sa Chrome o Samsung Internet, buksan ang menu (⋮) → 'Idagdag sa home screen' para bumukas nang full screen na walang address bar."]
+  };
+  var btns = [].slice.call(document.querySelectorAll('[data-pwa-install]'));
+  var deferred = null;
+  function code() {
+    var v = 'ko';
+    try { v = (typeof lang !== 'undefined' && lang) || sessionStorage.getItem('kt_lang') || 'ko'; } catch (e) {}
+    return TXT[v] ? v : 'ko';
+  }
+  function paint() {
+    var t = TXT[code()];
+    btns.forEach(function (b) {
+      var a = b.querySelector('.pwa-t'), c = b.querySelector('.pwa-s');
+      if (a) a.textContent = t[0];
+      if (c) c.textContent = t[1];
+      b.setAttribute('aria-label', t[0]);
+    });
+  }
+  function inFrame() {
+    try { return window.top !== window.self; } catch (e) { return true; }
+  }
+  function isStandalone() {
+    try {
+      return (window.matchMedia && (matchMedia('(display-mode: standalone)').matches ||
+             matchMedia('(display-mode: fullscreen)').matches)) || navigator.standalone === true;
+    } catch (e) { return false; }
+  }
+  function showTip(btn, msg) {
+    var tip = btn.nextElementSibling;
+    if (!tip || !tip.classList || !tip.classList.contains('kt-install-tip')) {
+      tip = document.createElement('div');
+      tip.className = 'kt-install-tip';
+      btn.parentNode.insertBefore(tip, btn.nextSibling);
+    }
+    tip.textContent = msg;
+    tip.hidden = false;
+    clearTimeout(showTip._t);
+    showTip._t = setTimeout(function () { tip.hidden = true; }, 9000);
+  }
+  function sync() {
+    var hide = isStandalone() || inFrame();
+    btns.forEach(function (b) { b.hidden = hide; });
+  }
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    deferred = e;
+  });
+  window.addEventListener('appinstalled', function () {
+    deferred = null;
+    btns.forEach(function (b) { b.hidden = true; });
+  });
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (deferred && deferred.prompt) {
+        try {
+          deferred.prompt();
+          if (deferred.userChoice && deferred.userChoice.then) {
+            deferred.userChoice.then(function () { deferred = null; });
+          }
+          return;
+        } catch (e) {}
+      }
+      showTip(b, TXT[code()][2]);
+    });
+  });
+  var sel = document.getElementById('langSelect');
+  if (sel) sel.addEventListener('change', function () { setTimeout(paint, 0); });
+  paint();
+  sync();
+  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js').catch(function () {});
+    });
+  }
+})();
+</script>
+</body>
 </html>
