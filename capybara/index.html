@@ -3,9 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#07061A">
+<meta name="theme-color" content="#07061A"><!-- PWA head -->
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+<link rel="apple-touch-icon" sizes="192x192" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="카피바라 우주 대작전">
+<meta name="application-name" content="카피바라 우주 대작전">
 <title>카피바라 우주 대작전</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Ctext y=%2752%27 font-size=%2752%27%3E%F0%9F%9A%80%3C/text%3E%3C/svg%3E">
 <style>
 :root{
   color-scheme: dark;
@@ -783,6 +791,21 @@ body{
   .storycta .sct b{font-size:9.5px}
   #panelStart #btnStart{height:30px;font-size:15px}
 }
+
+/* ── 📲 홈 화면 앱 설치 : 시작 카드 안의 아주 작은 한 줄 ── */
+#btnInstall{
+  display:flex;align-items:center;justify-content:center;gap:5px;
+  width:100%;margin:3px 0 0;padding:2px 8px;min-height:0;
+  border-radius:9px;border:1px dashed rgba(92,225,255,.45);
+  background:rgba(92,225,255,.10);color:#CDF3FF;
+  font:inherit;font-size:10.5px;line-height:1.25;letter-spacing:.1px;
+  cursor:pointer;touch-action:manipulation;
+}
+#btnInstall .il-ico{font-size:11px;line-height:1}
+#btnInstall:active{transform:translateY(1px);background:rgba(92,225,255,.18)}
+@media (max-height:700px){ #btnInstall{font-size:10px;margin-top:2px;padding:1px 7px} }
+@media (max-height:640px){ #btnInstall{display:none !important} }
+
 </style>
 </head>
 <body>
@@ -862,6 +885,9 @@ body{
         <p class="hint" data-i18n="start.hint" data-i18n-html="1">좌우로만 움직이면 <b>총알은 자동</b> · 맞히면 <b>레벨 업</b> Lv.1→Lv.5<br>내 파일럿 체력 <b id="hintHp">❤3</b> · 쓰러지면 끝! 구급약으로 회복<br><b>🤖 로보 협력자</b>는 <b>30점·100점</b> 달성 후 <b>🪙 상점</b>에서 사고 레벨 업!</p>
         <a id="ktLink" class="ktlink" href="https://koreatour4226.pinet.com" target="_top" rel="noopener noreferrer"
            aria-label="코리아투어 · 한국 여행 가이드" data-i18n-aria="link.koreaAria"><span class="kt-t" data-i18n="link.koreaTour">🇰🇷 코리아투어 · 한국 여행 가이드</span><span class="kt-g" aria-hidden="true">›</span></a>
+        <button id="btnInstall" class="installline" type="button" hidden>
+          <span class="il-ico" aria-hidden="true">📲</span><span class="il-t">홈 화면에 앱으로 추가 · 주소창 없이 크게</span>
+        </button>
       </div>
 
       <div class="panel" id="panelOver" hidden>
@@ -8813,6 +8839,97 @@ window.__capy={
   forceRest:function(){ enterRest(); return {state:game.state,restLeft:secLeft(restRemain())}; },
   resetLimits:function(){ lossCount=0; retryUntil=0; restUntil=0; playSec=0; saveLimits(); renderLimitUI(); return true; }
 };
+})();
+</script>
+<script>
+/* ═══ 📲 홈 화면 앱 설치(PWA) ═══
+   · 브라우저(크롬·삼성 인터넷)에서 직접 연 경우에만 버튼이 보인다.
+   · 홈 화면 앱(standalone)으로 열렸거나, 미니앱/파이 브라우저처럼 iframe 안이면 숨긴다.
+   · 설치 팝업을 지원하지 않는 브라우저에서는 메뉴(⋮) 안내를 띄운다. */
+(function () {
+  var TXT = {
+    ko: ["홈 화면에 앱으로 추가 · 주소창 없이 크게", "크롬·삼성 인터넷 메뉴(⋮)에서 '홈 화면에 추가'를 누르면 주소창 없는 전체 화면으로 열려요."],
+    en: ["Add to Home screen · full screen", "In Chrome or Samsung Internet, open the menu (⋮) and tap 'Add to Home screen' to play full screen without the address bar."],
+    ja: ["ホーム画面に追加 · 全画面", "Chrome・Samsung Internet のメニュー（⋮）から「ホーム画面に追加」を選ぶと、アドレスバーのない全画面で遊べます。"],
+    zh: ["添加到主屏幕 · 全屏", "在 Chrome 或三星浏览器中打开菜单（⋮）→「添加到主屏幕」，即可全屏游玩，没有地址栏。"],
+    zhTW: ["加到主畫面 · 全螢幕", "在 Chrome 或三星瀏覽器開啟選單（⋮）→「加到主畫面」，就能全螢幕遊玩，沒有網址列。"],
+    vi: ["Thêm vào màn hình chính · toàn màn hình", "Trong Chrome hoặc Samsung Internet, mở menu (⋮) → 'Thêm vào màn hình chính' để chơi toàn màn hình, không có thanh địa chỉ."],
+    id: ["Tambah ke layar utama · layar penuh", "Di Chrome atau Samsung Internet, buka menu (⋮) → 'Tambahkan ke layar utama' untuk bermain layar penuh tanpa bilah alamat."],
+    ms: ["Tambah ke skrin utama · skrin penuh", "Dalam Chrome atau Samsung Internet, buka menu (⋮) → 'Tambah ke skrin utama' untuk bermain skrin penuh tanpa bar alamat."],
+    th: ["เพิ่มไปยังหน้าจอหลัก · เต็มจอ", "ใน Chrome หรือ Samsung Internet เปิดเมนู (⋮) → 'เพิ่มไปยังหน้าจอหลัก' เพื่อเล่นแบบเต็มจอโดยไม่มีแถบที่อยู่"],
+    hi: ["होम स्क्रीन पर जोड़ें · पूरी स्क्रीन", "Chrome या Samsung Internet में मेन्यू (⋮) → 'होम स्क्रीन पर जोड़ें' दबाएँ, फिर पता-पट्टी के बिना पूरी स्क्रीन में खेलें।"],
+    fil: ["Idagdag sa home screen · full screen", "Sa Chrome o Samsung Internet, buksan ang menu (⋮) → 'Idagdag sa home screen' para maglaro nang full screen na walang address bar."]
+  };
+  var btn = document.getElementById('btnInstall');
+  var deferred = null;
+  function code() {
+    var s = document.getElementById('langSelect');
+    var v = (s && s.value) || 'ko';
+    return TXT[v] ? v : 'ko';
+  }
+  function paint() {
+    if (!btn) return;
+    var t = TXT[code()];
+    var lab = btn.querySelector('.il-t');
+    if (lab) lab.textContent = t[0];
+    btn.setAttribute('aria-label', t[0]);
+  }
+  function inFrame() {
+    try { return window.top !== window.self; } catch (e) { return true; }
+  }
+  function isStandalone() {
+    try {
+      return (window.matchMedia && (matchMedia('(display-mode: standalone)').matches ||
+             matchMedia('(display-mode: fullscreen)').matches)) || navigator.standalone === true;
+    } catch (e) { return false; }
+  }
+  function toast(msg) {
+    var el = document.getElementById('wingtoast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { el.classList.remove('show'); }, 5200);
+  }
+  function sync() {
+    if (!btn) return;
+    btn.hidden = isStandalone() || inFrame();
+  }
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    deferred = e;
+    sync();
+  });
+  window.addEventListener('appinstalled', function () {
+    deferred = null;
+    if (btn) btn.hidden = true;
+    toast(TXT[code()][0].split(' · ')[0] + ' ✓');
+  });
+  if (btn) {
+    btn.addEventListener('click', function () {
+      var t = TXT[code()];
+      if (deferred && deferred.prompt) {
+        try {
+          deferred.prompt();
+          if (deferred.userChoice && deferred.userChoice.then) {
+            deferred.userChoice.then(function () { deferred = null; });
+          }
+          return;
+        } catch (e) {}
+      }
+      toast(t[1]);
+    });
+  }
+  var sel = document.getElementById('langSelect');
+  if (sel) sel.addEventListener('change', paint);
+  paint();
+  sync();
+  /* 서비스 워커: 설치 요건만 채우고 캐시는 잡지 않는다(항상 최신) */
+  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js').catch(function () {});
+    });
+  }
 })();
 </script>
 </body>
