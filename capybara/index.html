@@ -615,6 +615,164 @@ body{
 .ktlink .kt-g{color:#9C8CFF;font-size:12px;line-height:1}
 @media (max-height:680px){ .ktlink{font-size:9.5px;padding:5px 8px;margin-top:6px} }
 
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   📐 세로 높이 보정 (2026-12-15) · 파이 브라우저 / PiNet iframe 대응
+   위아래가 좁은 모바일 화면(390×680 ~ 390×844)에서도
+     ① 상단 HUD  ─ ② 가운데 무대(flex:1) ─ ③ 하단 조작바(flex-shrink:0)
+   3단이 딱 맞게 들어가고, 시작 카드는 스크롤 없이 한눈에 다 보인다.
+   · #app 은 100dvh 안에서 절대 넘치지 않는다(overflow:hidden)
+   · .panel 은 max-height:100% + 자체 스크롤 → 어떤 높이에서도 위가 잘리지 않음
+   · 높이가 낮아질수록 카드 여백·글자·버튼을 단계별로 살짝 줄인다
+   ══════════════════════════════════════════════════════════════════════════════ */
+#app{height:100dvh;max-height:100dvh;overflow:hidden}
+#hud{flex-shrink:0}
+#stageWrap{flex:1 1 0;min-height:0}
+#overlay{overflow:hidden;align-items:center;padding:10px}
+.panel{max-height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+#pad{flex-shrink:0;padding-top:4px;padding-bottom:calc(7px + env(safe-area-inset-bottom))}
+.emblem-art{height:auto}
+/* 카피바라 그림이 찌그러지지 않게 : 캔버스에 박힌 96×94 고정 크기(inline)를 풀고
+   폭에 맞춰 원래 비율대로 줄인다 */
+.emblem-art canvas{width:100%!important;height:auto!important}
+
+/* T1 : ~900 */
+@media (max-height:900px){
+  #panelStart{padding:11px 14px 11px}
+  .emblem-art{width:96px}
+  .eyebrow{margin:1px 0 3px}
+  .gtitle{font-size:28px;margin-bottom:4px}.gtitle span{font-size:26px}
+  #panelStart .tag{font-size:10px;line-height:1.4;margin-bottom:5px}
+  .storycta{margin:4px 0 2px;padding:5px 10px}
+  .bestline{margin-bottom:5px;padding:3px 11px}
+  .myrow{margin-bottom:3px;padding:3px 8px}
+  .myrow input{height:28px}
+  .idrow{margin-top:-2px}
+  .idnote{margin:2px 0 3px}
+  .allyh{margin-bottom:3px}
+  .ally{margin-bottom:3px}
+  .ally button{height:30px}
+  .seg{padding:2px;margin-bottom:4px}
+  .seg button{height:30px}
+  #panelStart #btnStart{height:42px}
+  #playMeter{margin-top:4px;padding:4px 8px}
+  #panelStart .hint{margin-top:3px;line-height:1.4}
+  .ktlink{margin-top:4px;padding:4px 9px}
+}
+
+/* T2 : ~820 */
+@media (max-height:820px){
+  #panelStart{padding:10px 13px 10px}
+  .emblem-art{width:100px}
+  .eyebrow{margin:1px 0 3px;font-size:8.5px}
+  .gtitle{font-size:27px;margin-bottom:5px}.gtitle span{font-size:25px}
+  #panelStart .tag{font-size:10px;line-height:1.4;margin-bottom:5px}
+  .storycta{margin:5px 0 2px;padding:6px 9px;gap:8px}
+  .storycta .sct b{font-size:10.5px}
+  .storycta .sct i{font-size:9px}
+  .bestline{margin-bottom:5px;padding:2px 10px}
+  .myrow{margin-bottom:4px;padding:2px 7px}
+  .myrow input{height:27px}
+  .idrow{margin-top:-5px}
+  .idbtn{height:23px}
+  #idnote,.idnote{display:none}
+  .allyh{margin-bottom:2px}
+  .ally{margin-bottom:4px}
+  .ally button{height:30px}
+  .seg{padding:2px;margin-bottom:5px}
+  .seg button{height:30px}
+  #panelStart #btnStart{height:41px;font-size:19px}
+  #playMeter{margin-top:4px;padding:3px 8px;font-size:9px}
+  #panelStart .hint{margin-top:4px;font-size:9px;line-height:1.35}
+  .ktlink{margin-top:4px;padding:3px 8px;font-size:9.5px}
+  #pad{padding-top:3px}
+  .padbtn{height:clamp(48px,13.4vw,54px)}
+  .pill.shopbtn{height:35px}
+  .padrow + .padrow .pill{height:22px}
+}
+
+/* T3 : ~780 (파이 브라우저 기본) */
+@media (max-height:780px){
+  #panelStart{padding:8px 13px 8px}
+  .emblem-art{width:98px}
+  .gtitle{font-size:25px}.gtitle span{font-size:23px}
+  #panelStart .tag{font-size:9.5px;line-height:1.3;margin-bottom:3px}
+  .storycta{margin:3px 0 2px;padding:4px 9px;gap:7px}
+  .storycta .sct b{font-size:10.5px}
+  .bestline{margin-bottom:4px}
+  .myrow{margin-bottom:3px}
+  .myrow input{height:25px}
+  .idrow{margin-top:-5px}
+  .idbtn{height:22px}
+  .ally{margin-bottom:3px}
+  .ally button{height:28px}
+  .seg{margin-bottom:3px}
+  .seg button{height:26px;font-size:12px}
+  #panelStart #btnStart{height:38px}
+  #playMeter{margin-top:3px;padding:2px 8px}
+  #panelStart .hint{margin-top:3px;line-height:1.3}
+  .ktlink{margin-top:3px}
+}
+
+/* T4 : ~740 */
+@media (max-height:740px){
+  #panelStart{padding:6px 12px 6px}
+  .emblem-art{width:88px}
+  .gtitle{font-size:21px;margin-bottom:3px}.gtitle span{font-size:19px}
+  #panelStart .tag{font-size:9px;line-height:1.35;margin-bottom:3px}
+  .storycta{margin:2px 0 1px;padding:4px 9px}
+  .storycta .sct b{font-size:10px}
+  .storycta .sct i{display:none}
+  .bestline{margin-bottom:2px}
+  .myrow{margin-bottom:2px}
+  .myrow input{height:23px}
+  .myrow .lbl{font-size:8.5px}
+  .idfmt{display:none}
+  .idrow{margin-top:-3px}
+  .idbtn{height:21px}
+  .ally{margin-bottom:2px}
+  .ally button{height:23px}
+  #panelStart #btnStart{height:35px;font-size:17px;box-shadow:0 3px 0 #A64E12}
+  #playMeter{display:none}
+  #panelStart .hint{margin-top:7px;font-size:8.5px;line-height:1.2}
+  .ktlink{margin-top:3px;padding:1px 8px;font-size:9px}
+  #hud{padding:5px 12px 2px}
+}
+
+/* 700 이하 : 카피바라 그림을 조금 더 줄여 '출발!' 버튼 자리를 지킨다 */
+@media (max-height:700px){
+  .emblem-art{width:76px}
+}
+
+/* T5 : ~660 (아주 작은 폰) */
+@media (max-height:660px){
+  #hud{padding:4px 11px 1px}
+  #panelStart{padding:4px 11px 4px}
+  .emblem-art{width:76px}
+  .eyebrow{display:none}
+  .allyh{display:none}
+  .gtitle{font-size:20px}.gtitle span{font-size:18px}
+  #panelStart .tag{display:none}
+  #panelStart #btnStart{height:32px;font-size:16px}
+  .storycta{margin:2px 0 1px}
+  #panelStart .hint{margin-top:6px}
+  .ktlink{margin-top:2px}
+  .ally{margin-bottom:2px}
+  .seg{margin-bottom:2px}
+}
+
+/* 590 미만 : 설명 줄까지 접어 '출발!' 버튼이 반드시 보이게 */
+@media (max-height:590px){
+  #panelStart .hint{display:none}
+}
+
+/* T6 : ~600 이하 */
+@media (max-height:600px){
+  .emblem-art{width:68px}
+  .myrow .lbl{font-size:8px}
+  .storycta .sct b{font-size:9.5px}
+  #panelStart #btnStart{height:30px;font-size:15px}
+}
 </style>
 </head>
 <body>
