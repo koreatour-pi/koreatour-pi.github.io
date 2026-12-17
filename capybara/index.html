@@ -1314,67 +1314,89 @@ var I18N={
 /* 2026-12-17 : 한곳 정지 아웃 · 멀리서 유영해 오는 도발 도주 문구 (11개국어 동일 키) */
 (function(){
   var ADD={
-    ko:{'camp.warn':'⚠️ 한곳에 머무르면 4초 내 아웃! 이동하세요!',
+    ko:{'camp.warn':'⚠️ 한곳에 머무르면 {n}초 내 아웃! 이동하세요!',
+        'sec.warmBanner':'🏁 섹터 {n} 시작!',
+        'sec.warmBannerSub':'첫 스테이지는 워밍업 · 천천히 손을 풀어요',
         'camp.count':'🎯 {s}초 뒤 표적 폭격!',
         'camp.out':'🎯 표적 폭격! 한곳에 머물러 아웃',
         'camp.outSub':'이동하지 않으면 적의 표적이 돼요',
         'bn.taunt':'🛸 멀리서 유영해 오는 기체!',
         'bn.tauntSub':'곧 코앞까지 다가와 도발하고 도망가요'},
-    en:{'camp.warn':'⚠️ Stay in one spot and you are out within 4s! Keep moving!',
+    en:{'camp.warn':'⚠️ Stay in one spot and you are out within {n}s! Keep moving!',
+        'sec.warmBanner':'🏁 Sector {n} begins!',
+        'sec.warmBannerSub':'The first stage is a warm-up · take your time',
         'camp.count':'🎯 Targeted strike in {s}s!',
         'camp.out':'🎯 Targeted strike! Out for staying in one spot',
         'camp.outSub':'If you do not move, you become the target',
         'bn.taunt':'🛸 A craft is swimming in from far away!',
         'bn.tauntSub':'It will soon come right up, taunt you and fly off'},
-    ja:{'camp.warn':'⚠️ 同じ場所にいると4秒でアウト！動いてください！',
+    ja:{'camp.warn':'⚠️ 同じ場所にいると{n}秒でアウト！動いてください！',
+        'sec.warmBanner':'🏁 セクター{n} スタート！',
+        'sec.warmBannerSub':'最初のステージはウォーミングアップ · ゆっくり慣れましょう',
         'camp.count':'🎯 {s}秒後に標的爆撃！',
         'camp.out':'🎯 標的爆撃！同じ場所にいてアウト',
         'camp.outSub':'動かないと敵の標的になります',
         'bn.taunt':'🛸 遠くから泳ぐように近づく機体！',
         'bn.tauntSub':'まもなく目の前まで来て挑発し、逃げていきます'},
-    zh:{'camp.warn':'⚠️ 停留在一处，4秒内就会出局！请移动！',
+    zh:{'camp.warn':'⚠️ 停留在一处，{n}秒内就会出局！请移动！',
+        'sec.warmBanner':'🏁 第 {n} 节开始！',
+        'sec.warmBannerSub':'第一节是热身 · 慢慢来',
         'camp.count':'🎯 {s}秒后遭到定点轰炸！',
         'camp.out':'🎯 定点轰炸！因停留一处而出局',
         'camp.outSub':'不移动就会成为敌人的目标',
         'bn.taunt':'🛸 从远处游弋而来的机体！',
         'bn.tauntSub':'很快就会靠近挑衅后飞走'},
-    zhTW:{'camp.warn':'⚠️ 停在同一處，4秒內就會出局！請移動！',
+    zhTW:{'camp.warn':'⚠️ 停在同一處，{n}秒內就會出局！請移動！',
+        'sec.warmBanner':'🏁 第 {n} 節開始！',
+        'sec.warmBannerSub':'第一節是暖身 · 慢慢來',
         'camp.count':'🎯 {s}秒後遭到定點轟炸！',
         'camp.out':'🎯 定點轟炸！因停留一處而出局',
         'camp.outSub':'不移動就會成為敵人的目標',
         'bn.taunt':'🛸 從遠處游弋而來的機體！',
         'bn.tauntSub':'很快就會靠近挑釁後飛走'},
-    vi:{'camp.warn':'⚠️ Đứng yên một chỗ là bị loại trong 4 giây! Hãy di chuyển!',
+    vi:{'camp.warn':'⚠️ Đứng yên một chỗ là bị loại trong {n} giây! Hãy di chuyển!',
+        'sec.warmBanner':'🏁 Chặng {n} bắt đầu!',
+        'sec.warmBannerSub':'Màn đầu là khởi động · cứ từ từ',
         'camp.count':'🎯 {s} giây nữa sẽ bị oanh kích!',
         'camp.out':'🎯 Bị oanh kích! Vì đứng yên một chỗ',
         'camp.outSub':'Nếu không di chuyển, bạn sẽ thành mục tiêu',
         'bn.taunt':'🛸 Một chiếc phi thuyền bơi tới từ rất xa!',
         'bn.tauntSub':'Nó sẽ sớm tới sát, khiêu khích rồi bay đi'},
-    id:{'camp.warn':'⚠️ Diam di satu tempat, 4 detik langsung gugur! Terus bergerak!',
+    id:{'camp.warn':'⚠️ Diam di satu tempat, {n} detik langsung gugur! Terus bergerak!',
+        'sec.warmBanner':'🏁 Sektor {n} dimulai!',
+        'sec.warmBannerSub':'Stage pertama pemanasan · santai saja',
         'camp.count':'🎯 Serangan tepat sasaran dalam {s} detik!',
         'camp.out':'🎯 Serangan tepat sasaran! Gugur karena diam di satu tempat',
         'camp.outSub':'Kalau tidak bergerak, kamu jadi sasaran',
         'bn.taunt':'🛸 Pesawat yang berenang datang dari jauh!',
         'bn.tauntSub':'Sebentar lagi mendekat, menggodamu, lalu kabur'},
-    ms:{'camp.warn':'⚠️ Duduk di satu tempat, 4 saat terus tersingkir! Terus bergerak!',
+    ms:{'camp.warn':'⚠️ Duduk di satu tempat, {n} saat terus tersingkir! Terus bergerak!',
+        'sec.warmBanner':'🏁 Sektor {n} bermula!',
+        'sec.warmBannerSub':'Peringkat pertama pemanasan · perlahan-lahan',
         'camp.count':'🎯 Serangan tepat sasaran dalam {s} saat!',
         'camp.out':'🎯 Serangan tepat sasaran! Tersingkir kerana duduk di satu tempat',
         'camp.outSub':'Kalau tidak bergerak, kamu jadi sasaran',
         'bn.taunt':'🛸 Kapal yang berenang datang dari jauh!',
         'bn.tauntSub':'Tidak lama lagi mendekat, mengusik, lalu terbang pergi'},
-    th:{'camp.warn':'⚠️ อยู่ที่เดิม 4 วินาทีจะแพ้ทันที! ขยับเถอะ!',
+    th:{'camp.warn':'⚠️ อยู่ที่เดิม {n} วินาทีจะแพ้ทันที! ขยับเถอะ!',
+        'sec.warmBanner':'🏁 ช่วง {n} เริ่ม!',
+        'sec.warmBannerSub':'ด่านแรกคือวอร์มอัป · ค่อย ๆ เล่น',
         'camp.count':'🎯 อีก {s} วินาทีจะถูกยิงถล่ม!',
         'camp.out':'🎯 ถูกยิงถล่ม! แพ้เพราะอยู่ที่เดิม',
         'camp.outSub':'ถ้าไม่ขยับจะเป็นเป้าของศัตรู',
         'bn.taunt':'🛸 ยานลำหนึ่งว่ายเข้ามาจากที่ไกล!',
         'bn.tauntSub':'อีกไม่นานจะเข้ามาใกล้ ยั่วยุ แล้วบินหนีไป'},
-    hi:{'camp.warn':'⚠️ एक ही जगह रुके तो 4 सेकंड में बाहर! चलते रहिए!',
+    hi:{'camp.warn':'⚠️ एक ही जगह रुके तो {n} सेकंड में बाहर! चलते रहिए!',
+        'sec.warmBanner':'🏁 सेक्टर {n} शुरू!',
+        'sec.warmBannerSub':'पहला स्टेज वॉर्म-अप है · आराम से खेलिए',
         'camp.count':'🎯 {s} सेकंड में निशाना बमबारी!',
         'camp.out':'🎯 निशाना बमबारी! एक जगह रुकने से बाहर',
         'camp.outSub':'अगर नहीं हिले तो आप निशाना बनेंगे',
         'bn.taunt':'🛸 दूर से तैरकर आता एक यान!',
         'bn.tauntSub':'जल्द ही पास आकर चिढ़ाएगा और उड़ जाएगा'},
-    fil:{'camp.warn':'⚠️ Kung tatayo sa isang lugar, wala ka sa loob ng 4 na segundo! Gumalaw!',
+    fil:{'camp.warn':'⚠️ Kung tatayo sa isang lugar, wala ka sa loob ng {n} na segundo! Gumalaw!',
+        'sec.warmBanner':'🏁 Simula ng Sektor {n}!',
+        'sec.warmBannerSub':'Warm-up ang unang stage · dahan-dahan lang',
         'camp.count':'🎯 Sasalakayin sa {s} segundo!',
         'camp.out':'🎯 Sinaklob ng bomba! Wala dahil sa pagtayo sa isang lugar',
         'camp.outSub':'Kapag hindi gumalaw, ikaw ang target',
@@ -2111,12 +2133,17 @@ function paintSector(){
 function resumeSector(){
   if(!secBreakOn) return;
   var n=secNext;
+  beginSectorWarmup(n);          /* 새 섹터 첫 스테이지 = 워밍업 (섹터 1·2만) */
   secBreakOn=false; secReady=false; secUntil=0; secDur=0;
   hidePanels(); uiPause=false; moveDir=0; lastTs=0;
   updateSectorHud();
   if(game.state==='play'||game.state==='clear'){
     backArm();
-    if(sectorStepsAt(n)>0){
+    if(n<=2){
+      /* 섹터 1·2 : '더 팽팽해요' 대신 워밍업 안내 */
+      showBanner(T('sec.warmBanner',{n:n}),T('sec.warmBannerSub'),1900);
+      voiceSay(T('sec.warmBanner',{n:n}));
+    }else if(sectorStepsAt(n)>0){
       showBanner(T('sec.banner',{n:secLabel(n)}),T('sec.bannerSub'),1700);
       voiceSay(T('sec.banner',{n:secLabel(n)}));
     }
@@ -3621,7 +3648,7 @@ function robotNextPrice(key){
 function sideMissileLevel(){ return clamp(parseInt(shop.sideMissile,10)||0,0,SIDE_MAX); }
 function sideMissileUnlocked(){ return sideMissileLevel()>0 || Math.max(game.best||0,game.score||0)>=SIDE_UNLOCK; }
 function sideMissileNextPrice(){ var lv=sideMissileLevel(); return lv>=SIDE_MAX?0:(SIDE_PRICE[lv+1]||0); }
-function sideGap(lv){ return (SIDE_GAP[clamp(lv||1,1,SIDE_MAX)]||2.6)*SIDE_GAP_NERF; }
+function sideGap(lv){ return (SIDE_GAP[clamp(lv||1,1,SIDE_MAX)]||2.6)*defNerf('side'); }
 function sidePadX(side){ return (side<0)?SIDE_PAD:W-SIDE_PAD; }
 function sideDesc(lv){ return T('side.d'+clamp(parseInt(lv,10)||1,1,SIDE_MAX)); }
 /* ── 상점에서 구매 · 레벨업 ── */
@@ -3834,10 +3861,10 @@ function robotLaserSpec(key,lv){
   var l=clamp(lv||1,1,3);
   if(key==='r2'){
     /* 지원 로보 2호 : 호박/금빛 고속 요격 레이저 — 짧은 재장전으로 여러 포탄을 잇달아 */
-    return {range:128+l*22, cd:Math.max(1.15,2.65-l*0.4)*ROBOT_CD_NERF, count:l, width:2.5+l*0.7, glow:5.2+l*1.5};
+    return {range:128+l*22, cd:Math.max(1.15,2.65-l*0.4)*defNerf('robot'), count:l, width:2.5+l*0.7, glow:5.2+l*1.5};
   }
   /* 수호 로보 1호 : 청록빛 수호 레이저 — 넓은 사거리, 단단한 한 줄기 (Lv.3은 두 줄기 동시) */
-  return {range:140+l*24, cd:Math.max(1.55,3.15-l*0.42)*ROBOT_CD_NERF, count:(l>=3?2:1), width:2.9+l*0.75, glow:6.0+l*1.7};
+  return {range:140+l*24, cd:Math.max(1.55,3.15-l*0.42)*defNerf('robot'), count:(l>=3?2:1), width:2.9+l*0.75, glow:6.0+l*1.7};
 }
 function robotLaserRange(key,lv){ return robotLaserSpec(key,lv).range; }
 function lvChipText(){
@@ -3939,11 +3966,22 @@ var SHELL_CANCEL_FORCE=null;                /* 시험용 : 상쇄 확률을 고�
 var DEF_NERF=0.95;
 var ROBOT_CD_NERF=1.05;
 var SIDE_GAP_NERF=1.05;
+/* ── 섹터 1·2 초심자 배려 (2026-12-17) : 위 -5% 너프를 섹터 1·2에서만 되돌린다
+   섹터 1 = 너프 없음 · 섹터 2 = 절반만 · 섹터 3부터는 12/17 현행(DEF_NERF 등) 그대로 ── */
+function defNerf(kind){
+  var a=curSectorNum();
+  if(a<=1) return 1;
+  if(a===2) return kind==='cancel'?0.985:1.015;
+  return kind==='cancel'?DEF_NERF:(kind==='robot'?ROBOT_CD_NERF:SIDE_GAP_NERF);
+}
 /* ── 빠른 포탄(조준 1.26× · 급강하 1.16×) : 아군이 너무 쉽게 지워 버려 실피해가 없었다 ──
    tune().bullet 대비 1.10배 이상 빠른 포탄은 주포 상쇄율 ×0.25 · 로보 레이저가 40% 확률로 놓친다 */
 var FAST_SHELL_MIN_MUL=1.10;
 var FAST_SHELL_CANCEL_MUL=0.25;
 var FAST_SHELL_ROBOT_SKIP=0.40;
+/* 섹터 1·2는 빠른 포탄도 조금 더 잘 지워 준다 (초보가 버틸 수 있게) */
+function fastCancelMul(){ var a=curSectorNum(); return a<=1?0.55:(a===2?0.42:FAST_SHELL_CANCEL_MUL); }
+function fastSkipMul(){ var a=curSectorNum(); return a<=1?0.22:(a===2?0.32:FAST_SHELL_ROBOT_SKIP); }
 var fastShellHitN=0, fastShellCancelN=0, fastShellRobotSkipN=0, slowShellCancelN=0, slowShellHitN=0;
 function isFastShell(b){
   if(!b) return false;
@@ -3956,7 +3994,7 @@ function shellCancelP(){
   if(SHELL_CANCEL_FORCE!=null) return SHELL_CANCEL_FORCE;
   var st=game.stage||1;
   var base=(st<=2)?0.95:Math.max(SHELL_CANCEL_P, 0.95-0.06*(st-2));
-  return base*DEF_NERF;                      /* 아군 방어력 -5% */
+  return base*defNerf('cancel');             /* 아군 방어력 -5% · 섹터 1·2는 초보 배려로 거의 그대로 */
 }
 var robotPassN=0, shellLandN=0, shellHitN=0, chainFxQueue=[];
 /* 시험용 표식 포탄(bundle:2)만 따로 세는 카운터 */
@@ -4085,7 +4123,7 @@ function updateRobots(dt){
       var skipNow=laserSkipNow(w,urgent);
       /* 빠른 포탄(조준·급강하 고속탄)은 로보 레이저가 잘 따라가지 못한다 : 40% 확률로 놓친다
          (2026-12-17 창근님 : "적군의 빠른 포탄에 대한 아군 피해는 너무 없음") */
-      if(!skipNow&&hits[0].b&&isFastShell(hits[0].b)&&Math.random()<FAST_SHELL_ROBOT_SKIP){
+      if(!skipNow&&hits[0].b&&isFastShell(hits[0].b)&&Math.random()<fastSkipMul()){
         skipNow=true; fastShellRobotSkipN++;
         if(urgent&&w.debt>0) w.debt=Math.max(0,w.debt-1);   /* 코앞 우선 규칙 때문에 쌓인 빚은 되돌린다 */
       }
@@ -5197,12 +5235,55 @@ var CURVE={
     bossGap:[[10,0.09],[20,0.012],[30,0.009],[50,0.006],[999,0.004]]
   }
 };
+/* ══════════ 섹터 1·2 초심자 완화 + 첫 스테이지 워밍업 (2026-12-17 창근님 선택) ══════════
+   · 섹터 1 = 20% 완화(0.80) · 섹터 2 = 15% 완화(0.85) · 섹터 3 = 5% 완화(0.95)
+     · 섹터 4부터는 12/17 현행 수치 그대로(1.0) — 창근님 2026-12-17 "섹터3의 공격력5% 줄여줘."
+   · 섹터에 들어와 처음 치르는 '첫 스테이지'는 워밍업 : 24~28% 한 단계 더 느긋하게
+   · 완화는 '적의 공세'에만 건다(내 주포·로보·미사일 성능은 그대로)
+     탄속 ×ease · 편대/조준/돌진/보스 사격 간격 ÷ease · 편대 사격 확률 ×ease · 적 출격 간격 ×(1/워밍업)
+   · 워밍업은 섹터 1·2의 첫 스테이지에만 · 섹터 3은 워밍업 없이 공세만 5% 완화
+     · 섹터 4 이상은 워밍업도, 완화도 없다 */
+var SECTOR_EASE={1:0.80,2:0.85,3:0.95};   /* 섹터 번호 → 적 공세 배율 (1 미만 = 완화) */
+var WARM_EASE={1:0.72,2:0.76};        /* 첫 스테이지 워밍업 배율 (섹터 1 : 28% · 섹터 2 : 24% 더) */
+var warmSector=0, warmStage=0, warmStageDone=false;
+function curSectorNum(){ return Math.max(1,Math.round(secTestAbs||curSectorAbs())); }
+function sectorEaseNow(){
+  var a=curSectorNum();
+  return SECTOR_EASE[a]||1;
+}
+/* 섹터에 들어와 처음 치르는 스테이지를 워밍업으로 잡는다 (보너스 스테이지는 건너뛴다) */
+function beginSectorWarmup(abs){
+  var a=Math.max(1,Math.round(abs==null?curSectorNum():abs));
+  warmSector=a; warmStage=0; warmStageDone=false;
+  if(a<=2&&game.stageKind!=='bonus'&&(game.stage||0)>0){ warmStage=game.stage; warmStageDone=true; }
+}
+function noteSectorWarmup(){
+  var a=curSectorNum();
+  if(a!==warmSector){ beginSectorWarmup(a); return; }
+  if(a<=2&&!warmStageDone&&game.stageKind!=='bonus'){ warmStage=game.stage; warmStageDone=true; }
+}
+function sectorWarmOn(){
+  return !!warmStage&&warmStage===game.stage&&game.stageKind!=='bonus'&&curSectorNum()<=2;
+}
+function warmEaseNow(){ return sectorWarmOn()?(WARM_EASE[curSectorNum()]||1):1; }
+/* 워밍업 동안 적 출격(편대·웨이브·드론) 간격을 같은 비율로 늘린다 */
+function warmSpawnStretch(){ var w=warmEaseNow(); return w<1?1/w:1; }
+/* ── 섹터 1 첫 스테이지(워밍업) : 창근님 2026-12-17 "섹터 1 첫 스테이지 포탄 조금 줄이면..
+   드론들 얼굴 알리고 좋더라고" · "우주선도 소개해도 될거야" ──
+   · 포탄을 한 단계 더 줄인다 : 편대 사격 확률 ×0.72 · 편대/조준 간격 ×1.20 · 추가 동시발사 없음
+   · 적 우주선은 네 종족이 한 대씩 얼굴을 내밀고, 드론도 없애지 않고 느리게 한 번 지나간다 */
+var WARM_SHELL_P=0.72, WARM_SHELL_GAP=1.20;
+function sector1WarmOn(){ return sectorWarmOn()&&curSectorNum()===1; }
 function tune(){
   var n=Math.max(1,game.stage||1);
   var df=defenseFactor();
   var rg=rage.on?1:0;
   var sk=sectorSteps();               /* 0~4 : 섹터가 오를수록 한 단계씩 더 매섭다 (섹터 1은 보정 0 = 초보 그대로) */
-  if(TUNE&&TUNE.stage===n&&TUNE.diff===game.diff&&TUNE.df===df&&TUNE.rage===rg&&TUNE.sec===sk) return TUNE;
+  /* 섹터 1·2 완화 · 첫 스테이지 워밍업 : 적 공세에만 걸린다 (내 성능은 그대로) */
+  var easeS=sectorEaseNow(), easeW=warmEaseNow(), ease=easeS*easeW;
+  /* 섹터 1 첫 스테이지 : 포탄을 한 단계 더 줄여 화면이 복잡하지 않게 */
+  var wsh=sector1WarmOn(), shP=wsh?WARM_SHELL_P:1, shG=wsh?WARM_SHELL_GAP:1;
+  if(TUNE&&TUNE.stage===n&&TUNE.diff===game.diff&&TUNE.df===df&&TUNE.rage===rg&&TUNE.sec===sk&&TUNE.easeS===easeS&&TUNE.easeW===easeW) return TUNE;
   var easy=game.diff==='easy';
   var hard=game.diff==='hard';
   var c=easy?CURVE.easy:CURVE.normal;
@@ -5225,19 +5306,20 @@ function tune(){
                       :Math.min(4,Math.floor(Math.max(0,n-9)/6)));
   TUNE={
     stage:n, diff:game.diff, df:df, rank:allyDefenseRank(), rage:rg, hard:hard, sec:sk,
+    easeS:easeS, easeW:easeW, ease:ease, warmShell:wsh?1:0,
     atkMul:ATK_PLUS*ATK_UP5,    /* 탄속 : 기본 +10% · ×5% 더 (총 +15.5%) */    /* 탄속 : 기본 +10% · 스테이지별 상승폭을 조금 더 키우고 방어력 보정으로 최대 +18% */
-    bullet: Math.round(bBase*ATK_SPD*(1+0.4*up)*rSpd*ATK_PLUS*ATK_UP5*hm*sSpd),
-    diveGap: Math.max(0.30,dGap)*hg*sRate,
+    bullet: Math.round(bBase*ATK_SPD*(1+0.4*up)*rSpd*ATK_PLUS*ATK_UP5*hm*sSpd*ease),
+    diveGap: Math.max(0.30,dGap)*hg*sRate/ease,
     diveCount: Math.min(easy?4:(hard?7:6),1+Math.floor(rampUp(n,easy?[[9,0.25],[30,0.07],[999,0.05]]:[[5,0.5],[30,hard?0.2:0.12],[999,0.09]]))),
-    diveDur: Math.max(easy?1.05:0.85,dDur)*hg,
+    diveDur: Math.max(easy?1.05:0.85,dDur)*hg/easeW,   /* 워밍업 판 : 우주선 돌진도 느릿느릿 */
     /* 편대 사격 간격 : 기본 -12% · 방어력 보정으로 최대 -18% (더 자주) · 섹터마다 -10% */
-    formGap: Math.max(easy?0.55:0.40,fGap)*hg/(1+0.5*up)*ATK_GAP/rRate/ATK_PLUS/ATK_UP5*sRate,
+    formGap: Math.max(easy?0.55:0.40,fGap)*hg/(1+0.5*up)*ATK_GAP/rRate/ATK_PLUS/ATK_UP5*sRate/ease*shG,
     /* 조준 사격 기본 간격 : -10% (조금 더 자주 조준해 쏜다) · 섹터마다 -10% */
-    aimGap: Math.max(0.22,aGap)*hg*ATK_AIM/rRate/ATK_PLUS/ATK_UP5*sRate,
+    aimGap: Math.max(0.22,aGap)*hg*ATK_AIM/rRate/ATK_PLUS/ATK_UP5*sRate/ease*shG,
     /* 편대 사격 확률 : 최대 +16% · 섹터마다 조금씩 더 */
-    formShoot: Math.min(1,(easy?Math.max(0.4,0.6-(n-1)*0.02):Math.min(1,0.58+(n-1)*0.085))*(1+0.35*up)*(1+0.06*sk)*1.05),   /* 전체 공격력 +5% : 사격 확률에도 고르게 */
-    bossGap: Math.max(easy?0.34:0.26,bGap)*hg/(1+0.45*up)*ATK_GAP/rRate/ATK_PLUS/ATK_UP5*sRate,
-    shotBonus: shotB,
+    formShoot: Math.min(1,(easy?Math.max(0.4,0.6-(n-1)*0.02):Math.min(1,0.58+(n-1)*0.085))*(1+0.35*up)*(1+0.06*sk)*1.05*easeS*shP),   /* 전체 공격력 +5% · 섹터 1·2 완화 (섹터 1 첫 판은 한 단계 더) */
+    bossGap: Math.max(easy?0.34:0.26,bGap)*hg/(1+0.45*up)*ATK_GAP/rRate/ATK_PLUS/ATK_UP5*sRate/ease,
+    shotBonus: wsh?0:shotB,            /* 섹터 1 첫 판 : 한 번에 여러 발 뿌리지 않는다 */
     bossHp: Math.round(((easy?40:52)+Math.max(0,(n-2))*10)*(hard?1.25:1)*sHp*BOSS_HP_UP)
   };
   return TUNE;
@@ -5287,10 +5369,15 @@ function updateRage(dt){
 /* ══════════════ 자폭 소형 드론 : 가끔 붉은 조준선과 함께 내리꽂는다 ══════════════ */
 var droneT=0, droneSent=0;
 /* 자폭·저공 드론 출격 박자 : 고스테이지로 갈수록 더 잦아진다 (8스테이지까지는 그대로) */
+/* 섹터 1·2(특히 쉬움)는 자폭·저공 드론이 덜 몰린다 */
+function droneEaseMul(){
+  if(curSectorNum()>2) return 1;
+  return game.diff==='easy'?1.55:1.25;
+}
 function droneGap(a,b){
   var s=Math.max(1,game.stage||1);
   var k=clamp(1-(s-8)*0.012,0.62,1);
-  return rand(a,b)*k;
+  return rand(a,b)*k*droneEaseMul();
 }
 function droneReset(first){
   droneT=droneGap(first?7:12,first?12:18);
@@ -5322,9 +5409,11 @@ function spawnDroneWarn(){
       var x=rand(58,W-58);
       enemies.push({
         type:'drone',x:x,y:-34,bx:x,by:96,wy:rand(52,86),row:undefined,col:undefined,
-        hp:1,maxhp:1,w:ETYPE.drone.w,h:ETYPE.drone.h,phase:'warn',t:0,dur:0.85,
+        hp:1,maxhp:1,w:ETYPE.drone.w,h:ETYPE.drone.h,phase:'warn',t:0,
+        dur:sector1WarmOn()?1.15:0.85,   /* 워밍업 : 겨냥을 길게 보여 주고 천천히 내려온다 */
         seed:rand(0,6.283),flash:0,shootT:99,shots:0,score:ETYPE.drone.score,dead:false,
-        sp:0,maxSp:rand(430,560),aimX:x,vx:0,vy:120
+        gentle:sector1WarmOn()?1:0,
+        sp:0,maxSp:sector1WarmOn()?rand(270,330):rand(430,560),aimX:x,vx:0,vy:120
       });
       droneSent++;
       sfx('droneWarn',x);
@@ -5348,7 +5437,7 @@ var LOW_FAR_SC=0.42, LOW_NEAR_SC=1.34, LOW_TOP=-26, LOW_HOVER_P=0.70;
 function lowBottomY(){ return groundY()-16; }
 function lowSpan(){ return Math.max(120,lowBottomY()-LOW_TOP); }
 function lowDroneReset(first){
-  lowDroneT=rand(first?6.6:8.4,first?10.4:13.2);   /* 9~14초 박자에 맞춘 첫 출격 간격 */
+  lowDroneT=rand(first?6.6:8.4,first?10.4:13.2)*droneEaseMul();   /* 9~14초 박자에 맞춘 첫 출격 간격 */
   if(first){ lowDroneSeen=false; lowDroneKills=0; lowDroneZaps=0; }
 }
 function lowDroneScaleFor(p){
@@ -5361,6 +5450,7 @@ function spawnLowDrone(){
     type:'lowdrone',x:x,y:LOW_TOP,aimX:x,seed:rand(0,6.283),
     hp:1,maxhp:1,w:ETYPE.lowdrone.w*LOW_FAR_SC,h:ETYPE.lowdrone.h*LOW_FAR_SC,
     phase:'low',t:0,p:0,sc:LOW_FAR_SC,sway:rand(12,20),vy:44,hoverT:0,
+    gentle:sector1WarmOn()?1:0,   /* 섹터 1 첫 판 : 아주 느리게 지나가며 얼굴만 보여 준다 */
     dead:false,flash:0,score:ETYPE.lowdrone.score,shots:0
   };
   buildDamage(e);
@@ -5379,19 +5469,20 @@ function updateLowDrone(e,dt,t){
   if(e.phase!=='dive'){
     /* 위협적으로 내 조종석 쪽으로 좁혀 온다 : 내가 빠르게 움직이면 따라오지 못한다 */
     var aim=player.alive?player.x:e.aimX;
-    e.aimX+=clamp(aim-e.aimX,-46*dt,46*dt);
+    var track=(e.gentle?24:46)*dt;          /* 워밍업 드론은 따라오는 힘도 약하다 */
+    e.aimX+=clamp(aim-e.aimX,-track,track);
   }
   if(e.phase==='low'){
-    e.vy=44+72*clamp(e.p,0,1);
+    e.vy=(44+72*clamp(e.p,0,1))*(e.gentle?0.55:1);
     e.y+=e.vy*dt;
-    if(e.p>=LOW_HOVER_P){ e.phase='hover'; e.hoverT=rand(1.3,1.9); e.t=0; }
+    if(e.p>=LOW_HOVER_P){ e.phase='hover'; e.hoverT=e.gentle?rand(2.6,3.4):rand(1.3,1.9); e.t=0; }
   }else if(e.phase==='hover'){
     /* 겨냥 : 저공에 잠깐 머물며 고도를 유지한다 (그림자·고리로 곧 내리찍을 곳을 알린다) */
     e.hoverT-=dt;
     e.y-=7*dt;
     if(e.hoverT<=0){ e.phase='dive'; e.t=0; e.vy=150; e.aimX=player.alive?player.x:e.aimX; }
   }else{
-    e.vy=Math.min(430,e.vy+760*dt);
+    e.vy=Math.min(e.gentle?230:430,e.vy+760*dt*(e.gentle?0.6:1));
     e.y+=e.vy*dt;
   }
   e.p=clamp((e.y-LOW_TOP)/span,0,1);
@@ -5412,7 +5503,8 @@ function lowDroneCrash(e){
   var x=clamp(e.x,14,W-14);
   e.dead=true;
   lowDroneExplode(e,false);
-  if(game.state==='play'&&player.alive&&Math.abs(x-player.x)<44) damagePlayer('lowdrone');
+  /* 워밍업 드론(gentle)은 착지해도 피해 없이 '얼굴만 보여 주고' 사라진다 */
+  if(!e.gentle&&game.state==='play'&&player.alive&&Math.abs(x-player.x)<44) damagePlayer('lowdrone');
 }
 /* ── 저공 드론 폭발 : 공중이면 위·아래로 퍼지는 입체 충격 고리, 바닥이면 탄흔까지 ── */
 function lowDroneExplode(e,air){
@@ -5697,6 +5789,7 @@ function relayoutFormation(){
 function spawnWave(){
   var n=game.stage;
   var plan=planFor(n);
+  var spr=warmSpawnStretch();   /* 워밍업 스테이지 : 편대 출격을 느긋하게 */
   spawnTally=0;
   var bossWave=plan.boss&&game.wave===plan.waves;
   if(bossWave){ bossBattleNo++; spawnBoss(); waveActive=true; return; }
@@ -5710,16 +5803,17 @@ function spawnWave(){
   /* 두 번째 편대 : 잠시 뒤 아래 줄이 이어서 몰려온다 (한 섹터가 넉넉히 이어지도록) */
   if(plan.rows>half){
     spawnPending++;
-    later(plan.flightGap||2600,function(){
+    later((plan.flightGap||2600)*spr,function(){
       spawnPending--;
       if(game.state!=='play'||!waveActive) return;
-      spawnFlight(half,plan.rows,plan,L,1);
+      var t2=spawnFlight(half,plan.rows,plan,L,1);
+      if(sector1WarmOn()) announceSpecies(t2);   /* 섹터 1 첫 판 : 둘째 편대 종족도 소개 */
     });
   }
   /* 추가 편대 : 맨 아래에 한 줄을 더 붙여 공격자를 조금 늘린다 (위 편대와 반 칸 엇갈리게) */
   if(plan.extra>0){
     spawnPending++;
-    later((plan.flightGap||2600)*1.5,function(){
+    later((plan.flightGap||2600)*1.5*spr,function(){
       spawnPending--;
       if(game.state!=='play'||!waveActive) return;
       spawnExtraFlight(plan,L);
@@ -5733,7 +5827,15 @@ function spawnFlight(fromRow,toRow,plan,L,flight){
     for(var c=0;c<plan.cols;c++){
       var roll=(c*7+r*3+n*5)%10;
       var type='bee';
-      if(r===0) type='crab';
+      if(sector1WarmOn()){
+        /* 섹터 1 첫 스테이지 : 적 우주선 소개 — 편대마다 네 종족이 한 대씩은 보이게
+           (맨 윗줄은 크랩, 둘째 줄 한가운데쯤에 성운 문어·번개 도마뱀을 한 대씩) */
+        if(r===0) type='crab';
+        else if(r===1&&c===1) type='octo';
+        else if(r===1&&c===3) type='bolt';
+        else type='bee';
+      }
+      else if(r===0) type='crab';
       else if(n>=5&&roll<3) type='bolt';
       else if(n>=3&&roll<6) type='octo';
       else if(n>=4&&(c+r)%4===0) type='crab';
@@ -5929,6 +6031,8 @@ function startGame(diff, fromStage){
     want=clamp(Math.floor(numOr(fromStage,1)),1,999);
     if(want<=1) saveLastStage(1);      /* '1단계부터' : 이어서 시작 지점도 1로 새로 잡는다 */
   }
+  /* 새 출격 : 이번 판의 '섹터 첫 스테이지 워밍업'을 다시 잡는다 (섹터 1·2는 첫 판이 워밍업) */
+  warmSector=0; warmStage=0; warmStageDone=false;
   startStage(want);
 }
 function startStage(n){
@@ -5936,6 +6040,7 @@ function startStage(n){
   game.stage=n; game.wave=0;
   noteStageReached(n);                 /* 도달한 스테이지를 저장 : 다음에 이어서 시작 */
   game.stageKind=(n%3===0)?'bonus':'normal';
+  noteSectorWarmup();                  /* 섹터 1·2에 들어와 처음 치르는 스테이지 = 워밍업 */
   /* 혹시 클리어 대기 중에 바닥에 닿지 못한 포탄이 남았다면, 조용히 사라지지 않고 바닥에서 터지게 한다 */
   if(ebullets.length){
     var sgy=groundY();
@@ -5948,8 +6053,14 @@ function startStage(n){
   rage.on=false; rage.t=0; rage.next=rand(12,18); TUNE=null;
   /* 고스테이지 : 5스테이지마다(5·10·15…) 진입 직후 맹공이 몰아친다 */
   if(n>=10&&n%5===0) rage.next=rand(3.0,5.0);
-  droneT=rand(8,14);
-  lowDroneT=rand(7,11);
+  /* 섹터 1 첫 스테이지(워밍업) : 드론은 일찍 한 번 '얼굴'만 보여 주고 아주 느리게 지나간다 */
+  if(sector1WarmOn()){
+    droneT=rand(9,13);
+    lowDroneT=rand(5,8);
+  }else{
+    droneT=rand(8,14)*warmSpawnStretch();
+    lowDroneT=rand(7,11)*droneEaseMul()*warmSpawnStretch();
+  }
   hideBossBar();
   updateHUD();
   if(game.stageKind==='bonus'){
@@ -5983,7 +6094,7 @@ function onWaveClear(){
   var plan=planFor(game.stage);
   if(game.wave<plan.waves){
     game.wave++;
-    later(plan.waveGap||1500,function(){
+    later((plan.waveGap||1500)*warmSpawnStretch(),function(){
       if(game.state==='play') spawnWave();
     });
   }else{
@@ -6797,9 +6908,17 @@ function updatePlayer(dt){
    "정지해서 방어하는데 아군은 데미지가 전혀 없네?" · "한곳에 머무면 4초 내에 아웃되게 해줘."
    · 일반 전투에서 조종석이 한 자리에 머물면(좌우 ±14px) campT 를 쌓는다.
    · 1.8초부터 붉은 표적 조준원·경고 문구·카운트다운이 뜨고 경고음이 빨라진다.
-   · 4.0초에 적의 정밀 표적 폭격을 맞아 체력과 상관없이 즉시 아웃된다.
+   · 4.0초(쉬움 난이도 6.0초)에 적의 정밀 표적 폭격을 맞아 체력과 상관없이 즉시 아웃된다.
    · 보너스 스테이지 · 섹터 휴게 · 일시정지 · 도발 연출 중에는 세지 않는다. */
 var CAMP_LIMIT=4.0, CAMP_WARN_AT=1.8, CAMP_MOVE_PX=14;
+/* ── 쉬움 난이도는 정지 아웃 6.0초 (2026-12-17 창근님 선택 : "쉬움 정지 6초 · 섹터 3부터 현행 유지")
+   보통·도전은 4.0초 그대로. 경고 시작도 비례해 쉬움은 3.0초로 여유 있게 잡는다.
+   화면 경고 문구의 '4초'도 숫자를 하드코딩하지 않고 campLimitSec() 로 그때그때 적는다. */
+var CAMP_LIMIT_EASY=6.0, CAMP_WARN_AT_EASY=3.0;
+function campLimit(){ return game.diff==='easy'?CAMP_LIMIT_EASY:CAMP_LIMIT; }
+function campWarnAt(){ return game.diff==='easy'?CAMP_WARN_AT_EASY:CAMP_WARN_AT; }
+function campLimitSec(){ return Math.round(campLimit()); }        /* 화면 표시용 : 4 또는 6 */
+function campWarnTxt(){ return T('camp.warn',{n:campLimitSec()}); }
 var campT=0, campAnchor=0, campWarn=false, campOut=false, campBeepT=0, campBeam=null;
 var campForce=false;                    /* 시험용 : 무적 모드에서도 정지 아웃을 실제로 재현한다 */
 var campGuardOn=true;                   /* 시험용 : 밸런스 측정 때 정지 아웃만 잠시 끈다 */
@@ -6827,15 +6946,15 @@ function updateCamp(dt){
   }else{
     campT+=dt;
   }
-  if(!campWarn&&campT>=CAMP_WARN_AT){ campWarn=true; campBeepT=0; sfx('droneWarn',player.x); }
-  if(campWarn&&campT<CAMP_LIMIT){
+  if(!campWarn&&campT>=campWarnAt()){ campWarn=true; campBeepT=0; sfx('droneWarn',player.x); }
+  if(campWarn&&campT<campLimit()){
     campBeepT-=dt;
     if(campBeepT<=0){
-      campBeepT=Math.max(0.16,0.62-(campT-CAMP_WARN_AT)*0.16);
+      campBeepT=Math.max(0.16,0.62-(campT-campWarnAt())*0.16);
       sfx('ting1',player.x);
     }
   }
-  if(campT>=CAMP_LIMIT&&!campOut) campStrike();
+  if(campT>=campLimit()&&!campOut) campStrike();
 }
 /* 적의 정밀 표적 폭격 : 위에서 붉은 조준 빔이 내리꽂혀 체력과 무관하게 즉시 아웃 */
 function campStrike(){
@@ -6861,7 +6980,8 @@ function drawCampWarn(){
   var x=player.x, y=player.y;
   ctx.save();
   if(show){
-    var left=Math.max(0,CAMP_LIMIT-campT);
+    var wtxt=campWarnTxt();
+    var left=Math.max(0,campLimit()-campT);
     var p=0.5+0.5*Math.sin(game.time*14);
     var r=34+p*7;
     ctx.lineWidth=2;
@@ -6886,9 +7006,9 @@ function drawCampWarn(){
     ctx.textAlign='center'; ctx.textBaseline='middle';
     ctx.font='800 12px Jua, Galmuri11, sans-serif';
     ctx.fillStyle='rgba(20,6,10,.65)';
-    ctx.fillText(T('camp.warn'),x+1,Math.max(26,y-98)+1);
+    ctx.fillText(wtxt,x+1,Math.max(26,y-98)+1);
     ctx.fillStyle='#FFD3D6';
-    ctx.fillText(T('camp.warn'),x,Math.max(26,y-98));
+    ctx.fillText(wtxt,x,Math.max(26,y-98));
     ctx.font='800 16px Jua, Galmuri11, sans-serif';
     ctx.fillStyle='#FF8A94';
     ctx.fillText(T('camp.count',{s:left.toFixed(1)}),x,y+58);
@@ -7897,6 +8017,8 @@ var EBPAT={
 var patSeen={fan:0,stg:0,zig:0,dive:0,arc:0,std:0};   /* 패턴별 발사 횟수 (검증용) */
 /* 2026-12-17 : 곡선 투척 포탄을 2스테이지부터 32%로 (창근님 : "곡선 사향한 포탄도 않느껴 지고.") */
 var ARC_MIN_STAGE=2, ARC_P=0.32, ARC_AX_MIN=230, ARC_AX_MAX=360;
+/* 섹터 1·2(특히 쉬움)는 곡선 투척 포탄이 덜 섞인다 */
+function arcPNow(){ return ARC_P*(curSectorNum()<=2?(game.diff==='easy'?0.5:0.85):1); }
 /* ① 부채꼴 산탄 : 세 갈래로 넓게 흩어지며 느리게 내려온다 */
 function enemyFanShell(e,ang,speed){
   patSeen.fan++;
@@ -7957,7 +8079,7 @@ function enemyVolley(e,ang,tn){
   /* 쉬움 난이도 : 아이·초보도 피할 수 있도록 단발 위주로 섞는다 */
   if(game.diff==='easy'&&pr<0.45){ patSeen.std++; enemyShoot(e,spd,true,0); return 1; }
   /* 2스테이지부터 : 곡선 투척이 32%로 확실히 섞인다 (창근님이 몸으로 느낄 수 있게) */
-  if(stg>=ARC_MIN_STAGE&&pr<ARC_P){ enemyArcShell(e,ang,spd); return 1; }
+  if(stg>=ARC_MIN_STAGE&&pr<arcPNow()){ enemyArcShell(e,ang,spd); return 1; }
   if(stg>=2&&pr<0.56){ enemyFanShell(e,ang,spd*0.88); return 3; }
   if(stg>=2&&pr<0.80){ enemyCrossShell(e,ang,spd*1.02); return 2; }
   if(stg>=3&&pr<0.94){ enemyZigShell(e,ang,spd); return 1; }
@@ -8115,7 +8237,7 @@ function updateDives(dt){
     e.fromX=e.x; e.fromY=e.y; e.shots=0;
     e.side=Math.random()<0.5?1:-1;
     /* ⑨ 가끔 유도 미사일처럼 아군을 따라 휘어지는 추적 돌진 (선회 한계가 있어 피할 수 있다) */
-    e.homing=((game.stage||1)>=3)&&(Math.random()<HOMING_P);
+    e.homing=((game.stage||1)>=3)&&(Math.random()<homingPNow());
     e.hx=undefined; e.hang=0; e.homingT=0;
     if(e.homing) homingWarn(e);
   }
@@ -8128,6 +8250,8 @@ var diveTimer=0;
    · 출발할 때 예고 광채 + 경고음, 날아가는 동안 주황 꼬리 불꽃
    · 가까이서 막 격추하면 '아슬아슬' 스릴 효과(closeCallFX)가 터진다 */
 var HOMING_P=0.28, HOMING_TURN=1.55, HOMING_SPD_MIN=205, HOMING_SPD_MAX=330;
+/* 섹터 1·2(특히 쉬움)는 유도기동이 덜 나온다 */
+function homingPNow(){ return HOMING_P*(curSectorNum()<=2?(game.diff==='easy'?0.45:0.8):1); }
 var homingStat={warns:0,flown:0,kills:0};
 function homingWarn(e){
   homingStat.warns++;
@@ -8537,7 +8661,7 @@ function checkCollisions(){
            ── 빠른 포탄(조준 1.26×·급강하 1.16×)은 상쇄율 ×0.25 : 주포의 탄막을 뚫고 들어온다 ── */
         if(ebs.cnOk===undefined){
           var fastC=isFastShell(ebs);
-          ebs.cnOk=(Math.random()<shellCancelP()*(fastC?FAST_SHELL_CANCEL_MUL:1));
+          ebs.cnOk=(Math.random()<shellCancelP()*(fastC?fastCancelMul():1));
           ebs.fastC=fastC;
         }
         if(!ebs.cnOk) continue;
@@ -10942,6 +11066,13 @@ window.__capy={
     return {warnLen:DRONE_WARN_LEN,cases:out};
   },
   droneNow:function(){ droneT=999; spawnDroneWarn(); return true; },
+  /* 저공·자폭 드론의 실제 속도·워밍업 여부 (초보 완화 검증용) */
+  droneState:function(){ var out=[];
+    for(var i=0;i<enemies.length;i++){ var e=enemies[i];
+      if(e.type!=='lowdrone'&&e.type!=='drone') continue;
+      out.push({type:e.type,x:+e.x.toFixed(1),y:+e.y.toFixed(1),phase:e.phase||'',gentle:e.gentle?1:0,
+        vy:+(e.vy||0).toFixed(0),sp:+(e.sp||0).toFixed(0),maxSp:+(e.maxSp||0).toFixed(0),dur:+(e.dur||0).toFixed(2)}); }
+    return out; },
   droneHit:function(){ for(var i=0;i<enemies.length;i++){ if(enemies[i].type==='drone'){ var e=enemies[i]; e.y=player.y; e.x=player.x; return true; } } return false; },
   killDrone:function(){ for(var i=0;i<enemies.length;i++){ var e=enemies[i]; if(e.type==='drone'&&!e.dead){ hitEnemy(e,99,e.x,e.y); return true; } } return false; },
   /* ══ 저공 입체 드론 · 탄착흔 · 순차 요격 시험 훅 ══ */
@@ -11074,7 +11205,7 @@ window.__capy={
     TUNE=null;
     return {cancel:SHELL_CANCEL_P,cancelNow:+shellCancelP().toFixed(3),plus:ATK_PLUS,up5:ATK_UP5,gap:ATK_GAP,aim:ATK_AIM,hp:ENEMY_HP_MUL}; },
   cancelP:function(stage){ var old=game.stage; if(stage!==undefined) game.stage=stage;
-    var p=shellCancelP(); game.stage=old; return {stage:stage===undefined?old:stage,p:+p.toFixed(4),base:SHELL_CANCEL_P,nerf:DEF_NERF}; },
+    var p=shellCancelP(); game.stage=old; return {stage:stage===undefined?old:stage,p:+p.toFixed(4),base:SHELL_CANCEL_P,nerf:DEF_NERF,nerfNow:+defNerf('cancel').toFixed(4),sector:curSectorNum()}; },
   /* ══ 2026-12-17 창근님 6종 개선 시험 훅 ══ */
   setWeapon:function(k){ if(k&&WEAPONS[k]){ shop.weapons[k]=true; shop.weapon=k; } else shop.weapon='';
     player.wCool=0; saveShop(); updatePowerHUD(); return shop.weapon; },
@@ -11083,6 +11214,7 @@ window.__capy={
     var r2=[1,2,3].map(function(l){ return +robotLaserSpec('r2',l).cd.toFixed(4); });
     var p1=planFor(1);
     return {defNerf:DEF_NERF, robotCdNerf:ROBOT_CD_NERF, sideGapNerf:SIDE_GAP_NERF,
+      nowNerf:{cancel:+defNerf('cancel').toFixed(4),robot:+defNerf('robot').toFixed(4),side:+defNerf('side').toFixed(4),sector:curSectorNum()},
       cancel:{s1:+shellCancelP().toFixed(4),base:SHELL_CANCEL_P,
         old:{s1:0.95,floor:0.72}, nowAt:(function(){ var o=game.stage; var r={}; [1,2,3,5,10,20].forEach(function(st){ game.stage=st; r[st]=+shellCancelP().toFixed(4); }); game.stage=o; TUNE=null; return r; })()},
       robotCd:{r1:r1,r2:r2,old:{r1:[2.73,2.31,1.89],r2:[2.25,1.85,1.45]}},
@@ -11090,7 +11222,8 @@ window.__capy={
       formation:{up:FORMATION_RATE_UP,flightGap:p1.flightGap,waveGap:p1.waveGap,old:{flightGap:2600,waveGap:1600},
         rateRatio:+(2600/p1.flightGap).toFixed(4)},
       fast:{minMul:FAST_SHELL_MIN_MUL,cancelMul:FAST_SHELL_CANCEL_MUL,robotSkip:FAST_SHELL_ROBOT_SKIP,
-        cancelNow:+(shellCancelP()*FAST_SHELL_CANCEL_MUL).toFixed(4),
+        cancelMulNow:+fastCancelMul().toFixed(4),robotSkipNow:+fastSkipMul().toFixed(4),
+        cancelNow:+(shellCancelP()*fastCancelMul()).toFixed(4),
         hit:fastShellHitN,cancel:fastShellCancelN,robotSkipN:fastShellRobotSkipN,
         slowHit:slowShellHitN,slowCancel:slowShellCancelN,
         inField:(function(){ var f=0,s=0; for(var i=0;i<ebullets.length;i++){ if(isFastShell(ebullets[i])) f++; else s++; } return {fast:f,slow:s}; })()},
@@ -11119,7 +11252,8 @@ window.__capy={
   fastStat:function(){ return {hit:fastShellHitN,cancel:fastShellCancelN,robotSkip:fastShellRobotSkipN,
     slowHit:slowShellHitN,slowCancel:slowShellCancelN,
     cancelMul:FAST_SHELL_CANCEL_MUL,robotMissP:FAST_SHELL_ROBOT_SKIP,minMul:FAST_SHELL_MIN_MUL,
-    cancelNow:+(shellCancelP()*FAST_SHELL_CANCEL_MUL).toFixed(4),normalNow:+shellCancelP().toFixed(4)}; },
+    cancelMulNow:+fastCancelMul().toFixed(4),robotMissPNow:+fastSkipMul().toFixed(4),sector:curSectorNum(),
+    cancelNow:+(shellCancelP()*fastCancelMul()).toFixed(4),normalNow:+shellCancelP().toFixed(4)}; },
   fastReset:function(){ fastShellHitN=0; fastShellCancelN=0; fastShellRobotSkipN=0; slowShellCancelN=0; slowShellHitN=0; return true; },
   dropInfo:function(){ return {scale:DROP_SCALE,bonusStream:BONUS_STREAM_N,
     chances:{crab:+(0.14*DROP_SCALE).toFixed(4),octo:+(0.16*DROP_SCALE).toFixed(4),
@@ -11332,11 +11466,11 @@ window.__capy={
   ally:function(k){ if(k) setAlliance(k,{silent:true}); return kd.mine; },
   over:function(){ if(game.state==='play'||game.state==='dying') gameOver(); return game.state; },
   /* ── 한곳 정지 아웃 시험 훅 ── */
-  camp:function(){ return {t:+campT.toFixed(2),limit:CAMP_LIMIT,warnAt:CAMP_WARN_AT,movePx:CAMP_MOVE_PX,
+  camp:function(){ return {t:+campT.toFixed(2),limit:campLimit(),limitEasy:CAMP_LIMIT_EASY,warnAt:campWarnAt(),warnAtEasy:CAMP_WARN_AT_EASY,movePx:CAMP_MOVE_PX,diff:game.diff,
     warn:campWarn,out:campOut,anchor:+campAnchor.toFixed(1),x:+player.x.toFixed(1),y:+player.y.toFixed(1),
     state:game.state,hp:pilotHp,hearts:game.hearts,exempt:campExempt(),beam:!!campBeam,
-    texts:{warn:T('camp.warn'),count:T('camp.count',{s:'1.2'}),out:T('camp.out'),outSub:T('camp.outSub')}}; },
-  campSet:function(sec){ campT=Math.max(0,Number(sec)||0); campWarn=campT>=CAMP_WARN_AT; campOut=false;
+    texts:{warn:campWarnTxt(),count:T('camp.count',{s:'1.2'}),out:T('camp.out'),outSub:T('camp.outSub')}}; },
+  campSet:function(sec){ campT=Math.max(0,Number(sec)||0); campWarn=campT>=campWarnAt(); campOut=false;
     campAnchor=player.x; return this.camp(); },
   campReset:function(){ campReset(); return this.camp(); },
   campMove:function(dx){ player.tx=clamp(player.x+(Number(dx)||0),22,W-22); return this.camp(); },
@@ -11385,6 +11519,21 @@ window.__capy={
   medkit:function(){ buyMedkit(); },
   fireGap:function(){ return fireInterval(); },
   tune:function(){ return tune(); },
+  /* 섹터 1·2 완화 · 첫 스테이지 워밍업 상태 (시험용) */
+  warm:function(){ return {sector:curSectorNum(),stage:game.stage,kind:game.stageKind,warmStage:warmStage,
+    warmSector:warmSector,done:warmStageDone,on:sectorWarmOn(),ease:+warmEaseNow().toFixed(3),
+    sectorEase:+sectorEaseNow().toFixed(3),stretch:+warmSpawnStretch().toFixed(3),diff:game.diff,
+    shellOn:sector1WarmOn()}; },
+  warmAt:function(stage,diff,sector){
+    var s=game.stage, d=game.diff, a=secTestAbs, k=game.stageKind, ws=warmStage, wd=warmStageDone, wsec=warmSector;
+    game.stage=Math.max(1,parseInt(stage,10)||1); if(diff) game.diff=diff;
+    if(sector!=null) secTestAbs=Math.max(1,parseInt(sector,10)||1);
+    game.stageKind=(game.stage%3===0)?'bonus':'normal';
+    warmSector=curSectorNum(); warmStage=game.stage; warmStageDone=true; TUNE=null;
+    var t=tune();
+    game.stage=s; game.diff=d; secTestAbs=a; game.stageKind=k; warmStage=ws; warmStageDone=wd; warmSector=wsec; TUNE=null;
+    return t;
+  },
   bossVolley:function(){ return boss?boss.volley:0; },
   god:function(on){ player.grace=on?1e9:0; if(on) player.invuln=1e9; },
   bossHp:function(n){ if(boss){ boss.hp=boss.maxhp=Math.max(1,Math.round(n||600)); updateBossBar(); } },
@@ -11626,6 +11775,7 @@ window.__capy={
       playSec:+playSec.toFixed(1),done:secDone,abs:curSectorAbs(),steps:sectorSteps(),
       label:secLabel(curSectorAbs()),hud:(sectorVal?sectorVal.textContent:''),
       on:secBreakOn,dur:secDur,left:Math.max(0,secUntil-Date.now()),ready:secReady,next:secNext,
+      ease:+sectorEaseNow().toFixed(3),warmOn:sectorWarmOn(),warmStage:warmStage,
       panel:(panelSector&&!panelSector.hidden?'sector':'other')};
   },
   breakNow:function(n){ secTestAbs=0; startSectorBreak(n==null?Math.max(1,Math.floor(playSec/SECTOR_SEC)+1):n);
@@ -11635,7 +11785,7 @@ window.__capy={
   launchSector:function(){ if(btnSecGo&&!btnSecGo.disabled) btnSecGo.click();
     return {state:game.state,panel:(elOverlay.hidden?'none':'open'),on:secBreakOn}; },
   setSector:function(n){ var a=Math.max(1,parseInt(n,10)||1);
-    secTestAbs=0; playSec=(a-1)*SECTOR_SEC; secDone=a-1; TUNE=null; saveLimits(); updateSectorHud(); renderLimitUI();
+    secTestAbs=0; playSec=(a-1)*SECTOR_SEC; secDone=a-1; beginSectorWarmup(a); TUNE=null; saveLimits(); updateSectorHud(); renderLimitUI();
     return {abs:curSectorAbs(),steps:sectorSteps(),hud:(sectorVal?sectorVal.textContent:''),playSec:+playSec.toFixed(1)}; },
   clearSector:function(){ secTestAbs=0; playSec=0; secDone=0; TUNE=null; saveLimits(); updateSectorHud(); renderLimitUI(); return true; },
   resetLimits:function(){ lossCount=0; retryUntil=0; playSec=0; secDone=0; saveLimits(); renderLimitUI(); updateSectorHud(); return true; }
