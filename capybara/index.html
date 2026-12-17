@@ -11913,5 +11913,21 @@ window.__capy={
   }
 })();
 </script>
+<script id="country-stats-hit">
+/* 🌍 국가별 접속 수 — 창근님 전용 통계(개인 IP 저장 0, 국가 코드만 +1).
+   실패하면 조용히 넘어간다(silent catch). 게임 진행·점수·기존 카운터와 무관. */
+(function () {
+  try {
+    var URL = 'https://pi-country-stats.changgeunsong624-824.workers.dev/hit?app=capybara';
+    var K = 'capy_country_hit_at', now = Date.now();
+    var last = parseInt(sessionStorage.getItem(K) || '0', 10);
+    if (last && now - last < 30 * 60 * 1000) return;   /* 같은 세션 30분 안에는 한 번만 */
+    sessionStorage.setItem(K, String(now));
+    if (!window.fetch) return;
+    var p = fetch(URL, { method: 'POST', mode: 'cors', keepalive: true, cache: 'no-store' });
+    if (p && p.catch) p.catch(function () {});
+  } catch (e) {}
+})();
+</script>
 </body>
 </html>
