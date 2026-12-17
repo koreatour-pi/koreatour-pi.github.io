@@ -1842,17 +1842,29 @@ function migrateScoreScale(){
 /* ══════════════════ 👀 접속 카운트 ══════════════════
    [실사이트 배포판] 무료·무인증 카운터 abacus.jasoncameron.dev 에
    파이 유저들의 실제 방문을 누적한다 (새 방문은 /hit, 이미 센 방문은 /get).
-   네트워크가 막히거나 오류가 나면 이 기기 카운트(localStorage)로 대신하고,
+   · 요청은 15초(VISIT_TIMEOUT_MS)까지 기다리고, 실패하면 2초 뒤 한 번 더 시도한다.
+     재시도는 /get 으로 읽기만 해서 같은 방문이 두 번 세지지 않게 한다.
+   · 그래도 실패하면 마지막으로 서버에서 받아 둔 누적값(VISITS_NET_KEY)을 그대로 보여 준다.
+     서버 값을 한 번도 받은 적이 없을 때만 이 기기 카운트(localStorage)로 대신한다.
    같은 세션에서 1분 안에 다시 열면 한 번으로만 세는 것은 그대로 유지한다. */
 var VISIT_API='https://abacus.jasoncameron.dev';
 var VISIT_NS='capybara-pi';
 var VISIT_NAME='visits';
 var VISITS_KEY='capy_galaga_visits';            /* 이 기기에 남기는 누적 접속 횟수 (네트워크 실패 시 폴백) */
+var VISITS_NET_KEY='capy_galaga_visits_net';    /* 마지막으로 서버에서 받은 누적값 (실패해도 이 숫자를 유지) */
 var VISIT_AT_KEY='capy_galaga_visit_at';        /* 이 세션에서 마지막으로 센 시각 (sessionStorage) */
 var VISIT_GAP_MS=60*1000;                     /* 같은 세션에서 1분 안에 다시 열면 한 번으로 센다 (새로고침 중복 방지) */
+var VISIT_TIMEOUT_MS=15000;                   /* 카운터 요청 타임아웃 15초 (2026-12-18 : 7초에서 늘림) */
+var VISIT_RETRY_N=1, VISIT_RETRY_MS=2000;     /* 실패하면 2초 뒤 한 번 더 */
 var visits=0;
 
+function visitsNetCache(){                    /* 마지막으로 받아 둔 서버 누적값 · 없으면 -1 */
+  var n=parseInt(store(VISITS_NET_KEY)||'',10);
+  return (isFinite(n)&&n>=0)?n:-1;
+}
 function visitsRead(){
+  var c=visitsNetCache();
+  if(c>=0) return c;                          /* 서버에서 받아 둔 값이 있으면 그것부터 보여 준다 */
   var n=parseInt(store(VISITS_KEY)||'0',10);
   return (isFinite(n)&&n>0)?n:0;
 }
@@ -1861,24 +1873,39 @@ function visitsSave(n){
   store(VISITS_KEY,String(visits));
   return visits;
 }
+/* 서버 값을 받으면 기기 저장소에도 함께 남긴다 (다음에 막혀도 이 숫자를 보여 준다) */
+function visitsSaveNet(n){
+  visits=Math.max(0,Math.floor(Number(n)||0));
+  store(VISITS_KEY,String(visits));
+  store(VISITS_NET_KEY,String(visits));
+  return visits;
+}
 /* 카운터 서버의 실제 누적 접속 수를 받아 화면과 기기 저장소를 맞춘다.
    fresh=true 면 이번 열기를 새 접속으로 +1(/hit), 아니면 현재 값만 읽는다(/get). */
 function visitsNet(fresh){
   if(typeof fetch!=='function') return;
-  var url=VISIT_API+'/'+(fresh?'hit':'get')+'/'+VISIT_NS+'/'+VISIT_NAME;
-  var ctrl=null,timer=0;
-  try{ ctrl=new AbortController(); timer=setTimeout(function(){ try{ ctrl.abort(); }catch(e){} },7000); }catch(e){ ctrl=null; }
-  var opts={method:'GET',cache:'no-store'};
-  if(ctrl) opts.signal=ctrl.signal;
-  fetch(url,opts)
-    .then(function(r){ if(!r.ok) throw new Error('http '+r.status); return r.json(); })
-    .then(function(j){
-      if(!j||typeof j.value!=='number'||!isFinite(j.value)) throw new Error('bad payload');
-      visitsSave(j.value);           /* 서버 값을 정답으로 삼아 기기 저장소도 맞춘다 */
-      visitsRender();
-    })
-    .catch(function(){ /* 막히면 이미 저장해 둔 이 기기 카운트를 그대로 보여 준다 */ })
-    .then(function(){ if(timer) clearTimeout(timer); });
+  var tries=0;
+  function ask(){
+    var hit=(fresh&&tries===0);               /* 재시도는 /get : 이미 센 방문을 두 번 세지 않는다 */
+    var url=VISIT_API+'/'+(hit?'hit':'get')+'/'+VISIT_NS+'/'+VISIT_NAME;
+    var ctrl=null,timer=0;
+    try{ ctrl=new AbortController(); timer=setTimeout(function(){ try{ ctrl.abort(); }catch(e){} },VISIT_TIMEOUT_MS); }catch(e){ ctrl=null; }
+    var opts={method:'GET',cache:'no-store'};
+    if(ctrl) opts.signal=ctrl.signal;
+    fetch(url,opts)
+      .then(function(r){ if(!r.ok) throw new Error('http '+r.status); return r.json(); })
+      .then(function(j){
+        if(!j||typeof j.value!=='number'||!isFinite(j.value)) throw new Error('bad payload');
+        visitsSaveNet(j.value);               /* 서버 값을 정답으로 삼아 화면·저장소를 맞춘다 */
+        visitsRender();
+      })
+      .catch(function(){
+        if(tries<VISIT_RETRY_N){ tries++; setTimeout(ask,VISIT_RETRY_MS); return; }
+        visitsRender();                       /* 끝내 실패 : 캐시해 둔 마지막 서버 값을 그대로 보여 준다 */
+      })
+      .then(function(){ if(timer) clearTimeout(timer); });
+  }
+  ask();
 }
 /* 이번 열기를 새 접속으로 셀지 : 같은 세션에서 곧바로 다시 연 경우(새로고침·화면 복귀)는 세지 않는다 */
 function visitsShouldCount(now){
@@ -1900,11 +1927,14 @@ function visitsRender(){
   var hud=document.getElementById('visitHud');
   if(hud) hud.setAttribute('aria-label',lbl);
 }
-/* 페이지를 열 때 1회 : 새 접속이면 이 기기 카운트를 +1 해 둔 뒤(폴백), 이어서 카운터 서버 값과 맞춘다 */
+/* 페이지를 열 때 1회 : 카운터 서버 값과 맞춘다.
+   · 서버 값을 한 번도 받은 적 없는 기기만 이 기기 카운트를 +1 해 둔다(폴백)
+   · 서버 값을 받아 둔 기기는 +1 하지 않고, 캐시한 서버 값 그대로 보여 주며 서버 응답을 기다린다
+     (실패해도 화면 숫자가 흔들리지 않는다) */
 function visitsBump(){
   visits=visitsRead();
   var fresh=visitsShouldCount(Date.now());
-  if(fresh) visitsSave(visits+1);
+  if(fresh&&visitsNetCache()<0) visitsSave(visits+1);
   visitsRender();
   visitsNet(fresh);
   return visits;
