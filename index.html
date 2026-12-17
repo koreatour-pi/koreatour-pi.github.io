@@ -90,7 +90,8 @@
     padding: 6px 0 2px;
   }
   .hdr-highlights {
-    display: grid; grid-template-columns: repeat(2, 1fr); align-items: stretch; gap: 8px;
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr;
+    align-items: stretch; gap: 8px;
     margin: 0 0 8px;
     padding: 10px;
     background: var(--surface);
@@ -101,6 +102,7 @@
   .hl-pill {
     display: inline-flex; align-items: center; justify-content: center; gap: 4px;
     width: 100%; text-align: center;
+    white-space: nowrap; overflow: hidden;      /* 2026-12-18 : 4칸 모두 한 줄 높이로 */
     font-size: 13.5px; font-weight: 700;
     color: var(--ink);
     background: var(--surface);
@@ -143,9 +145,15 @@
     margin: 0;
     font-family: "Do Hyeon", "Pretendard", sans-serif;
     font-size: 24px; letter-spacing: -0.02em; line-height: 1.2;
+    word-break: keep-all; overflow-wrap: anywhere;   /* '가이드' 같은 낱말이 중간에서 갈라지지 않게 */
+  }
+  .hdr-tag {                                      /* 제목 아래 한 줄 부제 (11개 언어) */
+    margin: 2px 0 0; font-size: 12.5px; font-weight: 800; letter-spacing: .01em;
+    color: var(--jade); word-break: keep-all;
   }
   .sub {
     margin: 4px 0 0; font-size: 13px; color: var(--muted);
+    word-break: keep-all; overflow-wrap: anywhere;
   }
   .hdr-right {
     display: flex; flex-direction: column; align-items: flex-end; gap: 6px;
@@ -921,6 +929,25 @@
     margin: 0 0 10px; padding: 10px 12px; border-radius: 12px;
     background: var(--surface-2); color: var(--ink); font-size: 12.5px; line-height: 1.6;
   }
+
+  /* ── 2026-12-18 : 좁은 폰(≤560px) 헤더 정리 ──
+     제목 칸이 130px 남짓으로 눌려 '한국 여행 가 / 이드'처럼 갈라지던 것을,
+     브랜드 칸을 폭 전체로 내리고 컨트롤(언어·대화·날씨·BGM·필수앱)은 아래 줄에 모아 푼다. */
+  @media (max-width: 560px) {
+    .hdr-main { flex-wrap: wrap; row-gap: 8px; }
+    .brand { flex: 1 1 100%; }
+    .hdr-main .hdr-right {
+      flex: 1 1 100%; flex-direction: row; flex-wrap: wrap;
+      align-items: center; justify-content: flex-start; gap: 6px;
+    }
+    .hdr-right .wx-box { min-width: 0; align-items: flex-start; text-align: left; }
+    .hdr-right .wx-sub { max-width: 170px; }
+    h1 { font-size: 21px; }
+    .hl-pill { font-size: 12.5px; padding: 9px 6px; gap: 3px; }
+  }
+  @media (max-width: 360px) {                 /* 아주 좁은 폰 : 4칸 글자를 한 단계 더 줄여 한 줄 유지 */
+    .hl-pill { font-size: 11.5px; padding: 9px 4px; }
+  }
 </style>
 <style id="seo-readability">.hdr-bg-art{opacity:.18 !important;filter:saturate(.6) brightness(1.04);}.hdr-sky{opacity:.55;}.hdr-main{z-index:2;}.brand{position:relative;isolation:isolate;}.brand::before{content:"";position:absolute;inset:-6px -10px -4px -8px;z-index:-1;border-radius:14px;background:linear-gradient(100deg,rgba(255,255,255,.90),rgba(255,255,255,.70) 55%,rgba(255,255,255,.34));box-shadow:0 0 0 1px rgba(29,27,24,.05);}.brand h1{text-shadow:0 1px 0 rgba(255,255,255,.75);}.brand .sub{text-shadow:0 1px 0 rgba(255,255,255,.6);}.must-pill .must-spark{margin-right:-1px;}.must-pill .must-ico,.must-pill .bgm-ico{position:relative;z-index:2;margin-left:-1px;}.must-pill .bgm-txt{position:relative;z-index:2;font-weight:900 !important;font-size:12.5px;letter-spacing:.01em;color:#0b2e2e !important;}.must-pill::after{background:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.42) 50%,rgba(255,255,255,0) 100%);}@media (prefers-color-scheme:dark){.brand::before{background:linear-gradient(100deg,rgba(16,15,13,.90),rgba(16,15,13,.72) 55%,rgba(16,15,13,.36));box-shadow:0 0 0 1px rgba(243,239,230,.08);}.brand h1{text-shadow:0 1px 3px rgba(0,0,0,.6);}.brand .sub{text-shadow:0 1px 3px rgba(0,0,0,.55);}.must-pill .bgm-txt{color:#eafff9 !important;}}</style><style id="kt-community-css">
   /* === 방문자 카운트 · 여행자 댓글란 (신설) === */
@@ -1048,7 +1075,8 @@
     <div class="hdr-main">
       <div class="brand">
         <div class="domain-pill">🇰🇷 π koreatour.pi · Visit Korea</div>
-        <h1 id="appTitle">코리아투어 · 한국 여행 가이드</h1>
+        <h1 id="appTitle">코리아투어</h1>
+        <p class="hdr-tag" id="appTag">한국 여행 가이드</p>
         <p class="sub" id="appSub">한국을 찾는 여행객을 위한 명소 · 교통 · 실전 꿀팁</p>
       </div>
       <div class="hdr-right">
@@ -5979,14 +6007,14 @@ function renderSos() {
 
 const I18N = {
   ko: {
-    appTitle: "코리아투어 · 한국 여행 가이드",
+    appTitle: "코리아투어", appTag: "한국 여행 가이드",
     appSub: "한국을 찾는 여행객을 위한 명소 · 교통 · 실전 꿀팁",
     tabs: ["🗺️ 명소", "🧭 주소안내", "🍽️ 먹거리·알레르기", "🗓️ 추천코스", "🚇 지하철여행", "🚄 항공·KTX·배", "🛣️ 고속·국도·휴게소", "🏨 숙박편의", "🗣️ 대화·통역", "🆘 안전·긴급", "💡 꿀팁", "📲 필수앱·준비", "💬 소통·제보", "π 파이"],
     savedSum: n => `내 여행 코스 찜: ${n}곳`,
     showAll: "전체 보기", savedOnly: "찜한 곳만",
     seasons: ["사계절 전체", "🌸 봄 (벚꽃)", "☀️ 여름 (바다·휴양)", "🍁 가을 (단풍)", "❄️ 겨울 (설경·야경)"],
     allCities: "전체 지역 (310곳)",
-    pills: ["🏛️ {c}개 도시 · {s} 명소", "🍽️ 맛집 · 통역음성 {v}", "🚄 공항·KTX·여객선", "🏨 숙박편의 · 안전가이드"],
+    pills: ["🏛️ {c}도시 · {s}명소", "🍽️ 맛집·음성 {v}", "🚄 공항·KTX·배", "🏨 숙박·안전"],
     curio: "오늘의 추천 여행 한 컷",
     transit4: "4종 교통 안내", cardMore: "지도 · 열차/버스/택시/자가용 상세",
     favSaved: "★ 찜함", favSave: "☆ 찜하기",
@@ -6003,14 +6031,14 @@ const I18N = {
     capyAria: "카피바라 우주 대작전 · 여행 중 한 판, 게임 열기"
   },
   en: {
-    appTitle: "KoreaTour · Visit Korea Guide",
+    appTitle: "KoreaTour", appTag: "Visit Korea Guide",
     appSub: "Essential spots, transit & local tips for travelers in Korea",
     tabs: ["🗺️ Spots", "🧭 Route", "🍽️ Food", "🗓️ Itinerary", "🚇 Subway", "🛫 Air · Ferry", "🛣️ Roads · Rest", "🏨 Stay", "🗣️ Talk", "🆘 SOS", "💡 Tips", "📲 Must-have", "💬 Feedback", "π Pi"],
     savedSum: n => `Saved itinerary: ${n} spots`,
     showAll: "Show All", savedOnly: "Saved Only",
     seasons: ["All Seasons", "🌸 Spring", "☀️ Summer", "🍁 Autumn", "❄️ Winter"],
     allCities: "All Cities (310)",
-    pills: ["🏛️ {c} Cities · {s} Spots", "🍽️ {f} Eats · {v} Audio", "🚄 Airports · KTX · Ferries", "🏨 Stay · Safety"],
+    pills: ["🏛️ {c} Cities · {s} Spots", "🍽️ {f} Eats · {v} Audio", "🚄 Air · KTX · Ferry", "🏨 Stay · Safety"],
     curio: "Today's Travel Snapshot",
     transit4: "4 Transit Modes", cardMore: "Map · Train/Bus/Taxi/Car",
     favSaved: "★ Saved", favSave: "☆ Save",
@@ -6027,14 +6055,14 @@ const I18N = {
     capyAria: "Open Capybara Space Mission · one quick round on your trip"
   },
   ja: {
-    appTitle: "KoreaTour · 韓国旅行ガイド",
+    appTitle: "KoreaTour", appTag: "韓国旅行ガイド",
     appSub: "韓国の名所・交通・グルメ・実用的ヒント",
     tabs: ["🗺️ 名所", "🧭 経路案内", "🍽️ グルメ", "🗓️ コース", "🚇 地下鉄旅", "🛫 空港・フェリー", "🛣️ 高速道路", "🏨 宿泊", "🗣️ 会話・通訳", "🆘 安全・緊急", "💡 ヒント", "📲 必須アプリ", "💬 ご意見", "π Pi"],
     savedSum: n => `お気に入り: ${n}件`,
     showAll: "すべて表示", savedOnly: "お気に入りのみ",
     seasons: ["四季すべて", "🌸 春 (桜)", "☀️ 夏 (海)", "🍁 秋 (紅葉)", "❄️ 冬 (雪景色)"],
     allCities: "全地域 (310)",
-    pills: ["🏛️ {c}都市 · {s}名所", "🍽️ グルメ{f} · 音声{v}", "🚄 空港・KTX・フェリー", "🏨 宿泊・安全ガイド"],
+    pills: ["🏛️ {c}都市 · {s}名所", "🍽️ グルメ{f} · 音声{v}", "🚄 空港·KTX·フェリー", "🏨 宿泊·安全"],
     curio: "今日のおすすめ旅の一枚",
     transit4: "4種の交通案内", cardMore: "地図・電車/バス/タクシー/車",
     favSaved: "★ 保存済み", favSave: "☆ 保存",
@@ -6051,14 +6079,14 @@ const I18N = {
     capyAria: "カピバラ宇宙大作戦 · 旅の合間に1プレイ、ゲームを開く"
   },
   zh: {
-    appTitle: "KoreaTour · 韩国旅游指南",
+    appTitle: "KoreaTour", appTag: "韩国旅游指南",
     appSub: "韩国热门景点 · 交通路线 · 实用旅行贴士",
     tabs: ["🗺️ 景点", "🧭 路线导航", "🍽️ 美食·过敏", "🗓️ 推荐行程", "🚇 地铁游", "🛫 机场·轮渡", "🛣️ 高速·服务区", "🏨 住宿", "🗣️ 对话·翻译", "🆘 安全·紧急", "💡 贴士", "📲 必备应用", "💬 反馈·建议", "π Pi"],
     savedSum: n => `已收藏行程: ${n}处`,
     showAll: "查看全部", savedOnly: "仅看收藏",
     seasons: ["四季全部", "🌸 春季 (樱花)", "☀️ 夏季 (海滨)", "🍁 秋季 (红叶)", "❄️ 冬季 (雪景)"],
     allCities: "全部地区 (310)",
-    pills: ["🏛️ {c}座城市 · {s}个景点", "🍽️ {f}家美食 · {v}段语音", "🚄 机场·KTX·轮渡", "🏨 住宿·安全指南"],
+    pills: ["🏛️ {c}城 · {s}景点", "🍽️ {f}美食 · {v}语音", "🚄 机场·KTX·轮渡", "🏨 住宿·安全"],
     curio: "今日推荐旅行一景",
     transit4: "4种交通方式", cardMore: "地图 · 火车/公交/出租车/自驾",
     favSaved: "★ 已收藏", favSave: "☆ 收藏",
@@ -6075,14 +6103,14 @@ const I18N = {
     capyAria: "打开水豚宇宙大作战 · 旅途中来一局"
   },
   zhTW: {
-    appTitle: "KoreaTour · 韓國旅遊指南",
+    appTitle: "KoreaTour", appTag: "韓國旅遊指南",
     appSub: "韓國熱門景點 · 交通路線 · 實用旅行貼士",
     tabs: ["🗺️ 景點", "🧭 路線導航", "🍽️ 美食·過敏", "🗓️ 推薦行程", "🚇 地鐵遊", "🛫 機場·渡輪", "🛣️ 高速·休息站", "🏨 住宿", "🗣️ 對話·翻譯", "🆘 安全·緊急", "💡 貼士", "📲 必備應用", "💬 意見·回報", "π Pi"],
     savedSum: n => `已收藏行程: ${n}處`,
     showAll: "查看全部", savedOnly: "僅看收藏",
     seasons: ["四季全部", "🌸 春季 (櫻花)", "☀️ 夏季 (海濱)", "🍁 秋季 (楓葉)", "❄️ 冬季 (雪景)"],
     allCities: "全部地區 (310)",
-    pills: ["🏛️ {c}座城市 · {s}個景點", "🍽️ {f}家美食 · {v}段語音", "🚄 機場·KTX·渡輪", "🏨 住宿·安全指南"],
+    pills: ["🏛️ {c}城 · {s}景點", "🍽️ {f}美食 · {v}語音", "🚄 機場·KTX·渡輪", "🏨 住宿·安全"],
     curio: "今日推薦旅行一景",
     transit4: "4種交通方式", cardMore: "地圖 · 火車/公車/計程車/自駕",
     favSaved: "★ 已收藏", favSave: "☆ 收藏",
@@ -6099,14 +6127,14 @@ const I18N = {
     capyAria: "開啟水豚宇宙大作戰 · 旅途中來一局"
   },
   vi: {
-    appTitle: "KoreaTour · Cẩm nang Du lịch Hàn Quốc",
+    appTitle: "KoreaTour", appTag: "Cẩm nang du lịch Hàn Quốc",
     appSub: "Điểm tham quan · Giao thông · Mẹo du lịch Hàn Quốc",
     tabs: ["🗺️ Điểm đến", "🧭 Chỉ đường", "🍽️ Ẩm thực", "🗓️ Lịch trình", "🚇 Tàu điện", "🛫 Bay · Phà", "🛣️ Cao tốc", "🏨 Lưu trú", "🗣️ Giao tiếp", "🆘 Khẩn cấp", "💡 Mẹo hay", "📲 Ứng dụng cần", "💬 Góp ý", "π Pi"],
     savedSum: n => `Đã lưu: ${n} điểm`,
     showAll: "Xem tất cả", savedOnly: "Chỉ đã lưu",
     seasons: ["Tất cả mùa", "🌸 Mùa xuân", "☀️ Mùa hè", "🍁 Mùa thu", "❄️ Mùa đông"],
     allCities: "Tất cả (310)",
-    pills: ["🏛️ {c} thành phố · {s} điểm", "🍽️ {f} món · {v} thuyết minh", "🚄 Sân bay · KTX · Phà", "🏨 Lưu trú · An toàn"],
+    pills: ["🏛️ {c} đô thị · {s} điểm", "🍽️ {f} món · {v} audio", "🚄 Bay · KTX · Phà", "🏨 Lưu trú · An toàn"],
     curio: "Khoảnh khắc du lịch hôm nay",
     transit4: "4 phương tiện", cardMore: "Bản đồ · Tàu/Xe buýt/Taxi/Ô tô",
     favSaved: "★ Đã lưu", favSave: "☆ Lưu",
@@ -6123,14 +6151,14 @@ const I18N = {
     capyAria: "Mở Capybara Đại Chiến Vũ Trụ · một ván giữa chuyến đi"
   },
   id: {
-    appTitle: "KoreaTour · Panduan Wisata Korea",
+    appTitle: "KoreaTour", appTag: "Panduan Wisata Korea",
     appSub: "Destinasi · Transportasi · Tips Praktis di Korea",
     tabs: ["🗺️ Wisata", "🧭 Rute", "🍽️ Kuliner", "🗓️ Rencana", "🚇 Kereta", "🛫 Bandara · Kapal", "🛣️ Tol · Rest Area", "🏨 Hotel", "🗣️ Bahasa", "🆘 Darurat", "💡 Tips", "📲 Aplikasi wajib", "💬 Feedback", "π Pi"],
     savedSum: n => `Tersimpan: ${n} tempat`,
     showAll: "Semua", savedOnly: "Tersimpan",
     seasons: ["Semua Musim", "🌸 Musim Semi", "☀️ Musim Panas", "🍁 Musim Gugur", "❄️ Musim Dingin"],
     allCities: "Semua Kota (310)",
-    pills: ["🏛️ {c} kota · {s} tempat", "🍽️ {f} kuliner · {v} audio", "🚄 Bandara · KTX · Kapal", "🏨 Hotel · Panduan Aman"],
+    pills: ["🏛️ {c} kota · {s} tempat", "🍽️ {f} kuliner · {v} audio", "🚄 Bandara · KTX · Kapal", "🏨 Hotel · Aman"],
     curio: "Pemandangan Wisata Hari Ini",
     transit4: "4 Moda Transportasi", cardMore: "Peta · Kereta/Bus/Taksi/Mobil",
     favSaved: "★ Disimpan", favSave: "☆ Simpan",
@@ -6147,14 +6175,14 @@ const I18N = {
     capyAria: "Buka Capybara Misi Antariksa · satu ronde di tengah jalan-jalan"
   },
   ms: {
-    appTitle: "KoreaTour · Panduan Pelancongan Korea",
+    appTitle: "KoreaTour", appTag: "Panduan Pelancongan Korea",
     appSub: "Tempat Menarik · Pengangkutan · Tip Travel di Korea",
     tabs: ["🗺️ Tempat", "🧭 Arah", "🍽️ Makanan", "🗓️ Jadual", "🚇 Tren", "🛫 Lapangan Terbang · Feri", "🛣️ Lebuhraya", "🏨 Penginapan", "🗣️ Bahasa", "🆘 Kecemasan", "💡 Tip", "📲 Apl wajib", "💬 Maklum Balas", "π Pi"],
     savedSum: n => `Disimpan: ${n} tempat`,
     showAll: "Semua", savedOnly: "Disimpan",
     seasons: ["Semua Musim", "🌸 Musim Bunga", "☀️ Musim Panas", "🍁 Musim Luruh", "❄️ Musim Sejuk"],
     allCities: "Semua Bandar (310)",
-    pills: ["🏛️ {c} bandar · {s} tempat", "🍽️ {f} makanan · {v} audio", "🚄 Lapangan terbang · KTX · Feri", "🏨 Penginapan · Keselamatan"],
+    pills: ["🏛️ {c} bandar · {s} tempat", "🍽️ {f} menu · {v} audio", "🚄 Lapangan · KTX · Feri", "🏨 Penginapan · Aman"],
     curio: "Gambar Pelancongan Hari Ini",
     transit4: "4 Cara Perjalanan", cardMore: "Peta · Tren/Bas/Teksi/Kereta",
     favSaved: "★ Disimpan", favSave: "☆ Simpan",
@@ -6171,14 +6199,14 @@ const I18N = {
     capyAria: "Buka Capybara Misi Angkasa · satu pusingan di tengah perjalanan"
   },
   th: {
-    appTitle: "KoreaTour · คู่มือเที่ยวเกาหลี",
+    appTitle: "KoreaTour", appTag: "คู่มือเที่ยวเกาหลี",
     appSub: "สถานที่ท่องเที่ยว · การเดินทาง · เคล็ดลับเที่ยวเกาหลี",
     tabs: ["🗺️ ที่เที่ยว", "🧭 เส้นทาง", "🍽️ อาหาร", "🗓️ แพลน", "🚇 รถไฟ", "🛫 สนามบิน · เรือ", "🛣️ ทางด่วน", "🏨 ที่พัก", "🗣️ สื่อสาร", "🆘 ฉุกเฉิน", "💡 เคล็ดลับ", "📲 แอปจำเป็น", "💬 แนะนำ·ติชม", "π Pi"],
     savedSum: n => `บันทึกแล้ว: ${n} แห่ง`,
     showAll: "ทั้งหมด", savedOnly: "ที่บันทึก",
     seasons: ["ทุกฤดู", "🌸 ใบไม้ผลิ", "☀️ ฤดูร้อน", "🍁 ใบไม้ร่วง", "❄️ ฤดูหนาว"],
     allCities: "ทุกเมือง (310)",
-    pills: ["🏛️ {c} เมือง · {s} สถานที่", "🍽️ อาหาร {f} · เสียง {v}", "🚄 สนามบิน · KTX · เรือ", "🏨 ที่พัก · ความปลอดภัย"],
+    pills: ["🏛️ {c} เมือง · {s} ที่", "🍽️ อาหาร {f} · เสียง {v}", "🚄 สนามบิน · KTX · เรือ", "🏨 ที่พัก · ปลอดภัย"],
     curio: "ภาพท่องเที่ยววันนี้",
     transit4: "4 วิธีเดินทาง", cardMore: "แผนที่ · รถไฟ/รถเมล์/แท็กซี่/รถยนต์",
     favSaved: "★ บันทึกแล้ว", favSave: "☆ บันทึก",
@@ -6195,14 +6223,14 @@ const I18N = {
     capyAria: "เปิดคาปิบารา ปฏิบัติการอวกาศ · เล่นสักรอบระหว่างเดินทาง"
   },
   hi: {
-    appTitle: "KoreaTour · कोरिया यात्रा गाइड",
+    appTitle: "KoreaTour", appTag: "कोरिया यात्रा गाइड",
     appSub: "कोरिया के प्रमुख स्थान · परिवहन · यात्रा सुझाव",
     tabs: ["🗺️ स्थान", "🧭 मार्ग", "🍽️ भोजन", "🗓️ यात्रा", "🚇 मेट्रो", "🛫 हवाई अड्डा · फेरी", "🛣️ एक्सप्रेसवे", "🏨 ठहराव", "🗣️ संवाद", "🆘 आपातकाल", "💡 टिप्स", "📲 ज़रूरी ऐप", "💬 सुझाव", "π Pi"],
     savedSum: n => `सहेजे गए: ${n} स्थान`,
     showAll: "सभी देखें", savedOnly: "सहेजे गए",
     seasons: ["सभी मौसम", "🌸 वसंत", "☀️ ग्रीष्म", "🍁 शरद", "❄️ शीत"],
     allCities: "सभी शहर (310)",
-    pills: ["🏛️ {c} शहर · {s} स्थान", "🍽️ {f} व्यंजन · {v} ऑडियो", "🚄 हवाई अड्डा · KTX · फेरी", "🏨 ठहराव · सुरक्षा"],
+    pills: ["🏛️ {c} शहर · {s} स्थान", "🍽️ {f} व्यंजन · {v} ऑडियो", "🚄 एयरपोर्ट · KTX · फेरी", "🏨 ठहराव · सुरक्षा"],
     curio: "आज का यात्रा दृश्य",
     transit4: "4 यात्रा विकल्प", cardMore: "मैप · ट्रेन/बस/टैक्सी/कार",
     favSaved: "★ सहेजा गया", favSave: "☆ सहेजें",
@@ -6219,14 +6247,14 @@ const I18N = {
     capyAria: "कैपीबारा अंतरिक्ष मिशन खोलें · यात्रा के बीच एक राउंड"
   },
   fil: {
-    appTitle: "KoreaTour · Gabay sa Korea",
+    appTitle: "KoreaTour", appTag: "Gabay sa Korea",
     appSub: "Mga Pasyalan · Biyahe · Tips sa Paglalakbay sa Korea",
     tabs: ["🗺️ Lugar", "🧭 Ruta", "🍽️ Pagkain", "🗓️ Iskedyul", "🚇 Subway", "🛫 Airport · Ferry", "🛣️ Roads · Rest", "🏨 Tuluyan", "🗣️ Salita", "🆘 SOS", "💡 Tips", "📲 Kailangang app", "💬 Feedback", "π Pi"],
     savedSum: n => `Naka-save: ${n} lugar`,
     showAll: "Lahat", savedOnly: "Naka-save",
     seasons: ["Lahat ng Panahon", "🌸 Tagsibol", "☀️ Tag-init", "🍁 Taglagas", "❄️ Taglamig"],
     allCities: "Lahat ng Lungsod (310)",
-    pills: ["🏛️ {c} lungsod · {s} lugar", "🍽️ {f} kainan · {v} audio", "🚄 Airport · KTX · Ferry", "🏨 Tuluyan · Kaligtasan"],
+    pills: ["🏛️ {c} lungsod · {s} lugar", "🍽️ {f} kainan · {v} audio", "🚄 Airport · KTX · Ferry", "🏨 Tuluyan · Ligtas"],
     curio: "Travel Snapshot Ngayon",
     transit4: "4 Paraan ng Biyahe", cardMore: "Mapa · Tren/Bus/Taxi/Kotse",
     favSaved: "★ Naka-save", favSave: "☆ I-save",
@@ -6283,6 +6311,8 @@ function render() {
   const T = tr();
   document.documentElement.lang = lang;
   document.getElementById("appTitle").textContent = T.appTitle;
+  var tagEl = document.getElementById("appTag");
+  if (tagEl) tagEl.textContent = T.appTag || "";
   document.getElementById("appSub").textContent = T.appSub;
   /* 맨 아래 카피바라 우주 대작전 연결 카드 (11개 언어) */
   const capyLink = document.getElementById("capyLink");
@@ -8393,32 +8423,49 @@ document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
     paintVisits();
   }
 
+  /* 2026-12-18 : 카운터 요청이 7초에 끊겨 '1'이나 '–'로 보이던 문제 보완
+     · 서버에서 받아 둔 값(kt_visits_net)이 있으면 그것부터 바로 보여 준다 (실패해도 그대로 유지)
+     · 타임아웃 15초(VISIT_TIMEOUT_MS)까지 기다리고, 실패하면 2초 뒤 한 번 더 시도한다
+       (재시도는 /get : 같은 방문을 두 번 세지 않는다)
+     · 서버 값을 한 번도 받은 적 없는 기기에서만 이 기기 숫자로 대신한다 ('–' 는 쓰지 않는다) */
+  var VISIT_TIMEOUT_MS = 15000;
+  var VISIT_RETRY_MS = 2000, VISIT_RETRY_N = 1;
+
   function loadVisits() {
     var cached = readNum("kt_visits_net", -1);
-    if (cached >= 0) visitsValue = cached;
-    if (!USE_NET_VISITS) { deviceVisit(sessionGet("kt_v_counted") === "1"); return; }
-    paintVisits();
     var counted = sessionGet("kt_v_counted") === "1";
-    var url = VISIT_API + "/" + (counted ? "get" : "hit") + "/" + VISIT_NS + "/" + VISIT_KEY;
-    var ctrl = null;
-    var timer = 0;
-    try {
-      ctrl = new AbortController();
-      timer = setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, 7000);
-    } catch (e) { ctrl = null; }
-    var opts = { method: "GET", cache: "no-store" };
-    if (ctrl) opts.signal = ctrl.signal;
-    fetch(url, opts)
-      .then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json(); })
-      .then(function (j) {
-        if (!j || typeof j.value !== "number" || !isFinite(j.value)) throw new Error("bad payload");
-        visitsValue = j.value;
-        writeNum("kt_visits_net", visitsValue);
-        sessionSet("kt_v_counted", "1");
-        paintVisits();
-      })
-      .catch(function () { deviceVisit(counted); })
-      .then(function () { if (timer) clearTimeout(timer); });
+    if (cached >= 0) { visitsValue = cached; paintVisits(); }   /* 캐시한 서버 값부터 */
+    else { deviceVisit(counted); }                             /* 캐시가 없을 때만 기기 숫자 */
+    if (!USE_NET_VISITS) return;
+    var tries = 0;
+    function ask() {
+      var hit = (!counted && tries === 0);
+      var url = VISIT_API + "/" + (hit ? "hit" : "get") + "/" + VISIT_NS + "/" + VISIT_KEY;
+      var ctrl = null;
+      var timer = 0;
+      try {
+        ctrl = new AbortController();
+        timer = setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, VISIT_TIMEOUT_MS);
+      } catch (e) { ctrl = null; }
+      var opts = { method: "GET", cache: "no-store" };
+      if (ctrl) opts.signal = ctrl.signal;
+      fetch(url, opts)
+        .then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json(); })
+        .then(function (j) {
+          if (!j || typeof j.value !== "number" || !isFinite(j.value)) throw new Error("bad payload");
+          visitsValue = j.value;
+          writeNum("kt_visits_net", visitsValue);
+          sessionSet("kt_v_counted", "1");
+          paintVisits();
+        })
+        .catch(function () {
+          if (tries < VISIT_RETRY_N) { tries += 1; setTimeout(ask, VISIT_RETRY_MS); return; }
+          if (cached >= 0) visitsValue = cached;    /* 끝내 실패 : 캐시한 서버 값 유지 */
+          paintVisits();
+        })
+        .then(function () { if (timer) clearTimeout(timer); });
+    }
+    ask();
   }
 
   /* ---------- traveler guestbook ---------- */
