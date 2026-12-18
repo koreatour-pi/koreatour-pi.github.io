@@ -3886,15 +3886,18 @@ function pilotHitFX(x,y){
   damageFlash=Math.max(damageFlash,1.0);
   flash=Math.max(flash,0.16);
 }
-/* ── 로보 요격 레이저 : 레벨이 오르면 사거리·재장전·동시 요격 수·빛줄기 굵기가 함께 자란다 ── */
+/* ── 로보 요격 레이저 : 레벨이 오르면 사거리·재장전·동시 요격 수·빛줄기 굵기가 함께 자란다 ──
+   2026-12-18 창근님 요청 : 발사 빈도 +2.5%(재장전 ×0.975) · 사거리 +4%(×1.04) */
+var ROBOT_CD_MUL=0.975, ROBOT_RANGE_MUL=1.04;
+var ZAP_CONTACT=0.10, ZAP_AFTER=0.09;      /* 포탄에 꽂혀 작열하는 접촉 시간 · 작열 뒤 잔광(총 0.19초) */
 function robotLaserSpec(key,lv){
   var l=clamp(lv||1,1,3);
   if(key==='r2'){
     /* 지원 로보 2호 : 호박/금빛 고속 요격 레이저 — 짧은 재장전으로 여러 포탄을 잇달아 */
-    return {range:128+l*22, cd:Math.max(1.15,2.65-l*0.4)*defNerf('robot'), count:l, width:2.5+l*0.7, glow:5.2+l*1.5};
+    return {range:Math.round((128+l*22)*ROBOT_RANGE_MUL), cd:Math.max(1.15,2.65-l*0.4)*defNerf('robot')*ROBOT_CD_MUL, count:l, width:2.5+l*0.7, glow:5.2+l*1.5};
   }
   /* 수호 로보 1호 : 청록빛 수호 레이저 — 넓은 사거리, 단단한 한 줄기 (Lv.3은 두 줄기 동시) */
-  return {range:140+l*24, cd:Math.max(1.55,3.15-l*0.42)*defNerf('robot'), count:(l>=3?2:1), width:2.9+l*0.75, glow:6.0+l*1.7};
+  return {range:Math.round((140+l*24)*ROBOT_RANGE_MUL), cd:Math.max(1.55,3.15-l*0.42)*defNerf('robot')*ROBOT_CD_MUL, count:(l>=3?2:1), width:2.9+l*0.75, glow:6.0+l*1.7};
 }
 function robotLaserRange(key,lv){ return robotLaserSpec(key,lv).range; }
 function lvChipText(){
@@ -3951,7 +3954,7 @@ function interceptTargets(w,max){
   var lim=Math.min(groundY()-8,player.y+2);   /* 조종석 아래로 지나간 포탄은 로보가 아니라 방어선이 받는다 */
   for(var i=0;i<ebullets.length;i++){
     var b=ebullets[i];
-    if(!(b.vy>0)) continue;            /* 떨어지고 있는 포탄만 목표 */
+    if(!(b.vy>0)||b.zapped) continue;  /* 떨어지고 있는 포탄만 목표 · 이미 레이저가 꽂힌 포탄은 제외 */
     if(b.y<18||b.y>lim) continue;
     if(b.x<-4||b.x>W+4) continue;      /* 화면 밖으로 나간 포탄은 노리지 않는다 */
     var dx=b.x-w.x, dy=b.y-(w.y-10);
@@ -4046,7 +4049,7 @@ function updateZapQueue(dt){
     if(!q.w||robotShips.indexOf(q.w)<0) continue;
     if(q.drone){
       if(q.e&&!q.e.dead&&!q.e.blasted&&enemies.indexOf(q.e)>=0) zapLowDrone(q.w,q.e,false);
-    }else if(q.b&&ebullets.indexOf(q.b)>=0){
+    }else if(q.b&&ebullets.indexOf(q.b)>=0&&!q.b.zapped){
       vaporizeBullet(q.w,q.b,false);        /* 톡 · 한 발씩 */
     }
   }
@@ -4068,33 +4071,43 @@ function zapLowDrone(w,e,silent){
   floatText(bx,by-32,T('fl.lowDrone'),'#BFF4FF',11);
   if(!silent) sfx(w.key==='r2'?'ting2':'ting1',bx);
 }
-/* 요격 레이저로 적 포탄을 공중에서 베어 없앤다 : 쭈욱 뻗은 빛줄기 + 착탄 섬광/파편 */
+/* 요격 레이저로 적 포탄에 꽂아 작열한다 (2026-12-18 창근님 : 허공이 아니라 실제 포탄에 닿아 작열) :
+   ① 지금은 지우지 않고 eb.zapped 로 표시만 해 아군 피격·다른 요격의 표적에서 뺀다 (포탄은 그대로 떨어진다)
+   ② 접촉 시간(ZAP_CONTACT) 동안 빔 끝(x2,y2)이 살아 움직이는 eb 를 실시간 추적해 포탄 위에서 빛난다
+   ③ 접촉이 끝나면 burnZappedBullet 이 포탄과 함께 작열(FX)하고 ebullets 에서 지우며 잔광(ZAP_AFTER)만 짧게 남긴다 */
 function vaporizeBullet(w,eb,silent){
   var idx=ebullets.indexOf(eb);
-  if(idx<0) return;
-  ebullets.splice(idx,1);
-  var bx=eb.x, by=eb.y;
-  var ang=Math.atan2(by-(w.y-10),bx-w.x);
-  var spec=robotLaserSpec(w.key,w.lv);
-  var life=0.22+clamp(w.lv,1,3)*0.022;
-  allyBeams.push({x1:w.x,y1:w.y-10,x2:bx,y2:by,life:life,max:life,
+  if(idx<0||eb.zapped) return;
+  eb.zapped=true;
+  var spec=robotLaserSpec(w.key,w.lv), tot=ZAP_CONTACT+ZAP_AFTER;
+  allyBeams.push({x1:w.x,y1:w.y-10,x2:eb.x,y2:eb.y,life:tot,max:tot,hc:ZAP_CONTACT,eb:eb,silent:!!silent,
     color:ROBOT_COL[w.key]||'#5CE1FF',lv:clamp(w.lv,1,3),w:spec.width,glow:spec.glow,key:w.key});
-  slashes.push({x:bx,y:by,a:ang+Math.PI/2,life:0.26,max:0.26});
+  robotBeamShots++;
+}
+/* 접촉이 끝난 포탄 : 빔 끝이 붙어 있던 자리에서 포탄과 함께 작열하고 ebullets 에서 지운다 */
+function burnZappedBullet(beam){
+  var eb=beam.eb; beam.eb=null; beam.hc=0;
+  beam.life=Math.min(beam.life,ZAP_AFTER);     /* 작열 뒤 잔광은 짧게 (0.09초) */
+  var idx=ebullets.indexOf(eb);
+  if(idx<0) return;                            /* 그새 다른 경로로 사라진 포탄 : 점수 없이 잔광만 */
+  ebullets.splice(idx,1);
+  var bx=eb.x, by=eb.y, lv=clamp(beam.lv,1,3);
+  beam.x2=bx; beam.y2=by;
+  slashes.push({x:bx,y:by,a:Math.atan2(by-beam.y1,bx-beam.x1)+Math.PI/2,life:0.26,max:0.26});
   cutFX(bx,by);
   logZap('shell');
   /* 착탄 지점의 요격 섬광 (2026-12-17 창근님 : "아주 근접한 포탄의 로보 방어 레이저 효과도
      화려한 섬광을 줘요 살짝 작게.") : 적기 폭파(0.95~2.3배)보다 작은 0.55~0.72배로
      빛나는 이중 고리 + 별빛 스파크를 선명하게 터뜨린다. 근접일수록 조금 더 크게. */
   var near=closeEnough(bx,by,96);
-  if(near){ closeZapN++; closeZapScale=(0.55+clamp(w.lv,1,3)*0.055)*1.16; }
-  sparkBloomFX(bx,by,(0.55+clamp(w.lv,1,3)*0.055)*(near?1.16:1),{tint:1});
-  hitFlashFX(bx,by,'missile',0.5+clamp(w.lv,1,3)*0.06);
-  burst(bx,by,ROBOT_COL[w.key]||'#5CE1FF',4+clamp(w.lv,1,3),110);
+  if(near){ closeZapN++; closeZapScale=(0.55+lv*0.055)*1.16; }
+  sparkBloomFX(bx,by,(0.55+lv*0.055)*(near?1.16:1),{tint:1});
+  hitFlashFX(bx,by,'missile',0.5+lv*0.06);
+  burst(bx,by,ROBOT_COL[beam.key]||'#5CE1FF',4+lv,110);
   interceptCount++;
-  robotBeamShots++;
   if(eb.bb) bbKillN++;
   scoreByOwner.robot+=addInterceptScore(1);   /* 요격 점수는 3발당 1점 (1/3) */
-  if(!silent) sfx(w.key==='r2'?'ting2':'ting1',bx);
+  if(!beam.silent) sfx(beam.key==='r2'?'ting2':'ting1',bx);
   if(closeEnough(bx,by,72)) closeCallFX(bx,by,'shell');   /* 코앞에서 쳐냈다면 아슬아슬 */
 }
 /* ── 로보 위치 : 조종석 좌우 · 화면 가장자리에서는 안쪽으로 모인다 ── */
@@ -4176,8 +4189,18 @@ function updateRobots(dt){
     sfx('ting');
     w.icd=spec.cd;
   }
-  /* 순차 요격 대기열은 update()에서 프레임마다 진행한다 */
-  for(var k=0;k<allyBeams.length;k++) allyBeams[k].life-=dt;
+  /* 빔 수명·포탄 추적은 update()에서 updateEBullets 뒤에 updateAllyBeams(dt)가 맡는다 */
+}
+/* ── 로보 레이저 빔 : 꽂힌 포탄을 실시간 추적하고 접촉이 끝나면 함께 작열 · 잔광 · 정리 ── */
+function updateAllyBeams(dt){
+  for(var k=0;k<allyBeams.length;k++){
+    var bm=allyBeams[k];
+    if(bm.eb){                                 /* 꽂힌 접촉 구간 : 방금 움직인 살아 있는 포탄에 빔 끝을 맞춘다 */
+      if(ebullets.indexOf(bm.eb)<0){ bm.eb=null; bm.hc=0; bm.life=Math.min(bm.life,ZAP_AFTER); }
+      else{ bm.x2=bm.eb.x; bm.y2=bm.eb.y; if((bm.hc-=dt)<=0) burnZappedBullet(bm); }
+    }
+    bm.life-=dt;
+  }
   for(var k2=0;k2<slashes.length;k2++) slashes[k2].life-=dt;
   for(var d=allyBeams.length-1;d>=0;d--){ if(allyBeams[d].life<=0) allyBeams.splice(d,1); }
   for(var s=slashes.length-1;s>=0;s--){ if(slashes[s].life<=0) slashes.splice(s,1); }
@@ -4377,7 +4400,7 @@ function drawRobots(){
      (바깥 글로우 → 빛줄기 본체 → 백열 코어 → 발사 섬광 → 착탄 섬광/파편) */
   for(var b=0;b<allyBeams.length;b++){
     var beam=allyBeams[b];
-    var ba=clamp(beam.life/beam.max,0,1);
+    var ba=beam.eb?Math.max(0.78,clamp(beam.life/beam.max,0,1)):clamp(beam.life/beam.max,0,1);   /* 꽂힌 동안은 밝게, 잔광만 빠르게 */
     var bl=clamp(beam.lv||1,1,3);
     var bw=beam.w||3.4, bg=beam.glow||7;
     var mx=(beam.x1+beam.x2)/2+rand(-1.4,1.4), my=(beam.y1+beam.y2)/2+rand(-1.4,1.4);
@@ -6828,6 +6851,7 @@ function update(dt){
   updateEnemies(dt,t);
   if(game.state==='play') updateAimedFire(dt);
   updateEBullets(dt);
+  updateAllyBeams(dt);      /* 빔 끝을 방금 움직인 포탄에 맞추고, 접촉이 끝나면 작열 */
   updateBeamStops(dt);
   updatePlasmaArcs(dt);
   updateZapQueue(dt);
@@ -6890,7 +6914,7 @@ function autoDodgeTarget(){
     var x=22+(W-44)*c/8, risk=0;
     for(var i=0;i<ebullets.length;i++){
       var b=ebullets[i];
-      if(!(b.vy>0)) continue;
+      if(!(b.vy>0)||b.zapped) continue;
       var tt=(player.y-b.y)/b.vy;
       if(tt<0||tt>2.6) continue;
       var px=b.x+(b.vx||0)*tt;
@@ -7275,6 +7299,8 @@ function updateEBullets(dt){
       b.trail.push({x:b.x,y:b.y});
       if(b.trail.length>10) b.trail.shift();
     }
+    /* 레이저가 꽂힌 포탄은 땅에 닿기 전에 작열해 사라진다 (바닥 탄흔·피해 없음) */
+    if(b.zapped&&b.y>=gy){ ebullets.splice(i,1); continue; }
     /* 우리 구역(바닥선)에 떨어지면 탄흔을 남긴다 */
     if(b.vy>0&&b.y>=gy&&b.x>-6&&b.x<W+6){
       shellLandN++;
@@ -7311,7 +7337,7 @@ function sideTargetList(lv){
   /* 1) 적 포탄 : 화면 위쪽에서 갓 내려오는 포탄까지 모두 후보 (예전 교전 구역 제한 없음) */
   for(var i=0;i<ebullets.length;i++){
     var b=ebullets[i];
-    if(b.y<16||b.y>lim) continue;            /* 화면 안으로 들어온 포탄 */
+    if(b.zapped||b.y<16||b.y>lim) continue;  /* 화면 안으로 들어온 포탄 · 레이저가 꽂힌 포탄은 제외 */
     if(b.y>player.y-14) continue;            /* 이미 방어선에 닿을 만큼 내려온 포탄은 땅으로 떨어지게 둔다 */
     if(!(b.vy>0)) continue;                  /* 떨어지는 포탄만 */
     if(sidePadDist(b.x,b.y)<SIDE_MIN_RANGE) continue;   /* 발사대 코앞의 짧은 거리 남발 방지 */
@@ -7366,7 +7392,7 @@ function segPointDist(x1,y1,x2,y2,px,py){
 function nearbyShell(x1,y1,x2,y2,r){
   for(var i=0;i<ebullets.length;i++){
     var b=ebullets[i];
-    if(segPointDist(x1,y1,x2,y2,b.x,b.y)<r) return b;
+    if(!b.zapped&&segPointDist(x1,y1,x2,y2,b.x,b.y)<r) return b;
   }
   return null;
 }
@@ -7389,7 +7415,7 @@ function sideRetarget(m){
   }
   for(var i=0;i<ebullets.length;i++){
     var b=ebullets[i];
-    if(b.y<10||b.y>lim||b.y>player.y-10) continue;
+    if(b.zapped||b.y<10||b.y>lim||b.y>player.y-10) continue;
     var sc=score(b.x,b.y);
     if(sc<bs){ bs=sc; best=b; bk='shell'; }
   }
@@ -7492,7 +7518,7 @@ function updateSideMissiles(dt){
     /* 목표가 사라졌으면(격파·소멸) 비행 중에도 곧바로 다음 목표를 찾는다 */
     if(m.target){
       var t0=m.target;
-      var lost=(m.tkind==='shell')?(ebullets.indexOf(t0)<0):(!!t0.dead||enemies.indexOf(t0)<0);
+      var lost=(m.tkind==='shell')?(ebullets.indexOf(t0)<0||t0.zapped):(!!t0.dead||enemies.indexOf(t0)<0);
       if(lost) m.target=null;
     }
     if(!m.spent&&!m.target&&m.t>0.28&&(m.giveUp||0)<3&&(m.re||0)<3){
@@ -7631,7 +7657,7 @@ function updateSideMissiles(dt){
       var swept=0;
       for(var si=ebullets.length-1;si>=0;si--){
         var sb=ebullets[si];
-        if(segPointDist(prevX,prevY,m.x,m.y,sb.x,sb.y)<20){ ebullets.splice(si,1); swept++; }
+        if(!sb.zapped&&segPointDist(prevX,prevY,m.x,m.y,sb.x,sb.y)<20){ ebullets.splice(si,1); swept++; }
       }
       if(swept){
         sideKills+=swept; addInterceptScore(swept);
@@ -7698,7 +7724,7 @@ function queueChainShells(x,y,r,step){
   for(var i=ebullets.length-1;i>=0;i--){
     var o=ebullets[i];
     var dx=o.x-x, dy=o.y-y;
-    if(dx*dx+dy*dy<r2){ list.push({x:o.x,y:o.y}); ebullets.splice(i,1); got++; }
+    if(!o.zapped&&dx*dx+dy*dy<r2){ list.push({x:o.x,y:o.y}); ebullets.splice(i,1); got++; }
   }
   list.sort(function(a,b){
     var da=(a.x-x)*(a.x-x)+(a.y-y)*(a.y-y), db=(b.x-x)*(b.x-x)+(b.y-y)*(b.y-y);
@@ -7739,7 +7765,7 @@ function chainShells(x,y,r){
   for(var i=ebullets.length-1;i>=0;i--){
     var o=ebullets[i];
     var dx=o.x-x, dy=o.y-y;
-    if(dx*dx+dy*dy<r2){ ebullets.splice(i,1); got++; }
+    if(!o.zapped&&dx*dx+dy*dy<r2){ ebullets.splice(i,1); got++; }
   }
   return got;
 }
@@ -8683,7 +8709,7 @@ function checkCollisions(){
       var sy0=Math.min(tip,bb.y)-9, sy1=Math.max(tip,bb.y)+9;
       for(var si=ebullets.length-1;si>=0;si--){
         var ebs=ebullets[si];
-        if(!(ebs.vy>0)) continue;
+        if(!(ebs.vy>0)||ebs.zapped) continue;
         if(ebs.x<bb.x-11||ebs.x>bb.x+11) continue;
         if(ebs.y<sy0||ebs.y>sy1) continue;
         /* 포탄 하나당 딱 한 번만 운을 뗀다 : 여러 줄기가 겹쳐도 상쇄 확률이 커지지 않는다
@@ -8717,6 +8743,7 @@ function checkCollisions(){
   if(game.state==='play'&&p.alive){
     for(var m=ebullets.length-1;m>=0;m--){
       var eb=ebullets[m];
+      if(eb.zapped) continue;                 /* 레이저가 꽂혀 작열 중인 포탄은 피해를 주지 않는다 */
       var nx=(eb.x-p.x)/(HB_X+eb.r), ny=(eb.y-(p.y+HB_CY))/(HB_Y+eb.r);
       if(nx*nx+ny*ny<1){
         var hx=eb.x, hy=eb.y;
@@ -11276,7 +11303,7 @@ window.__capy={
   },
   fxList:function(){ return hitFlashes.map(function(f){ return {k:f.k,s:+f.s.toFixed(2),dur:+f.dur.toFixed(2),x:+f.x.toFixed(1),y:+f.y.toFixed(1),t:+f.t.toFixed(3)}; }); },
   enemyBulletsDetail:function(){ var o=[]; for(var i=0;i<ebullets.length;i++){ var b=ebullets[i];
-      o.push({x:+b.x.toFixed(0),y:+b.y.toFixed(0),vx:+(b.vx||0).toFixed(0),vy:+(b.vy||0).toFixed(0),fast:isFastShell(b),pat:b.pat||'std'}); } return o; },
+      o.push({x:+b.x.toFixed(0),y:+b.y.toFixed(0),vx:+(b.vx||0).toFixed(0),vy:+(b.vy||0).toFixed(0),fast:isFastShell(b),pat:b.pat||'std',z:!!b.zapped}); } return o; },
   sfxLog:function(){ return sfxState.log.slice(-60); },
   sfxReset:function(){ sfxState.log=[]; sfxState.last={}; sfxState.n=0; sfxState.skip=0; sfxState.duck=0; return true; },
   fastStat:function(){ return {hit:fastShellHitN,cancel:fastShellCancelN,robotSkip:fastShellRobotSkipN,
@@ -11451,7 +11478,10 @@ window.__capy={
     ships:robotShips.map(function(w){ return {key:w.key,lv:w.lv,x:+w.x.toFixed(1),y:+w.y.toFixed(1),icd:+w.icd.toFixed(2),range:w.range}; })}; },
   /* 로보 레이저 시험 훅 : 빔·요격·클리어 바닥 폭발 상태 */
   beams:function(){ return allyBeams.map(function(b){ return {key:b.key,lv:b.lv,w:b.w,
-    from:[+b.x1.toFixed(1),+b.y1.toFixed(1)],to:[+b.x2.toFixed(1),+b.y2.toFixed(1)],life:+b.life.toFixed(3)}; }); },
+    from:[+b.x1.toFixed(1),+b.y1.toFixed(1)],to:[+b.x2.toFixed(1),+b.y2.toFixed(1)],life:+b.life.toFixed(3),max:+b.max.toFixed(3),zap:!!b.eb}; }); },
+  /* 로보 레이저 수치 (2026-12-18 : 빈도 +2.5% · 사거리 +4% 검증용) */
+  laserSpec:function(key,lv){ var s=robotLaserSpec(key,lv); return {range:s.range,cd:+s.cd.toFixed(5),count:s.count,width:s.width,glow:s.glow,
+    cdMul:ROBOT_CD_MUL,rangeMul:ROBOT_RANGE_MUL,contact:ZAP_CONTACT,after:ZAP_AFTER,defNerf:+defNerf('robot').toFixed(4)}; },
   laserStat:function(){ return {shots:robotBeamShots,intercepts:interceptCount,beams:allyBeams.length,
     defAcc:defScoreAcc,defEvery:DEF_SCORE_EVERY}; },
   laserPolicy:function(){ return {lv1Gate:3,lv2Gate:4,droneAlways:true}; },
