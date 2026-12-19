@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FAF7F2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141311" media="(prefers-color-scheme: dark)">
+<title>개인정보처리방침 · Privacy Policy | 코리아투어 (KoreaTour)</title>
+<meta name="description" content="코리아투어(KoreaTour) 개인정보처리방침 / Privacy Policy. 외국인 여행객을 위한 무료 한국 여행 가이드의 개인정보 처리 방식을 안내합니다.">
+<meta name="robots" content="index, follow">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="192x192" href="icon-192.png">
+<link rel="canonical" href="https://koreatour-pi.github.io/privacy.html">
+<style>
+  :root{
+    --bg:#FAF7F2; --surface:#FFFFFF; --surface-2:#F2ECE1;
+    --ink:#1D1B18; --muted:#6B655D; --line:rgba(29,27,24,.11);
+    --jade:#166B5E; --jade-soft:rgba(22,107,94,.11);
+    --dancheong:#C84B31; --dancheong-soft:rgba(200,75,49,.12);
+    --pi:#B87A08; --pi-bg:rgba(217,155,38,.14);
+    --blue:#1D4E89; --blue-soft:rgba(37,99,235,.10);
+    --shadow:0 6px 20px rgba(29,27,24,.06);
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#141311; --surface:#1E1C19; --surface-2:#282521;
+      --ink:#F3EFE6; --muted:#A8A095; --line:rgba(243,239,230,.12);
+      --jade:#3DB5A2; --jade-soft:rgba(61,181,162,.15);
+      --dancheong:#E56B52; --dancheong-soft:rgba(229,107,82,.16);
+      --pi:#F0B43A; --pi-bg:rgba(240,180,58,.16);
+      --blue:#7FB2F0; --blue-soft:rgba(127,178,240,.14);
+      --shadow:0 8px 24px rgba(0,0,0,.35);
+      color-scheme: dark;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; min-height:100vh; background:var(--bg); color:var(--ink);
+    font-family:'Pretendard','Pretendard Variable',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif;
+    line-height:1.7; word-break:keep-all; overflow-wrap:anywhere; -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:860px;margin:0 auto;padding:16px 16px 56px;padding-bottom:calc(56px + env(safe-area-inset-bottom))}
+  .top-nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin-bottom:12px}
+  .top-nav a{color:var(--muted);text-decoration:none;font-size:13.5px;border:1px solid var(--line);border-radius:999px;padding:6px 13px;background:var(--surface)}
+  .top-nav a:hover,.top-nav a:focus-visible{color:var(--jade);border-color:rgba(22,107,94,.5)}
+  .top-nav .doc-links{display:flex;gap:8px;flex-wrap:wrap}
+  .top-nav .doc-links a.active{color:#fff;background:var(--jade);border-color:transparent;font-weight:700}
+  @media (prefers-color-scheme: dark){ .top-nav .doc-links a.active{color:#0E1211} }
+  header.hero{
+    position:relative; overflow:hidden;
+    border:1px solid var(--line); border-top:4px solid transparent;
+    border-image:linear-gradient(90deg,#C84B31 0%,#D99B26 32%,#166B5E 68%,#1D4E89 100%) 1;
+    border-radius:18px; box-shadow:var(--shadow);
+    background:linear-gradient(135deg, rgba(22,107,94,.10) 0%, var(--surface) 52%, rgba(200,75,49,.08) 100%);
+    padding:20px 20px 18px; margin-bottom:14px;
+  }
+  .hero-inner{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .hero-icon{width:68px;height:68px;border-radius:16px;border:1px solid var(--line);background:var(--surface);box-shadow:var(--shadow);flex:0 0 auto}
+  .hero-eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--jade);font-weight:800;margin:0 0 4px}
+  .hero h1{font-size:clamp(21px,4.6vw,29px);line-height:1.3;margin:0 0 4px;font-weight:800}
+  .hero .sub{margin:0;color:var(--muted);font-size:14px}
+  .hero .badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .badge{font-size:12px;line-height:1.4;padding:3px 10px;border-radius:999px;border:1px solid rgba(22,107,94,.35);background:var(--jade-soft);color:var(--jade);font-weight:600}
+  .badge.r{border-color:rgba(200,75,49,.35);background:var(--dancheong-soft);color:var(--dancheong)}
+  .badge.y{border-color:rgba(184,122,8,.4);background:var(--pi-bg);color:var(--pi)}
+  .meta{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:8px 18px;
+    margin:0 0 16px; padding:14px 18px; border:1px solid var(--line); border-radius:16px;
+    background:var(--surface); box-shadow:var(--shadow); font-size:13.5px;
+  }
+  .meta div{display:flex; gap:8px; flex-wrap:wrap}
+  .meta dt{color:var(--muted); flex:0 0 auto; margin:0}
+  .meta dd{margin:0}
+  .meta a{color:var(--jade); text-decoration:none; border-bottom:1px dotted rgba(22,107,94,.45)}
+  .toc{border:1px solid var(--line); border-radius:16px; background:var(--surface); box-shadow:var(--shadow); padding:14px 18px; margin-bottom:16px}
+  .toc h2{font-size:14px;margin:0 0 8px;color:var(--jade);letter-spacing:.02em}
+  .toc ol{margin:0;padding-left:20px;columns:2;column-gap:24px;font-size:13.5px}
+  .toc li{margin:2px 0;break-inside:avoid}
+  .toc a{color:var(--muted);text-decoration:none}
+  .toc a:hover{color:var(--jade)}
+  @media (max-width:560px){ .toc ol{columns:1} }
+  section.card{
+    border:1px solid var(--line); border-radius:18px; background:var(--surface);
+    padding:20px 20px 16px; margin:0 0 14px; scroll-margin-top:14px;
+    box-shadow:var(--shadow);
+  }
+  section.card h2{
+    display:flex; align-items:baseline; flex-wrap:wrap; gap:8px 10px;
+    font-size:17.5px; line-height:1.4; margin:0 0 12px; font-weight:800;
+  }
+  .num{
+    flex:0 0 auto; font-size:12px; font-weight:800; letter-spacing:.04em; color:#fff;
+    background:var(--jade); border-radius:8px; padding:2px 8px; align-self:center;
+  }
+  @media (prefers-color-scheme: dark){ .num{color:#0E1211} }
+  .en-h{font-size:13px; font-weight:600; color:var(--jade); opacity:.95}
+  .ko,.en{margin:0 0 10px; font-size:15px; letter-spacing:-.003em}
+  .ko::before,.en::before{
+    display:inline-block; font-size:10.5px; font-weight:800; letter-spacing:.06em;
+    border-radius:6px; padding:0 5px; margin-right:6px; vertical-align:1px; line-height:1.6;
+  }
+  .ko::before{content:"KO"; color:#fff; background:var(--jade)}
+  .en::before{content:"EN"; color:#3A2200; background:#E7B65A}
+  .en{color:var(--muted); font-size:14px; line-height:1.65; padding-top:2px}
+  .ko:last-child,.en:last-child{margin-bottom:0}
+  .card ul{margin:8px 0 10px; padding-left:20px}
+  .card li{margin:4px 0; font-size:14.5px}
+  .card li .en{display:block; margin:2px 0 0; font-size:13.5px}
+  .note{
+    margin:12px 0 0; padding:11px 14px; border-radius:12px; font-size:13px; line-height:1.6;
+    border:1px dashed rgba(184,122,8,.45); background:var(--pi-bg); color:var(--ink);
+  }
+  a.link{color:var(--jade)}
+  .contact-box{margin-top:6px; padding:14px 16px; border-radius:14px; background:var(--jade-soft); border:1px solid rgba(22,107,94,.3); font-size:15px; line-height:1.75}
+  footer.foot{margin-top:26px; text-align:center; color:var(--muted); font-size:12.5px; line-height:1.8}
+  footer.foot a{color:var(--muted); text-decoration:none; border-bottom:1px dotted var(--muted)}
+  @media (max-width:480px){
+    .wrap{padding:12px 12px 44px}
+    header.hero{padding:18px 15px 16px}
+    section.card{padding:17px 15px 13px}
+    .ko,.en{font-size:14.5px}
+    .en{font-size:13.5px}
+  }
+  @media print{
+    .top-nav,.toc{display:none}
+    section.card,.meta,header.hero{box-shadow:none}
+    body{background:#fff;color:#111}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <nav class="top-nav" aria-label="문서 이동 / Document navigation">
+    <a href="./">← 코리아투어 <span lang="en">/ KoreaTour</span></a>
+    <div class="doc-links">
+      <a class="active" href="privacy.html" aria-current="page">개인정보처리방침 <span lang="en">Privacy</span></a>
+      <a href="terms.html">이용약관 <span lang="en">Terms</span></a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <img class="hero-icon" src="icon-192.png" width="68" height="68" alt="코리아투어 앱 아이콘">
+      <div>
+        <p class="hero-eyebrow">Privacy Policy · 개인정보처리방침</p>
+        <h1>코리아투어 <span lang="en" style="font-weight:600;font-size:.72em;color:var(--muted)">KoreaTour</span></h1>
+        <p class="sub">무료 외국인 한국 여행 가이드 · Free Korea travel guide · <a class="link" href="./">koreatour-pi.github.io</a></p>
+        <div class="badges">
+          <span class="badge">회원가입·로그인 없음 · No sign-up</span>
+          <span class="badge r">개인정보 미수집 · No personal data collected</span>
+          <span class="badge y">무료 · Free</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <dl class="meta">
+    <div><dt>운영자 · Operator</dt><dd>Changgeun Song</dd></div>
+    <div><dt>문의 · Contact</dt><dd><a href="mailto:changgeunsong624@gmail.com">changgeunsong624@gmail.com</a></dd></div>
+    <div><dt>시행일 · Effective</dt><dd>2026-12-19</dd></div>
+    <div><dt>서비스 · Service</dt><dd><a href="https://koreatour-pi.github.io/">koreatour-pi.github.io</a></dd></div>
+  </dl>
+
+  <nav class="toc" aria-label="목차 / Contents">
+    <h2>목차 · Contents</h2>
+    <ol>
+      <li><a href="#s1">개요 <span lang="en">· Overview</span></a></li>
+      <li><a href="#s2">수집하지 않는 정보 <span lang="en">· No personal data</span></a></li>
+      <li><a href="#s3">기기에 저장되는 정보 <span lang="en">· Stored on device</span></a></li>
+      <li><a href="#s4">위치 정보의 이용 <span lang="en">· Location use</span></a></li>
+      <li><a href="#s5">방문자 수·국가별 통계 <span lang="en">· Visitor stats</span></a></li>
+      <li><a href="#s6">외부 서비스와 제3자 <span lang="en">· Third parties</span></a></li>
+      <li><a href="#s7">아동 이용자 <span lang="en">· Children</span></a></li>
+      <li><a href="#s8">보안 <span lang="en">· Security</span></a></li>
+      <li><a href="#s9">이용자의 권리 <span lang="en">· Your rights</span></a></li>
+      <li><a href="#s10">방침 변경 <span lang="en">· Changes</span></a></li>
+      <li><a href="#s11">문의처 <span lang="en">· Contact</span></a></li>
+    </ol>
+  </nav>
+
+  <main>
+
+    <section class="card" id="s1">
+      <h2><span class="num">01</span> 개요 <span class="en-h" lang="en">Overview</span></h2>
+      <p class="ko">본 개인정보처리방침은 외국인 여행객을 위한 무료 한국 여행 가이드 <strong>「코리아투어」(KoreaTour, 이하 “본 앱”)</strong>가 이용자의 개인정보를 어떻게 다루는지 안내합니다. 본 앱은 운영자 <strong>Changgeun Song</strong>이 직접 만들어 제공하며, 웹 브라우저와 파이 브라우저(Pi Browser)에서 무료로 이용할 수 있습니다.</p>
+      <p class="en" lang="en">This Privacy Policy explains how <strong>KoreaTour</strong> (the “App”), a free travel guide for international visitors to Korea, developed and operated by <strong>Changgeun Song</strong>, handles user information. The App can be used for free in a web browser and in Pi Browser.</p>
+      <p class="ko">본 앱은 <strong>회원가입·로그인 없이 이용할 수 있으며, 개인정보를 수집하지 않습니다.</strong> 아래에서 그 원칙과 기기에 남는 정보, 위치 기능의 동작 방식을 자세히 설명합니다.</p>
+      <p class="en" lang="en">The App can be used <strong>without any account or sign-in, and it does not collect personal information.</strong> The sections below describe this principle, the information that stays on your device, and how the location feature works.</p>
+    </section>
+
+    <section class="card" id="s2">
+      <h2><span class="num">02</span> 수집하지 않는 정보 <span class="en-h" lang="en">Information We Do Not Collect</span></h2>
+      <p class="ko">본 앱은 회원가입·로그인·본인인증 절차가 없으며, 이름·이메일 주소·전화번호·주소·생년월일·여권 정보·결제 정보 등 <strong>개인을 식별할 수 있는 정보를 수집하지 않습니다.</strong> 행동 분석, 맞춤 광고, 추적 쿠키, 제3자 광고 SDK도 사용하지 않습니다.</p>
+      <p class="en" lang="en">The App has no registration, login, or identity verification, and <strong>does not collect personally identifiable information</strong> such as your name, email address, phone number, address, date of birth, passport details, or payment information. It uses no behavioral analytics, targeted advertising, tracking cookies, or third-party ad SDKs.</p>
+      <p class="ko">공개 배포본(웹 버전)은 소통·제보(피드백) 기능을 꺼 두었으며, 운영자에게 이용자의 글을 전송하지 않습니다. 본 앱은 현재 유료 기능이 없습니다.</p>
+      <p class="en" lang="en">The public web version has the feedback tab disabled and does not send any user messages to the operator. The App currently has no paid features.</p>
+    </section>
+
+    <section class="card" id="s3">
+      <h2><span class="num">03</span> 기기에 저장되는 정보 <span class="en-h" lang="en">Information Stored on Your Device</span></h2>
+      <p class="ko">여행 정보를 편하게 다시 보기 위한 아래 정보는 <strong>이용자 기기의 브라우저 저장소(localStorage · sessionStorage)에만</strong> 저장되며, 운영자의 서버로 전송되지 않습니다.</p>
+      <p class="en" lang="en">The following information is stored <strong>only in your browser’s local storage (localStorage / sessionStorage) on your own device</strong> so that travel information is easy to revisit. It is never sent to the operator’s server.</p>
+      <ul>
+        <li>선택한 언어·지역·탭, 최근 입력한 출발지·목적지, 찜한 명소, 선택한 교통수단·알레르기·BGM 설정
+          <span class="en" lang="en">Selected language, region, and tab; recent origin and destination; bookmarked attractions; chosen transport, allergy, and background music settings</span></li>
+        <li>마지막으로 확인한 내 위치 좌표(거리·날씨 안내를 다시 빠르게 열기 위함)
+          <span class="en" lang="en">The last known coordinates of your device location (to reopen distance and weather guidance quickly)</span></li>
+        <li>방문자 댓글란에 직접 적은 <strong>닉네임과 댓글 내용</strong> — 기기 안에만 보관되는 로컬 메모이며 다른 사람에게 보이지 않습니다
+          <span class="en" lang="en">A <strong>nickname and comments</strong> you type in the guestbook — kept only as a local memo on your device and not shown to others</span></li>
+      </ul>
+      <p class="ko">이 정보는 브라우저 설정에서 사이트 데이터를 삭제하여 <strong>언제든 직접 지울 수 있습니다.</strong> 댓글란에는 실제 이름·연락처 등 개인정보를 적지 않기를 권합니다.</p>
+      <p class="en" lang="en">You can delete this information at any time by clearing site data in your browser settings. Please do not enter personal details such as your real name or contact information in the guestbook.</p>
+    </section>
+
+    <section class="card" id="s4">
+      <h2><span class="num">04</span> 위치 정보의 이용 <span class="en-h" lang="en">How Location Information Is Used</span></h2>
+      <p class="ko">‘내 위치’ 기능은 이용자가 브라우저의 위치 권한을 <strong>허용한 경우에만</strong> 기기에서 현재 위치를 읽습니다. 이 좌표는 가까운 명소·거리·예상 이동 시간·택시 예상 요금을 보여 주고, 카카오맵·티맵 등 외부 길찾기 앱으로 이동하는 링크에 출발지 좌표를 넘기는 데에만 사용됩니다.</p>
+      <p class="en" lang="en">The “My Location” feature reads your device’s location <strong>only if you allow location permission in your browser.</strong> The coordinates are used only to show nearby attractions, distances, estimated travel times and taxi fares, and to pass your origin coordinates to external navigation links such as KakaoMap or TMAP.</p>
+      <p class="ko"><strong>위치 정보는 운영자 서버로 전송되거나 저장되지 않습니다.</strong> 외부 지도·길찾기 앱을 열면 그 서비스의 이용약관과 개인정보처리방침이 적용됩니다. 위치 권한을 허용하지 않아도 나머지 기능은 모두 이용할 수 있습니다.</p>
+      <p class="en" lang="en"><strong>Your location is not sent to or stored on the operator’s server.</strong> When you open an external map or navigation app, that service’s terms and privacy policy apply. All other features work without granting location permission.</p>
+      <p class="note">🌤️ 날씨 안내와 지명 검색을 위해, 선택한 장소의 좌표나 검색한 지명이 무료 날씨·지명 서비스 <strong>Open-Meteo</strong>(open-meteo.com)로 전송됩니다. 지도 화면은 <strong>OpenStreetMap</strong>(openstreetmap.org) 지도 임베드를 불러옵니다. (For weather and place lookup, the selected place’s coordinates or your search term are sent to Open-Meteo; map views load an OpenStreetMap embed.)</p>
+    </section>
+
+    <section class="card" id="s5">
+      <h2><span class="num">05</span> 방문자 수 및 국가별 통계 <span class="en-h" lang="en">Visitor Counts and Country Statistics</span></h2>
+      <p class="ko">본 앱은 얼마나 많은 사람이 찾아오는지 알기 위해 <strong>익명 방문 횟수</strong>만 셉니다. 방문할 때 무료 카운터 서비스(<code>abacus.jasoncameron.dev</code>)에 접속 횟수 1을 더하는 요청을 보내고, Cloudflare Worker(<code>pi-country-stats.changgeunsong624-824.workers.dev</code>)에는 접속한 <strong>국가 코드만 +1</strong>로 집계합니다.</p>
+      <p class="en" lang="en">To understand how many people visit, the App counts <strong>anonymous visits only</strong>. On a visit it sends a request to a free counter service (<code>abacus.jasoncameron.dev</code>) that adds 1 to the total, and to a Cloudflare Worker (<code>pi-country-stats.changgeunsong624-824.workers.dev</code>) that adds 1 only to the visitor’s <strong>country code</strong>.</p>
+      <p class="ko"><strong>개인 IP 주소, 기기 정보, 브라우저 정보, 방문 기록은 저장하지 않습니다.</strong> 국가 정보는 요청을 처리하는 Cloudflare가 알려 주는 국가 코드(예: KR, US) 수준만 사용하며, 개인을 식별하는 데 쓰지 않습니다. 이 통계는 운영자만 볼 수 있는 비공개 화면에서 나라별 숫자로만 확인하며, 제3자에게 판매·제공하지 않습니다.</p>
+      <p class="en" lang="en"><strong>No personal IP address, device information, browser information, or visit history is stored.</strong> Country data is limited to the country code that Cloudflare provides while handling the request (e.g., KR, US) and is not used to identify anyone. The statistics are viewed only by the operator as numbers per country in a private screen and are never sold or shared with third parties.</p>
+    </section>
+
+    <section class="card" id="s6">
+      <h2><span class="num">06</span> 외부 서비스와 제3자 <span class="en-h" lang="en">External Services and Third Parties</span></h2>
+      <p class="ko">본 앱은 아래의 외부 서비스를 이용합니다. 각 서비스는 요청을 전달하는 과정에서 접속 IP 주소 등 기술적 정보를 일시적으로 처리할 수 있으나, 운영자는 이를 수집·저장하지 않으며 각 서비스의 개인정보처리방침이 적용됩니다.</p>
+      <p class="en" lang="en">The App uses the external services listed below. Each may temporarily process technical data such as connection IP addresses while delivering requests; the operator does not collect or store such data, and each service’s own privacy policy applies.</p>
+      <ul>
+        <li>웹 호스팅: <strong>GitHub Pages</strong> (GitHub, Inc.)
+          <span class="en" lang="en">Web hosting: GitHub Pages (GitHub, Inc.)</span></li>
+        <li>익명 방문·국가 통계: <strong>abacus.jasoncameron.dev</strong>, <strong>Cloudflare, Inc.</strong>
+          <span class="en" lang="en">Anonymous visit and country counts: abacus.jasoncameron.dev, Cloudflare, Inc.</span></li>
+        <li>날씨·지명 검색: <strong>Open-Meteo</strong> (api.open-meteo.com / geocoding-api.open-meteo.com)
+          <span class="en" lang="en">Weather and place lookup: Open-Meteo</span></li>
+        <li>지도 임베드: <strong>OpenStreetMap</strong> (openstreetmap.org)
+          <span class="en" lang="en">Map embed: OpenStreetMap</span></li>
+      </ul>
+      <p class="ko">본 앱의 버튼은 카카오맵·티맵·파파고·네이버 항공 등 외부 지도·번역·예약 서비스로 이동하는 링크를 포함합니다. 링크를 누르면 해당 서비스의 약관과 개인정보처리방침이 적용됩니다.</p>
+      <p class="en" lang="en">Buttons in the App link to external map, translation, and booking services such as KakaoMap, TMAP, Papago, and Naver Flight. Once you follow a link, that service’s terms and privacy policy apply.</p>
+    </section>
+
+    <section class="card" id="s7">
+      <h2><span class="num">07</span> 아동 이용자 <span class="en-h" lang="en">Children</span></h2>
+      <p class="ko">본 앱은 모든 연령이 이용할 수 있으며, 아동을 포함한 <strong>어떤 이용자에게서도 개인정보를 수집하지 않습니다.</strong></p>
+      <p class="en" lang="en">The App is suitable for all ages and <strong>collects no personal information from anyone, including children.</strong></p>
+    </section>
+
+    <section class="card" id="s8">
+      <h2><span class="num">08</span> 보안 <span class="en-h" lang="en">Security</span></h2>
+      <p class="ko">본 앱은 회원 데이터베이스나 개인정보 저장 서버를 운영하지 않으므로, 수집된 개인정보가 유출될 위험이 없습니다. 사이트는 암호화된 연결(HTTPS)로 제공됩니다.</p>
+      <p class="en" lang="en">The App operates no member database and no server that stores personal information, so there is no collected personal data that could leak. The site is served over an encrypted connection (HTTPS).</p>
+    </section>
+
+    <section class="card" id="s9">
+      <h2><span class="num">09</span> 이용자의 권리 <span class="en-h" lang="en">Your Rights</span></h2>
+      <p class="ko">운영자는 개인정보를 수집하지 않으므로 열람·정정·삭제를 요청할 개인정보가 없습니다. 기기에 저장된 설정·찜 목록·댓글·마지막 위치는 브라우저 설정에서 사이트 데이터를 삭제하여 언제든 지울 수 있습니다.</p>
+      <p class="en" lang="en">Because the operator collects no personal information, there is no personal data to access, correct, or delete. Settings, bookmarks, comments, and the last location stored on your device can be erased at any time by clearing site data in your browser settings.</p>
+    </section>
+
+    <section class="card" id="s10">
+      <h2><span class="num">10</span> 방침 변경 <span class="en-h" lang="en">Changes to This Policy</span></h2>
+      <p class="ko">본 방침이 바뀌면 이 페이지에 변경 내용과 시행일을 게시합니다. 중요한 변경은 시행 전에 미리 알려 드립니다.</p>
+      <p class="en" lang="en">If this policy changes, we will post the updated content and effective date on this page. Significant changes will be announced in advance before they take effect.</p>
+    </section>
+
+    <section class="card" id="s11">
+      <h2><span class="num">11</span> 문의처 <span class="en-h" lang="en">Contact Us</span></h2>
+      <div class="contact-box">
+        <p style="margin:0 0 4px" lang="ko"><strong>운영자</strong> Changgeun Song · <strong>이메일</strong> <a class="link" href="mailto:changgeunsong624@gmail.com">changgeunsong624@gmail.com</a></p>
+        <p style="margin:0;font-size:13.5px;color:var(--muted)" lang="en"><strong>Operator</strong> Changgeun Song · <strong>Email</strong> <a class="link" href="mailto:changgeunsong624@gmail.com">changgeunsong624@gmail.com</a></p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    <p>© 2026 Changgeun Song · 코리아투어 <span lang="en">KoreaTour</span></p>
+    <p><a href="./">앱 홈 <span lang="en">Home</span></a> · <a href="terms.html">이용약관 <span lang="en">Terms of Service</span></a> · <a href="privacy.html" aria-current="page">개인정보처리방침 <span lang="en">Privacy Policy</span></a></p>
+  </footer>
+
+</div>
+</body>
+</html>
