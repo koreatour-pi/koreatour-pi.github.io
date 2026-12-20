@@ -4749,6 +4749,7 @@ function drawRobots(){
 
 /* ══════════════════ audio (Web Audio, original SFX) ══════════════════ */
 var AC=null, master=null, noiseBuf=null, wetBus=null, comp=null;
+var capyAudioHushed=false;                   /* 화면이 가려지거나 코리아투어로 넘어가 소리를 잠시 멈춘 상태 */
 var voiceCount=0, AUDIO_MAX_VOICES=20;      /* 동시 발음 수 제한 : 과부하·깨짐 방지 */
 function initAudio(){
   try{
@@ -4777,7 +4778,7 @@ function initAudio(){
         hp.connect(master);
       }catch(e){ wetBus=null; }
     }
-    if(AC.state==='suspended') AC.resume();
+    if(AC.state==='suspended'&&!capyAudioHushed&&!document.hidden) AC.resume();
   }catch(e){ AC=null; }
 }
 /* 발사·폭발이 일어난 x 위치(-0.75 ~ +0.75)로 소리를 좌우에 흩뿌린다 */
@@ -4951,7 +4952,7 @@ function beamZing(dur,vol,f0,f1,type,vibHz,vibAmt,when,pan,wet){
   }catch(e){ voiceCount=Math.max(0,voiceCount-1); }
 }
 function sfx(name,x,alt){
-  if(!game.soundOn) return;
+  if(!game.soundOn||capyAudioHushed) return;
   if(!AC){ initAudio(); }
   if(!AC) return;
   var pan=panFor(x);
@@ -11270,15 +11271,50 @@ window.addEventListener('pointerdown',function(){
 },true);
 
 /* pause when hidden */
+function capyHushAudio(){
+  /* 코리아투어로 넘어가거나 화면이 가려지면 : BGM·낭독·안내음성·효과음·락타임 영상을 모두 즉시 멈춘다.
+     게임의 소리 설정(game.soundOn)은 건드리지 않는다. */
+  capyAudioHushed=true;
+  try{ if(storyAudio&&!storyAudio.paused) storyAudio.pause(); }catch(e){}
+  try{ storyBgmStop(); }catch(e){}
+  storyAudioOn=false;
+  try{ if(ttsOK) window.speechSynthesis.cancel(); }catch(e){}
+  try{ ttsDuck(false); }catch(e){}
+  try{ if(waitVideo&&!waitVideo.paused) waitVideo.pause(); }catch(e){}
+  try{ if(waitVideo) waitVideo.muted=true; }catch(e){}
+  try{ if(waitDanceOn) waitDanceSoundUI(true); }catch(e){}
+  try{ if(AC&&AC.state==='running') AC.suspend(); }catch(e){}
+  try{ updateStoryBtn(); }catch(e){}
+}
+function capyUnhushAudio(){
+  if(document.hidden){ capyAudioHushed=true; return; }
+  if(!capyAudioHushed) return;
+  capyAudioHushed=false;
+  if(game.soundOn){ try{ if(AC&&AC.state==='suspended') AC.resume(); }catch(e){} }
+  if(waitDanceOn&&waitVideo){                 /* 10초 락타임 영상은 무음으로 이어서 재생 */
+    try{ waitVideo.muted=true; }catch(e){}
+    try{ waitDanceSoundUI(true); }catch(e){}
+    waitDanceSafePlay();
+  }
+}
 document.addEventListener('visibilitychange',function(){
   paused=document.hidden;
   lastTs=0;
-  if(document.hidden){ saveLimits(); cloudSaveNow(true); }   /* 앱을 내려도 누적 플레이 시간은 남긴다 · ☁️ 자동 저장 */
+  if(document.hidden){ saveLimits(); cloudSaveNow(true); capyHushAudio(); }   /* 앱을 내려도 누적 플레이 시간은 남긴다 · ☁️ 자동 저장 */
+  else capyUnhushAudio();
 });
-window.addEventListener('pagehide',function(){ saveLimits(); noteStageOnLeave(); cloudSaveNow(true); });
-window.addEventListener('beforeunload',function(){ noteStageOnLeave(); cloudSaveNow(true); });
+window.addEventListener('pagehide',function(){ capyHushAudio(); saveLimits(); noteStageOnLeave(); cloudSaveNow(true); });
+window.addEventListener('beforeunload',function(){ capyHushAudio(); noteStageOnLeave(); cloudSaveNow(true); });
 document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='hidden') noteStageOnLeave(); });
 window.addEventListener('blur',function(){ lastTs=0; });
+window.addEventListener('pageshow',function(){ capyUnhushAudio(); });
+/* 코리아투어로 넘어가는 링크 : 누르는 순간(pointerdown·click) 소리·영상을 즉시 멈춘다 */
+(function(){
+  var ktA=document.getElementById('ktLink');
+  if(!ktA) return;
+  ktA.addEventListener('pointerdown',capyHushAudio,{capture:true,passive:true});
+  ktA.addEventListener('click',capyHushAudio,true);
+})();
 
 /* ══════════════════ ☁️ 클라우드 저장 · 전 세계 TOP 15 ══════════════════
    휴대폰이 바뀌어도 아이디만 입력하면 아이템·무장·현재 섹터·점수가 이어집니다 (창근님 선택).
