@@ -4907,6 +4907,7 @@ function bgmFade(target, ms) {
 
 let bgmResumeArmed = false;      /* 첫 손짓 리스너가 걸려 있는지 */
 let bgmVerifyTimer = null;       /* 소리가 나는지 150ms 뒤 한 번 더 확인하는 타이머 */
+let bgmSuspended = false;        /* 화면이 가려지거나 카피바라로 넘어가 BGM 을 잠시 멈춘 상태 */
 
 const BGM_GESTURE_OPTS = { capture: true, passive: true };
 /* 오디오 재생 권한이 확실히 인정되는 손짓 3종만 쓴다.
@@ -4922,6 +4923,7 @@ function bgmDisarmResume() {
 }
 
 function bgmArmResume() {
+  if (bgmSuspended || document.hidden) return;   /* 화면이 가려졌거나 넘어가는 중에는 손짓을 기다리지 않는다 */
   if (bgmResumeArmed) return;      /* 중복 등록 금지 */
   bgmResumeArmed = true;
   BGM_GESTURES.forEach((n) => document.addEventListener(n, bgmResumeGesture, BGM_GESTURE_OPTS));
@@ -4942,8 +4944,9 @@ function bgmVerifyPlayingSoon() {
 function bgmResumeGesture(e) {
   /* 방문객이 BGM 버튼을 직접 눌렀을 때는 버튼 동작에 맡긴다 */
   const t = e && e.target;
-  if (t && t.closest && t.closest("#bgmBtn")) return;
-  if (!bgmOn) return;
+  /* BGM 버튼·카피바라로 넘어가는 링크 터치는 이 손짓에서 제외한다 (링크를 누르며 BGM 이 켜지지 않게) */
+  if (t && t.closest && t.closest("#bgmBtn, #capyTopLink, #capyLink")) return;
+  if (!bgmOn || bgmSuspended || document.hidden) return;
   if (!bgmAudio.paused && !bgmAudio.muted) { bgmDisarmResume(); return; }  /* 이미 소리 나는 중 */
   try { bgmAudio.muted = false; } catch (err) {}
   let p = null;
@@ -4962,6 +4965,7 @@ function bgmResumeGesture(e) {
 
 /* 손짓 없이 재생을 시도한다(페이지 로드·곡 넘김·탭 전환). */
 function bgmPlay() {
+  if (!bgmOn || bgmSuspended || document.hidden) return;   /* 가려졌거나 넘어가는 중에는 소리를 내지 않는다 */
   let p = null;
   try { p = bgmAudio.play(); } catch (e) { p = null; }
   if (!p || !p.then) {
@@ -5013,6 +5017,7 @@ function bgmSetMood(mood) {
 
 function bgmStart() {
   bgmOn = true;
+  bgmSuspended = false;
   try { sessionStorage.setItem("kt_bgm_session", "1"); } catch (e) {}
   try { bgmAudio.muted = false; } catch (e) {}   /* 남아 있는 무음 상태를 반드시 풀고 시작 */
   const target = bgmTargetMood();
@@ -5023,6 +5028,7 @@ function bgmStart() {
 
 function bgmStop() {
   bgmOn = false;
+  bgmSuspended = false;
   try { sessionStorage.setItem("kt_bgm_session", "0"); } catch (e) {}
   bgmDisarmResume();     /* 직접 끌 때는 첫 손짓 장치를 즉시 해제 */
   try { bgmAudio.pause(); } catch (e) {}
@@ -5031,6 +5037,38 @@ function bgmStop() {
 }
 
 function bgmToggle() { bgmOn ? bgmStop() : bgmStart(); }
+
+/* ── 카피바라로 넘어가거나 화면이 가려지면 코리아투어 BGM 을 즉시 멈춘다 (2026-12-20) ──
+   · 사용자의 켜짐/꺼짐 설정(bgmOn)은 그대로 두고 소리만 즉시 끊는다
+   · 음성 안내(ttsAudio·speechSynthesis)도 함께 멈춘다
+   · 다시 코리아투어로 돌아오면 bgmOn === true 일 때만 이어서 재생한다 */
+function bgmSuspend() {
+  bgmSuspended = true;
+  bgmDisarmResume();
+  if (bgmVerifyTimer) { clearTimeout(bgmVerifyTimer); bgmVerifyTimer = null; }
+  if (bgmFadeIv) { clearInterval(bgmFadeIv); bgmFadeIv = null; }
+  try { bgmAudio.pause(); } catch (e) {}
+  try { bgmAudio.muted = true; } catch (e) {}
+  try { ttsAudio.pause(); } catch (e) {}
+  try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
+}
+
+/* 화면이 보이는 상태에서만, bgmOn === true 일 때만 다시 건다 */
+function bgmRetry() {
+  if (!bgmOn || bgmSuspended || document.hidden) return;
+  if (!bgmAudio.paused && !bgmAudio.muted) return;
+  try { bgmAudio.muted = false; } catch (e) {}
+  bgmPlay();
+}
+
+function bgmResumeFromSuspend() {
+  if (document.hidden) return;
+  bgmSuspended = false;
+  if (!bgmOn) return;                          /* 직접 끈 상태(bgmOn=false)면 복귀해도 켜지 않는다 */
+  try { bgmAudio.muted = false; } catch (e) {}
+  try { bgmAudio.volume = bgmVoiceBusy ? BGM_DUCK_VOL : BGM_VOL; } catch (e) {}
+  bgmRetry();
+}
 
 function bgmVoiceDuck(ms) {
   if (!bgmOn) return;
@@ -5104,15 +5142,28 @@ bgmAudio.addEventListener("error", () => {
     try { bgmAudio.muted = false; } catch (e) {}   /* 무음 상태로 시작하지 않는다 */
     bgmPlay();      /* 페이지가 열리는 즉시 소리 있는 재생 시도 */
     /* 일부 브라우저는 문서 로드·화면 표시 직후에 재생을 허용한다: 한 번 더 시도 */
-    const bgmRetry = () => {
-      if (!bgmOn || !bgmAudio.paused) return;
-      try { bgmAudio.muted = false; } catch (e) {}
-      bgmPlay();
-    };
     window.addEventListener("load", bgmRetry);
-    document.addEventListener("visibilitychange", () => { if (!document.hidden) bgmRetry(); });
     setTimeout(bgmRetry, 500);
   }
+})();
+
+/* ── 카피바라로 넘어가거나 화면이 가려질 때 BGM 즉시 차단 (2026-12-20) ──
+   · 카피바라 링크를 누르는 순간(pointerdown·click) 바로 멈춘다
+   · document.hidden === true · pagehide · beforeunload 에서도 즉시 멈춘다
+   · 코리아투어로 다시 돌아오면(pageshow · !document.hidden) bgmOn === true 일 때만 재개 */
+(function bgmGuardInit() {
+  const capyLinks = ["capyTopLink", "capyLink"].map((id) => document.getElementById(id)).filter(Boolean);
+  capyLinks.forEach((el) => {
+    el.addEventListener("pointerdown", bgmSuspend, { capture: true, passive: true });
+    el.addEventListener("click", bgmSuspend, true);
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) bgmSuspend();
+    else bgmResumeFromSuspend();
+  });
+  window.addEventListener("pagehide", bgmSuspend);
+  window.addEventListener("beforeunload", bgmSuspend);
+  window.addEventListener("pageshow", bgmResumeFromSuspend);
 })();
 
 function updateModalFav(id) {
