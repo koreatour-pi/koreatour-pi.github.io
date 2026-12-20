@@ -2765,7 +2765,7 @@ var secDanceWebAudioOn=false, secDanceWebSrc=null, secDanceWebGain=null;
 var secDanceAudioBuf=null, secDanceAudioLoading=false, secDanceAudioFailed=false, secDanceGen=0;
 var secDanceAudioEl=null;
 var secDanceCutIdx=0, secDanceCutLog=[];
-var secDanceCutBlob=[null,null,null,null], secDanceCutLoad={}, secDanceCutFail={};
+var secDanceCutBlob=[null,null,null,null], secDanceCutLoad={}, secDanceCutFail={}, secDanceCutFetch={};
 /* ── 음악 마스터 시계(박자 싱크) 상태 ── */
 var secDanceTickTimer=null;
 var secDanceSyncT0=0;                 /* Web Audio 시작 순간의 AC.currentTime */
@@ -2773,6 +2773,7 @@ var secDanceSyncStartPhase=0;         /* Web Audio 를 몇 초(위상)에서 시
 var secDanceSyncBaseCut=0;            /* 시작할 때 보고 있던 안무 컷 */
 var secDanceSyncWraps=0;              /* 시작 뒤 phase 가 한 바퀴 돈 횟수 (경과 시간에서 바로 계산) */
 var secDanceSyncSkew=0;               /* 시험용 훅(danceShift) 전용 : 실제 사용에서는 늘 0 */
+var secDanceStartZero=false;          /* 새로 시작/다시 보기 : 영상 seek 완료를 기다리지 않고 음악 phase 0 부터 */
 var secDanceReplayUntil=0;            /* 🔄 다시 보기 마감(ms) : 벌칙 카운트다운이 끝난 뒤에도 처음부터 다시 볼 수 있다 */
 function secDanceShouldSound(){
   /* game.soundOn 이 기본. 전체 소리가 꺼져 있어도 사용자가 소리 칩을 직접 눌러 켜면(manualOn) 소리를 낸다 */
@@ -2805,6 +2806,16 @@ function secDanceReleaseAudioEl(){
   try{ secDanceAudioEl.pause(); secDanceAudioEl.removeAttribute('src'); secDanceAudioEl.load(); }catch(e){}
   secDanceAudioEl=null;
 }
+function secDanceVideoPhase(){
+  /* 새로 시작/다시 보기 직후 : secVideo.currentTime=0 seek 가 비동기라 old 값이 남으므로 0 으로 시작한다 */
+  if(secDanceStartZero){ secDanceStartZero=false; return 0; }
+  var pv=0;
+  if(secVideo&&secDanceOn&&secVideo.readyState>=2){
+    pv=secVideo.currentTime||0;
+    if(!(pv>=0)||pv>=SEC_DANCE_TLOOP) pv=0;
+  }
+  return pv;
+}
 function secDanceStartWebAudio(){
   if(secDanceWebAudioOn&&secDanceWebSrc) return true;
   if(!secDanceAudioBuf||!AC||AC.state!=='running') return false;
@@ -2812,11 +2823,7 @@ function secDanceStartWebAudio(){
   try{
     /* 영상이 지금 보여 주는 위상(컷 안의 초)에서 음원을 시작해 영상·음악을 0ms 로 맞춘다.
        음원은 9.291667초마다 똑같이 반복되므로 어느 위상에서 시작해도 박자 격자는 그대로다 */
-    var pv=0;
-    if(secVideo&&secDanceOn&&secVideo.readyState>=2){
-      pv=secVideo.currentTime||0;
-      if(!(pv>=0)||pv>=SEC_DANCE_TLOOP) pv=0;
-    }
+    var pv=secDanceVideoPhase();
     var src=AC.createBufferSource();
     src.buffer=secDanceAudioBuf;
     src.loop=true;
@@ -2875,8 +2882,7 @@ function secDancePlayAudioEl(){
   }
   var a=secDanceAudioEl;
   try{ a.muted=false; a.volume=1; a.loop=true; }catch(e){}
-  var pv0=0;
-  if(secVideo&&secDanceOn&&secVideo.readyState>=2){ pv0=secVideo.currentTime||0; if(!(pv0>=0)||pv0>=SEC_DANCE_TLOOP) pv0=0; }
+  var pv0=secDanceVideoPhase();
   var onOk=function(){
     if(!secDanceOn||!secDanceShouldSound()||capyAudioHushed||document.hidden) return;
     secDanceStopWebAudio();
@@ -2998,6 +3004,48 @@ function secDancePreloadCut(i){
   sc.onerror=function(){ secDanceCutLoad[i]=false; secDanceCutFail[i]=true; };
   try{ (document.head||document.documentElement).appendChild(sc); }catch(e){ secDanceCutLoad[i]=false; secDanceCutFail[i]=true; }
 }
+/* Cloudflare Pages 는 정적 MP4 의 Range 요청을 200 전체 응답으로 돌려줘 Chromium 이 seek 하지 못한다.
+   그래서 컷 MP4 를 fetch 로 통째로 받아 Blob URL 로 재생한다(Blob 은 항상 seek 가능).
+   GitHub Pages 처럼 Range 가 되는 곳에서도 같은 경로를 쓰며, fetch 가 실패하는 미니앱(mp4 없음)은
+   기존 *-data.js(base64) 폴백으로 이어진다. */
+function secDanceFetchCutBlob(i){
+  var c=SEC_DANCE_CUTS[i];
+  if(!c||secDanceBlobFor(i)||secDanceCutFetch[i]) return;
+  if(typeof fetch!=='function'||typeof URL==='undefined'||!URL.createObjectURL){ secDanceTryEmbedded(i); return; }
+  secDanceCutFetch[i]=true;
+  fetch(c.src,{cache:'force-cache'}).then(function(r){
+    if(!r.ok) throw new Error('http '+r.status);
+    return r.blob();
+  }).then(function(blob){
+    secDanceCutFetch[i]=false;
+    if(!blob||!blob.size) throw new Error('empty');
+    secDanceCutBlob[i]=URL.createObjectURL(new Blob([blob],{type:'video/mp4'}));
+    if(secDanceOn&&secDanceCutIdx===i) secDanceApplyCutBlob(i);
+  }).catch(function(){
+    secDanceCutFetch[i]=false;
+    if(secDanceOn&&secDanceCutIdx===i) secDanceTryEmbedded(i);
+  });
+}
+function secDanceApplyCutBlob(i){
+  if(!secDanceOn||!secVideo||secDanceCutIdx!==i) return;
+  var url=secDanceBlobFor(i); if(!url) return;
+  secDanceShowFallback(false);
+  if(secDanceTimer){ clearTimeout(secDanceTimer); secDanceTimer=null; }
+  secDanceTimer=setTimeout(function(){
+    secDanceTimer=null;
+    if(secDanceOn&&secDanceCutIdx===i&&secVideo.readyState<2) secDanceShowFallback(true);
+  },2800);
+  var cur=secVideo.getAttribute('src')||'';
+  if(cur!==url){
+    try{ secVideo.pause(); }catch(e){}
+    secVideo.setAttribute('src',url);
+    try{ secVideo.load(); }catch(e){}
+  }
+  secVideo.loop=false;
+  secVideo.muted=true;
+  secVideo.volume=1;
+  secDanceSafePlay();
+}
 function secDancePlayCut(i){
   if(!secVideo) return;
   var m=SEC_DANCE_CUTS.length;
@@ -3011,7 +3059,8 @@ function secDancePlayCut(i){
     secDanceTimer=null;
     if(secDanceOn&&secDanceCutIdx===i&&secVideo.readyState<2) secDanceShowFallback(true);   /* 로딩 지연 : 폴백 문구 */
   },2800);
-  var url=secDanceBlobFor(i)||secDanceMakeBlob(i)||c.src;
+  var url=secDanceBlobFor(i)||secDanceMakeBlob(i);
+  if(!url){ url=c.src; secDanceFetchCutBlob(i); }   /* direct 재생을 시작해 두고, 통째로 받은 Blob 이 오면 교체 */
   var cur=secVideo.getAttribute('src')||'';
   if(cur!==url){
     try{ secVideo.pause(); }catch(e){}
@@ -3147,6 +3196,7 @@ function secDanceStart(){
   secDanceShowCard(true);
   secDanceCutLog=[]; secDanceCutFail={}; secDanceCutLoad={};   /* 실패 표시 초기화 (Blob 은 캐시 유지) */
   secDanceCutIdx=0;
+  secDanceStartZero=true;            /* 다시 보기 때 비동기 seek(old currentTime)를 읽지 않고 phase 0 으로 시작 */
   secDancePlayCut(0);                /* 첫 컷 : 원곡 10초 호루라기춤(정확히 223프레임 = 9.291667초) */
   secDanceSoundUI(true);
   if(secDanceTickTimer){ clearInterval(secDanceTickTimer); secDanceTickTimer=null; }
@@ -3159,7 +3209,7 @@ function secDanceStop(keepCard){
   secDanceGen++;                     /* 진행 중이던 온디맨드 로딩 결과는 버린다 */
   if(secDanceTickTimer){ clearInterval(secDanceTickTimer); secDanceTickTimer=null; }
   secDanceReplayUntil=0;
-  secDanceSyncBaseCut=0; secDanceSyncWraps=0; secDanceSyncSkew=0;
+  secDanceSyncBaseCut=0; secDanceSyncWraps=0; secDanceSyncSkew=0; secDanceStartZero=false;
   if(secDanceTimer){ clearTimeout(secDanceTimer); secDanceTimer=null; }
   secDanceStopWebAudio();
   secDanceStopAudioEl();
