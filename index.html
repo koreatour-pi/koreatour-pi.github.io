@@ -1262,6 +1262,74 @@
     word-break: keep-all; overflow-wrap: anywhere;
   }
 
+  /* 🎬 신세계스퀘어 빛 쇼 공식 유튜브 임베드 (무음 자동재생 · 소리/닫기 컨트롤 · 2026-12-24) */
+  .ktw-video {
+    margin-top: 10px; border-radius: 12px; overflow: hidden;
+    background: rgba(4, 8, 22, 0.72);
+    border: 1px solid rgba(245, 196, 81, 0.34);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28), inset 0 0 14px rgba(126, 249, 255, 0.05);
+  }
+  .ktw-video[hidden] { display: none !important; }
+  .ktw-video-head {
+    display: flex; align-items: center; gap: 8px;
+    padding: 7px 8px 7px 10px;
+    border-bottom: 1px solid rgba(245, 196, 81, 0.18);
+  }
+  .ktw-video-meta { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+  .ktw-video-title {
+    margin: 0; font-size: 12px; font-weight: 800; line-height: 1.35; color: #FFF6DC;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .ktw-video-channel {
+    font-size: 10.5px; line-height: 1.35; color: #9FAED4; text-decoration: none;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .ktw-video-channel:hover { color: #FFE7A3; }
+  .ktw-video-close {
+    flex: 0 0 auto; min-height: 32px; padding: 5px 10px; border-radius: 999px;
+    font-size: 11.5px; font-weight: 800; line-height: 1.2; font-family: inherit; cursor: pointer;
+    color: #FFE7A3; background: rgba(245, 196, 81, 0.12);
+    border: 1px solid rgba(245, 196, 81, 0.55);
+  }
+  .ktw-video-stage {
+    position: relative; width: 100%; height: 0; padding-bottom: 56.25%;
+    background: #000; overflow: hidden;
+  }
+  .ktw-video-stage iframe, .ktw-video-stage > div {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; display: block;
+  }
+  .ktw-video-ctrl { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px; }
+  .ktw-video-snd, .ktw-video-yt {
+    flex: 1 1 120px; min-width: 0; min-height: 38px;
+    display: inline-flex; align-items: center; justify-content: center; text-align: center;
+    padding: 7px 8px; border-radius: 10px;
+    font-size: 12px; font-weight: 800; line-height: 1.3; text-decoration: none; font-family: inherit;
+    word-break: keep-all; overflow-wrap: anywhere; cursor: pointer;
+  }
+  .ktw-video-snd {
+    color: #FFF6DC; background: rgba(126, 249, 255, 0.10);
+    border: 1.5px solid rgba(126, 249, 255, 0.45);
+  }
+  .ktw-video-snd[aria-pressed="true"] {
+    color: #142043; background: linear-gradient(180deg, #FFF0BE 0%, #F5C451 100%);
+    border-color: #FFE6A6;
+  }
+  .ktw-video-yt {
+    color: #FFE7A3; background: rgba(245, 196, 81, 0.10);
+    border: 1.5px solid rgba(245, 196, 81, 0.55);
+  }
+  .ktw-video-snd:active, .ktw-video-yt:active, .ktw-video-close:active, .ktw-video-reopen:active { transform: translateY(1px); }
+  .ktw-video-reopen {
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    width: 100%; min-height: 40px; margin-top: 10px; padding: 8px 10px;
+    border-radius: 11px; cursor: pointer; font-family: inherit;
+    font-size: 12.5px; font-weight: 800; line-height: 1.3;
+    color: #FFE7A3; background: rgba(245, 196, 81, 0.10);
+    border: 1.5px solid rgba(245, 196, 81, 0.55);
+    word-break: keep-all; overflow-wrap: anywhere;
+  }
+  .ktw-video-reopen[hidden] { display: none !important; }
+
   /* SVG 반짝임 (모두 3초 이상 느린 alternate 페이드) */
   .ktw-tw { animation: ktwTw 3.2s ease-in-out infinite alternate; }
   .ktw-tw2 { animation-delay: .9s; }
@@ -1518,7 +1586,7 @@
   <!-- SPOTS -->
   <section id="panelSpots">
 
-    <!-- ❄️✨ 「명동 겨울밤 코스」 (겨울 한정 특별 코너 · 자체 제작 SVG + CSS 반짝임만 · 외부 사진/영상 핫링크 0) -->
+    <!-- ❄️✨ 「명동 겨울밤 코스」 (겨울 한정 특별 코너 · 자체 제작 SVG + CSS 반짝임만 · 공식 YouTube 임베드 ua_1AKw3i8Q 1곳만) -->
     <section class="kt-winter" id="ktWinter" aria-labelledby="ktwTitle">
       <div class="ktw-sparkles" aria-hidden="true"></div>
       <div class="ktw-head">
@@ -1633,6 +1701,22 @@
           <a class="ktw-btn ktw-btn-gold" id="ktwVideoBtn" href="https://www.youtube.com/watch?v=ua_1AKw3i8Q" target="_blank" rel="noopener noreferrer">▶ 공식 영상 미리보기</a>
           <a class="ktw-btn ktw-btn-line" id="ktwLsMap" href="https://map.kakao.com/link/to/%EC%8B%A0%EC%84%B8%EA%B3%84%EB%B0%B1%ED%99%94%EC%A0%90%20%EB%B3%B8%EC%A0%90,37.560944,126.981003" data-glat="37.560944" data-glng="126.981003" data-gname="신세계백화점 본점" data-gmode="transit" target="_blank" rel="noopener noreferrer">📍 길찾기 (명동 본점)</a>
         </div>
+        <!-- 🎬 신세계스퀘어 빛 쇼 공식 유튜브 임베드 (공식 IFrame embed · 다운로드/재업로드 0 · 무음 자동재생 + 무한 반복) -->
+        <div class="ktw-video" id="ktwVideoBox">
+          <div class="ktw-video-head">
+            <div class="ktw-video-meta">
+              <p class="ktw-video-title" id="ktwVideoTitle" lang="en">💫Send Your Holiday Wishes💫</p>
+              <a class="ktw-video-channel" id="ktwVideoChannel" href="https://www.youtube.com/@ShinsegaeDep" target="_blank" rel="noopener noreferrer">신세계백화점_SHINSEGAE ↗</a>
+            </div>
+            <button type="button" class="ktw-video-close" id="ktwVideoClose" aria-label="빛 쇼 영상 닫기">닫기 ✕</button>
+          </div>
+          <div class="ktw-video-stage" id="ktwVideoStage"></div>
+          <div class="ktw-video-ctrl">
+            <button type="button" class="ktw-video-snd" id="ktwVideoSound" aria-pressed="false">🔇 소리 켜기</button>
+            <a class="ktw-video-yt" id="ktwVideoYt" href="https://www.youtube.com/watch?v=ua_1AKw3i8Q" target="_blank" rel="noopener noreferrer">YouTube에서 보기</a>
+          </div>
+        </div>
+        <button type="button" class="ktw-video-reopen" id="ktwVideoReopen" hidden>▶ 빛 쇼 영상 다시 보기</button>
         <p class="ktw-src" id="ktwLsSrc">영상 출처: Shinsegae Dept. Store Official (신세계백화점 공식 유튜브)</p>
       </article>
 
@@ -5531,7 +5615,7 @@ function bgmResumeGesture(e) {
   /* 방문객이 BGM 버튼을 직접 눌렀을 때는 버튼 동작에 맡긴다 */
   const t = e && e.target;
   /* BGM 버튼·카피바라로 넘어가는 링크 터치는 이 손짓에서 제외한다 (링크를 누르며 BGM 이 켜지지 않게) */
-  if (t && t.closest && t.closest("#bgmBtn, #capyTopLink, #capyLink")) return;
+  if (t && t.closest && t.closest("#bgmBtn, #capyTopLink, #capyLink, #ktwVideoBox, #ktwVideoReopen")) return;
   if (!bgmOn || bgmSuspended || document.hidden) return;
   if (!bgmAudio.paused && !bgmAudio.muted) { bgmDisarmResume(); return; }  /* 이미 소리 나는 중 */
   try { bgmAudio.muted = false; } catch (err) {}
@@ -10045,7 +10129,7 @@ document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
   if (window.__ktMyeongdongWinter) return;
   window.__ktMyeongdongWinter = true;
 
-  /* 20개국 번역 키 — 명동 겨울밤 코스 (22키 × 20개국) */
+  /* 20개국 번역 키 — 명동 겨울밤 코스 (29키 × 20개국) */
   var KTW = {
   "ko": {
     "badge": "❄️ 겨울 한정 특별 코스",
@@ -10069,7 +10153,14 @@ document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
     "nmL3": "🍢 등록 노점 346곳(먹거리 243곳) 격일제 운영 · 연말 집중일(12/24~26, 12/31~1/1) 일부 축소·일방통행 가능",
     "nmL4": "💳 2026 대표 가격대(참고·현장 가격표 우선): 계란빵 2,000~2,500 · 어묵 2,000~3,000 · 호떡 3,000~4,000 · 떡볶이/꼬치/탕후루 5,000~7,000 · 닭강정/케밥 10,000 · 스테이크/가리비 15,000 · 치즈 랍스터 구이 20,000원",
     "nmL5": "💰 카드 되는 곳도 많지만 현금만 받는 노점도 있어요 — 소액 현금 2~3만 원 지참 추천 (T-money 노점 결제 불가)",
-    "nmMap": "📍 길찾기 (명동역 6번 출구)"
+    "nmMap": "📍 길찾기 (명동역 6번 출구)",
+    "videoSoundOn": "🔇 소리 켜기",
+    "videoSoundOff": "🔊 소리 끄기",
+    "videoClose": "닫기 ✕",
+    "videoCloseAria": "빛 쇼 영상 닫기",
+    "videoReopen": "▶ 빛 쇼 영상 다시 보기",
+    "videoYt": "YouTube에서 보기",
+    "videoIframeTitle": "신세계스퀘어 빛 쇼 공식 영상"
   },
   "en": {
     "badge": "❄️ Winter-Only Special Course",
@@ -10093,7 +10184,14 @@ document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
     "nmL3": "🍢 346 registered street stalls (243 food stalls) operating every other day · On peak holiday days (Dec 24–26, Dec 31–Jan 1) some stalls may be reduced or one-way traffic enforced",
     "nmL4": "💳 2026 typical prices (guide only — on-site prices win): Egg bread 2,000–2,500 · Eomuk (fish cake) 2,000–3,000 · Hotteok 3,000–4,000 · Tteokbokki/skewers/tanghulu 5,000–7,000 · Dakgangjeong/kebab 10,000 · Steak/scallops 15,000 · Grilled cheese lobster ₩20,000",
     "nmL5": "💰 Many stalls take cards, but some are cash only — carry ₩20,000–30,000 in small cash (T-money is not accepted at street stalls)",
-    "nmMap": "📍 Directions (Myeongdong Stn Exit 6)"
+    "nmMap": "📍 Directions (Myeongdong Stn Exit 6)",
+    "videoSoundOn": "🔇 Turn sound on",
+    "videoSoundOff": "🔊 Turn sound off",
+    "videoClose": "Close ✕",
+    "videoCloseAria": "Close light show video",
+    "videoReopen": "▶ Watch light show video again",
+    "videoYt": "Watch on YouTube",
+    "videoIframeTitle": "Official Shinsegae Square light show video"
   },
   "ja": {
     "badge": "❄️ 冬限定スペシャルコース",
@@ -10117,7 +10215,14 @@ document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
     "nmL3": "🍢 登録屋台346店（食べ物243店）が隔日営業 · 年末の集中日（12/24~26、12/31~1/1）は一部縮小・一方通行の場合あり",
     "nmL4": "💳 2026年の代表価格（目安・現地価格表優先）: 卵パン 2,000~2,500 · 練り物 2,000~3,000 · ホットク 3,000~4,000 · トッポッキ/串/タンフル 5,000~7,000 · ヤンニョムチキン/ケバブ 10,000 · ステーキ/ホタテ 15,000 · チーズロブスター焼き 20,000ウォン",
     "nmL5": "💰 カード可の店も増えましたが現金のみの屋台もあります — 小額現金2~3万ウォンを持参がおすすめ（T-moneyは屋台で使えません）",
-    "nmMap": "📍 ルート案内（明洞駅6番出口）"
+    "nmMap": "📍 ルート案内（明洞駅6番出口）",
+    "videoSoundOn": "🔇 音を出す",
+    "videoSoundOff": "🔊 音を消す",
+    "videoClose": "閉じる ✕",
+    "videoCloseAria": "光のショー動画を閉じる",
+    "videoReopen": "▶ 光のショーの動画をもう一度見る",
+    "videoYt": "YouTubeで見る",
+    "videoIframeTitle": "新世界スクエア光のショー公式映像"
   },
   "zh": {
     "badge": "❄️ 冬季限定特别路线",
@@ -10141,7 +10246,14 @@ document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
     "nmL3": "🍢 登记摊位346个（美食243个）隔日营业 · 年末高峰日（12/24~26、12/31~1/1）可能部分缩减或单向通行",
     "nmL4": "💳 2026年参考价格（现场价目表优先）：鸡蛋面包 2,000~2,500 · 鱼糕 2,000~3,000 · 糖饼 3,000~4,000 · 炒年糕/烤串/糖葫芦 5,000~7,000 · 炸鸡块/烤肉卷 10,000 · 牛排/扇贝 15,000 · 芝士烤龙虾 20,000韩元",
     "nmL5": "💰 很多摊位可刷卡，但也有只收现金的摊位 — 建议带2~3万韩元小额现金（T-money不能用于摊位）",
-    "nmMap": "📍 导航（明洞站6号出口）"
+    "nmMap": "📍 导航（明洞站6号出口）",
+    "videoSoundOn": "🔇 开启声音",
+    "videoSoundOff": "🔊 关闭声音",
+    "videoClose": "关闭 ✕",
+    "videoCloseAria": "关闭灯光秀视频",
+    "videoReopen": "▶ 再次观看灯光秀视频",
+    "videoYt": "在 YouTube 上观看",
+    "videoIframeTitle": "新世界广场灯光秀官方视频"
   },
   "zhTW": {
     "badge": "❄️ 冬季限定特別路線",
@@ -10165,7 +10277,14 @@ document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
     "nmL3": "🍢 登記攤位346個（美食243個）隔日營業 · 年末高峰日（12/24~26、12/31~1/1）可能部分縮減或單向通行",
     "nmL4": "💳 2026年參考價格（現場價目表優先）：雞蛋糕 2,000~2,500 · 魚板 2,000~3,000 · 糖餅 3,000~4,000 · 辣炒年糕/烤串/糖葫蘆 5,000~7,000 · 炸雞塊/烤肉捲 10,000 · 牛排/干貝 15,000 · 起司烤龍蝦 20,000韓元",
     "nmL5": "💰 很多攤位可刷卡，但也有只收現金的攤位 — 建議帶2~3萬韓元小額現金（T-money不能用於攤位）",
-    "nmMap": "📍 導航（明洞站6號出口）"
+    "nmMap": "📍 導航（明洞站6號出口）",
+    "videoSoundOn": "🔇 開啟聲音",
+    "videoSoundOff": "🔊 關閉聲音",
+    "videoClose": "關閉 ✕",
+    "videoCloseAria": "關閉燈光秀影片",
+    "videoReopen": "▶ 再次觀看燈光秀影片",
+    "videoYt": "在 YouTube 上觀看",
+    "videoIframeTitle": "新世界廣場燈光秀官方影片"
   },
   "vi": {
     "badge": "❄️ Lộ trình đặc biệt mùa đông",
@@ -10189,7 +10308,14 @@ document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
     "nmL3": "🍢 346 quầy đăng ký (243 quầy đồ ăn) hoạt động cách ngày · Ngày cao điểm cuối năm (24–26/12, 31/12–1/1) có thể thu hẹp một phần hoặc đi một chiều",
     "nmL4": "💳 Giá tham khảo 2026 (ưu tiên bảng giá tại chỗ): Bánh mì trứng 2.000–2.500 · Chả cá eomuk 2.000–3.000 · Hotteok 3.000–4.000 · Tteokbokki/xiên/tanghulu 5.000–7.000 · Dakgangjeong/kebab 10.000 · Bít tết/sò điệp 15.000 · Tôm hùm nướng phô mai 20.000 won",
     "nmL5": "💰 Nhiều quầy nhận thẻ nhưng cũng có quầy chỉ nhận tiền mặt — nên mang 20.000–30.000 won tiền mặt lẻ (T-money không dùng được ở quầy)",
-    "nmMap": "📍 Chỉ đường (Lối ra 6 ga Myeongdong)"
+    "nmMap": "📍 Chỉ đường (Lối ra 6 ga Myeongdong)",
+    "videoSoundOn": "🔇 Bật âm thanh",
+    "videoSoundOff": "🔊 Tắt âm thanh",
+    "videoClose": "Đóng ✕",
+    "videoCloseAria": "Đóng video light show",
+    "videoReopen": "▶ Xem lại video light show",
+    "videoYt": "Xem trên YouTube",
+    "videoIframeTitle": "Video chính thức light show Quảng trường Shinsegae"
   },
   "id": {
     "badge": "❄️ Rute Spesial Musim Dingin",
@@ -10213,7 +10339,14 @@ document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
     "nmL3": "🍢 346 lapak terdaftar (243 lapak makanan) beroperasi selang-seling hari · Pada hari puncak akhir tahun (24–26 Des, 31 Des–1 Jan) sebagian bisa dikurangi atau diberlakukan satu arah",
     "nmL4": "💳 Kisaran harga 2026 (acuan — harga di lokasi berlaku): Roti telur 2.000–2.500 · Eomuk (kue ikan) 2.000–3.000 · Hotteok 3.000–4.000 · Tteokbokki/tusuk/tanghulu 5.000–7.000 · Dakgangjeong/kebab 10.000 · Steak/kerang 15.000 · Lobster panggang keju ₩20.000",
     "nmL5": "💰 Banyak lapak menerima kartu, tapi ada juga yang hanya tunai — bawa uang tunai kecil ₩20.000–30.000 (T-money tidak bisa dipakai di lapak)",
-    "nmMap": "📍 Rute (Pintu Keluar 6 Stasiun Myeongdong)"
+    "nmMap": "📍 Rute (Pintu Keluar 6 Stasiun Myeongdong)",
+    "videoSoundOn": "🔇 Nyalakan suara",
+    "videoSoundOff": "🔊 Matikan suara",
+    "videoClose": "Tutup ✕",
+    "videoCloseAria": "Tutup video pertunjukan cahaya",
+    "videoReopen": "▶ Tonton ulang video pertunjukan cahaya",
+    "videoYt": "Tonton di YouTube",
+    "videoIframeTitle": "Video resmi pertunjukan cahaya Shinsegae Square"
   },
   "ms": {
     "badge": "❄️ Laluan Khas Musim Sejuk",
@@ -10237,7 +10370,14 @@ document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
     "nmL3": "🍢 346 gerai berdaftar (243 gerai makanan) beroperasi selang hari · Pada hari puncak hujung tahun (24–26 Dis, 31 Dis–1 Jan) sebahagian mungkin dikurangkan atau sehala",
     "nmL4": "💳 Julat harga 2026 (rujukan — harga di lokasi diutamakan): Roti telur 2,000–2,500 · Eomuk (kek ikan) 2,000–3,000 · Hotteok 3,000–4,000 · Tteokbokki/sate cucuk/tanghulu 5,000–7,000 · Dakgangjeong/kebab 10,000 · Steak/kerang 15,000 · Lobster panggang keju ₩20,000",
     "nmL5": "💰 Banyak gerai menerima kad, tetapi ada juga yang tunai sahaja — bawa wang tunai kecil ₩20,000–30,000 (T-money tidak boleh digunakan di gerai)",
-    "nmMap": "📍 Arah (Pintu Keluar 6 Stesen Myeongdong)"
+    "nmMap": "📍 Arah (Pintu Keluar 6 Stesen Myeongdong)",
+    "videoSoundOn": "🔇 Hidupkan bunyi",
+    "videoSoundOff": "🔊 Matikan bunyi",
+    "videoClose": "Tutup ✕",
+    "videoCloseAria": "Tutup video pertunjukan cahaya",
+    "videoReopen": "▶ Tonton semula video pertunjukan cahaya",
+    "videoYt": "Tonton di YouTube",
+    "videoIframeTitle": "Video rasmi pertunjukan cahaya Shinsegae Square"
   },
   "th": {
     "badge": "❄️ เส้นทางพิเศษเฉพาะฤดูหนาว",
@@ -10261,7 +10401,14 @@ document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
     "nmL3": "🍢 แผงที่ลงทะเบียน 346 แผง (อาหาร 243 แผง) ขายแบบเว้นวัน · วันช่วงสิ้นปี (24–26 ธ.ค., 31 ธ.ค.–1 ม.ค.) อาจลดจำนวนหรือเดินทางเดียว",
     "nmL4": "💳 ราคาตัวอย่างปี 2026 (อ้างอิง — ราคาหน้าแผงใช้ก่อน): ขนมปังไข่ 2,000–2,500 · ลูกชิ้นปลาออมุก 2,000–3,000 · ฮอตทอก 3,000–4,000 · ต็อกบกกี/ปรุงสดเสียบไม้/ถังหูลู่ 5,000–7,000 · ไก่ทอดเกาหลี/เคบับ 10,000 · สเต็ก/หอยเชลล์ 15,000 · ล็อบสเตอร์ย่างชีส 20,000 วอน",
     "nmL5": "💰 หลายแผงรับบัตร แต่บางแผงรับเฉพาะเงินสด — แนะนำพกเงินสดย่อย 20,000–30,000 วอน (T-money ใช้จ่ายที่แผงไม่ได้)",
-    "nmMap": "📍 นำทาง (ทางออก 6 สถานีเมียงดง)"
+    "nmMap": "📍 นำทาง (ทางออก 6 สถานีเมียงดง)",
+    "videoSoundOn": "🔇 เปิดเสียง",
+    "videoSoundOff": "🔊 ปิดเสียง",
+    "videoClose": "ปิด ✕",
+    "videoCloseAria": "ปิดวิดีโอโชว์แสงไฟ",
+    "videoReopen": "▶ ดูวิดีโอโชว์แสงไฟอีกครั้ง",
+    "videoYt": "ดูบน YouTube",
+    "videoIframeTitle": "วิดีโอทางการโชว์แสงไฟชินเซเกสแควร์"
   },
   "hi": {
     "badge": "❄️ सर्दियों का विशेष कोर्स",
@@ -10285,7 +10432,14 @@ document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
     "nmL3": "🍢 346 पंजीकृत स्टॉल (243 फ़ूड स्टॉल) हर दूसरे दिन चलते हैं · साल के आखिरी भीड़ वाले दिनों (24–26 दिस॰, 31 दिस॰–1 जन॰) कुछ स्टॉल कम हो सकते हैं या वन-वे लागू हो सकता है",
     "nmL4": "💳 2026 के आम दाम (मोटा अनुमान — मौके की कीमत लागू): एग ब्रेड 2,000–2,500 · ओमुक (फ़िश केक) 2,000–3,000 · होत्तेओक 3,000–4,000 · त्तोक्बोक्की/स्क्यूअर/तांगहुलू 5,000–7,000 · दकगांगजोंग/केबाब 10,000 · स्टेक/स्कैलप 15,000 · चीज़ ग्रिल्ड लॉबस्टर ₩20,000",
     "nmL5": "💰 कई स्टॉल कार्ड लेते हैं, पर कुछ सिर्फ़ नकद लेते हैं — ₩20,000–30,000 का छोटा नकद साथ रखें (T-money स्टॉल पर नहीं चलता)",
-    "nmMap": "📍 रास्ता (म्योंगडोंग स्टेशन गेट 6)"
+    "nmMap": "📍 रास्ता (म्योंगडोंग स्टेशन गेट 6)",
+    "videoSoundOn": "🔇 ध्वनि चालू करें",
+    "videoSoundOff": "🔊 ध्वनि बंद करें",
+    "videoClose": "बंद करें ✕",
+    "videoCloseAria": "लाइट शो वीडियो बंद करें",
+    "videoReopen": "▶ लाइट शो वीडियो फिर से देखें",
+    "videoYt": "YouTube पर देखें",
+    "videoIframeTitle": "शिनसेग स्क्वायर लाइट शो का आधिकारिक वीडियो"
   },
   "fil": {
     "badge": "❄️ Espesyal na Ruta ng Taglamig",
@@ -10309,7 +10463,14 @@ document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
     "nmL3": "🍢 346 na rehistradong stall (243 food stall) na nagbubukas tuwing ibang araw · Sa peak holiday days (Dis 24–26, Dis 31–Ene 1) maaaring bawasan ang ilan o one-way ang daloy",
     "nmL4": "💳 Karaniwang presyo 2026 (gabay lang — presyo sa lugar ang masusunod): Egg bread 2,000–2,500 · Eomuk (fish cake) 2,000–3,000 · Hotteok 3,000–4,000 · Tteokbokki/skewers/tanghulu 5,000–7,000 · Dakgangjeong/kebab 10,000 · Steak/scallops 15,000 · Grilled cheese lobster ₩20,000",
     "nmL5": "💰 Maraming stall ang tumatanggap ng card, pero may cash-only din — magdala ng ₩20,000–30,000 na maliit na cash (hindi tumatanggap ng T-money ang mga stall)",
-    "nmMap": "📍 Direksyon (Exit 6 ng Myeongdong Stn)"
+    "nmMap": "📍 Direksyon (Exit 6 ng Myeongdong Stn)",
+    "videoSoundOn": "🔇 Buksan ang tunog",
+    "videoSoundOff": "🔊 Patayin ang tunog",
+    "videoClose": "Isara ✕",
+    "videoCloseAria": "Isara ang light show video",
+    "videoReopen": "▶ Panoorin muli ang light show video",
+    "videoYt": "Manood sa YouTube",
+    "videoIframeTitle": "Opisyal na video ng light show ng Shinsegae Square"
   },
   "es": {
     "badge": "❄️ Ruta especial solo de invierno",
@@ -10333,7 +10494,14 @@ document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
     "nmL3": "🍢 346 puestos registrados (243 de comida) que abren en días alternos · En los días de mayor afluencia de fin de año (24–26 dic, 31 dic–1 ene) algunos pueden reducirse o se aplica circulación en un sentido",
     "nmL4": "💳 Precios orientativos de 2026 (referencia — manda el cartel del puesto): Pan de huevo 2.000–2.500 · Eomuk (pastel de pescado) 2.000–3.000 · Hotteok 3.000–4.000 · Tteokbokki/brochetas/tanghulu 5.000–7.000 · Dakgangjeong/kebab 10.000 · Steak/vieiras 15.000 · Langosta a la parrilla con queso ₩20.000",
     "nmL5": "💰 Muchos puestos aceptan tarjeta, pero otros solo efectivo — lleva unos ₩20.000–30.000 en efectivo (T-money no sirve en los puestos)",
-    "nmMap": "📍 Cómo llegar (salida 6 de Myeongdong)"
+    "nmMap": "📍 Cómo llegar (salida 6 de Myeongdong)",
+    "videoSoundOn": "🔇 Activar sonido",
+    "videoSoundOff": "🔊 Silenciar",
+    "videoClose": "Cerrar ✕",
+    "videoCloseAria": "Cerrar el video del espectáculo de luces",
+    "videoReopen": "▶ Ver de nuevo el video del espectáculo de luces",
+    "videoYt": "Ver en YouTube",
+    "videoIframeTitle": "Video oficial del espectáculo de luces de Shinsegae Square"
   },
   "fr": {
     "badge": "❄️ Parcours spécial hiver",
@@ -10357,7 +10525,14 @@ document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
     "nmL3": "🍢 346 stands enregistrés (243 de nourriture) ouverts un jour sur deux · Les jours de forte affluence de fin d'année (24–26 déc., 31 déc.–1er janv.) certains peuvent être réduits ou la circulation mise en sens unique",
     "nmL4": "💳 Prix indicatifs 2026 (à titre indicatif — le panneau sur place prime) : Pain aux œufs 2 000–2 500 · Eomuk (gâteau de poisson) 2 000–3 000 · Hotteok 3 000–4 000 · Tteokbokki/brochettes/tanghulu 5 000–7 000 · Dakgangjeong/kebab 10 000 · Steak/pétoncles 15 000 · Homard grillé au fromage ₩20 000",
     "nmL5": "💰 Beaucoup de stands acceptent la carte, mais certains n'acceptent que l'espèce — prévoyez ₩20 000–30 000 en petites coupures (T-money non acceptée dans les stands)",
-    "nmMap": "📍 Itinéraire (sortie 6 de Myeongdong)"
+    "nmMap": "📍 Itinéraire (sortie 6 de Myeongdong)",
+    "videoSoundOn": "🔇 Activer le son",
+    "videoSoundOff": "🔊 Couper le son",
+    "videoClose": "Fermer ✕",
+    "videoCloseAria": "Fermer la vidéo du spectacle de lumières",
+    "videoReopen": "▶ Revoir la vidéo du spectacle de lumières",
+    "videoYt": "Regarder sur YouTube",
+    "videoIframeTitle": "Vidéo officielle du spectacle de lumières de Shinsegae Square"
   },
   "de": {
     "badge": "❄️ Winter-Spezialroute",
@@ -10381,7 +10556,14 @@ document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
     "nmL3": "🍢 346 registrierte Stände (243 Essensstände), die im Wechsel alle zwei Tage öffnen · An den starken Feiertagen zum Jahresende (24.–26. Dez., 31. Dez.–1. Jan.) können einige ausfallen oder Einbahnregelung gelten",
     "nmL4": "💳 Typische Preise 2026 (Richtwert — vor Ort gilt das Preisschild): Eibrot 2.000–2.500 · Eomuk (Fischkuchen) 2.000–3.000 · Hotteok 3.000–4.000 · Tteokbokki/Spieße/Tanghulu 5.000–7.000 · Dakgangjeong/Kebab 10.000 · Steak/Jakobsmuscheln 15.000 · Gegrillter Hummer mit Käse ₩20.000",
     "nmL5": "💰 Viele Stände nehmen Karte, einige aber nur Bargeld — nimm ₩20.000–30.000 Kleingeld mit (T-money wird an Ständen nicht akzeptiert)",
-    "nmMap": "📍 Routenplaner (Ausgang 6 Myeongdong)"
+    "nmMap": "📍 Routenplaner (Ausgang 6 Myeongdong)",
+    "videoSoundOn": "🔇 Ton einschalten",
+    "videoSoundOff": "🔊 Ton ausschalten",
+    "videoClose": "Schließen ✕",
+    "videoCloseAria": "Lichtshow-Video schließen",
+    "videoReopen": "▶ Lichtshow-Video erneut ansehen",
+    "videoYt": "Auf YouTube ansehen",
+    "videoIframeTitle": "Offizielles Video der Lichtshow am Shinsegae Square"
   },
   "it": {
     "badge": "❄️ Percorso speciale d'inverno",
@@ -10405,7 +10587,14 @@ document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
     "nmL3": "🍢 346 bancarelle registrate (243 di cibo) che aprono a giorni alterni · Nei giorni di punta di fine anno (24–26 dic, 31 dic–1 gen) alcune possono essere ridotte o a senso unico",
     "nmL4": "💳 Prezzi indicativi 2026 (riferimento — vale il cartello sul posto): Pane all'uovo 2.000–2.500 · Eomuk (torta di pesce) 2.000–3.000 · Hotteok 3.000–4.000 · Tteokbokki/spiedini/tanghulu 5.000–7.000 · Dakgangjeong/kebab 10.000 · Steak/capasante 15.000 · Aragosta alla griglia con formaggio ₩20.000",
     "nmL5": "💰 Molte bancarelle accettano la carta, ma alcune solo contanti — porta ₩20.000–30.000 in contanti (T-money non è accettata alle bancarelle)",
-    "nmMap": "📍 Indicazioni (uscita 6 di Myeongdong)"
+    "nmMap": "📍 Indicazioni (uscita 6 di Myeongdong)",
+    "videoSoundOn": "🔇 Attiva audio",
+    "videoSoundOff": "🔊 Disattiva audio",
+    "videoClose": "Chiudi ✕",
+    "videoCloseAria": "Chiudi il video dello spettacolo di luci",
+    "videoReopen": "▶ Rivedi il video dello spettacolo di luci",
+    "videoYt": "Guarda su YouTube",
+    "videoIframeTitle": "Video ufficiale dello spettacolo di luci di Shinsegae Square"
   },
   "pt": {
     "badge": "❄️ Rota especial de inverno",
@@ -10429,7 +10618,14 @@ document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
     "nmL3": "🍢 346 barracas cadastradas (243 de comida) que abrem em dias alternados · Nos dias de pico de fim de ano (24–26 dez, 31 dez–1 jan) algumas podem ser reduzidas ou haver mão única",
     "nmL4": "💳 Preços de referência de 2026 (referência — vale a placa no local): Pão de ovo 2.000–2.500 · Eomuk (bolinho de peixe) 2.000–3.000 · Hotteok 3.000–4.000 · Tteokbokki/espetinhos/tanghulu 5.000–7.000 · Dakgangjeong/kebab 10.000 · Steak/vieiras 15.000 · Lagosta grelhada com queijo ₩20.000",
     "nmL5": "💰 Muitas barracas aceitam cartão, mas algumas só dinheiro — leve ₩20.000–30.000 em dinheiro trocado (T-money não funciona nas barracas)",
-    "nmMap": "📍 Como chegar (saída 6 de Myeongdong)"
+    "nmMap": "📍 Como chegar (saída 6 de Myeongdong)",
+    "videoSoundOn": "🔇 Ativar som",
+    "videoSoundOff": "🔊 Desativar som",
+    "videoClose": "Fechar ✕",
+    "videoCloseAria": "Fechar vídeo do espetáculo de luzes",
+    "videoReopen": "▶ Assistir novamente ao vídeo do espetáculo de luzes",
+    "videoYt": "Assistir no YouTube",
+    "videoIframeTitle": "Vídeo oficial do espetáculo de luzes da Shinsegae Square"
   },
   "ru": {
     "badge": "❄️ Зимний спецмаршрут",
@@ -10453,7 +10649,14 @@ document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
     "nmL3": "🍢 346 зарегистрированных прилавков (243 с едой) работают через день · В пиковые дни конца года (24–26 дек, 31 дек–1 янв) часть может быть сокращена или введено одностороннее движение",
     "nmL4": "💳 Примерные цены 2026 (ориентир — приоритет у цены на месте): Яичный хлеб 2 000–2 500 · Омук (рыбный пирог) 2 000–3 000 · Хотток 3 000–4 000 · Тттокпокки/шашлычки/танхулу 5 000–7 000 · Такканджон/кебаб 10 000 · Стейк/гребешки 15 000 · Лобстер на гриле с сыром ₩20 000",
     "nmL5": "💰 Многие прилавки принимают карты, но есть и те, что только за наличные — держите при себе 20 000–30 000 вон мелкими купюрами (T-money на прилавках не принимают)",
-    "nmMap": "📍 Маршрут (выход 6 станции Мёндон)"
+    "nmMap": "📍 Маршрут (выход 6 станции Мёндон)",
+    "videoSoundOn": "🔇 Включить звук",
+    "videoSoundOff": "🔊 Выключить звук",
+    "videoClose": "Закрыть ✕",
+    "videoCloseAria": "Закрыть видео светового шоу",
+    "videoReopen": "▶ Посмотреть видео светового шоу ещё раз",
+    "videoYt": "Смотреть на YouTube",
+    "videoIframeTitle": "Официальное видео светового шоу на площади Shinsegae"
   },
   "ar": {
     "badge": "❄️ مسار خاص لفصل الشتاء",
@@ -10477,7 +10680,14 @@ document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
     "nmL3": "🍢 346 كشكًا مسجلًا (243 كشك طعام) تعمل يومًا بعد يوم · في أيام الذروة بنهاية العام (24–26 ديسمبر، 31 ديسمبر–1 يناير) قد تُخفَّض بعض الأكشاك أو يُطبَّق اتجاه واحد",
     "nmL4": "💳 أسعار 2026 التقريبية (للاسترشاد — تُطبَّق الأسعار في الموقع): خبز البيض 2,000–2,500 · أوموك (كعك السمك) 2,000–3,000 · هوتوك 3,000–4,000 · تتيوكبوكي/أسياخ/تانغهولو 5,000–7,000 · داكغانغجونغ/كباب 10,000 · ستيك/إسكالوب 15,000 · لوبستر مشوي بالجبنة ₩20,000",
     "nmL5": "💰 كثير من الأكشاك تقبل البطاقات، لكن بعضها نقدًا فقط — خذ معك مبلغًا صغيرًا 20,000–30,000 وون نقدًا (لا تُقبل T-money في الأكشاك)",
-    "nmMap": "📍 الاتجاهات (المخرج 6 لمحطة ميونغدونغ)"
+    "nmMap": "📍 الاتجاهات (المخرج 6 لمحطة ميونغدونغ)",
+    "videoSoundOn": "🔇 تشغيل الصوت",
+    "videoSoundOff": "🔊 كتم الصوت",
+    "videoClose": "إغلاق ✕",
+    "videoCloseAria": "إغلاق فيديو عرض الضوء",
+    "videoReopen": "▶ إعادة مشاهدة فيديو عرض الضوء",
+    "videoYt": "المشاهدة على YouTube",
+    "videoIframeTitle": "الفيديو الرسمي لعرض الضوء في ساحة شينسيغي"
   },
   "tr": {
     "badge": "❄️ Kışa özel özel rota",
@@ -10501,7 +10711,14 @@ document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
     "nmL3": "🍢 Kayıtlı 346 tezgâh (243 yemek tezgâhı) gün aşırı çalışır · Yıl sonu yoğun günlerinde (24–26 Ara, 31 Ara–1 Oca) bir kısmı azaltılabilir veya tek yön uygulanabilir",
     "nmL4": "💳 2026 tipik fiyatlar (referans — yerindeki fiyat levhası geçerli): Yumurtalı ekmek 2.000–2.500 · Eomuk (balık köftesi) 2.000–3.000 · Hotteok 3.000–4.000 · Tteokbokki/şiş/tanghulu 5.000–7.000 · Dakgangjeong/kebap 10.000 · Biftek/kabuklu deniz ürünleri 15.000 · Peynirli ızgara ıstakoz ₩20.000",
     "nmL5": "💰 Birçok tezgâh kart kabul eder ama yalnızca nakit alanlar da var — yanınızda ₩20.000–30.000 küçük nakit bulundurun (T-money tezgâhlarda geçmez)",
-    "nmMap": "📍 Yol tarifi (Myeongdong 6. çıkış)"
+    "nmMap": "📍 Yol tarifi (Myeongdong 6. çıkış)",
+    "videoSoundOn": "🔇 Sesi aç",
+    "videoSoundOff": "🔊 Sesi kapat",
+    "videoClose": "Kapat ✕",
+    "videoCloseAria": "Işık gösterisi videosunu kapat",
+    "videoReopen": "▶ Işık gösterisi videosunu yeniden izle",
+    "videoYt": "YouTube'da izle",
+    "videoIframeTitle": "Shinsegae Meydanı ışık gösterisi resmi videosu"
   },
   "nl": {
     "badge": "❄️ Winter-speciale route",
@@ -10525,7 +10742,14 @@ document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
     "nmL3": "🍢 346 geregistreerde kraampjes (243 eetkraampjes) die om de dag open zijn · Op piekdagen rond de jaarwisseling (24–26 dec, 31 dec–1 jan) kunnen sommige worden ingekort of geldt eenrichtingsverkeer",
     "nmL4": "💳 Typische prijzen 2026 (richtlijn — het prijsbord ter plaatse gaat voor): Eibroodje 2.000–2.500 · Eomuk (viskoek) 2.000–3.000 · Hotteok 3.000–4.000 · Tteokbokki/spiesjes/tanghulu 5.000–7.000 · Dakgangjeong/kebab 10.000 · Steak/sint-jakobsschelpen 15.000 · Gegrilde kreeft met kaas ₩20.000",
     "nmL5": "💰 Veel kraampjes accepteren pin, maar sommige alleen contant — neem ₩20.000–30.000 contant geld mee (T-money werkt niet bij de kraampjes)",
-    "nmMap": "📍 Route (uitgang 6 Myeongdong)"
+    "nmMap": "📍 Route (uitgang 6 Myeongdong)",
+    "videoSoundOn": "🔇 Geluid aan",
+    "videoSoundOff": "🔊 Geluid uit",
+    "videoClose": "Sluiten ✕",
+    "videoCloseAria": "Lichtshowvideo sluiten",
+    "videoReopen": "▶ Lichtshowvideo opnieuw bekijken",
+    "videoYt": "Bekijken op YouTube",
+    "videoIframeTitle": "Officiële video van de lichtshow op Shinsegae Square"
   }
 };
 
@@ -11198,6 +11422,7 @@ document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
     if (a1) a1.setAttribute("href", ktwMapHref("신세계백화점 본점", 37.560944, 126.981003));
     var a2 = document.getElementById("ktwNmMap");
     if (a2) a2.setAttribute("href", ktwMapHref("명동역 6번 출구", 37.560926, 126.984915));
+    try { ktwVidSync(); } catch (e) {}
   }
   /* 빛 축제 배지: on(시즌 진행) / year(연중) / end2026(2026 종료) / end(기간 지나 자동 종료) */
   function ktfBadgeKind(li) {
@@ -11231,6 +11456,291 @@ document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
     }
   }
 
+  /* ══ 🎬 신세계스퀘어 빛 쇼 공식 유튜브 임베드 (2026-12-24) ══════════════════════════════
+     · YouTube IFrame embed(www.youtube-nocookie.com/embed/ua_1AKw3i8Q)만 사용 — 다운로드·재업로드 0
+     · 무음 자동재생 + 무한 반복(loop=1&playlist=…) + playsinline=1 + enablejsapi=1 (origin 안전 처리)
+     · 🔇 소리 켜기/🔊 소리 끄기(unMute/mute) · BGM 겹침 방지(영상 소리 → BGM 정지, BGM 재생 → 영상 무음)
+     · 닫기 ✕ → 재생 정지·음소거·iframe 제거(src 정리) → '▶ 빛 쇼 영상 다시 보기' 로 접힘
+     · 2027-02-01(KST) ktwShowOpen() === false → 임베드·컨트롤 숨김 + 로드 안 함
+     · 카피바라 이동 / visibilitychange(hidden) / pagehide → pauseVideo + mute               */
+  var KTW_YT_ID = "ua_1AKw3i8Q";
+  var KTW_YT_HOST = "https://www.youtube-nocookie.com";
+  var ktwVidClosed = false;        /* 닫기 ✕ 로 접힌 상태 */
+  var ktwVidMuted = true;          /* 무음 자동 재생으로 시작 */
+  var ktwVidPaused = false;        /* 백그라운드·이동으로 잠시 멈춘 상태 */
+  var ktwVidBgmPaused = false;     /* 영상 소리를 켜느라 BGM 을 잠시 끈 상태 */
+  var ktwVidPlayer = null;         /* YT.Player (IFrame Player API 로딩 성공 시) */
+  var ktwVidReady = false;
+  var ktwVidApiState = "idle";     /* idle | loading | ready | failed */
+
+  function ktwVidOrigin() {
+    try {
+      var o = window.location.origin;
+      if (o && /^https?:\/\//i.test(o)) return o;   /* file://·null 이면 생략 */
+    } catch (e) {}
+    return "";
+  }
+  function ktwVidEmbedUrl() {
+    var p = ["autoplay=1", "mute=1", "loop=1", "playlist=" + KTW_YT_ID,
+             "playsinline=1", "enablejsapi=1", "rel=0", "iv_load_policy=3"];
+    var o = ktwVidOrigin();
+    if (o) p.push("origin=" + encodeURIComponent(o));
+    return KTW_YT_HOST + "/embed/" + KTW_YT_ID + "?" + p.join("&");
+  }
+  function ktwVidEl(id) { return document.getElementById(id); }
+  function ktwVidFrame() {
+    var stage = ktwVidEl("ktwVideoStage");
+    return stage ? stage.querySelector("iframe") : null;
+  }
+  function ktwVidBgmIsOn() {
+    try { return (typeof bgmOn !== "undefined") && !!bgmOn; } catch (e) { return false; }
+  }
+  function ktwVidPost(func, args) {
+    var f = ktwVidFrame();
+    if (!f || !f.contentWindow) return;
+    try {
+      f.contentWindow.postMessage(JSON.stringify({ event: "command", func: func, args: args || [] }), "*");
+    } catch (e) {}
+  }
+  function ktwVidCmd(func, args) {
+    if (ktwVidPlayer && ktwVidReady) {
+      try {
+        if (typeof ktwVidPlayer[func] === "function") { ktwVidPlayer[func].apply(ktwVidPlayer, args || []); return; }
+      } catch (e) {}
+    }
+    ktwVidPost(func, args);   /* API 미로딩·실패 시 postMessage 폴백 (iframe 은 그대로 동작) */
+  }
+  function ktwVidApplyState() {
+    if (ktwVidMuted) ktwVidCmd("mute"); else ktwVidCmd("unMute");
+    if (ktwVidPaused) ktwVidCmd("pauseVideo"); else ktwVidCmd("playVideo");
+  }
+  function ktwVidFallbackIframe() {
+    var stage = ktwVidEl("ktwVideoStage");
+    if (!stage) return;
+    try { stage.innerHTML = ""; } catch (e) {}
+    var f = document.createElement("iframe");
+    f.id = "ktwVideoIframe";
+    f.src = ktwVidEmbedUrl();
+    f.title = (ktwT().videoIframeTitle) || "Shinsegae Square light show official video";
+    f.setAttribute("frameborder", "0");
+    f.setAttribute("allow", "autoplay; encrypted-media; picture-in-picture; fullscreen");
+    f.setAttribute("allowfullscreen", "");
+    f.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+    f.setAttribute("loading", "eager");
+    stage.appendChild(f);
+  }
+  function ktwVidAttachApi() {
+    var stage = ktwVidEl("ktwVideoStage");
+    if (!stage || ktwVidClosed || !ktwShowOpen()) return;
+    if (!(window.YT && window.YT.Player)) return;
+    try {
+      if (ktwVidPlayer) { try { if (typeof ktwVidPlayer.destroy === "function") ktwVidPlayer.destroy(); } catch (e) {} }
+      ktwVidPlayer = null; ktwVidReady = false;
+      try { stage.innerHTML = ""; } catch (e) {}
+      var host = document.createElement("div");
+      host.id = "ktwVideoHost";
+      stage.appendChild(host);
+      var vars = { autoplay: 1, mute: 1, loop: 1, playlist: KTW_YT_ID, playsinline: 1, enablejsapi: 1, rel: 0, iv_load_policy: 3 };
+      var o = ktwVidOrigin(); if (o) vars.origin = o;
+      ktwVidPlayer = new window.YT.Player(host, {
+        videoId: KTW_YT_ID,
+        host: KTW_YT_HOST,
+        playerVars: vars,
+        events: {
+          onReady: function () { ktwVidReady = true; try { ktwVidApplyState(); } catch (e) {} },
+          onStateChange: function (ev) {
+            try {
+              if (ev && ev.data === 0 && !ktwVidClosed && !document.hidden && ktwVidPlayer) {
+                ktwVidPlayer.seekTo(0); ktwVidPlayer.playVideo();   /* 단일 영상 반복 보강 */
+              }
+            } catch (e) {}
+          }
+        }
+      });
+    } catch (e) {
+      ktwVidPlayer = null; ktwVidReady = false;
+      ktwVidFallbackIframe();   /* API 실패 시에도 iframe 자체는 동작 */
+    }
+  }
+  function ktwVidRequestApi() {
+    if (ktwVidApiState === "ready") { ktwVidAttachApi(); return; }
+    if (ktwVidApiState === "loading" || ktwVidApiState === "failed") return;
+    if (window.YT && window.YT.Player) { ktwVidApiState = "ready"; ktwVidAttachApi(); return; }
+    ktwVidApiState = "loading";
+    var done = false;
+    window.onYouTubeIframeAPIReady = function () {
+      if (done) return;
+      done = true;
+      ktwVidApiState = "ready";
+      try { ktwVidAttachApi(); } catch (e) {}
+    };
+    try {
+      var s = document.createElement("script");
+      s.src = "https://www.youtube.com/iframe_api";
+      s.async = true;
+      s.onerror = function () { if (done) return; done = true; ktwVidApiState = "failed"; };
+      (document.head || document.documentElement).appendChild(s);
+    } catch (e) { ktwVidApiState = "failed"; return; }
+    setTimeout(function () {
+      if (done) return;
+      done = true;
+      if (!(window.YT && window.YT.Player)) ktwVidApiState = "failed";   /* 실패: 직접 iframe + postMessage 폴백 */
+    }, 8000);
+  }
+  function ktwVidBuild() {
+    if (ktwVidClosed || !ktwShowOpen()) return;
+    if (window.YT && window.YT.Player) { ktwVidAttachApi(); return; }
+    ktwVidFallbackIframe();
+    ktwVidRequestApi();
+  }
+  function ktwVidDestroy() {
+    try { ktwVidCmd("pauseVideo"); ktwVidCmd("mute"); } catch (e) {}   /* 정지·음소거 먼저 */
+    var isApi = false;
+    try {
+      if (ktwVidPlayer && typeof ktwVidPlayer.destroy === "function") { isApi = true; ktwVidPlayer.destroy(); }
+    } catch (e) {}
+    ktwVidPlayer = null; ktwVidReady = false;
+    var stage = ktwVidEl("ktwVideoStage");
+    if (!stage) return;
+    var f = stage.querySelector("iframe");
+    if (isApi || !f) { try { stage.innerHTML = ""; } catch (e) {} return; }
+    var clear = function () {
+      try { if (f.parentNode) f.parentNode.removeChild(f); } catch (e) {}
+      if (!stage.querySelector("iframe")) { try { stage.innerHTML = ""; } catch (e) {} }
+    };
+    /* postMessage 폴백: 정지 명령이 iframe 에 전달될 틈(120ms)을 준 뒤 DOM/src 정리 → 데이터 절약 */
+    setTimeout(function () {
+      try { f.src = "about:blank"; } catch (e) {}
+      clear();
+    }, 120);
+  }
+  function ktwVidRestoreBgm() {
+    if (!ktwVidBgmPaused) return;
+    ktwVidBgmPaused = false;
+    try {
+      if (!ktwVidBgmIsOn() && !document.hidden && ktwShowOpen() && typeof window.bgmStart === "function") window.bgmStart();
+    } catch (e) {}
+  }
+  function ktwVidSetSound(on) {
+    if (!ktwShowOpen() || ktwVidClosed) return;
+    ktwVidMuted = !on;
+    if (on) {
+      /* 음원 겹침 방지: BGM 이 켜져 있으면 즉시 끄고(기억해 둠) 영상 소리를 켠다 */
+      if (ktwVidBgmIsOn()) {
+        ktwVidBgmPaused = true;
+        try { if (typeof window.bgmStop === "function") window.bgmStop(); } catch (e) {}
+      }
+      ktwVidPaused = false;
+      ktwVidCmd("unMute");
+      ktwVidCmd("playVideo");
+    } else {
+      ktwVidCmd("mute");
+      ktwVidRestoreBgm();
+    }
+    ktwVidRenderUI();
+  }
+  /* 상단 BGM 이 재생을 시작하면 영상은 무음으로 (bgmPlay 래핑에서 호출) */
+  function ktwVidOnBgmPlay() {
+    if (ktwVidMuted) return;
+    ktwVidMuted = true;
+    ktwVidBgmPaused = false;
+    ktwVidCmd("mute");
+    ktwVidRenderUI();
+  }
+  function ktwVidPauseForHide() {
+    if (ktwVidClosed || !ktwVidFrame()) return;
+    ktwVidCmd("pauseVideo");
+    if (!ktwVidMuted) { ktwVidMuted = true; ktwVidCmd("mute"); }
+    ktwVidPaused = true;
+    ktwVidRenderUI();
+  }
+  function ktwVidResumeOnShow() {
+    if (document.hidden || ktwVidClosed || !ktwShowOpen() || !ktwVidFrame()) return;
+    if (ktwVidPaused) { ktwVidPaused = false; ktwVidCmd("playVideo"); }
+    if (ktwVidBgmPaused && ktwVidMuted) ktwVidRestoreBgm();
+  }
+  function ktwVidClose() {
+    if (ktwVidClosed) return;
+    ktwVidClosed = true; ktwVidMuted = true; ktwVidPaused = true;
+    ktwVidDestroy();
+    ktwVidRestoreBgm();
+    ktwVidRenderUI();
+  }
+  function ktwVidReopen() {
+    if (!ktwShowOpen()) return;
+    ktwVidClosed = false; ktwVidMuted = true; ktwVidPaused = false;
+    ktwVidBuild();
+    ktwVidRenderUI();
+  }
+  function ktwVidRenderUI() {
+    var T = ktwT();
+    var box = ktwVidEl("ktwVideoBox"), reopen = ktwVidEl("ktwVideoReopen");
+    var open = ktwShowOpen();
+    if (box) { if (open && !ktwVidClosed) box.removeAttribute("hidden"); else box.setAttribute("hidden", ""); }
+    if (reopen) {
+      reopen.textContent = T.videoReopen || "▶ 빛 쇼 영상 다시 보기";
+      if (open && ktwVidClosed) reopen.removeAttribute("hidden"); else reopen.setAttribute("hidden", "");
+    }
+    var snd = ktwVidEl("ktwVideoSound");
+    if (snd) {
+      var lbl = ktwVidMuted ? (T.videoSoundOn || "🔇 소리 켜기") : (T.videoSoundOff || "🔊 소리 끄기");
+      snd.textContent = lbl;
+      snd.setAttribute("aria-label", lbl);
+      snd.setAttribute("aria-pressed", ktwVidMuted ? "false" : "true");
+    }
+    var cl = ktwVidEl("ktwVideoClose");
+    if (cl) {
+      cl.textContent = T.videoClose || "닫기 ✕";
+      cl.setAttribute("aria-label", T.videoCloseAria || T.videoClose || "빛 쇼 영상 닫기");
+    }
+    var yt = ktwVidEl("ktwVideoYt");
+    if (yt) yt.textContent = T.videoYt || "YouTube에서 보기";
+    var f = ktwVidFrame();
+    if (f) f.setAttribute("title", T.videoIframeTitle || "Shinsegae Square light show official video");
+  }
+  function ktwVidSync() {
+    if (!ktwShowOpen()) {
+      /* 2027-02-01(KST) 이후: 임베드·컨트롤 숨김, iframe 도 만들지 않는다 */
+      if (ktwVidFrame() || ktwVidPlayer) { ktwVidMuted = true; ktwVidPaused = true; ktwVidDestroy(); }
+      ktwVidRenderUI();
+      return;
+    }
+    if (!ktwVidClosed && !ktwVidFrame()) ktwVidBuild();
+    ktwVidRenderUI();
+  }
+  (function ktwVidInit() {
+    var snd = ktwVidEl("ktwVideoSound");
+    if (snd) snd.addEventListener("click", function (e) { if (e && e.preventDefault) e.preventDefault(); ktwVidSetSound(ktwVidMuted); });
+    var cl = ktwVidEl("ktwVideoClose");
+    if (cl) cl.addEventListener("click", function (e) { if (e && e.preventDefault) e.preventDefault(); ktwVidClose(); });
+    var re = ktwVidEl("ktwVideoReopen");
+    if (re) re.addEventListener("click", function (e) { if (e && e.preventDefault) e.preventDefault(); ktwVidReopen(); });
+    var links = ["capyTopLink", "capyLink"].map(function (id) { return document.getElementById(id); }).filter(Boolean);
+    links.forEach(function (el) {
+      el.addEventListener("pointerdown", ktwVidPauseForHide, { capture: true, passive: true });
+      el.addEventListener("click", ktwVidPauseForHide, true);
+    });
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) ktwVidPauseForHide(); else ktwVidResumeOnShow();
+    });
+    window.addEventListener("pagehide", ktwVidPauseForHide);
+    window.addEventListener("beforeunload", ktwVidPauseForHide);
+    window.addEventListener("pageshow", ktwVidResumeOnShow);
+    /* 상단 BGM 이 재생을 시작하면 영상 자동 무음 (음원 겹침 방지) */
+    try {
+      if (typeof window.bgmPlay === "function" && !window.bgmPlay.__ktwVidHooked) {
+        var _bgmPlay = window.bgmPlay;
+        var _bgmPlayWrapped = function () { try { ktwVidOnBgmPlay(); } catch (e) {} return _bgmPlay.apply(this, arguments); };
+        _bgmPlayWrapped.__ktwVidHooked = true;
+        window.bgmPlay = _bgmPlayWrapped;
+      }
+    } catch (e) {}
+    /* 2027-02-01 00:00 KST 시즌 종료 시각에 자동으로 다시 그려 숨긴다 */
+    try {
+      var left = Date.UTC(2027, 0, 31, 15, 0, 0) - Date.now();   /* 2027-02-01 00:00 KST */
+      if (left > 0 && left < 48 * 3600 * 1000) setTimeout(function () { try { ktwRender(); } catch (e) {} }, left + 500);
+    } catch (e) {}
+  })();
   window.ktWinterRender = ktwRender;
   window.ktWinterShowOpen = ktwShowOpen;
   window.ktWinterI18n = KTW;
