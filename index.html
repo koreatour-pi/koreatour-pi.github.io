@@ -1106,6 +1106,274 @@
     .kt-gb-toggle-t { border-color: rgba(61, 181, 162, 0.45); }
     .kt-gb-capy { border-color: rgba(229, 107, 82, 0.55); }
   }
+
+  /* ❄️✨ 「명동 겨울밤 코스」 + 「2026 서울 · 부산 빛의 축제 모음」 (2026-12-23 · 겨울 한정 · 순수 CSS/SVG) */
+  /* 모든 반짝임은 3초 이상의 느린 페이드/쉬머/스파클 (초당 3회 미만 · WCAG 광과민성 안전) · 급격한 흰색 플래시 없음 */
+  @keyframes ktwBorderFlow { 0% { background-position: 0% 50%; } 100% { background-position: 300% 50%; } }
+  @keyframes ktwSweep {
+    0% { transform: translateX(-160%) skewX(-14deg); opacity: 0; }
+    14% { opacity: .85; } 52% { opacity: .85; }
+    100% { transform: translateX(430%) skewX(-14deg); opacity: 0; }
+  }
+  @keyframes ktwTwinkleBg { from { opacity: .40; } to { opacity: 1; } }
+  @keyframes ktwTw { from { opacity: .28; } to { opacity: 1; } }
+  @keyframes ktwHalo { from { opacity: .42; transform: scale(.93); } to { opacity: .88; transform: scale(1.09); } }
+  @keyframes ktwBeam { from { opacity: .22; transform: rotate(-3deg); } to { opacity: .66; transform: rotate(4deg); } }
+  @keyframes ktwBeam2 { from { opacity: .66; transform: rotate(3deg); } to { opacity: .22; transform: rotate(-4deg); } }
+  @keyframes ktwGlow { from { opacity: .30; } to { opacity: .95; } }
+  @keyframes ktwSteam { 0% { opacity: .12; transform: translateY(2px); } 50% { opacity: .58; transform: translateY(-2.5px); } 100% { opacity: .12; transform: translateY(2px); } }
+  @keyframes ktfSpark { from { opacity: .42; transform: scale(.84) rotate(0deg); } to { opacity: 1; transform: scale(1.14) rotate(20deg); } }
+  @keyframes ktfRipple { 0% { transform: scale(.55); opacity: .5; } 70% { opacity: .16; } 100% { transform: scale(2.0); opacity: 0; } }
+
+  .kt-winter {
+    position: relative; overflow: hidden;
+    margin: 0 0 10px;
+    padding: 15px 12px 12px;
+    border-radius: 18px;
+    color: #EEF2FF;
+    background:
+      radial-gradient(120% 90% at 8% 0%, rgba(64, 97, 196, 0.44) 0%, rgba(64, 97, 196, 0) 55%),
+      radial-gradient(100% 80% at 100% 8%, rgba(245, 196, 81, 0.26) 0%, rgba(245, 196, 81, 0) 52%),
+      radial-gradient(90% 70% at 50% 106%, rgba(126, 249, 255, 0.16) 0%, rgba(126, 249, 255, 0) 60%),
+      linear-gradient(160deg, #070D24 0%, #0D1738 45%, #152354 100%);
+    border: 1px solid rgba(245, 196, 81, 0.5);
+    box-shadow: 0 12px 34px rgba(7, 13, 36, 0.40), 0 0 26px rgba(245, 196, 81, 0.16), inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+  }
+  /* 골드·샴페인·네온 시안·로즈 핑크가 천천히 흐르는 테두리 광택 */
+  .kt-winter::before, .kt-fest::before {
+    content: ""; position: absolute; inset: 0; border-radius: 18px; padding: 1.6px;
+    background: linear-gradient(115deg, #F5C451 0%, #FFF3C4 16%, #7EF9FF 36%, #FF9FC4 54%, #FFE39A 72%, #F5C451 100%);
+    background-size: 300% 100%;
+    animation: ktwBorderFlow 9s linear infinite;
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude;
+    opacity: .86; pointer-events: none;
+  }
+  /* 카드 위를 천천히 지나가는 부드러운 빛 스윕 */
+  .kt-winter::after, .kt-fest::after {
+    content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 32%;
+    background: linear-gradient(105deg, rgba(255,255,255,0) 0%, rgba(255,243,196,0.10) 42%, rgba(255,255,255,0.20) 50%, rgba(255,243,196,0.10) 58%, rgba(255,255,255,0) 100%);
+    animation: ktwSweep 8s ease-in-out infinite;
+    pointer-events: none; mix-blend-mode: screen;
+  }
+  .ktw-sparkles {
+    position: absolute; inset: 0; pointer-events: none;
+    background-image:
+      radial-gradient(1.6px 1.6px at 8% 12%, #FFE7A3 55%, transparent 56%),
+      radial-gradient(1.2px 1.2px at 22% 5%, #FFF4CF 55%, transparent 56%),
+      radial-gradient(1.5px 1.5px at 37% 9%, #FFD978 55%, transparent 56%),
+      radial-gradient(1.1px 1.1px at 54% 4%, #FFE7A3 55%, transparent 56%),
+      radial-gradient(1.6px 1.6px at 71% 8%, #FFF4CF 55%, transparent 56%),
+      radial-gradient(1.2px 1.2px at 88% 5%, #FFD978 55%, transparent 56%),
+      radial-gradient(1.4px 1.4px at 95% 18%, #FFE7A3 55%, transparent 56%),
+      radial-gradient(1.2px 1.2px at 4% 34%, #7EF9FF 55%, transparent 56%),
+      radial-gradient(1.3px 1.3px at 96% 42%, #FFF4CF 55%, transparent 56%),
+      radial-gradient(1.1px 1.1px at 6% 66%, #FF9FC4 55%, transparent 56%),
+      radial-gradient(1.3px 1.3px at 94% 72%, #FFD978 55%, transparent 56%),
+      radial-gradient(1.2px 1.2px at 12% 92%, #FFF4CF 55%, transparent 56%),
+      radial-gradient(1.4px 1.4px at 90% 94%, #FFE7A3 55%, transparent 56%);
+    background-repeat: no-repeat;
+    opacity: .85;
+    animation: ktwTwinkleBg 3.8s ease-in-out infinite alternate;
+  }
+  .kt-winter > :not(.ktw-sparkles), .kt-fest > :not(.ktw-sparkles) { position: relative; }
+  .ktw-head { padding: 0 2px 2px; }
+  .ktw-badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 11px; font-weight: 800; letter-spacing: .02em;
+    color: #142043; background: linear-gradient(180deg, #FFE39A 0%, #F5C451 100%);
+    border-radius: 999px; padding: 3px 10px; line-height: 1.4;
+    box-shadow: 0 0 12px rgba(245, 196, 81, 0.45);
+  }
+  .ktw-title {
+    margin: 7px 0 0;
+    font-family: "Do Hyeon", "Pretendard", sans-serif;
+    font-size: 21px; line-height: 1.25; letter-spacing: -.01em;
+    color: #FFF6DC; text-shadow: 0 0 16px rgba(245, 196, 81, 0.45), 0 0 30px rgba(126, 249, 255, 0.18);
+    word-break: keep-all; overflow-wrap: anywhere;
+  }
+  .ktw-sub {
+    margin: 4px 0 0; font-size: 12px; line-height: 1.5; color: #C4D0F0;
+    word-break: keep-all; overflow-wrap: anywhere;
+  }
+  .ktw-course {
+    margin-top: 10px; padding: 10px;
+    background: rgba(8, 14, 38, 0.55);
+    border: 1px solid rgba(245, 196, 81, 0.30);
+    border-radius: 14px;
+    box-shadow: inset 0 0 18px rgba(126, 249, 255, 0.05);
+  }
+  .ktw-course[hidden] { display: none !important; }
+  .ktw-kicker {
+    margin: 0 0 8px; font-size: 13.5px; font-weight: 800; line-height: 1.35;
+    color: #FFE7A3; word-break: keep-all; overflow-wrap: anywhere;
+    text-shadow: 0 0 10px rgba(245, 196, 81, 0.3);
+  }
+  .ktw-banner {
+    position: relative;
+    border-radius: 11px; overflow: hidden; line-height: 0;
+    border: 1px solid rgba(245, 196, 81, 0.28); background: #0A1230;
+    box-shadow: 0 0 22px rgba(245, 196, 81, 0.20), 0 0 14px rgba(126, 249, 255, 0.10), inset 0 0 18px rgba(126, 249, 255, 0.06);
+  }
+  /* 배너 상단 테두리를 따라 흐르는 골드·샴페인·시안·로즈 핑크 쉬머 라인 */
+  .ktw-banner::after {
+    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2.5px;
+    background: linear-gradient(90deg, #F5C451 0%, #FFF3C4 20%, #7EF9FF 42%, #FF9FC4 62%, #FFE39A 80%, #F5C451 100%);
+    background-size: 300% 100%;
+    animation: ktwBorderFlow 6s linear infinite;
+    pointer-events: none;
+  }
+  .ktw-banner svg { display: block; width: 100%; height: auto; }
+  .ktw-cap {
+    margin: 9px 2px 0; padding: 0 2px;
+    font-size: 12.5px; font-weight: 700; line-height: 1.55;
+    color: #F8E7C0; letter-spacing: .005em;
+    text-align: center;
+    word-break: keep-all; overflow-wrap: anywhere;
+    text-shadow: 0 0 10px rgba(245, 196, 81, 0.22);
+  }
+  .ktw-info { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 5px; }
+  .ktw-info li {
+    font-size: 12px; line-height: 1.55; color: #DCE4FA;
+    word-break: keep-all; overflow-wrap: anywhere;
+  }
+  .ktw-info li.ktw-price { font-size: 11.5px; color: #C9D4F2; }
+  .ktw-btns { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+  .ktw-btn {
+    flex: 1 1 140px; min-width: 0; min-height: 42px;
+    display: inline-flex; align-items: center; justify-content: center; text-align: center;
+    padding: 9px 10px; border-radius: 11px;
+    font-size: 12.5px; font-weight: 800; line-height: 1.3; text-decoration: none;
+    word-break: keep-all; overflow-wrap: anywhere;
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .ktw-btn-gold {
+    color: #152043; background: linear-gradient(180deg, #FFF0BE 0%, #F5C451 52%, #E9B23A 100%);
+    border: 1px solid #FFE6A6; box-shadow: 0 4px 14px rgba(245, 196, 81, 0.35), 0 0 18px rgba(245, 196, 81, 0.20);
+  }
+  .ktw-btn-line {
+    color: #FFE7A3; background: rgba(245, 196, 81, 0.10);
+    border: 1.5px solid rgba(245, 196, 81, 0.66);
+    box-shadow: 0 0 12px rgba(126, 249, 255, 0.10);
+  }
+  .ktw-btn:active { transform: translateY(1px); }
+  .ktw-src {
+    margin: 7px 2px 0; font-size: 10.5px; line-height: 1.45; color: #9FAED4;
+    word-break: keep-all; overflow-wrap: anywhere;
+  }
+
+  /* SVG 반짝임 (모두 3초 이상 느린 alternate 페이드) */
+  .ktw-tw { animation: ktwTw 3.2s ease-in-out infinite alternate; }
+  .ktw-tw2 { animation-delay: .9s; }
+  .ktw-tw3 { animation-delay: 1.8s; }
+  .ktw-halo { transform-box: fill-box; transform-origin: center; animation: ktwHalo 5.5s ease-in-out infinite alternate; }
+  .ktw-beam { transform-box: fill-box; transform-origin: 50% 100%; animation: ktwBeam 7s ease-in-out infinite alternate; }
+  .ktw-beam2 { transform-box: fill-box; transform-origin: 50% 100%; animation: ktwBeam2 8s ease-in-out infinite alternate; }
+  .ktw-glow { animation: ktwGlow 4.4s ease-in-out infinite alternate; }
+  .ktw-steam { animation: ktwSteam 4.8s ease-in-out infinite; }
+  .ktw-steam2 { animation-delay: 1.5s; }
+  .ktw-spark { transform-box: fill-box; transform-origin: center; animation: ktfSpark 3.8s ease-in-out infinite alternate; }
+  .ktw-spark2 { animation-delay: 1.4s; }
+  .ktw-neon { animation: ktwGlow 5.2s ease-in-out infinite alternate; }
+  .ktw-amber { animation: ktwGlow 6.4s ease-in-out infinite alternate; }
+
+  /* ✨ 2026 서울 · 부산 빛의 축제 모음 (접고 펴는 목록) */
+  .kt-fest {
+    position: relative; overflow: hidden;
+    margin: 0 0 10px; border-radius: 18px; color: #EEF2FF;
+    background:
+      radial-gradient(100% 80% at 0% 0%, rgba(126, 249, 255, 0.18) 0%, rgba(126, 249, 255, 0) 55%),
+      radial-gradient(100% 80% at 100% 0%, rgba(255, 159, 196, 0.20) 0%, rgba(255, 159, 196, 0) 55%),
+      radial-gradient(120% 90% at 50% 110%, rgba(245, 196, 81, 0.22) 0%, rgba(245, 196, 81, 0) 60%),
+      linear-gradient(160deg, #0A1028 0%, #16224E 55%, #222B5C 100%);
+    border: 1px solid rgba(245, 196, 81, 0.5);
+    box-shadow: 0 10px 28px rgba(7, 13, 36, 0.32), 0 0 22px rgba(126, 249, 255, 0.12);
+  }
+  .ktf-head {
+    position: relative; width: 100%; display: flex; align-items: center; gap: 8px;
+    text-align: left; padding: 12px 12px 4px; background: transparent; border: 0;
+    color: inherit; cursor: pointer; font-family: inherit;
+  }
+  .ktf-spark {
+    position: relative; flex: 0 0 24px; width: 24px; height: 24px; border-radius: 50%;
+    display: inline-block;
+  }
+  .ktf-spark::before {
+    content: ""; position: absolute; inset: 1px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 243, 196, 0.95) 0%, rgba(255, 159, 196, 0.55) 40%, rgba(126, 249, 255, 0) 72%);
+    animation: ktfSpark 4.2s ease-in-out infinite alternate;
+  }
+  .ktf-spark::after {
+    content: ""; position: absolute; inset: -7px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(126, 249, 255, 0) 32%, rgba(126, 249, 255, 0.45) 58%, rgba(255, 159, 196, 0) 80%);
+    animation: ktfRipple 5.5s ease-out infinite;
+  }
+  .ktf-head-t {
+    flex: 1; min-width: 0; font-size: 14px; font-weight: 800; line-height: 1.35;
+    color: #FFE7A3; text-shadow: 0 0 14px rgba(245, 196, 81, 0.45), 0 0 24px rgba(255, 159, 196, 0.22);
+    word-break: keep-all; overflow-wrap: anywhere;
+  }
+  .ktf-head-go {
+    font-size: 11.5px; font-weight: 800; color: #142043;
+    background: linear-gradient(180deg, #FFE39A 0%, #F5C451 100%);
+    border-radius: 999px; padding: 4px 9px; white-space: nowrap;
+    box-shadow: 0 0 12px rgba(245, 196, 81, 0.4);
+  }
+  .ktf-sub {
+    margin: 0; padding: 0 12px 10px 44px;
+    font-size: 11.5px; line-height: 1.5; color: #C4D0F0;
+    word-break: keep-all; overflow-wrap: anywhere;
+  }
+  .ktf-body { padding: 0 10px 10px; }
+  .ktf-body[hidden] { display: none; }
+  .ktf-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  @media (min-width: 560px) { .ktf-list { grid-template-columns: 1fr 1fr; } }
+  .ktf-item {
+    background: rgba(8, 14, 38, 0.55);
+    border: 1px solid rgba(245, 196, 81, 0.26);
+    border-radius: 12px; padding: 9px 10px;
+    box-shadow: inset 0 0 14px rgba(126, 249, 255, 0.04);
+  }
+  .ktf-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 3px; }
+  .ktf-badge {
+    font-size: 10.5px; font-weight: 800; border-radius: 999px; padding: 2px 8px;
+    line-height: 1.45; white-space: nowrap;
+  }
+  .ktf-on {
+    background: rgba(61, 181, 162, 0.22); color: #7FE3D2; border: 1px solid rgba(61, 181, 162, 0.55);
+    box-shadow: 0 0 10px rgba(61, 181, 162, 0.25);
+  }
+  .ktf-end { background: rgba(255, 255, 255, 0.08); color: #B8C2E0; border: 1px solid rgba(255, 255, 255, 0.22); }
+  .ktf-year {
+    background: rgba(245, 196, 81, 0.16); color: #FFE7A3; border: 1px solid rgba(245, 196, 81, 0.5);
+    box-shadow: 0 0 10px rgba(245, 196, 81, 0.22);
+  }
+  .ktf-name {
+    margin: 0; font-size: 13px; font-weight: 800; color: #FFF6DC; line-height: 1.35;
+    word-break: keep-all; overflow-wrap: anywhere;
+  }
+  .ktf-cap {
+    margin: 3px 0 0; font-size: 11.5px; line-height: 1.55; color: #C9D4F2;
+    word-break: keep-all; overflow-wrap: anywhere;
+  }
+  .ktf-link {
+    display: inline-flex; margin-top: 7px; padding: 6px 10px; border-radius: 9px;
+    font-size: 11.5px; font-weight: 800; color: #FFE7A3;
+    background: rgba(245, 196, 81, 0.10); border: 1px solid rgba(245, 196, 81, 0.58);
+    text-decoration: none; line-height: 1.3;
+    word-break: keep-all; overflow-wrap: anywhere;
+    box-shadow: 0 0 12px rgba(245, 196, 81, 0.14);
+  }
+  .ktf-link:active { transform: translateY(1px); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .kt-winter::before, .kt-winter::after, .kt-fest::before, .kt-fest::after, .ktw-banner::after,
+    .ktw-sparkles, .ktw-tw, .ktw-halo, .ktw-beam, .ktw-beam2, .ktw-glow, .ktw-steam, .ktw-spark,
+    .ktw-neon, .ktw-amber, .ktf-spark::before, .ktf-spark::after {
+      animation: none !important;
+    }
+    .ktw-sparkles { opacity: .8; }
+  }
 </style>
 <script src="https://sdk.minepi.com/pi-sdk.js" async></script>
 </head>
@@ -1249,6 +1517,287 @@
 
   <!-- SPOTS -->
   <section id="panelSpots">
+
+    <!-- ❄️✨ 「명동 겨울밤 코스」 (겨울 한정 특별 코너 · 자체 제작 SVG + CSS 반짝임만 · 외부 사진/영상 핫링크 0) -->
+    <section class="kt-winter" id="ktWinter" aria-labelledby="ktwTitle">
+      <div class="ktw-sparkles" aria-hidden="true"></div>
+      <div class="ktw-head">
+        <span class="ktw-badge" id="ktwBadge">❄️ 겨울 한정 특별 코스</span>
+        <h2 class="ktw-title" id="ktwTitle">명동 겨울밤 코스</h2>
+        <p class="ktw-sub" id="ktwSub">신세계스퀘어 빛 쇼 + 명동 야시장 — 서울의 겨울밤을 걷는 두 코스</p>
+      </div>
+
+      <article class="ktw-course" id="ktwLightShow">
+        <h3 class="ktw-kicker" id="ktwLsKicker">① 신세계스퀘어 겨울 빛 쇼 · A WISHFUL HOLIDAY</h3>
+        <div class="ktw-banner ktw-banner-ls" aria-hidden="true">
+          <svg viewBox="0 0 328 118" xmlns="http://www.w3.org/2000/svg" focusable="false">
+            <defs>
+              <linearGradient id="ktwSky1" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#060B20"/><stop offset=".55" stop-color="#101C48"/><stop offset="1" stop-color="#1B2A63"/>
+              </linearGradient>
+              <radialGradient id="ktwGlow1" cx=".5" cy=".32" r=".62">
+                <stop offset="0" stop-color="#FFE08A" stop-opacity=".5"/><stop offset="1" stop-color="#FFE08A" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="ktwHaloG" cx=".5" cy=".5" r=".5">
+                <stop offset="0" stop-color="#FFF6D8" stop-opacity=".85"/><stop offset=".45" stop-color="#FFE08A" stop-opacity=".34"/><stop offset="1" stop-color="#FFE08A" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="ktwBulbG" cx=".5" cy=".5" r=".5">
+                <stop offset="0" stop-color="#FFFFFF" stop-opacity=".95"/><stop offset=".5" stop-color="#FFE08A" stop-opacity=".5"/><stop offset="1" stop-color="#FFE08A" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="ktwBeamG" x1="0" y1="1" x2="0" y2="0">
+                <stop offset="0" stop-color="#FFF3C4" stop-opacity=".55"/><stop offset="1" stop-color="#FFF3C4" stop-opacity="0"/>
+              </linearGradient>
+              <linearGradient id="ktwTree1" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#FFF0B8" stop-opacity=".95"/><stop offset="1" stop-color="#F5C451" stop-opacity=".25"/>
+              </linearGradient>
+              <pattern id="ktwWin1" width="13" height="14" patternUnits="userSpaceOnUse">
+                <rect x="2" y="2" width="8" height="8" rx="1" fill="#FFD978" opacity=".82"/>
+              </pattern>
+            </defs>
+            <rect width="328" height="118" fill="url(#ktwSky1)"/>
+            <circle cx="164" cy="56" r="86" fill="url(#ktwGlow1)"/>
+            <g fill="#FFE7A3">
+              <circle class="ktw-tw" cx="52" cy="34" r="1.1"/>
+              <circle class="ktw-tw ktw-tw2" cx="44" cy="12" r=".8"/>
+              <circle class="ktw-tw ktw-tw3" cx="76" cy="16" r="1.1"/>
+              <circle class="ktw-tw ktw-tw2" cx="252" cy="18" r="1.1"/>
+              <circle class="ktw-tw" cx="286" cy="34" r=".9"/>
+              <circle class="ktw-tw ktw-tw3" cx="308" cy="14" r="1.2"/>
+              <circle class="ktw-tw ktw-tw2" cx="232" cy="8" r=".8"/>
+              <circle class="ktw-tw ktw-tw3" cx="296" cy="56" r=".8"/>
+              <circle class="ktw-tw" cx="24" cy="46" r=".8"/>
+            </g>
+            <g fill="#FFFFFF" opacity=".45">
+              <circle cx="58" cy="60" r="1"/><circle cx="108" cy="18" r=".9"/><circle cx="196" cy="12" r=".9"/><circle cx="262" cy="46" r="1"/><circle cx="316" cy="76" r=".9"/><circle cx="12" cy="80" r=".9"/>
+            </g>
+            <path d="M0 62h10V54h14v8h8V52h14v56H0z" fill="#0A1332"/>
+            <path d="M328 70h-12V61h-12v9h-10V58h-16v60h50z" fill="#0A1332"/>
+            <g fill="#FFD978" opacity=".55">
+              <rect x="26" y="60" width="4" height="5"/><rect x="34" y="60" width="4" height="5"/><rect x="26" y="70" width="4" height="5"/><rect x="34" y="70" width="4" height="5"/>
+              <rect x="288" y="66" width="4" height="5"/><rect x="296" y="66" width="4" height="5"/><rect x="288" y="76" width="4" height="5"/><rect x="296" y="76" width="4" height="5"/>
+            </g>
+            <path d="M92 112V58h10V48h18V42h22v-4h44v4h22v6h18v10h10v54z" fill="#162554" stroke="#F5C451" stroke-opacity=".55" stroke-width="1"/>
+            <rect x="100" y="62" width="128" height="40" fill="url(#ktwWin1)" opacity=".9"/>
+            <!-- 입체 빛줄기 (스포트라이트 스윕) -->
+            <polygon class="ktw-beam" points="68,114 96,114 190,4 166,4" fill="url(#ktwBeamG)" opacity=".5"/>
+            <polygon class="ktw-beam2" points="260,114 232,114 162,4 138,4" fill="url(#ktwBeamG)" opacity=".5"/>
+            <!-- 은은한 후광 펄스 -->
+            <circle class="ktw-halo" cx="164" cy="64" r="52" fill="url(#ktwHaloG)"/>
+            <polygon points="164,26 140,60 188,60" fill="url(#ktwTree1)" opacity=".9"/>
+            <polygon points="164,44 130,84 198,84" fill="url(#ktwTree1)" opacity=".85"/>
+            <polygon points="164,64 120,104 208,104" fill="url(#ktwTree1)" opacity=".8"/>
+            <g>
+              <circle class="ktw-glow" cx="164" cy="38" r="7" fill="url(#ktwBulbG)"/>
+              <circle class="ktw-glow" cx="150" cy="60" r="5.5" fill="url(#ktwBulbG)"/>
+              <circle class="ktw-glow" cx="178" cy="62" r="5.5" fill="url(#ktwBulbG)"/>
+              <circle class="ktw-glow" cx="166" cy="74" r="5.5" fill="url(#ktwBulbG)"/>
+              <circle class="ktw-glow" cx="184" cy="78" r="5.5" fill="url(#ktwBulbG)"/>
+              <circle class="ktw-glow" cx="156" cy="94" r="5.5" fill="url(#ktwBulbG)"/>
+              <circle class="ktw-tw" cx="164" cy="38" r="2.4" fill="#FFF6D8"/>
+              <circle class="ktw-tw ktw-tw2" cx="156" cy="48" r="2" fill="#FFE08A"/>
+              <circle class="ktw-tw ktw-tw3" cx="172" cy="50" r="2" fill="#FF9F7A"/>
+              <circle class="ktw-tw" cx="150" cy="60" r="1.8" fill="#FFE08A"/>
+              <circle class="ktw-tw ktw-tw2" cx="178" cy="62" r="1.8" fill="#FFF6D8"/>
+              <circle class="ktw-tw ktw-tw3" cx="146" cy="76" r="2" fill="#FF9F7A"/>
+              <circle class="ktw-tw" cx="166" cy="74" r="2.2" fill="#FFE08A"/>
+              <circle class="ktw-tw ktw-tw2" cx="184" cy="78" r="1.8" fill="#FFE08A"/>
+              <circle class="ktw-tw ktw-tw3" cx="138" cy="94" r="2" fill="#FFF6D8"/>
+              <circle class="ktw-tw" cx="156" cy="94" r="2" fill="#FFE08A"/>
+              <circle class="ktw-tw ktw-tw2" cx="176" cy="96" r="2" fill="#FF9F7A"/>
+              <circle class="ktw-tw ktw-tw3" cx="194" cy="94" r="1.8" fill="#FFE08A"/>
+            </g>
+            <path d="M164 10l2.6 6.2 6.7.5-5.1 4.3 1.6 6.5-5.8-3.6-5.8 3.6 1.6-6.5-5.1-4.3 6.7-.5z" fill="#FFF3C4"/>
+            <!-- 톡톡 반짝이는 별빛 스파클 -->
+            <path class="ktw-spark" d="M128 19.5l1.1 2.9 2.9 1.1-2.9 1.1-1.1 2.9-1.1-2.9-2.9-1.1 2.9-1.1z" fill="#FFF6D8"/>
+            <path class="ktw-spark ktw-spark2" d="M204 15.5l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1z" fill="#FFF6D8"/>
+            <path class="ktw-spark ktw-spark2" d="M95 37l.8 2.1 2.1.8-2.1.8-.8 2.1-.8-2.1-2.1-.8 2.1-.8z" fill="#D9FBFF"/>
+            <path class="ktw-spark" d="M236 40l.8 2.1 2.1.8-2.1.8-.8 2.1-.8-2.1-2.1-.8 2.1-.8z" fill="#FFD3E4"/>
+            <g>
+              <g transform="rotate(-14 112 36)"><rect x="108" y="32" width="10" height="7" rx="1.2" fill="#FFF3CE"/><path d="M108 33l5 3.6 5-3.6" fill="none" stroke="#C99A2E" stroke-width=".8"/></g>
+              <g transform="rotate(12 222 34)"><rect x="217" y="30" width="10" height="7" rx="1.2" fill="#FFF3CE"/><path d="M217 31l5 3.6 5-3.6" fill="none" stroke="#C99A2E" stroke-width=".8"/></g>
+              <g transform="rotate(-8 206 54)"><rect x="202" y="50" width="8" height="6" rx="1" fill="#FFE7A3"/><path d="M202 51l4 2.9 4-2.9" fill="none" stroke="#C99A2E" stroke-width=".7"/></g>
+              <g transform="rotate(16 122 56)"><rect x="118" y="52" width="8" height="6" rx="1" fill="#FFE7A3"/><path d="M118 53l4 2.9 4-2.9" fill="none" stroke="#C99A2E" stroke-width=".7"/></g>
+            </g>
+            <rect y="112" width="328" height="6" fill="#050A1B"/>
+            <ellipse class="ktw-amber" cx="164" cy="112" rx="96" ry="6" fill="#F5C451" opacity=".26"/>
+            <text x="12" y="15" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="700" letter-spacing="1.4" fill="#FFE7A3" opacity=".92">A WISHFUL HOLIDAY</text>
+          </svg>
+        </div>
+        <p class="ktw-cap" id="ktwLsCap">소원 편지를 실은 겨울밤 빛의 여정 — 길 건너편에서 올려다보면 가장 아름다워요 · 2027.1.31까지 매일 17:00~24:00 무료 관람</p>
+        <ul class="ktw-info">
+          <li id="ktwLsL1">📅 기간 2026.11.6 ~ 2027.1.31 · 매일 17:00~24:00</li>
+          <li id="ktwLsL2">🎟️ 무료 관람 · 예약 없음 · 길 건너편 관람 추천</li>
+          <li id="ktwLsL3">🎬 3D 아나모픽 3분 40초 · 비엔나 60인조 오케스트라 연주</li>
+        </ul>
+        <div class="ktw-btns">
+          <a class="ktw-btn ktw-btn-gold" id="ktwVideoBtn" href="https://www.youtube.com/watch?v=ua_1AKw3i8Q" target="_blank" rel="noopener noreferrer">▶ 공식 영상 미리보기</a>
+          <a class="ktw-btn ktw-btn-line" id="ktwLsMap" href="https://map.kakao.com/link/to/%EC%8B%A0%EC%84%B8%EA%B3%84%EB%B0%B1%ED%99%94%EC%A0%90%20%EB%B3%B8%EC%A0%90,37.560944,126.981003" data-glat="37.560944" data-glng="126.981003" data-gname="신세계백화점 본점" data-gmode="transit" target="_blank" rel="noopener noreferrer">📍 길찾기 (명동 본점)</a>
+        </div>
+        <p class="ktw-src" id="ktwLsSrc">영상 출처: Shinsegae Dept. Store Official (신세계백화점 공식 유튜브)</p>
+      </article>
+
+      <article class="ktw-course" id="ktwNightMarket">
+        <h3 class="ktw-kicker" id="ktwNmKicker">② 명동 야시장 (길거리 먹거리)</h3>
+        <div class="ktw-banner ktw-banner-nm" aria-hidden="true">
+          <svg viewBox="0 0 328 118" xmlns="http://www.w3.org/2000/svg" focusable="false">
+            <defs>
+              <linearGradient id="ktwSky2" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#070E26"/><stop offset=".6" stop-color="#141F4A"/><stop offset="1" stop-color="#232A5C"/>
+              </linearGradient>
+              <radialGradient id="ktwGlow2" cx=".5" cy="1" r=".7">
+                <stop offset="0" stop-color="#FFC76A" stop-opacity=".5"/><stop offset="1" stop-color="#FFC76A" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="ktwBulbG2" cx=".5" cy=".5" r=".5">
+                <stop offset="0" stop-color="#FFFFFF" stop-opacity=".95"/><stop offset=".5" stop-color="#FFD978" stop-opacity=".55"/><stop offset="1" stop-color="#FFD978" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="ktwNeonG" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#7EF9FF"/><stop offset=".5" stop-color="#FF9FC4"/><stop offset="1" stop-color="#FFE39A"/>
+              </linearGradient>
+            </defs>
+            <rect width="328" height="118" fill="url(#ktwSky2)"/>
+            <rect y="58" width="328" height="60" fill="url(#ktwGlow2)"/>
+            <path d="M0 62h22V44h18v18h16V52h24v46H0z" fill="#0B1434"/>
+            <path d="M328 64h-20V46h-18v18h-16V54h-26v48h80z" fill="#0B1434"/>
+            <g fill="#FFD978" opacity=".5">
+              <rect x="8" y="50" width="4" height="5"/><rect x="16" y="58" width="4" height="5"/><rect x="34" y="48" width="4" height="5"/><rect x="44" y="56" width="4" height="5"/>
+              <rect x="286" y="52" width="4" height="5"/><rect x="296" y="60" width="4" height="5"/><rect x="310" y="50" width="4" height="5"/><rect x="268" y="60" width="4" height="5"/>
+            </g>
+            <path d="M0 16Q82 34 164 22t164-4" fill="none" stroke="#3D4C86" stroke-width="1"/>
+            <!-- 네온 줄조명 글로우 -->
+            <g>
+              <circle class="ktw-glow" cx="18" cy="19" r="6" fill="url(#ktwBulbG2)"/>
+              <circle class="ktw-glow" cx="46" cy="24.5" r="6" fill="url(#ktwBulbG2)"/>
+              <circle class="ktw-glow" cx="102" cy="28.5" r="6" fill="url(#ktwBulbG2)"/>
+              <circle class="ktw-glow" cx="158" cy="24.5" r="6" fill="url(#ktwBulbG2)"/>
+              <circle class="ktw-glow" cx="214" cy="21.5" r="6" fill="url(#ktwBulbG2)"/>
+              <circle class="ktw-glow" cx="270" cy="20.5" r="6" fill="url(#ktwBulbG2)"/>
+            </g>
+            <g>
+              <circle class="ktw-tw" cx="18" cy="19" r="2" fill="#FFD978"/>
+              <circle class="ktw-tw ktw-tw2" cx="46" cy="24.5" r="2" fill="#FF9F7A"/>
+              <circle class="ktw-tw ktw-tw3" cx="74" cy="27.5" r="2" fill="#FFE7A3"/>
+              <circle class="ktw-tw" cx="102" cy="28.5" r="2" fill="#FFD978"/>
+              <circle class="ktw-tw ktw-tw2" cx="130" cy="27.5" r="2" fill="#FF9F7A"/>
+              <circle class="ktw-tw ktw-tw3" cx="158" cy="24.5" r="2" fill="#FFE7A3"/>
+              <circle class="ktw-tw" cx="186" cy="22.5" r="2" fill="#FFD978"/>
+              <circle class="ktw-tw ktw-tw2" cx="214" cy="21.5" r="2" fill="#FF9F7A"/>
+              <circle class="ktw-tw ktw-tw3" cx="242" cy="21" r="2" fill="#FFE7A3"/>
+              <circle class="ktw-tw" cx="270" cy="20.5" r="2" fill="#FFD978"/>
+              <circle class="ktw-tw ktw-tw2" cx="298" cy="19.5" r="2" fill="#FF9F7A"/>
+            </g>
+            <path class="ktw-spark ktw-spark2" d="M238 38l.9 2.4 2.4.9-2.4.9-.9 2.4-.9-2.4-2.4-.9 2.4-.9z" fill="#D9FBFF"/>
+            <path class="ktw-spark" d="M86 38l.9 2.4 2.4.9-2.4.9-.9 2.4-.9-2.4-2.4-.9 2.4-.9z" fill="#FFD3E4"/>
+            <g fill="#0A1233">
+              <circle cx="140" cy="78" r="4.5"/><rect x="134" y="83" width="12" height="26" rx="5"/>
+              <circle cx="158" cy="74" r="4.5"/><rect x="152" y="79" width="12" height="30" rx="5"/>
+              <circle cx="176" cy="79" r="4.5"/><rect x="170" y="84" width="12" height="25" rx="5"/>
+              <circle cx="192" cy="76" r="4.2"/><rect x="186" y="81" width="11" height="28" rx="5"/>
+            </g>
+            <g fill="#FF9F7A" opacity=".8">
+              <circle cx="136" cy="90" r="1.6"/><circle cx="160" cy="88" r="1.6"/><circle cx="174" cy="92" r="1.6"/><circle cx="190" cy="89" r="1.6"/>
+            </g>
+            <rect x="20" y="64" width="88" height="36" fill="#12204E"/>
+            <path d="M14 50h100l-8 16H22z" fill="#B8452C"/>
+            <path d="M34 50h12l-9 16H27zM62 50h12l-9 16H55zM90 50h12l-9 16H83z" fill="#FFE9CC"/>
+            <rect x="40" y="55" width="48" height="10" rx="2" fill="#FFE7A3"/>
+            <g fill="#B8452C"><circle cx="52" cy="60" r="1.8"/><circle cx="64" cy="60" r="1.8"/><circle cx="76" cy="60" r="1.8"/></g>
+            <rect class="ktw-neon" x="20" y="66" width="88" height="2" fill="url(#ktwNeonG)"/>
+            <rect x="18" y="92" width="92" height="8" rx="2" fill="#1D2E66"/>
+            <rect x="30" y="82" width="26" height="10" rx="3" fill="#2A3A74"/>
+            <path class="ktw-steam" d="M37 82q-5-7 0-13t0-13M49 82q-5-7 0-13t0-13" fill="none" stroke="#FFFFFF" stroke-opacity=".5" stroke-width="1.4" stroke-linecap="round"/>
+            <path class="ktw-steam ktw-steam2" d="M43 82q-4-6 0-11t0-11" fill="none" stroke="#FFFFFF" stroke-opacity=".45" stroke-width="1.2" stroke-linecap="round"/>
+            <g stroke="#E8C68A" stroke-width="1">
+              <path d="M68 92l10-16M76 92l8-16M84 92l6-16"/>
+            </g>
+            <g>
+              <circle cx="72" cy="84" r="2" fill="#FF9F7A"/><circle cx="70" cy="88" r="2" fill="#FFD978"/>
+              <circle cx="80" cy="84" r="2" fill="#FFD978"/><circle cx="78" cy="88" r="2" fill="#FF9F7A"/>
+              <circle cx="88" cy="84" r="2" fill="#FF9F7A"/><circle cx="86" cy="88" r="2" fill="#FFD978"/>
+            </g>
+            <circle cx="102" cy="87" r="5" fill="#C98B4B"/><circle cx="102" cy="87" r="2" fill="#F6D27A"/>
+            <rect x="214" y="70" width="94" height="30" fill="#12204E"/>
+            <path d="M208 54h100l8 16H200z" fill="#E8B23C"/>
+            <path d="M228 54h12l4 16h-12zM256 54h12l4 16h-12zM284 54h12l4 16h-12z" fill="#162554"/>
+            <rect class="ktw-neon" x="204" y="70" width="110" height="2" fill="url(#ktwNeonG)"/>
+            <rect x="212" y="92" width="98" height="8" rx="2" fill="#1D2E66"/>
+            <rect x="250" y="80" width="24" height="11" rx="3" fill="#2A3A74"/>
+            <path class="ktw-steam" d="M258 80q-5-7 0-13t0-13M270 80q-5-7 0-13t0-13" fill="none" stroke="#FFFFFF" stroke-opacity=".5" stroke-width="1.4" stroke-linecap="round"/>
+            <path class="ktw-steam ktw-steam2" d="M264 80q-4-6 0-11t0-11" fill="none" stroke="#FFFFFF" stroke-opacity=".45" stroke-width="1.2" stroke-linecap="round"/>
+            <g stroke="#E8C68A" stroke-width="1">
+              <path d="M222 92l8-14M230 92l6-14"/>
+            </g>
+            <circle cx="226" cy="86" r="2" fill="#FF9F7A"/><circle cx="224" cy="89" r="2" fill="#FF9F7A"/>
+            <circle cx="234" cy="86" r="2" fill="#FFD978"/><circle cx="232" cy="89" r="2" fill="#FFD978"/>
+            <circle cx="290" cy="86" r="6" fill="#FF9F7A"/><circle cx="290" cy="86" r="2.6" fill="#FFE7A3"/>
+            <circle cx="302" cy="88" r="4" fill="#C98B4B"/>
+            <rect y="100" width="328" height="18" fill="#070D24"/>
+            <ellipse class="ktw-amber" cx="164" cy="101" rx="128" ry="12" fill="#FFC76A" opacity=".22"/>
+            <text x="12" y="13" font-family="Arial, Helvetica, sans-serif" font-size="7.5" font-weight="700" letter-spacing="1.3" fill="#FFE7A3" opacity=".9">MYEONGDONG NIGHT MARKET</text>
+          </svg>
+        </div>
+        <p class="ktw-cap" id="ktwNmCap">따뜻한 김이 피어오르는 서울 밤거리 — 호떡·계란빵 하나 들고 빛 쇼까지 걸어가 보세요</p>
+        <ul class="ktw-info">
+          <li id="ktwNmL1">🚇 4호선 명동역 6번 출구 ↔ 2호선 을지로입구역 5·7번 출구 사이 명동길·명동8길 (신세계스퀘어 바로 옆 도보권)</li>
+          <li id="ktwNmL2">🕐 평일 약 16~17시 · 주말 약 14~15시 시작 → 밤 10~11시 마무리 · 17:30~20:00 방문 추천 (공식 마감시간 없음)</li>
+          <li id="ktwNmL3">🍢 등록 노점 346곳(먹거리 243곳) 격일제 운영 · 연말 집중일(12/24~26, 12/31~1/1) 일부 축소·일방통행 가능</li>
+          <li id="ktwNmL4" class="ktw-price">💳 2026 대표 가격대(참고·현장 가격표 우선): 계란빵 2,000~2,500 · 어묵 2,000~3,000 · 호떡 3,000~4,000 · 떡볶이/꼬치/탕후루 5,000~7,000 · 닭강정/케밥 10,000 · 스테이크/가리비 15,000 · 치즈 랍스터 구이 20,000원</li>
+          <li id="ktwNmL5">💰 카드 되는 곳도 많지만 현금만 받는 노점도 있어요 — 소액 현금 2~3만 원 지참 추천 (T-money 노점 결제 불가)</li>
+        </ul>
+        <div class="ktw-btns">
+          <a class="ktw-btn ktw-btn-line" id="ktwNmMap" href="https://map.kakao.com/link/to/%EB%AA%85%EB%8F%99%EC%97%AD%206%EB%B2%88%20%EC%B6%9C%EA%B5%AC,37.560926,126.984915" data-glat="37.560926" data-glng="126.984915" data-gname="명동역 6번 출구" data-gmode="transit" target="_blank" rel="noopener noreferrer">📍 길찾기 (명동역 6번 출구)</a>
+        </div>
+      </article>
+    </section>
+
+    <!-- ✨ 2026 서울 · 부산 빛의 축제 모음 (접고 펴는 목록 · 공식 링크만 · 외부 사진/영상 0) -->
+    <section class="kt-fest" id="ktFest" aria-labelledby="ktfTitle">
+      <button class="ktf-head" id="ktfToggle" type="button" aria-expanded="false" aria-controls="ktfBody">
+        <span class="ktf-spark" aria-hidden="true"></span>
+        <span class="ktf-head-t" id="ktfTitle">✨ 2026 서울 · 부산 빛의 축제 모음</span>
+        <span class="ktf-head-go" id="ktfMore">목록 펼치기 ▾</span>
+      </button>
+      <p class="ktf-sub" id="ktfSub">겨울 시즌 진행 중 + 2026년 한강·광안대교 대표 축제 다시보기</p>
+      <div class="ktf-body" id="ktfBody" hidden>
+        <ul class="ktf-list">
+          <li class="ktf-item" id="ktf1" data-status="on" data-end="20270131">
+            <div class="ktf-row"><span class="ktf-badge ktf-on" id="ktf1St">진행 중</span><h3 class="ktf-name" id="ktf1Name">서울빛초롱축제 (청계천)</h3></div>
+            <p class="ktf-cap" id="ktf1Cap">2026.12.11~2027.1.31 · 매일 18:00~23:00 무료 — 청계천 물길 위로 이어지는 초롱 불빛 산책</p>
+            <a class="ktf-link" id="ktf1Link" href="https://www.youtube.com/watch?v=Q7HhC-3z6UQ" target="_blank" rel="noopener noreferrer">▶ 서울시 공식 영상</a>
+          </li>
+          <li class="ktf-item" id="ktf2" data-status="on" data-end="20270131">
+            <div class="ktf-row"><span class="ktf-badge ktf-on" id="ktf2St">진행 중</span><h3 class="ktf-name" id="ktf2Name">서울윈터페스티벌 (광화문·DDP)</h3></div>
+            <p class="ktf-cap" id="ktf2Cap">~2027.1.10 / 1.31 — 광화문 광장과 DDP를 밝히는 서울 겨울 대표 빛 축제</p>
+            <a class="ktf-link" id="ktf2Link" href="https://winterfestival.co.kr/en/" target="_blank" rel="noopener noreferrer">🔗 공식 통합 안내</a>
+          </li>
+          <li class="ktf-item" id="ktf3" data-status="on" data-end="20270110">
+            <div class="ktf-row"><span class="ktf-badge ktf-on" id="ktf3St">진행 중</span><h3 class="ktf-name" id="ktf3Name">해운대빛축제 (부산 해운대)</h3></div>
+            <p class="ktf-cap" id="ktf3Cap">2026.11.28~2027.1.10 · 매일 18:00~23:00 무료 — 해운대 해변로를 채우는 겨울 바다 빛 조형</p>
+            <a class="ktf-link" id="ktf3Link" href="https://www.haeundae.go.kr/tour/index.do?menuCd=DOM_000000309006000000" target="_blank" rel="noopener noreferrer">🔗 해운대구청 공식 안내</a>
+          </li>
+          <li class="ktf-item" id="ktf4" data-status="year">
+            <div class="ktf-row"><span class="ktf-badge ktf-year" id="ktf4St">연중</span><h3 class="ktf-name" id="ktf4Name">광안리 M 드론 × 레이저쇼 (부산 광안대교)</h3></div>
+            <p class="ktf-cap" id="ktf4Cap">연중 매주 토 19:00 · 21:00 무료 (10~2월 동절기) — 광안대교 밤바다 위 드론과 레이저의 합동 공연</p>
+            <a class="ktf-link" id="ktf4Link" href="https://www.gwangallimdrone.co.kr/" target="_blank" rel="noopener noreferrer">🔗 공식 사이트</a>
+          </li>
+          <li class="ktf-item" id="ktf5" data-status="end2026">
+            <div class="ktf-row"><span class="ktf-badge ktf-end" id="ktf5St">2026 종료</span><h3 class="ktf-name" id="ktf5Name">서울세계불꽃축제 2026 (여의도 한강)</h3></div>
+            <p class="ktf-cap" id="ktf5Cap">2026.9.5 종료 — 한국·미국·영국 3개국 불꽃의 한강 밤하늘, 공식 4K·드론 다시보기</p>
+            <a class="ktf-link" id="ktf5Link" href="https://www.youtube.com/watch?v=IPNxeKx_nso" target="_blank" rel="noopener noreferrer">▶ 공식 4K 다시보기 (한화TV)</a>
+          </li>
+          <li class="ktf-item" id="ktf6" data-status="end2026">
+            <div class="ktf-row"><span class="ktf-badge ktf-end" id="ktf6St">2026 종료</span><h3 class="ktf-name" id="ktf6Name">서울라이트 한강 빛섬축제 2026 (노들섬)</h3></div>
+            <p class="ktf-cap" id="ktf6Cap">2026.10.2~10.11 종료 — 노들섬 수변을 수놓은 레이저아트 빛섬</p>
+            <a class="ktf-link" id="ktf6Link" href="https://korean.visitseoul.net/events/2026SEOULLIGHT-BITSEOMFESTIVAL/KOPjfg1i9" target="_blank" rel="noopener noreferrer">🔗 서울시 공식 관광안내</a>
+          </li>
+          <li class="ktf-item" id="ktf7" data-status="end2026">
+            <div class="ktf-row"><span class="ktf-badge ktf-end" id="ktf7St">2026 종료</span><h3 class="ktf-name" id="ktf7Name">제21회 부산불꽃축제 2026 (광안리·광안대교)</h3></div>
+            <p class="ktf-cap" id="ktf7Cap">2026.11.7 종료 — 광안대교와 광안리 바다를 채운 해상 멀티미디어 불꽃쇼</p>
+            <a class="ktf-link" id="ktf7Link" href="https://korean.visitkorea.or.kr/kfes/detail/fstvlDetail.do?fstvlCntntsId=21318988-6590-40d5-a9ee-d17b806b89a1" target="_blank" rel="noopener noreferrer">🔗 한국관광공사 공식 안내</a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
     <button type="button" class="curio" id="curioCard">
       <span style="font-size:22px;line-height:1;" id="curioIcon">🏯</span>
       <span style="min-width:0;">
@@ -9488,6 +10037,1231 @@ document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
     var p = fetch(URL, { method: 'POST', mode: 'cors', keepalive: true, cache: 'no-store' });
     if (p && p.catch) p.catch(function () {});
   } catch (e) {}
+})();
+</script>
+<script id="kt-myeongdong-winter">
+/* ❄️✨ 「명동 겨울밤 코스」 + 「2026 서울 · 부산 빛의 축제 모음」 — 2026-12-23 · 겨울 한정(신세계스퀘어 빛 쇼 ~2027.1.31) */
+(function () {
+  if (window.__ktMyeongdongWinter) return;
+  window.__ktMyeongdongWinter = true;
+
+  /* 20개국 번역 키 — 명동 겨울밤 코스 (22키 × 20개국) */
+  var KTW = {
+  "ko": {
+    "badge": "❄️ 겨울 한정 특별 코스",
+    "title": "명동 겨울밤 코스",
+    "sub": "신세계스퀘어 빛 쇼 + 명동 야시장 — 서울의 겨울밤을 걷는 두 코스",
+    "subSolo": "명동 야시장 — 서울 겨울밤의 따뜻한 길거리 먹거리",
+    "lsKicker": "① 신세계스퀘어 겨울 빛 쇼 · A WISHFUL HOLIDAY",
+    "lsCap": "소원 편지를 실은 겨울밤 빛의 여정 — 길 건너편에서 올려다보면 가장 아름다워요 · 2027.1.31까지 매일 17:00~24:00 무료 관람",
+    "lsL1": "📅 기간 2026.11.6 ~ 2027.1.31 · 매일 17:00~24:00",
+    "lsL2": "🎟️ 무료 관람 · 예약 없음 · 길 건너편 관람 추천",
+    "lsL3": "🎬 3D 아나모픽 3분 40초 · 비엔나 60인조 오케스트라 연주",
+    "lsVideo": "▶ 공식 영상 미리보기",
+    "lsSrc": "영상 출처: Shinsegae Dept. Store Official (신세계백화점 공식 유튜브)",
+    "lsMap": "📍 길찾기 (명동 본점)",
+    "nmKicker": "② 명동 야시장 (길거리 먹거리)",
+    "nmKickerSolo": "명동 야시장 (길거리 먹거리)",
+    "nmCap": "따뜻한 김이 피어오르는 서울 밤거리 — 호떡·계란빵 하나 들고 빛 쇼까지 걸어가 보세요",
+    "nmCapSolo": "따뜻한 김이 피어오르는 서울 밤거리 — 호떡·계란빵 하나 들고 명동 골목을 걸어 보세요",
+    "nmL1": "🚇 4호선 명동역 6번 출구 ↔ 2호선 을지로입구역 5·7번 출구 사이 명동길·명동8길 (신세계스퀘어 바로 옆 도보권)",
+    "nmL2": "🕐 평일 약 16~17시 · 주말 약 14~15시 시작 → 밤 10~11시 마무리 · 17:30~20:00 방문 추천 (공식 마감시간 없음)",
+    "nmL3": "🍢 등록 노점 346곳(먹거리 243곳) 격일제 운영 · 연말 집중일(12/24~26, 12/31~1/1) 일부 축소·일방통행 가능",
+    "nmL4": "💳 2026 대표 가격대(참고·현장 가격표 우선): 계란빵 2,000~2,500 · 어묵 2,000~3,000 · 호떡 3,000~4,000 · 떡볶이/꼬치/탕후루 5,000~7,000 · 닭강정/케밥 10,000 · 스테이크/가리비 15,000 · 치즈 랍스터 구이 20,000원",
+    "nmL5": "💰 카드 되는 곳도 많지만 현금만 받는 노점도 있어요 — 소액 현금 2~3만 원 지참 추천 (T-money 노점 결제 불가)",
+    "nmMap": "📍 길찾기 (명동역 6번 출구)"
+  },
+  "en": {
+    "badge": "❄️ Winter-Only Special Course",
+    "title": "Myeongdong Winter Night Course",
+    "sub": "Shinsegae Square Light Show + Myeongdong Night Market — two walks through Seoul's winter night",
+    "subSolo": "Myeongdong Night Market — warm street food for a Seoul winter night",
+    "lsKicker": "① Shinsegae Square Winter Light Show · A WISHFUL HOLIDAY",
+    "lsCap": "A winter-night journey of light carrying wish letters — most beautiful seen looking up from across the street · Free, every day 17:00–24:00 through Jan 31, 2027",
+    "lsL1": "📅 Nov 6, 2026 – Jan 31, 2027 · Every day 17:00–24:00",
+    "lsL2": "🎟️ Free · No reservation · Best viewed from across the street",
+    "lsL3": "🎬 3D anamorphic, 3 min 40 sec · Vienna 60-piece orchestra",
+    "lsVideo": "▶ Preview official video",
+    "lsSrc": "Video source: Shinsegae Dept. Store Official (official YouTube channel)",
+    "lsMap": "📍 Directions (Main Store)",
+    "nmKicker": "② Myeongdong Night Market (street food)",
+    "nmKickerSolo": "Myeongdong Night Market (street food)",
+    "nmCap": "A Seoul night street of warm steam — grab a hotteok or egg bread and stroll to the light show",
+    "nmCapSolo": "A Seoul night street of warm steam — grab a hotteok or egg bread and stroll through Myeongdong's alleys",
+    "nmL1": "🚇 Between Myeongdong Stn Exit 6 (Line 4) and Euljiro 1-ga Stn Exits 5·7 (Line 2): Myeongdong-gil & Myeongdong 8-gil (a short walk from Shinsegae Square)",
+    "nmL2": "🕐 Starts ~16:00–17:00 weekdays · ~14:00–15:00 weekends → winds down 22:00–23:00 · Best 17:30–20:00 (no official closing time)",
+    "nmL3": "🍢 346 registered street stalls (243 food stalls) operating every other day · On peak holiday days (Dec 24–26, Dec 31–Jan 1) some stalls may be reduced or one-way traffic enforced",
+    "nmL4": "💳 2026 typical prices (guide only — on-site prices win): Egg bread 2,000–2,500 · Eomuk (fish cake) 2,000–3,000 · Hotteok 3,000–4,000 · Tteokbokki/skewers/tanghulu 5,000–7,000 · Dakgangjeong/kebab 10,000 · Steak/scallops 15,000 · Grilled cheese lobster ₩20,000",
+    "nmL5": "💰 Many stalls take cards, but some are cash only — carry ₩20,000–30,000 in small cash (T-money is not accepted at street stalls)",
+    "nmMap": "📍 Directions (Myeongdong Stn Exit 6)"
+  },
+  "ja": {
+    "badge": "❄️ 冬限定スペシャルコース",
+    "title": "明洞 冬の夜コース",
+    "sub": "新世界スクエア 光のショー + 明洞夜市 — ソウルの冬の夜を歩く2つのコース",
+    "subSolo": "明洞夜市 — ソウルの冬の夜の温かい屋台グルメ",
+    "lsKicker": "① 新世界スクエア 冬の光のショー · A WISHFUL HOLIDAY",
+    "lsCap": "願いの手紙をのせた冬の夜の光の旅 — 道の向かい側から見上げると一番美しいです · 2027.1.31まで毎日17:00~24:00 無料観覧",
+    "lsL1": "📅 2026.11.6 ~ 2027.1.31 · 毎日 17:00~24:00",
+    "lsL2": "🎟️ 無料観覧 · 予約不要 · 道の向かい側からの観覧がおすすめ",
+    "lsL3": "🎬 3Dアナモルフィック 3分40秒 · ウィーン60人編成オーケストラ演奏",
+    "lsVideo": "▶ 公式映像を見る",
+    "lsSrc": "映像出典: Shinsegae Dept. Store Official（新世界百貨店公式YouTube）",
+    "lsMap": "📍 ルート案内（本店）",
+    "nmKicker": "② 明洞夜市（屋台グルメ）",
+    "nmKickerSolo": "明洞夜市（屋台グルメ）",
+    "nmCap": "湯気の立つソウルの夜の街 — ホットクや卵パンを片手に光のショーまで歩いてみましょう",
+    "nmCapSolo": "湯気の立つソウルの夜の街 — ホットクや卵パンを片手に明洞の路地を歩いてみましょう",
+    "nmL1": "🚇 4号線 明洞駅6番出口 ↔ 2号線 乙支路入口駅5・7番出口の間 明洞通り・明洞8ギル（新世界スクエアから徒歩すぐ）",
+    "nmL2": "🕐 平日は約16~17時・週末は約14~15時開始 → 22~23時に終了 · 17:30~20:00の訪問がおすすめ（公式の終了時間なし）",
+    "nmL3": "🍢 登録屋台346店（食べ物243店）が隔日営業 · 年末の集中日（12/24~26、12/31~1/1）は一部縮小・一方通行の場合あり",
+    "nmL4": "💳 2026年の代表価格（目安・現地価格表優先）: 卵パン 2,000~2,500 · 練り物 2,000~3,000 · ホットク 3,000~4,000 · トッポッキ/串/タンフル 5,000~7,000 · ヤンニョムチキン/ケバブ 10,000 · ステーキ/ホタテ 15,000 · チーズロブスター焼き 20,000ウォン",
+    "nmL5": "💰 カード可の店も増えましたが現金のみの屋台もあります — 小額現金2~3万ウォンを持参がおすすめ（T-moneyは屋台で使えません）",
+    "nmMap": "📍 ルート案内（明洞駅6番出口）"
+  },
+  "zh": {
+    "badge": "❄️ 冬季限定特别路线",
+    "title": "明洞冬夜路线",
+    "sub": "新世界广场灯光秀 + 明洞夜市 — 漫步首尔冬夜的两条路线",
+    "subSolo": "明洞夜市 — 首尔冬夜里温暖的街头美食",
+    "lsKicker": "① 新世界广场冬季灯光秀 · A WISHFUL HOLIDAY",
+    "lsCap": "载着心愿信件的冬夜光影之旅 — 从马路对面抬头看最美 · 至2027.1.31每天17:00~24:00免费观看",
+    "lsL1": "📅 2026.11.6 ~ 2027.1.31 · 每天 17:00~24:00",
+    "lsL2": "🎟️ 免费观看 · 无需预约 · 推荐在马路对面观看",
+    "lsL3": "🎬 3D裸眼变形动画 3分40秒 · 维也纳60人管弦乐团演奏",
+    "lsVideo": "▶ 观看官方视频",
+    "lsSrc": "视频来源：Shinsegae Dept. Store Official（新世界百货官方YouTube）",
+    "lsMap": "📍 导航（本店）",
+    "nmKicker": "② 明洞夜市（街头美食）",
+    "nmKickerSolo": "明洞夜市（街头美食）",
+    "nmCap": "热气腾腾的首尔夜街 — 手拿一个糖饼或鸡蛋面包，一路走到灯光秀吧",
+    "nmCapSolo": "热气腾腾的首尔夜街 — 手拿一个糖饼或鸡蛋面包，逛逛明洞小巷吧",
+    "nmL1": "🚇 地铁4号线明洞站6号出口 ↔ 2号线乙支路入口站5·7号出口之间 明洞街·明洞8街（紧邻新世界广场，步行可达）",
+    "nmL2": "🕐 工作日约16~17点 · 周末约14~15点开始 → 晚上10~11点收摊 · 推荐17:30~20:00前往（无官方结束时间）",
+    "nmL3": "🍢 登记摊位346个（美食243个）隔日营业 · 年末高峰日（12/24~26、12/31~1/1）可能部分缩减或单向通行",
+    "nmL4": "💳 2026年参考价格（现场价目表优先）：鸡蛋面包 2,000~2,500 · 鱼糕 2,000~3,000 · 糖饼 3,000~4,000 · 炒年糕/烤串/糖葫芦 5,000~7,000 · 炸鸡块/烤肉卷 10,000 · 牛排/扇贝 15,000 · 芝士烤龙虾 20,000韩元",
+    "nmL5": "💰 很多摊位可刷卡，但也有只收现金的摊位 — 建议带2~3万韩元小额现金（T-money不能用于摊位）",
+    "nmMap": "📍 导航（明洞站6号出口）"
+  },
+  "zhTW": {
+    "badge": "❄️ 冬季限定特別路線",
+    "title": "明洞冬夜路線",
+    "sub": "新世界廣場燈光秀 + 明洞夜市 — 漫步首爾冬夜的兩條路線",
+    "subSolo": "明洞夜市 — 首爾冬夜裡溫暖的街頭美食",
+    "lsKicker": "① 新世界廣場冬季燈光秀 · A WISHFUL HOLIDAY",
+    "lsCap": "載著心願信件的冬夜光影之旅 — 從馬路對面抬頭看最美 · 至2027.1.31每天17:00~24:00免費觀賞",
+    "lsL1": "📅 2026.11.6 ~ 2027.1.31 · 每天 17:00~24:00",
+    "lsL2": "🎟️ 免費觀賞 · 無需預約 · 推薦在馬路對面觀賞",
+    "lsL3": "🎬 3D裸眼變形動畫 3分40秒 · 維也納60人管弦樂團演奏",
+    "lsVideo": "▶ 觀看官方影片",
+    "lsSrc": "影片來源：Shinsegae Dept. Store Official（新世界百貨官方YouTube）",
+    "lsMap": "📍 導航（本店）",
+    "nmKicker": "② 明洞夜市（街頭美食）",
+    "nmKickerSolo": "明洞夜市（街頭美食）",
+    "nmCap": "熱氣騰騰的首爾夜街 — 手拿一個糖餅或雞蛋糕，一路走到燈光秀吧",
+    "nmCapSolo": "熱氣騰騰的首爾夜街 — 手拿一個糖餅或雞蛋糕，逛逛明洞巷弄吧",
+    "nmL1": "🚇 地鐵4號線明洞站6號出口 ↔ 2號線乙支路入口站5·7號出口之間 明洞街·明洞8街（緊鄰新世界廣場，步行可達）",
+    "nmL2": "🕐 平日約16~17點 · 週末約14~15點開始 → 晚上10~11點收攤 · 推薦17:30~20:00前往（無官方結束時間）",
+    "nmL3": "🍢 登記攤位346個（美食243個）隔日營業 · 年末高峰日（12/24~26、12/31~1/1）可能部分縮減或單向通行",
+    "nmL4": "💳 2026年參考價格（現場價目表優先）：雞蛋糕 2,000~2,500 · 魚板 2,000~3,000 · 糖餅 3,000~4,000 · 辣炒年糕/烤串/糖葫蘆 5,000~7,000 · 炸雞塊/烤肉捲 10,000 · 牛排/干貝 15,000 · 起司烤龍蝦 20,000韓元",
+    "nmL5": "💰 很多攤位可刷卡，但也有只收現金的攤位 — 建議帶2~3萬韓元小額現金（T-money不能用於攤位）",
+    "nmMap": "📍 導航（明洞站6號出口）"
+  },
+  "vi": {
+    "badge": "❄️ Lộ trình đặc biệt mùa đông",
+    "title": "Lộ trình đêm đông Myeongdong",
+    "sub": "Light show Quảng trường Shinsegae + Chợ đêm Myeongdong — hai lộ trình dạo bước đêm đông Seoul",
+    "subSolo": "Chợ đêm Myeongdong — ẩm thực đường phố ấm áp đêm đông Seoul",
+    "lsKicker": "① Light show mùa đông Quảng trường Shinsegae · A WISHFUL HOLIDAY",
+    "lsCap": "Hành trình ánh sáng đêm đông mang theo những lá thư điều ước — đẹp nhất khi ngước nhìn từ bên kia đường · Miễn phí, mỗi ngày 17:00–24:00 đến 31.1.2027",
+    "lsL1": "📅 6.11.2026 – 31.1.2027 · Mỗi ngày 17:00–24:00",
+    "lsL2": "🎟️ Miễn phí · Không cần đặt chỗ · Nên xem từ bên kia đường",
+    "lsL3": "🎬 3D anamorphic 3 phút 40 giây · Dàn nhạc giao hưởng 60 người Vienna",
+    "lsVideo": "▶ Xem video chính thức",
+    "lsSrc": "Nguồn video: Shinsegae Dept. Store Official (YouTube chính thức của Shinsegae)",
+    "lsMap": "📍 Chỉ đường (Cửa hàng chính)",
+    "nmKicker": "② Chợ đêm Myeongdong (ẩm thực đường phố)",
+    "nmKickerSolo": "Chợ đêm Myeongdong (ẩm thực đường phố)",
+    "nmCap": "Phố đêm Seoul nghi ngút khói ấm — cầm một chiếc hotteok hay bánh mì trứng, tản bộ đến xem light show nhé",
+    "nmCapSolo": "Phố đêm Seoul nghi ngút khói ấm — cầm một chiếc hotteok hay bánh mì trứng, dạo quanh ngõ Myeongdong nhé",
+    "nmL1": "🚇 Giữa lối ra 6 ga Myeongdong (Tuyến 4) ↔ lối ra 5·7 ga Euljiro 1-ga (Tuyến 2): phố Myeongdong-gil & Myeongdong 8-gil (đi bộ ngay cạnh Quảng trường Shinsegae)",
+    "nmL2": "🕐 Ngày thường bắt đầu ~16–17h · cuối tuần ~14–15h → kết thúc 22–23h · Nên đến 17:30–20:00 (không có giờ đóng cửa chính thức)",
+    "nmL3": "🍢 346 quầy đăng ký (243 quầy đồ ăn) hoạt động cách ngày · Ngày cao điểm cuối năm (24–26/12, 31/12–1/1) có thể thu hẹp một phần hoặc đi một chiều",
+    "nmL4": "💳 Giá tham khảo 2026 (ưu tiên bảng giá tại chỗ): Bánh mì trứng 2.000–2.500 · Chả cá eomuk 2.000–3.000 · Hotteok 3.000–4.000 · Tteokbokki/xiên/tanghulu 5.000–7.000 · Dakgangjeong/kebab 10.000 · Bít tết/sò điệp 15.000 · Tôm hùm nướng phô mai 20.000 won",
+    "nmL5": "💰 Nhiều quầy nhận thẻ nhưng cũng có quầy chỉ nhận tiền mặt — nên mang 20.000–30.000 won tiền mặt lẻ (T-money không dùng được ở quầy)",
+    "nmMap": "📍 Chỉ đường (Lối ra 6 ga Myeongdong)"
+  },
+  "id": {
+    "badge": "❄️ Rute Spesial Musim Dingin",
+    "title": "Rute Malam Musim Dingin Myeongdong",
+    "sub": "Pertunjukan Cahaya Shinsegae Square + Pasar Malam Myeongdong — dua rute menyusuri malam musim dingin Seoul",
+    "subSolo": "Pasar Malam Myeongdong — kuliner jalanan hangat di malam musim dingin Seoul",
+    "lsKicker": "① Pertunjukan Cahaya Musim Dingin Shinsegae Square · A WISHFUL HOLIDAY",
+    "lsCap": "Perjalanan cahaya malam musim dingin yang membawa surat harapan — paling indah dilihat dari seberang jalan · Gratis, setiap hari 17:00–24:00 hingga 31 Jan 2027",
+    "lsL1": "📅 6 Nov 2026 – 31 Jan 2027 · Setiap hari 17:00–24:00",
+    "lsL2": "🎟️ Gratis · Tanpa reservasi · Disarankan melihat dari seberang jalan",
+    "lsL3": "🎬 Anamorfik 3D 3 menit 40 detik · Orkestra 60 pemain Wina",
+    "lsVideo": "▶ Lihat video resmi",
+    "lsSrc": "Sumber video: Shinsegae Dept. Store Official (YouTube resmi Shinsegae)",
+    "lsMap": "📍 Rute (Toko Utama)",
+    "nmKicker": "② Pasar Malam Myeongdong (kuliner jalanan)",
+    "nmKickerSolo": "Pasar Malam Myeongdong (kuliner jalanan)",
+    "nmCap": "Jalan malam Seoul yang beruap hangat — bawa satu hotteok atau roti telur, lalu berjalan kaki ke pertunjukan cahaya",
+    "nmCapSolo": "Jalan malam Seoul yang beruap hangat — bawa satu hotteok atau roti telur, lalu telusuri gang Myeongdong",
+    "nmL1": "🚇 Antara Pintu Keluar 6 Stasiun Myeongdong (Jalur 4) ↔ Pintu Keluar 5·7 Stasiun Euljiro 1-ga (Jalur 2): Myeongdong-gil & Myeongdong 8-gil (jalan kaki dekat Shinsegae Square)",
+    "nmL2": "🕐 Hari kerja mulai ~16–17 · akhir pekan ~14–15 → selesai 22–23 · Disarankan berkunjung 17:30–20:00 (tidak ada jam tutup resmi)",
+    "nmL3": "🍢 346 lapak terdaftar (243 lapak makanan) beroperasi selang-seling hari · Pada hari puncak akhir tahun (24–26 Des, 31 Des–1 Jan) sebagian bisa dikurangi atau diberlakukan satu arah",
+    "nmL4": "💳 Kisaran harga 2026 (acuan — harga di lokasi berlaku): Roti telur 2.000–2.500 · Eomuk (kue ikan) 2.000–3.000 · Hotteok 3.000–4.000 · Tteokbokki/tusuk/tanghulu 5.000–7.000 · Dakgangjeong/kebab 10.000 · Steak/kerang 15.000 · Lobster panggang keju ₩20.000",
+    "nmL5": "💰 Banyak lapak menerima kartu, tapi ada juga yang hanya tunai — bawa uang tunai kecil ₩20.000–30.000 (T-money tidak bisa dipakai di lapak)",
+    "nmMap": "📍 Rute (Pintu Keluar 6 Stasiun Myeongdong)"
+  },
+  "ms": {
+    "badge": "❄️ Laluan Khas Musim Sejuk",
+    "title": "Laluan Malam Musim Sejuk Myeongdong",
+    "sub": "Pertunjukan Cahaya Shinsegae Square + Pasar Malam Myeongdong — dua laluan menyusuri malam musim sejuk Seoul",
+    "subSolo": "Pasar Malam Myeongdong — makanan jalanan hangat di malam musim sejuk Seoul",
+    "lsKicker": "① Pertunjukan Cahaya Musim Sejuk Shinsegae Square · A WISHFUL HOLIDAY",
+    "lsCap": "Perjalanan cahaya malam musim sejuk yang membawa surat hajat — paling indah dilihat dari seberang jalan · Percuma, setiap hari 17:00–24:00 hingga 31 Jan 2027",
+    "lsL1": "📅 6 Nov 2026 – 31 Jan 2027 · Setiap hari 17:00–24:00",
+    "lsL2": "🎟️ Percuma · Tiada tempahan · Dinasihatkan menonton dari seberang jalan",
+    "lsL3": "🎬 Anamorfik 3D 3 minit 40 saat · Orkestra 60 pemuzik Vienna",
+    "lsVideo": "▶ Tonton video rasmi",
+    "lsSrc": "Sumber video: Shinsegae Dept. Store Official (YouTube rasmi Shinsegae)",
+    "lsMap": "📍 Arah (Kedai Utama)",
+    "nmKicker": "② Pasar Malam Myeongdong (makanan jalanan)",
+    "nmKickerSolo": "Pasar Malam Myeongdong (makanan jalanan)",
+    "nmCap": "Jalan malam Seoul yang berwap hangat — bawa sebiji hotteok atau roti telur, kemudian berjalan ke pertunjukan cahaya",
+    "nmCapSolo": "Jalan malam Seoul yang berwap hangat — bawa sebiji hotteok atau roti telur, kemudian susuri lorong Myeongdong",
+    "nmL1": "🚇 Antara Pintu Keluar 6 Stesen Myeongdong (Laluan 4) ↔ Pintu Keluar 5·7 Stesen Euljiro 1-ga (Laluan 2): Myeongdong-gil & Myeongdong 8-gil (berjalan kaki dekat Shinsegae Square)",
+    "nmL2": "🕐 Hari bekerja mula ~16–17 · hujung minggu ~14–15 → tamat 22–23 · Disyorkan melawat 17:30–20:00 (tiada waktu tutup rasmi)",
+    "nmL3": "🍢 346 gerai berdaftar (243 gerai makanan) beroperasi selang hari · Pada hari puncak hujung tahun (24–26 Dis, 31 Dis–1 Jan) sebahagian mungkin dikurangkan atau sehala",
+    "nmL4": "💳 Julat harga 2026 (rujukan — harga di lokasi diutamakan): Roti telur 2,000–2,500 · Eomuk (kek ikan) 2,000–3,000 · Hotteok 3,000–4,000 · Tteokbokki/sate cucuk/tanghulu 5,000–7,000 · Dakgangjeong/kebab 10,000 · Steak/kerang 15,000 · Lobster panggang keju ₩20,000",
+    "nmL5": "💰 Banyak gerai menerima kad, tetapi ada juga yang tunai sahaja — bawa wang tunai kecil ₩20,000–30,000 (T-money tidak boleh digunakan di gerai)",
+    "nmMap": "📍 Arah (Pintu Keluar 6 Stesen Myeongdong)"
+  },
+  "th": {
+    "badge": "❄️ เส้นทางพิเศษเฉพาะฤดูหนาว",
+    "title": "เส้นทางคืนฤดูหนาวเมียงดง",
+    "sub": "โชว์แสงไฟชินเซเกสแควร์ + ตลาดกลางคืนเมียงดง — สองเส้นทางเดินคืนฤดูหนาวในโซล",
+    "subSolo": "ตลาดกลางคืนเมียงดง — อาหารข้างทางอันอบอุ่นในคืนฤดูหนาวโซล",
+    "lsKicker": "① โชว์แสงไฟฤดูหนาว ชินเซเกสแควร์ · A WISHFUL HOLIDAY",
+    "lsCap": "การเดินทางของแสงในคืนฤดูหนาวที่บรรจุจดหมายคำอธิษฐาน — สวยที่สุดเมื่อเงยหน้าดูจากฝั่งตรงข้ามถนน · ฟรี ทุกวัน 17:00–24:00 ถึง 31 ม.ค. 2027",
+    "lsL1": "📅 6 พ.ย. 2026 – 31 ม.ค. 2027 · ทุกวัน 17:00–24:00",
+    "lsL2": "🎟️ ฟรี · ไม่ต้องจอง · แนะนำดูจากฝั่งตรงข้ามถนน",
+    "lsL3": "🎬 3D อะนามอร์ฟิก 3 นาที 40 วินาที · วงออร์เคสตรา 60 ชิ้นจากเวียนนา",
+    "lsVideo": "▶ ดูวิดีโอทางการ",
+    "lsSrc": "ที่มาวิดีโอ: Shinsegae Dept. Store Official (ยูทูบทางการชินเซ)",
+    "lsMap": "📍 นำทาง (สาขาหลัก)",
+    "nmKicker": "② ตลาดกลางคืนเมียงดง (อาหารข้างทาง)",
+    "nmKickerSolo": "ตลาดกลางคืนเมียงดง (อาหารข้างทาง)",
+    "nmCap": "ถนนยามค่ำคืนของโซลที่อบอวลด้วยไออุ่น — ถือฮอตทอกหรือขนมปังไข่สักชิ้น แล้วเดินไปดูโชว์แสงไฟ",
+    "nmCapSolo": "ถนนยามค่ำคืนของโซลที่อบอวลด้วยไออุ่น — ถือฮอตทอกหรือขนมปังไข่สักชิ้น แล้วเดินเล่นในซอยเมียงดง",
+    "nmL1": "🚇 ระหว่างทางออก 6 สถานีเมียงดง (สาย 4) ↔ ทางออก 5·7 สถานีอึลจีโรอิบกู (สาย 2): ถนนเมียงดงกิล·เมียงดง 8 กิล (เดินต่อจากชินเซเกสแควร์)",
+    "nmL2": "🕐 วันธรรมดาเริ่มราว 16–17 น. · วันหยุดสุดสัปดาห์ราว 14–15 น. → ถึงราว 22–23 น. · แนะนำมา 17:30–20:00 (ไม่มีเวลาปิดทางการ)",
+    "nmL3": "🍢 แผงที่ลงทะเบียน 346 แผง (อาหาร 243 แผง) ขายแบบเว้นวัน · วันช่วงสิ้นปี (24–26 ธ.ค., 31 ธ.ค.–1 ม.ค.) อาจลดจำนวนหรือเดินทางเดียว",
+    "nmL4": "💳 ราคาตัวอย่างปี 2026 (อ้างอิง — ราคาหน้าแผงใช้ก่อน): ขนมปังไข่ 2,000–2,500 · ลูกชิ้นปลาออมุก 2,000–3,000 · ฮอตทอก 3,000–4,000 · ต็อกบกกี/ปรุงสดเสียบไม้/ถังหูลู่ 5,000–7,000 · ไก่ทอดเกาหลี/เคบับ 10,000 · สเต็ก/หอยเชลล์ 15,000 · ล็อบสเตอร์ย่างชีส 20,000 วอน",
+    "nmL5": "💰 หลายแผงรับบัตร แต่บางแผงรับเฉพาะเงินสด — แนะนำพกเงินสดย่อย 20,000–30,000 วอน (T-money ใช้จ่ายที่แผงไม่ได้)",
+    "nmMap": "📍 นำทาง (ทางออก 6 สถานีเมียงดง)"
+  },
+  "hi": {
+    "badge": "❄️ सर्दियों का विशेष कोर्स",
+    "title": "म्योंगडोंग शीत-रात कोर्स",
+    "sub": "शिनसेग स्क्वायर लाइट शो + म्योंगडोंग नाइट मार्केट — सियोल की सर्द रात में घूमने के दो रास्ते",
+    "subSolo": "म्योंगडोंग नाइट मार्केट — सियोल की सर्द रात का गर्म स्ट्रीट फ़ूड",
+    "lsKicker": "① शिनसेग स्क्वायर शीत लाइट शो · A WISHFUL HOLIDAY",
+    "lsCap": "इच्छा-पत्र लिए सर्द रात की रोशनी की यात्रा — सड़क के उस पार से ऊपर देखने पर सबसे सुंदर लगती है · 31 जन॰ 2027 तक रोज़ 17:00–24:00 मुफ़्त",
+    "lsL1": "📅 6 नव॰ 2026 – 31 जन॰ 2027 · रोज़ 17:00–24:00",
+    "lsL2": "🎟️ मुफ़्त · बुकिंग की ज़रूरत नहीं · सड़क के उस पार से देखना सबसे अच्छा",
+    "lsL3": "🎬 3D एनामॉर्फिक 3 मिनट 40 सेकंड · वियना का 60 सदस्यीय ऑर्केस्ट्रा",
+    "lsVideo": "▶ आधिकारिक वीडियो देखें",
+    "lsSrc": "वीडियो स्रोत: Shinsegae Dept. Store Official (शिनसेग का आधिकारिक YouTube)",
+    "lsMap": "📍 रास्ता (मेन स्टोर)",
+    "nmKicker": "② म्योंगडोंग नाइट मार्केट (स्ट्रीट फ़ूड)",
+    "nmKickerSolo": "म्योंगडोंग नाइट मार्केट (स्ट्रीट फ़ूड)",
+    "nmCap": "भाप से भरी सियोल की रात की गली — एक होत्तेओक या एग ब्रेड लेकर लाइट शो तक टहलें",
+    "nmCapSolo": "भाप से भरी सियोल की रात की गली — एक होत्तेओक या एग ब्रेड लेकर म्योंगडोंग की गलियों में टहलें",
+    "nmL1": "🚇 लाइन 4 म्योंगडोंग स्टेशन गेट 6 ↔ लाइन 2 ऊल्जीरो 1-गा स्टेशन गेट 5·7 के बीच: म्योंगडोंग-गिल और म्योंगडोंग 8-गिल (शिनसेग स्क्वायर से पैदल पास)",
+    "nmL2": "🕐 सप्ताह के दिन ~16–17 बजे · सप्ताहांत ~14–15 बजे शुरू → रात 10–11 बजे तक · 17:30–20:00 जाना सबसे अच्छा (कोई आधिकारिक समापन समय नहीं)",
+    "nmL3": "🍢 346 पंजीकृत स्टॉल (243 फ़ूड स्टॉल) हर दूसरे दिन चलते हैं · साल के आखिरी भीड़ वाले दिनों (24–26 दिस॰, 31 दिस॰–1 जन॰) कुछ स्टॉल कम हो सकते हैं या वन-वे लागू हो सकता है",
+    "nmL4": "💳 2026 के आम दाम (मोटा अनुमान — मौके की कीमत लागू): एग ब्रेड 2,000–2,500 · ओमुक (फ़िश केक) 2,000–3,000 · होत्तेओक 3,000–4,000 · त्तोक्बोक्की/स्क्यूअर/तांगहुलू 5,000–7,000 · दकगांगजोंग/केबाब 10,000 · स्टेक/स्कैलप 15,000 · चीज़ ग्रिल्ड लॉबस्टर ₩20,000",
+    "nmL5": "💰 कई स्टॉल कार्ड लेते हैं, पर कुछ सिर्फ़ नकद लेते हैं — ₩20,000–30,000 का छोटा नकद साथ रखें (T-money स्टॉल पर नहीं चलता)",
+    "nmMap": "📍 रास्ता (म्योंगडोंग स्टेशन गेट 6)"
+  },
+  "fil": {
+    "badge": "❄️ Espesyal na Ruta ng Taglamig",
+    "title": "Ruta ng Gabi ng Taglamig sa Myeongdong",
+    "sub": "Light Show ng Shinsegae Square + Night Market ng Myeongdong — dalawang rutang lakad sa gabi ng taglamig sa Seoul",
+    "subSolo": "Night Market ng Myeongdong — mainit na street food sa gabi ng taglamig sa Seoul",
+    "lsKicker": "① Winter Light Show ng Shinsegae Square · A WISHFUL HOLIDAY",
+    "lsCap": "Isang paglalakbay ng liwanag sa gabing taglamig na may dalang mga liham ng hiling — pinakamaganda kapag tumitingala mula sa kabilang kalsada · Libre, araw-araw 17:00–24:00 hanggang Ene 31, 2027",
+    "lsL1": "📅 Nob 6, 2026 – Ene 31, 2027 · Araw-araw 17:00–24:00",
+    "lsL2": "🎟️ Libre · Walang reservation · Pinakamagandang tingnan mula sa kabilang kalsada",
+    "lsL3": "🎬 3D anamorphic, 3 min 40 seg · 60-piyes na orchestra ng Vienna",
+    "lsVideo": "▶ Panoorin ang opisyal na video",
+    "lsSrc": "Pinagmulan ng video: Shinsegae Dept. Store Official (opisyal na YouTube ng Shinsegae)",
+    "lsMap": "📍 Direksyon (Main Store)",
+    "nmKicker": "② Night Market ng Myeongdong (street food)",
+    "nmKickerSolo": "Night Market ng Myeongdong (street food)",
+    "nmCap": "Isang kalsada ng gabi sa Seoul na umuusok ang init — kumuha ng hotteok o egg bread at maglakad hanggang sa light show",
+    "nmCapSolo": "Isang kalsada ng gabi sa Seoul na umuusok ang init — kumuha ng hotteok o egg bread at maglakad sa mga eskinita ng Myeongdong",
+    "nmL1": "🚇 Sa pagitan ng Exit 6 ng Myeongdong Stn (Line 4) ↔ Exits 5·7 ng Euljiro 1-ga Stn (Line 2): Myeongdong-gil at Myeongdong 8-gil (maikling lakad mula sa Shinsegae Square)",
+    "nmL2": "🕐 Nagsisimula ~16–17 ng hapon sa weekdays · ~14–15 sa weekends → hanggang 22–23 · Pinakamaganda 17:30–20:00 (walang opisyal na closing time)",
+    "nmL3": "🍢 346 na rehistradong stall (243 food stall) na nagbubukas tuwing ibang araw · Sa peak holiday days (Dis 24–26, Dis 31–Ene 1) maaaring bawasan ang ilan o one-way ang daloy",
+    "nmL4": "💳 Karaniwang presyo 2026 (gabay lang — presyo sa lugar ang masusunod): Egg bread 2,000–2,500 · Eomuk (fish cake) 2,000–3,000 · Hotteok 3,000–4,000 · Tteokbokki/skewers/tanghulu 5,000–7,000 · Dakgangjeong/kebab 10,000 · Steak/scallops 15,000 · Grilled cheese lobster ₩20,000",
+    "nmL5": "💰 Maraming stall ang tumatanggap ng card, pero may cash-only din — magdala ng ₩20,000–30,000 na maliit na cash (hindi tumatanggap ng T-money ang mga stall)",
+    "nmMap": "📍 Direksyon (Exit 6 ng Myeongdong Stn)"
+  },
+  "es": {
+    "badge": "❄️ Ruta especial solo de invierno",
+    "title": "Ruta nocturna de invierno por Myeongdong",
+    "sub": "Espectáculo de luces de Shinsegae Square + Mercado nocturno de Myeongdong — dos paseos por la noche invernal de Seúl",
+    "subSolo": "Mercado nocturno de Myeongdong — comida callejera caliente en la noche de invierno de Seúl",
+    "lsKicker": "① Espectáculo de luces invernal de Shinsegae Square · A WISHFUL HOLIDAY",
+    "lsCap": "Un viaje de luz en la noche invernal que lleva cartas de deseos — se ve más hermoso mirando hacia arriba desde el otro lado de la calle · Gratis, todos los días 17:00–24:00 hasta el 31 de enero de 2027",
+    "lsL1": "📅 6 nov 2026 – 31 ene 2027 · Todos los días 17:00–24:00",
+    "lsL2": "🎟️ Gratis · Sin reserva · Mejor visto desde el otro lado de la calle",
+    "lsL3": "🎬 Anamórfico 3D, 3 min 40 s · Orquesta de 60 músicos de Viena",
+    "lsVideo": "▶ Ver vídeo oficial",
+    "lsSrc": "Fuente del vídeo: Shinsegae Dept. Store Official (YouTube oficial de Shinsegae)",
+    "lsMap": "📍 Cómo llegar (tienda principal)",
+    "nmKicker": "② Mercado nocturno de Myeongdong (comida callejera)",
+    "nmKickerSolo": "Mercado nocturno de Myeongdong (comida callejera)",
+    "nmCap": "Una calle nocturna de Seúl con vapor caliente — coge un hotteok o pan de huevo y camina hasta el espectáculo de luces",
+    "nmCapSolo": "Una calle nocturna de Seúl con vapor caliente — coge un hotteok o pan de huevo y recorre los callejones de Myeongdong",
+    "nmL1": "🚇 Entre la salida 6 de la estación Myeongdong (línea 4) ↔ las salidas 5·7 de la estación Euljiro 1-ga (línea 2): Myeongdong-gil y Myeongdong 8-gil (a pocos pasos de Shinsegae Square)",
+    "nmL2": "🕐 Empieza ~16–17 h entre semana · ~14–15 h fines de semana → termina 22–23 h · Mejor visitar 17:30–20:00 (sin hora oficial de cierre)",
+    "nmL3": "🍢 346 puestos registrados (243 de comida) que abren en días alternos · En los días de mayor afluencia de fin de año (24–26 dic, 31 dic–1 ene) algunos pueden reducirse o se aplica circulación en un sentido",
+    "nmL4": "💳 Precios orientativos de 2026 (referencia — manda el cartel del puesto): Pan de huevo 2.000–2.500 · Eomuk (pastel de pescado) 2.000–3.000 · Hotteok 3.000–4.000 · Tteokbokki/brochetas/tanghulu 5.000–7.000 · Dakgangjeong/kebab 10.000 · Steak/vieiras 15.000 · Langosta a la parrilla con queso ₩20.000",
+    "nmL5": "💰 Muchos puestos aceptan tarjeta, pero otros solo efectivo — lleva unos ₩20.000–30.000 en efectivo (T-money no sirve en los puestos)",
+    "nmMap": "📍 Cómo llegar (salida 6 de Myeongdong)"
+  },
+  "fr": {
+    "badge": "❄️ Parcours spécial hiver",
+    "title": "Parcours nocturne d'hiver à Myeongdong",
+    "sub": "Spectacle de lumières de Shinsegae Square + Marché de nuit de Myeongdong — deux balades dans la nuit d'hiver de Séoul",
+    "subSolo": "Marché de nuit de Myeongdong — street food réconfortante dans la nuit d'hiver de Séoul",
+    "lsKicker": "① Spectacle de lumières d'hiver de Shinsegae Square · A WISHFUL HOLIDAY",
+    "lsCap": "Un voyage de lumière en nuit d'hiver porteur de lettres de vœux — plus beau en levant les yeux depuis l'autre côté de la rue · Gratuit, tous les jours 17h00–24h00 jusqu'au 31 janv. 2027",
+    "lsL1": "📅 6 nov. 2026 – 31 janv. 2027 · Tous les jours 17h00–24h00",
+    "lsL2": "🎟️ Gratuit · Sans réservation · À voir depuis l'autre côté de la rue",
+    "lsL3": "🎬 Anamorphose 3D, 3 min 40 s · Orchestre de 60 musiciens de Vienne",
+    "lsVideo": "▶ Voir la vidéo officielle",
+    "lsSrc": "Source vidéo : Shinsegae Dept. Store Official (YouTube officiel de Shinsegae)",
+    "lsMap": "📍 Itinéraire (magasin principal)",
+    "nmKicker": "② Marché de nuit de Myeongdong (street food)",
+    "nmKickerSolo": "Marché de nuit de Myeongdong (street food)",
+    "nmCap": "Une rue nocturne de Séoul qui fume de chaleur — prenez un hotteok ou un pain aux œufs et marchez jusqu'au spectacle de lumières",
+    "nmCapSolo": "Une rue nocturne de Séoul qui fume de chaleur — prenez un hotteok ou un pain aux œufs et flânez dans les ruelles de Myeongdong",
+    "nmL1": "🚇 Entre la sortie 6 de la station Myeongdong (ligne 4) ↔ les sorties 5·7 de la station Euljiro 1-ga (ligne 2) : Myeongdong-gil et Myeongdong 8-gil (à quelques pas de Shinsegae Square)",
+    "nmL2": "🕐 Début ~16h–17h en semaine · ~14h–15h le week-end → fin vers 22h–23h · Idéal 17h30–20h00 (pas d'heure de fermeture officielle)",
+    "nmL3": "🍢 346 stands enregistrés (243 de nourriture) ouverts un jour sur deux · Les jours de forte affluence de fin d'année (24–26 déc., 31 déc.–1er janv.) certains peuvent être réduits ou la circulation mise en sens unique",
+    "nmL4": "💳 Prix indicatifs 2026 (à titre indicatif — le panneau sur place prime) : Pain aux œufs 2 000–2 500 · Eomuk (gâteau de poisson) 2 000–3 000 · Hotteok 3 000–4 000 · Tteokbokki/brochettes/tanghulu 5 000–7 000 · Dakgangjeong/kebab 10 000 · Steak/pétoncles 15 000 · Homard grillé au fromage ₩20 000",
+    "nmL5": "💰 Beaucoup de stands acceptent la carte, mais certains n'acceptent que l'espèce — prévoyez ₩20 000–30 000 en petites coupures (T-money non acceptée dans les stands)",
+    "nmMap": "📍 Itinéraire (sortie 6 de Myeongdong)"
+  },
+  "de": {
+    "badge": "❄️ Winter-Spezialroute",
+    "title": "Myeongdong Winter-Nachttour",
+    "sub": "Shinsegae Square Lichtershow + Myeongdong Nachtmarkt — zwei Spaziergänge durch Seouls Winternacht",
+    "subSolo": "Myeongdong Nachtmarkt — warmes Streetfood in Seouls Winternacht",
+    "lsKicker": "① Shinsegae Square Winter-Lichtershow · A WISHFUL HOLIDAY",
+    "lsCap": "Eine Winter-Nachtreise des Lichts mit Wunschbriefen — am schönsten, wenn man von der anderen Straßenseite hinaufschaut · Kostenlos, täglich 17:00–24:00 bis 31. Jan. 2027",
+    "lsL1": "📅 6. Nov. 2026 – 31. Jan. 2027 · Täglich 17:00–24:00",
+    "lsL2": "🎟️ Kostenlos · Keine Reservierung · Am besten von der gegenüberliegenden Straßenseite",
+    "lsL3": "🎬 3D-Anamorphose, 3 Min. 40 Sek. · 60-köpfiges Orchester aus Wien",
+    "lsVideo": "▶ Offizielles Video ansehen",
+    "lsSrc": "Videoquelle: Shinsegae Dept. Store Official (offizieller Shinsegae-YouTube-Kanal)",
+    "lsMap": "📍 Routenplaner (Hauptgeschäft)",
+    "nmKicker": "② Myeongdong Nachtmarkt (Streetfood)",
+    "nmKickerSolo": "Myeongdong Nachtmarkt (Streetfood)",
+    "nmCap": "Eine dampfende Nachtstraße in Seoul — nimm einen Hotteok oder ein Eibrot mit und schlendere zur Lichtershow",
+    "nmCapSolo": "Eine dampfende Nachtstraße in Seoul — nimm einen Hotteok oder ein Eibrot mit und schlendere durch die Gassen von Myeongdong",
+    "nmL1": "🚇 Zwischen Ausgang 6 der U-Bahn-Station Myeongdong (Linie 4) ↔ Ausgängen 5·7 der Station Euljiro 1-ga (Linie 2): Myeongdong-gil & Myeongdong 8-gil (wenige Gehminuten von Shinsegae Square)",
+    "nmL2": "🕐 Beginn ~16–17 Uhr werktags · ~14–15 Uhr am Wochenende → Ende 22–23 Uhr · Empfohlen 17:30–20:00 (keine offizielle Schlusszeit)",
+    "nmL3": "🍢 346 registrierte Stände (243 Essensstände), die im Wechsel alle zwei Tage öffnen · An den starken Feiertagen zum Jahresende (24.–26. Dez., 31. Dez.–1. Jan.) können einige ausfallen oder Einbahnregelung gelten",
+    "nmL4": "💳 Typische Preise 2026 (Richtwert — vor Ort gilt das Preisschild): Eibrot 2.000–2.500 · Eomuk (Fischkuchen) 2.000–3.000 · Hotteok 3.000–4.000 · Tteokbokki/Spieße/Tanghulu 5.000–7.000 · Dakgangjeong/Kebab 10.000 · Steak/Jakobsmuscheln 15.000 · Gegrillter Hummer mit Käse ₩20.000",
+    "nmL5": "💰 Viele Stände nehmen Karte, einige aber nur Bargeld — nimm ₩20.000–30.000 Kleingeld mit (T-money wird an Ständen nicht akzeptiert)",
+    "nmMap": "📍 Routenplaner (Ausgang 6 Myeongdong)"
+  },
+  "it": {
+    "badge": "❄️ Percorso speciale d'inverno",
+    "title": "Percorso notturno d'inverno a Myeongdong",
+    "sub": "Spettacolo di luci di Shinsegae Square + Mercato notturno di Myeongdong — due passeggiate nella notte d'inverno di Seul",
+    "subSolo": "Mercato notturno di Myeongdong — street food caldo nella notte d'inverno di Seul",
+    "lsKicker": "① Spettacolo di luci invernale di Shinsegae Square · A WISHFUL HOLIDAY",
+    "lsCap": "Un viaggio di luce nella notte d'inverno con lettere di desideri — è più bello guardando in su dal lato opposto della strada · Gratis, ogni giorno 17:00–24:00 fino al 31 gen 2027",
+    "lsL1": "📅 6 nov 2026 – 31 gen 2027 · Ogni giorno 17:00–24:00",
+    "lsL2": "🎟️ Gratis · Senza prenotazione · Meglio vederlo dal lato opposto della strada",
+    "lsL3": "🎬 Anamorfico 3D, 3 min 40 s · Orchestra di 60 musicisti di Vienna",
+    "lsVideo": "▶ Guarda il video ufficiale",
+    "lsSrc": "Fonte video: Shinsegae Dept. Store Official (canale YouTube ufficiale di Shinsegae)",
+    "lsMap": "📍 Indicazioni (negozio principale)",
+    "nmKicker": "② Mercato notturno di Myeongdong (street food)",
+    "nmKickerSolo": "Mercato notturno di Myeongdong (street food)",
+    "nmCap": "Una via notturna di Seul che manda vapore caldo — prendi un hotteok o un pane all'uovo e cammina fino allo spettacolo di luci",
+    "nmCapSolo": "Una via notturna di Seul che manda vapore caldo — prendi un hotteok o un pane all'uovo e passeggia nei vicoli di Myeongdong",
+    "nmL1": "🚇 Tra l'uscita 6 della stazione Myeongdong (linea 4) ↔ le uscite 5·7 della stazione Euljiro 1-ga (linea 2): Myeongdong-gil e Myeongdong 8-gil (a pochi passi da Shinsegae Square)",
+    "nmL2": "🕐 Inizio ~16–17 nei giorni feriali · ~14–15 nel fine settimana → fine 22–23 · Meglio 17:30–20:00 (nessun orario di chiusura ufficiale)",
+    "nmL3": "🍢 346 bancarelle registrate (243 di cibo) che aprono a giorni alterni · Nei giorni di punta di fine anno (24–26 dic, 31 dic–1 gen) alcune possono essere ridotte o a senso unico",
+    "nmL4": "💳 Prezzi indicativi 2026 (riferimento — vale il cartello sul posto): Pane all'uovo 2.000–2.500 · Eomuk (torta di pesce) 2.000–3.000 · Hotteok 3.000–4.000 · Tteokbokki/spiedini/tanghulu 5.000–7.000 · Dakgangjeong/kebab 10.000 · Steak/capasante 15.000 · Aragosta alla griglia con formaggio ₩20.000",
+    "nmL5": "💰 Molte bancarelle accettano la carta, ma alcune solo contanti — porta ₩20.000–30.000 in contanti (T-money non è accettata alle bancarelle)",
+    "nmMap": "📍 Indicazioni (uscita 6 di Myeongdong)"
+  },
+  "pt": {
+    "badge": "❄️ Rota especial de inverno",
+    "title": "Rota noturna de inverno em Myeongdong",
+    "sub": "Espetáculo de luzes de Shinsegae Square + Mercado noturno de Myeongdong — dois passeios na noite de inverno de Seul",
+    "subSolo": "Mercado noturno de Myeongdong — comida de rua quentinha na noite de inverno de Seul",
+    "lsKicker": "① Espetáculo de luzes de inverno de Shinsegae Square · A WISHFUL HOLIDAY",
+    "lsCap": "Uma viagem de luz na noite de inverno com cartas de desejos — mais bonito olhando para cima do outro lado da rua · Grátis, todos os dias 17:00–24:00 até 31 de jan. de 2027",
+    "lsL1": "📅 6 nov 2026 – 31 jan 2027 · Todos os dias 17:00–24:00",
+    "lsL2": "🎟️ Grátis · Sem reserva · Melhor visto do outro lado da rua",
+    "lsL3": "🎬 Anamórfico 3D, 3 min 40 s · Orquestra de 60 músicos de Viena",
+    "lsVideo": "▶ Ver vídeo oficial",
+    "lsSrc": "Fonte do vídeo: Shinsegae Dept. Store Official (YouTube oficial da Shinsegae)",
+    "lsMap": "📍 Como chegar (loja principal)",
+    "nmKicker": "② Mercado noturno de Myeongdong (comida de rua)",
+    "nmKickerSolo": "Mercado noturno de Myeongdong (comida de rua)",
+    "nmCap": "Uma rua noturna de Seul que solta vapor quente — pegue um hotteok ou pão de ovo e caminhe até o espetáculo de luzes",
+    "nmCapSolo": "Uma rua noturna de Seul que solta vapor quente — pegue um hotteok ou pão de ovo e passeie pelas vielas de Myeongdong",
+    "nmL1": "🚇 Entre a saída 6 da estação Myeongdong (linha 4) ↔ as saídas 5·7 da estação Euljiro 1-ga (linha 2): Myeongdong-gil e Myeongdong 8-gil (a poucos passos de Shinsegae Square)",
+    "nmL2": "🕐 Começa ~16–17h em dias úteis · ~14–15h nos fins de semana → termina 22–23h · Melhor ir 17:30–20:00 (sem horário oficial de fechamento)",
+    "nmL3": "🍢 346 barracas cadastradas (243 de comida) que abrem em dias alternados · Nos dias de pico de fim de ano (24–26 dez, 31 dez–1 jan) algumas podem ser reduzidas ou haver mão única",
+    "nmL4": "💳 Preços de referência de 2026 (referência — vale a placa no local): Pão de ovo 2.000–2.500 · Eomuk (bolinho de peixe) 2.000–3.000 · Hotteok 3.000–4.000 · Tteokbokki/espetinhos/tanghulu 5.000–7.000 · Dakgangjeong/kebab 10.000 · Steak/vieiras 15.000 · Lagosta grelhada com queijo ₩20.000",
+    "nmL5": "💰 Muitas barracas aceitam cartão, mas algumas só dinheiro — leve ₩20.000–30.000 em dinheiro trocado (T-money não funciona nas barracas)",
+    "nmMap": "📍 Como chegar (saída 6 de Myeongdong)"
+  },
+  "ru": {
+    "badge": "❄️ Зимний спецмаршрут",
+    "title": "Зимний ночной маршрут по Мёндону",
+    "sub": "Световое шоу Shinsegae Square + ночной рынок Мёндона — две прогулки по зимней ночи Сеула",
+    "subSolo": "Ночной рынок Мёндона — тёплая уличная еда зимней ночью Сеула",
+    "lsKicker": "① Зимнее световое шоу Shinsegae Square · A WISHFUL HOLIDAY",
+    "lsCap": "Путь света зимней ночью с письмами желаний — красивее всего смотреть, подняв взгляд с другой стороны улицы · Бесплатно, ежедневно 17:00–24:00 до 31 января 2027",
+    "lsL1": "📅 6 ноя 2026 – 31 янв 2027 · Ежедневно 17:00–24:00",
+    "lsL2": "🎟️ Бесплатно · Без записи · Лучше смотреть с другой стороны улицы",
+    "lsL3": "🎬 3D-анаморфоз, 3 мин 40 с · Оркестр из 60 музыкантов из Вены",
+    "lsVideo": "▶ Смотреть официальное видео",
+    "lsSrc": "Источник видео: Shinsegae Dept. Store Official (официальный YouTube Shinsegae)",
+    "lsMap": "📍 Маршрут (главный магазин)",
+    "nmKicker": "② Ночной рынок Мёндона (уличная еда)",
+    "nmKickerSolo": "Ночной рынок Мёндона (уличная еда)",
+    "nmCap": "Ночная улица Сеула в тёплом паре — возьмите хотток или яичный хлеб и дойдите до светового шоу",
+    "nmCapSolo": "Ночная улица Сеула в тёплом паре — возьмите хотток или яичный хлеб и прогуляйтесь по переулкам Мёндона",
+    "nmL1": "🚇 Между выходом 6 станции Мёндон (линия 4) ↔ выходами 5·7 станции Ыльджиро-ирга (линия 2): улицы Мёндон-гиль и Мёндон 8-гиль (в шаге от Shinsegae Square)",
+    "nmL2": "🕐 По будням с ~16–17 ч · по выходным ~14–15 ч → до 22–23 ч · Лучше приходить 17:30–20:00 (официального времени закрытия нет)",
+    "nmL3": "🍢 346 зарегистрированных прилавков (243 с едой) работают через день · В пиковые дни конца года (24–26 дек, 31 дек–1 янв) часть может быть сокращена или введено одностороннее движение",
+    "nmL4": "💳 Примерные цены 2026 (ориентир — приоритет у цены на месте): Яичный хлеб 2 000–2 500 · Омук (рыбный пирог) 2 000–3 000 · Хотток 3 000–4 000 · Тттокпокки/шашлычки/танхулу 5 000–7 000 · Такканджон/кебаб 10 000 · Стейк/гребешки 15 000 · Лобстер на гриле с сыром ₩20 000",
+    "nmL5": "💰 Многие прилавки принимают карты, но есть и те, что только за наличные — держите при себе 20 000–30 000 вон мелкими купюрами (T-money на прилавках не принимают)",
+    "nmMap": "📍 Маршрут (выход 6 станции Мёндон)"
+  },
+  "ar": {
+    "badge": "❄️ مسار خاص لفصل الشتاء",
+    "title": "مسار ليلة الشتاء في ميونغدونغ",
+    "sub": "عرض أضواء ساحة شينسيغي + سوق ميونغدونغ الليلي — مسارا تجوّل في ليلة سيول الشتوية",
+    "subSolo": "سوق ميونغدونغ الليلي — طعام الشوارع الدافئ في ليلة سيول الشتوية",
+    "lsKicker": "① عرض أضواء الشتاء في ساحة شينسيغي · A WISHFUL HOLIDAY",
+    "lsCap": "رحلة ضوء في ليلة شتوية تحمل رسائل الأمنيات — أجمل ما يُرى بالنظر من الجهة المقابلة للشارع · مجاني، كل يوم 17:00–24:00 حتى 31 يناير 2027",
+    "lsL1": "📅 6 نوفمبر 2026 – 31 يناير 2027 · كل يوم 17:00–24:00",
+    "lsL2": "🎟️ مجاني · بدون حجز · يُفضَّل المشاهدة من الجهة المقابلة للشارع",
+    "lsL3": "🎬 ثلاثي الأبعاد أنامورفيكي، 3 دقائق و40 ثانية · أوركسترا فيينا المكوّنة من 60 عازفًا",
+    "lsVideo": "▶ مشاهدة الفيديو الرسمي",
+    "lsSrc": "مصدر الفيديو: Shinsegae Dept. Store Official (قناة شينسيغي الرسمية على يوتيوب)",
+    "lsMap": "📍 الاتجاهات (المتجر الرئيسي)",
+    "nmKicker": "② سوق ميونغدونغ الليلي (طعام الشوارع)",
+    "nmKickerSolo": "سوق ميونغدونغ الليلي (طعام الشوارع)",
+    "nmCap": "شارع ليلي في سيول يتصاعد منه البخار الدافئ — خذ قطعة هوتوك أو خبز البيض وتجوّل حتى عرض الأضواء",
+    "nmCapSolo": "شارع ليلي في سيول يتصاعد منه البخار الدافئ — خذ قطعة هوتوك أو خبز البيض وتجوّل في أزقة ميونغدونغ",
+    "nmL1": "🚇 بين المخرج 6 لمحطة ميونغدونغ (الخط 4) ↔ المخرجين 5·7 لمحطة أولجيرو 1-غا (الخط 2): شارع ميونغدونغ-غيل وميونغدونغ 8-غيل (على بعد خطوات من ساحة شينسيغي)",
+    "nmL2": "🕐 يوميًا في أيام الأسبوع يبدأ نحو 16–17 · وعطلة نهاية الأسبوع نحو 14–15 → حتى 22–23 · يُنصح بالزيارة 17:30–20:00 (لا يوجد وقت إغلاق رسمي)",
+    "nmL3": "🍢 346 كشكًا مسجلًا (243 كشك طعام) تعمل يومًا بعد يوم · في أيام الذروة بنهاية العام (24–26 ديسمبر، 31 ديسمبر–1 يناير) قد تُخفَّض بعض الأكشاك أو يُطبَّق اتجاه واحد",
+    "nmL4": "💳 أسعار 2026 التقريبية (للاسترشاد — تُطبَّق الأسعار في الموقع): خبز البيض 2,000–2,500 · أوموك (كعك السمك) 2,000–3,000 · هوتوك 3,000–4,000 · تتيوكبوكي/أسياخ/تانغهولو 5,000–7,000 · داكغانغجونغ/كباب 10,000 · ستيك/إسكالوب 15,000 · لوبستر مشوي بالجبنة ₩20,000",
+    "nmL5": "💰 كثير من الأكشاك تقبل البطاقات، لكن بعضها نقدًا فقط — خذ معك مبلغًا صغيرًا 20,000–30,000 وون نقدًا (لا تُقبل T-money في الأكشاك)",
+    "nmMap": "📍 الاتجاهات (المخرج 6 لمحطة ميونغدونغ)"
+  },
+  "tr": {
+    "badge": "❄️ Kışa özel özel rota",
+    "title": "Myeongdong Kış Gecesi Rotası",
+    "sub": "Shinsegae Square Işık Gösterisi + Myeongdong Gece Pazarı — Seoul'ün kış gecesinde iki yürüyüş rotası",
+    "subSolo": "Myeongdong Gece Pazarı — Seoul kış gecesinin sıcak sokak lezzetleri",
+    "lsKicker": "① Shinsegae Square Kış Işık Gösterisi · A WISHFUL HOLIDAY",
+    "lsCap": "Dilek mektuplarını taşıyan kış gecesi ışık yolculuğu — sokağın karşısından yukarı bakınca en güzel · Ücretsiz, her gün 17:00–24:00, 31 Ocak 2027'ye kadar",
+    "lsL1": "📅 6 Kas 2026 – 31 Oca 2027 · Her gün 17:00–24:00",
+    "lsL2": "🎟️ Ücretsiz · Rezervasyon yok · Sokağın karşısından izlemek önerilir",
+    "lsL3": "🎬 3D anamorfik, 3 dk 40 sn · Viyana'dan 60 kişilik orkestra",
+    "lsVideo": "▶ Resmî videoyu izle",
+    "lsSrc": "Video kaynağı: Shinsegae Dept. Store Official (Shinsegae resmî YouTube kanalı)",
+    "lsMap": "📍 Yol tarifi (ana mağaza)",
+    "nmKicker": "② Myeongdong Gece Pazarı (sokak lezzetleri)",
+    "nmKickerSolo": "Myeongdong Gece Pazarı (sokak lezzetleri)",
+    "nmCap": "Sıcak buharı yükselen bir Seoul gece sokağı — bir hotteok ya da yumurtalı ekmek alıp ışık gösterisine kadar yürüyün",
+    "nmCapSolo": "Sıcak buharı yükselen bir Seoul gece sokağı — bir hotteok ya da yumurtalı ekmek alıp Myeongdong sokaklarında dolaşın",
+    "nmL1": "🚇 Metro 4 hattı Myeongdong İstasyonu 6. çıkış ↔ Metro 2 hattı Euljiro 1-ga İstasyonu 5·7. çıkışlar arası: Myeongdong-gil ve Myeongdong 8-gil (Shinsegae Square'ın hemen yanı, yürüme mesafesinde)",
+    "nmL2": "🕐 Hafta içi ~16–17 · hafta sonu ~14–15 başlar → 22–23'te son bulur · 17:30–20:00 arası önerilir (resmî kapanış saati yok)",
+    "nmL3": "🍢 Kayıtlı 346 tezgâh (243 yemek tezgâhı) gün aşırı çalışır · Yıl sonu yoğun günlerinde (24–26 Ara, 31 Ara–1 Oca) bir kısmı azaltılabilir veya tek yön uygulanabilir",
+    "nmL4": "💳 2026 tipik fiyatlar (referans — yerindeki fiyat levhası geçerli): Yumurtalı ekmek 2.000–2.500 · Eomuk (balık köftesi) 2.000–3.000 · Hotteok 3.000–4.000 · Tteokbokki/şiş/tanghulu 5.000–7.000 · Dakgangjeong/kebap 10.000 · Biftek/kabuklu deniz ürünleri 15.000 · Peynirli ızgara ıstakoz ₩20.000",
+    "nmL5": "💰 Birçok tezgâh kart kabul eder ama yalnızca nakit alanlar da var — yanınızda ₩20.000–30.000 küçük nakit bulundurun (T-money tezgâhlarda geçmez)",
+    "nmMap": "📍 Yol tarifi (Myeongdong 6. çıkış)"
+  },
+  "nl": {
+    "badge": "❄️ Winter-speciale route",
+    "title": "Myeongdong Winteravondroute",
+    "sub": "Shinsegae Square lichtshow + Myeongdong avondmarkt — twee wandelingen door de winterse nacht van Seoul",
+    "subSolo": "Myeongdong avondmarkt — warm streetfood in de winterse nacht van Seoul",
+    "lsKicker": "① Shinsegae Square Winterlichtshow · A WISHFUL HOLIDAY",
+    "lsCap": "Een reis van licht in de winternacht met wensbrieven — het mooist als je vanaf de overkant van de straat omhoog kijkt · Gratis, elke dag 17:00–24:00 tot 31 jan 2027",
+    "lsL1": "📅 6 nov 2026 – 31 jan 2027 · Elke dag 17:00–24:00",
+    "lsL2": "🎟️ Gratis · Geen reservering · Best te bekijken vanaf de overkant van de straat",
+    "lsL3": "🎬 3D-anamorfose, 3 min 40 sec · 60-koppig orkest uit Wenen",
+    "lsVideo": "▶ Officiële video bekijken",
+    "lsSrc": "Videobron: Shinsegae Dept. Store Official (officieel Shinsegae-YouTube-kanaal)",
+    "lsMap": "📍 Route (hoofdwinkel)",
+    "nmKicker": "② Myeongdong avondmarkt (streetfood)",
+    "nmKickerSolo": "Myeongdong avondmarkt (streetfood)",
+    "nmCap": "Een dampende avondstraat in Seoul — pak een hotteok of eibroodje en wandel naar de lichtshow",
+    "nmCapSolo": "Een dampende avondstraat in Seoul — pak een hotteok of eibroodje en slenter door de steegjes van Myeongdong",
+    "nmL1": "🚇 Tussen uitgang 6 van metrostation Myeongdong (lijn 4) ↔ uitgangen 5·7 van station Euljiro 1-ga (lijn 2): Myeongdong-gil & Myeongdong 8-gil (vlak bij Shinsegae Square, op loopafstand)",
+    "nmL2": "🕐 Doordeweeks vanaf ~16–17 uur · weekend ~14–15 uur → tot 22–23 uur · Aanbevolen 17:30–20:00 (geen officiële sluitingstijd)",
+    "nmL3": "🍢 346 geregistreerde kraampjes (243 eetkraampjes) die om de dag open zijn · Op piekdagen rond de jaarwisseling (24–26 dec, 31 dec–1 jan) kunnen sommige worden ingekort of geldt eenrichtingsverkeer",
+    "nmL4": "💳 Typische prijzen 2026 (richtlijn — het prijsbord ter plaatse gaat voor): Eibroodje 2.000–2.500 · Eomuk (viskoek) 2.000–3.000 · Hotteok 3.000–4.000 · Tteokbokki/spiesjes/tanghulu 5.000–7.000 · Dakgangjeong/kebab 10.000 · Steak/sint-jakobsschelpen 15.000 · Gegrilde kreeft met kaas ₩20.000",
+    "nmL5": "💰 Veel kraampjes accepteren pin, maar sommige alleen contant — neem ₩20.000–30.000 contant geld mee (T-money werkt niet bij de kraampjes)",
+    "nmMap": "📍 Route (uitgang 6 Myeongdong)"
+  }
+};
+
+  /* 20개국 번역 키 — 2026 서울 · 부산 빛의 축제 모음 (29키 × 20개국) */
+  var KTF = {
+  "ko": {
+    "fTitle": "✨ 2026 서울 · 부산 빛의 축제 모음",
+    "fSub": "겨울 시즌 진행 중 + 2026년 한강·광안대교 대표 축제 다시보기",
+    "fMore": "목록 펼치기 ▾",
+    "fLess": "접기 ▴",
+    "fOn": "진행 중",
+    "fEnd": "종료",
+    "fEnd2026": "2026 종료",
+    "fYear": "연중",
+    "f1Name": "서울빛초롱축제 (청계천)",
+    "f1Cap": "2026.12.11~2027.1.31 · 매일 18:00~23:00 무료 — 청계천 물길 위로 이어지는 초롱 불빛 산책",
+    "f1Link": "▶ 서울시 공식 영상",
+    "f2Name": "서울윈터페스티벌 (광화문·DDP)",
+    "f2Cap": "~2027.1.10 / 1.31 — 광화문 광장과 DDP를 밝히는 서울 겨울 대표 빛 축제",
+    "f2Link": "🔗 공식 통합 안내",
+    "f3Name": "해운대빛축제 (부산 해운대)",
+    "f3Cap": "2026.11.28~2027.1.10 · 매일 18:00~23:00 무료 — 해운대 해변로를 채우는 겨울 바다 빛 조형",
+    "f3Link": "🔗 해운대구청 공식 안내",
+    "f4Name": "광안리 M 드론 × 레이저쇼 (부산 광안대교)",
+    "f4Cap": "연중 매주 토 19:00 · 21:00 무료 (10~2월 동절기) — 광안대교 밤바다 위 드론과 레이저의 합동 공연",
+    "f4Link": "🔗 공식 사이트",
+    "f5Name": "서울세계불꽃축제 2026 (여의도 한강)",
+    "f5Cap": "2026.9.5 종료 — 한국·미국·영국 3개국 불꽃의 한강 밤하늘, 공식 4K·드론 다시보기",
+    "f5Link": "▶ 공식 4K 다시보기 (한화TV)",
+    "f6Name": "서울라이트 한강 빛섬축제 2026 (노들섬)",
+    "f6Cap": "2026.10.2~10.11 종료 — 노들섬 수변을 수놓은 레이저아트 빛섬",
+    "f6Link": "🔗 서울시 공식 관광안내",
+    "f7Name": "제21회 부산불꽃축제 2026 (광안리·광안대교)",
+    "f7Cap": "2026.11.7 종료 — 광안대교와 광안리 바다를 채운 해상 멀티미디어 불꽃쇼",
+    "f7Link": "🔗 한국관광공사 공식 안내"
+  },
+  "en": {
+    "fTitle": "✨ 2026 Seoul · Busan Light Festivals",
+    "fSub": "Winter-season events now + 2026 highlights on the Hangang & Gwangan Bridge",
+    "fMore": "Show list ▾",
+    "fLess": "Collapse ▴",
+    "fOn": "Now on",
+    "fEnd": "Ended",
+    "fEnd2026": "Ended 2026",
+    "fYear": "Year-round",
+    "f1Name": "Seoul Lantern Festival (Cheonggyecheon)",
+    "f1Cap": "Dec 11, 2026 – Jan 31, 2027 · Daily 18:00–23:00, free — a lantern-light walk along the Cheonggyecheon stream",
+    "f1Link": "▶ Official Seoul video",
+    "f2Name": "Seoul Winter Festa (Gwanghwamun · DDP)",
+    "f2Cap": "Through Jan 10 / Jan 31, 2027 — Seoul's signature winter lights across Gwanghwamun Square and DDP",
+    "f2Link": "🔗 Official guide",
+    "f3Name": "Haeundae Light Festival (Busan)",
+    "f3Cap": "Nov 28, 2026 – Jan 10, 2027 · Daily 18:00–23:00, free — winter sea light sculptures along Haeundae Beach Road",
+    "f3Link": "🔗 Official Haeundae-gu guide",
+    "f4Name": "Gwangalli M Drone × Laser Show (Gwangan Bridge)",
+    "f4Cap": "Every Saturday year-round, 19:00 · 21:00, free (winter schedule Oct–Feb) — drones and lasers over the night sea by Gwangan Bridge",
+    "f4Link": "🔗 Official site",
+    "f5Name": "Seoul International Fireworks Festival 2026 (Yeouido, Hangang)",
+    "f5Cap": "Ended Sep 5, 2026 — Korea, USA & UK fireworks over the Hangang; official 4K + drone replay",
+    "f5Link": "▶ Official 4K replay (Hanwha TV)",
+    "f6Name": "Seoul Light Hangang Bitseom Festival 2026 (Nodeulseom)",
+    "f6Cap": "Oct 2–11, 2026, ended — laser art light islands along the Nodeulseom waterfront",
+    "f6Link": "🔗 Official Seoul tourism guide",
+    "f7Name": "21st Busan Fireworks Festival 2026 (Gwangalli · Gwangan Bridge)",
+    "f7Cap": "Ended Nov 7, 2026 — a multimedia fireworks show over Gwangan Bridge and Gwangalli sea",
+    "f7Link": "🔗 Official VisitKorea guide"
+  },
+  "ja": {
+    "fTitle": "✨ 2026 ソウル・釜山 光の祭典まとめ",
+    "fSub": "冬シーズン開催中 + 2026年 漢江・広安大橋の代表的な祭典の見どころ",
+    "fMore": "リストを開く ▾",
+    "fLess": "閉じる ▴",
+    "fOn": "開催中",
+    "fEnd": "終了",
+    "fEnd2026": "2026 終了",
+    "fYear": "通年",
+    "f1Name": "ソウル灯り祭り（清渓川）",
+    "f1Cap": "2026.12.11~2027.1.31 · 毎日18:00~23:00 無料 — 清渓川の水辺に続く提灯の灯りを歩く散策路",
+    "f1Link": "▶ ソウル市公式映像",
+    "f2Name": "ソウルウィンターフェスティバル（光化門・DDP）",
+    "f2Cap": "~2027.1.10 / 1.31 — 光化門広場とDDPを彩るソウル冬の代表的な光の祭典",
+    "f2Link": "🔗 公式総合案内",
+    "f3Name": "海雲台光祭り（釜山 海雲台）",
+    "f3Cap": "2026.11.28~2027.1.10 · 毎日18:00~23:00 無料 — 海雲台海辺路を埋める冬の海の光の造形",
+    "f3Link": "🔗 海雲台区庁公式案内",
+    "f4Name": "広安里 M ドローン × レーザーショー（広安大橋）",
+    "f4Cap": "通年 毎週土曜 19:00 · 21:00 無料（10~2月の冬季） — 広安大橋の夜の海に広がるドローンとレーザーの共演",
+    "f4Link": "🔗 公式サイト",
+    "f5Name": "ソウル世界花火祭り 2026（汝矣島 漢江）",
+    "f5Cap": "2026.9.5 終了 — 韓国・米国・英国3か国の花火が漢江の夜空を彩る、公式4K・ドローン映像",
+    "f5Link": "▶ 公式4Kアーカイブ（ハンファTV）",
+    "f6Name": "ソウルライト 漢江 光島祭り 2026（ノドゥルソム）",
+    "f6Cap": "2026.10.2~10.11 終了 — ノドゥルソムの水辺を彩ったレーザーアートの光の島",
+    "f6Link": "🔗 ソウル市公式観光案内",
+    "f7Name": "第21回 釜山花火祭り 2026（広安里・広安大橋）",
+    "f7Cap": "2026.11.7 終了 — 広安大橋と広安里の海を満たした海上マルチメディア花火ショー",
+    "f7Link": "🔗 韓国観光公社公式案内"
+  },
+  "zh": {
+    "fTitle": "✨ 2026 首尔 · 釜山灯光节汇总",
+    "fSub": "冬季进行中 + 2026年汉江·广安大桥代表节庆回顾",
+    "fMore": "展开列表 ▾",
+    "fLess": "收起 ▴",
+    "fOn": "进行中",
+    "fEnd": "已结束",
+    "fEnd2026": "2026 已结束",
+    "fYear": "全年",
+    "f1Name": "首尔彩灯节（清溪川）",
+    "f1Cap": "2026.12.11~2027.1.31 · 每天18:00~23:00 免费 — 沿清溪川水岸漫步的彩灯灯海",
+    "f1Link": "▶ 首尔市官方视频",
+    "f2Name": "首尔冬季庆典（光化门·DDP）",
+    "f2Cap": "~2027.1.10 / 1.31 — 点亮光化门广场与DDP的首尔冬季代表灯光节",
+    "f2Link": "🔗 官方综合指南",
+    "f3Name": "海云台灯光节（釜山海云台）",
+    "f3Cap": "2026.11.28~2027.1.10 · 每天18:00~23:00 免费 — 装点海云台海边路的冬季海洋灯光造型",
+    "f3Link": "🔗 海云台区厅官方指南",
+    "f4Name": "广安里 M 无人机 × 激光秀（釜山广安大桥）",
+    "f4Cap": "全年每周六 19:00 · 21:00 免费（10~2月冬季） — 广安大桥夜海上空无人机与激光合演",
+    "f4Link": "🔗 官方网站",
+    "f5Name": "2026 首尔世界烟花节（汝矣岛汉江）",
+    "f5Cap": "2026.9.5 已结束 — 韩国·美国·英国三国烟花点亮汉江夜空，官方4K+无人机回放",
+    "f5Link": "▶ 官方4K回放（韩华TV）",
+    "f6Name": "2026 首尔光 汉江 光岛节（鹭得岛）",
+    "f6Cap": "2026.10.2~10.11 已结束 — 点缀鹭得岛水岸的激光艺术光岛",
+    "f6Link": "🔗 首尔市官方旅游指南",
+    "f7Name": "第21届 2026 釜山烟花节（广安里·广安大桥）",
+    "f7Cap": "2026.11.7 已结束 — 广安大桥与广安里海面上的多媒体海上烟花秀",
+    "f7Link": "🔗 韩国观光公社官方指南"
+  },
+  "zhTW": {
+    "fTitle": "✨ 2026 首爾 · 釜山燈光節彙整",
+    "fSub": "冬季進行中 + 2026年漢江·廣安大橋代表節慶回顧",
+    "fMore": "展開列表 ▾",
+    "fLess": "收起 ▴",
+    "fOn": "進行中",
+    "fEnd": "已結束",
+    "fEnd2026": "2026 已結束",
+    "fYear": "全年",
+    "f1Name": "首爾彩燈節（清溪川）",
+    "f1Cap": "2026.12.11~2027.1.31 · 每天18:00~23:00 免費 — 沿清溪川水岸漫步的彩燈燈海",
+    "f1Link": "▶ 首爾市官方影片",
+    "f2Name": "首爾冬季慶典（光化門·DDP）",
+    "f2Cap": "~2027.1.10 / 1.31 — 點亮光化門廣場與DDP的首爾冬季代表燈光節",
+    "f2Link": "🔗 官方綜合指南",
+    "f3Name": "海雲台燈光節（釜山海雲台）",
+    "f3Cap": "2026.11.28~2027.1.10 · 每天18:00~23:00 免費 — 妝點海雲台海邊路的冬季海洋燈光造型",
+    "f3Link": "🔗 海雲台區廳官方指南",
+    "f4Name": "廣安里 M 無人機 × 雷射秀（釜山廣安大橋）",
+    "f4Cap": "全年每週六 19:00 · 21:00 免費（10~2月冬季） — 廣安大橋夜海上空無人機與雷射合演",
+    "f4Link": "🔗 官方網站",
+    "f5Name": "2026 首爾世界煙火節（汝矣島漢江）",
+    "f5Cap": "2026.9.5 已結束 — 韓國·美國·英國三國煙火點亮漢江夜空，官方4K+無人機回放",
+    "f5Link": "▶ 官方4K回放（韓華TV）",
+    "f6Name": "2026 首爾光 漢江 光島節（鷺得島）",
+    "f6Cap": "2026.10.2~10.11 已結束 — 點綴鷺得島水岸的雷射藝術光島",
+    "f6Link": "🔗 首爾市官方旅遊指南",
+    "f7Name": "第21屆 2026 釜山煙火節（廣安里·廣安大橋）",
+    "f7Cap": "2026.11.7 已結束 — 廣安大橋與廣安里海面上的多媒體海上煙火秀",
+    "f7Link": "🔗 韓國觀光公社官方指南"
+  },
+  "vi": {
+    "fTitle": "✨ 2026 Lễ hội ánh sáng Seoul · Busan",
+    "fSub": "Sự kiện mùa đông đang diễn ra + điểm lại lễ hội tiêu biểu 2026 bên sông Hàn & cầu Gwangan",
+    "fMore": "Mở danh sách ▾",
+    "fLess": "Thu gọn ▴",
+    "fOn": "Đang diễn ra",
+    "fEnd": "Đã kết thúc",
+    "fEnd2026": "Đã kết thúc 2026",
+    "fYear": "Quanh năm",
+    "f1Name": "Lễ hội đèn lồng Seoul (Cheonggyecheon)",
+    "f1Cap": "11.12.2026–31.1.2027 · Mỗi ngày 18:00–23:00 miễn phí — tản bộ giữa dòng đèn lồng dọc suối Cheonggyecheon",
+    "f1Link": "▶ Video chính thức của Seoul",
+    "f2Name": "Lễ hội mùa đông Seoul (Gwanghwamun · DDP)",
+    "f2Cap": "Đến 10.1 / 31.1.2027 — lễ hội ánh sáng mùa đông tiêu biểu thắp sáng Quảng trường Gwanghwamun và DDP",
+    "f2Link": "🔗 Hướng dẫn chính thức",
+    "f3Name": "Lễ hội ánh sáng Haeundae (Busan)",
+    "f3Cap": "28.11.2026–10.1.2027 · Mỗi ngày 18:00–23:00 miễn phí — tác phẩm ánh sáng biển mùa đông dọc đường biển Haeundae",
+    "f3Link": "🔗 Hướng dẫn chính thức quận Haeundae",
+    "f4Name": "Gwangalli M Drone × Laser Show (Cầu Gwangan)",
+    "f4Cap": "Quanh năm thứ Bảy hằng tuần 19:00 · 21:00 miễn phí (lịch mùa đông 10–2) — drone và laser trên biển đêm bên cầu Gwangan",
+    "f4Link": "🔗 Trang chính thức",
+    "f5Name": "Lễ hội pháo hoa quốc tế Seoul 2026 (Yeouido, sông Hàn)",
+    "f5Cap": "Kết thúc 5.9.2026 — pháo hoa Hàn · Mỹ · Anh trên bầu trời sông Hàn, xem lại 4K + drone chính thức",
+    "f5Link": "▶ Xem lại 4K chính thức (Hanwha TV)",
+    "f6Name": "Seoul Light Hangang Bitseom Festival 2026 (Nodeulseom)",
+    "f6Cap": "2–11.10.2026 đã kết thúc — đảo ánh sáng nghệ thuật laser bên bờ Nodeulseom",
+    "f6Link": "🔗 Hướng dẫn du lịch chính thức Seoul",
+    "f7Name": "Lễ hội pháo hoa Busan lần thứ 21 năm 2026 (Gwangalli · cầu Gwangan)",
+    "f7Cap": "Kết thúc 7.11.2026 — show pháo hoa đa phương tiện trên biển bên cầu Gwangan và Gwangalli",
+    "f7Link": "🔗 Hướng dẫn chính thức VisitKorea"
+  },
+  "id": {
+    "fTitle": "✨ Kumpulan Festival Cahaya Seoul · Busan 2026",
+    "fSub": "Acara musim dingin yang sedang berlangsung + sorotan festival 2026 di Hangang & Jembatan Gwangan",
+    "fMore": "Buka daftar ▾",
+    "fLess": "Tutup ▴",
+    "fOn": "Sedang berlangsung",
+    "fEnd": "Selesai",
+    "fEnd2026": "Selesai 2026",
+    "fYear": "Sepanjang tahun",
+    "f1Name": "Festival Lampion Seoul (Cheonggyecheon)",
+    "f1Cap": "11 Des 2026 – 31 Jan 2027 · Setiap hari 18:00–23:00 gratis — jalan-jalan di antara cahaya lampion di sepanjang sungai Cheonggyecheon",
+    "f1Link": "▶ Video resmi Seoul",
+    "f2Name": "Seoul Winter Festa (Gwanghwamun · DDP)",
+    "f2Cap": "Hingga 10 Jan / 31 Jan 2027 — festival cahaya musim dingin ikonik Seoul di Lapangan Gwanghwamun dan DDP",
+    "f2Link": "🔗 Panduan resmi",
+    "f3Name": "Haeundae Light Festival (Busan)",
+    "f3Cap": "28 Nov 2026 – 10 Jan 2027 · Setiap hari 18:00–23:00 gratis — patung cahaya laut musim dingin di sepanjang Jalan Pantai Haeundae",
+    "f3Link": "🔗 Panduan resmi Distrik Haeundae",
+    "f4Name": "Gwangalli M Drone × Laser Show (Jembatan Gwangan)",
+    "f4Cap": "Setiap Sabtu sepanjang tahun 19:00 · 21:00 gratis (jadwal musim dingin Okt–Feb) — drone dan laser di atas laut malam Jembatan Gwangan",
+    "f4Link": "🔗 Situs resmi",
+    "f5Name": "Festival Kembang Api Internasional Seoul 2026 (Yeouido, Hangang)",
+    "f5Cap": "Selesai 5 Sep 2026 — kembang api Korea · AS · Inggris di langit malam Hangang, tayangan ulang 4K + drone resmi",
+    "f5Link": "▶ Tayangan ulang 4K resmi (Hanwha TV)",
+    "f6Name": "Seoul Light Hangang Bitseom Festival 2026 (Nodeulseom)",
+    "f6Cap": "2–11 Okt 2026 selesai — pulau cahaya seni laser di tepi air Nodeulseom",
+    "f6Link": "🔗 Panduan wisata resmi Seoul",
+    "f7Name": "Festival Kembang Api Busan ke-21 2026 (Gwangalli · Jembatan Gwangan)",
+    "f7Cap": "Selesai 7 Nov 2026 — pertunjukan kembang api multimedia di laut Jembatan Gwangan dan Gwangalli",
+    "f7Link": "🔗 Panduan resmi VisitKorea"
+  },
+  "ms": {
+    "fTitle": "✨ Kumpulan Festival Cahaya Seoul · Busan 2026",
+    "fSub": "Acara musim sejuk yang sedang berlangsung + sorotan festival 2026 di Hangang & Jambatan Gwangan",
+    "fMore": "Buka senarai ▾",
+    "fLess": "Tutup ▴",
+    "fOn": "Sedang berlangsung",
+    "fEnd": "Tamat",
+    "fEnd2026": "Tamat 2026",
+    "fYear": "Sepanjang tahun",
+    "f1Name": "Pesta Tanglung Seoul (Cheonggyecheon)",
+    "f1Cap": "11 Dis 2026 – 31 Jan 2027 · Setiap hari 18:00–23:00 percuma — bersiar-siar di celah cahaya tanglung sepanjang sungai Cheonggyecheon",
+    "f1Link": "▶ Video rasmi Seoul",
+    "f2Name": "Seoul Winter Festa (Gwanghwamun · DDP)",
+    "f2Cap": "Hingga 10 Jan / 31 Jan 2027 — festival cahaya musim sejuk ikonik Seoul di Dataran Gwanghwamun dan DDP",
+    "f2Link": "🔗 Panduan rasmi",
+    "f3Name": "Pesta Cahaya Haeundae (Busan)",
+    "f3Cap": "28 Nov 2026 – 10 Jan 2027 · Setiap hari 18:00–23:00 percuma — arca cahaya laut musim sejuk di sepanjang Jalan Pantai Haeundae",
+    "f3Link": "🔗 Panduan rasmi Daerah Haeundae",
+    "f4Name": "Gwangalli M Drone × Laser Show (Jambatan Gwangan)",
+    "f4Cap": "Setiap Sabtu sepanjang tahun 19:00 · 21:00 percuma (jadual musim sejuk Okt–Feb) — dron dan laser di atas laut malam Jambatan Gwangan",
+    "f4Link": "🔗 Laman rasmi",
+    "f5Name": "Pesta Bunga Api Antarabangsa Seoul 2026 (Yeouido, Hangang)",
+    "f5Cap": "Tamat 5 Sep 2026 — bunga api Korea · AS · UK di langit malam Hangang, ulang tayang 4K + dron rasmi",
+    "f5Link": "▶ Ulang tayang 4K rasmi (Hanwha TV)",
+    "f6Name": "Seoul Light Hangang Bitseom Festival 2026 (Nodeulseom)",
+    "f6Cap": "2–11 Okt 2026 tamat — pulau cahaya seni laser di tebing air Nodeulseom",
+    "f6Link": "🔗 Panduan pelancongan rasmi Seoul",
+    "f7Name": "Pesta Bunga Api Busan ke-21 2026 (Gwangalli · Jambatan Gwangan)",
+    "f7Cap": "Tamat 7 Nov 2026 — persembahan bunga api multimedia di laut Jambatan Gwangan dan Gwangalli",
+    "f7Link": "🔗 Panduan rasmi VisitKorea"
+  },
+  "th": {
+    "fTitle": "✨ รวมเทศกาลแสงไฟโซล · ปูซาน 2026",
+    "fSub": "กิจกรรมฤดูหนาวที่กำลังจัดอยู่ + ไฮไลต์เทศกาลปี 2026 ริมแม่น้ำฮันและสะพานควังอัน",
+    "fMore": "เปิดรายการ ▾",
+    "fLess": "ย่อลง ▴",
+    "fOn": "กำลังจัด",
+    "fEnd": "สิ้นสุดแล้ว",
+    "fEnd2026": "สิ้นสุดแล้ว 2026",
+    "fYear": "ตลอดปี",
+    "f1Name": "เทศกาลโคมไฟโซล (ชองเกชอน)",
+    "f1Cap": "11 ธ.ค. 2026 – 31 ม.ค. 2027 · ทุกวัน 18:00–23:00 ฟรี — เดินชมแสงโคมไฟเลียบลำน้ำชองเกชอน",
+    "f1Link": "▶ วิดีโอทางการกรุงโซล",
+    "f2Name": "Seoul Winter Festa (ควังฮวามุน · DDP)",
+    "f2Cap": "ถึง 10 ม.ค. / 31 ม.ค. 2027 — เทศกาลแสงไฟฤดูหนาวเอกลักษณ์ของโซลที่จัตุรัสควังฮวามุนและ DDP",
+    "f2Link": "🔗 คู่มือทางการ",
+    "f3Name": "เทศกาลแสงไฟแฮอุนแด (ปูซาน)",
+    "f3Cap": "28 พ.ย. 2026 – 10 ม.ค. 2027 · ทุกวัน 18:00–23:00 ฟรี — ประติมากรรมแสงทะเลฤดูหนาวตลอดถนนชายหาดแฮอุนแด",
+    "f3Link": "🔗 คู่มือทางการเขตแฮอุนแด",
+    "f4Name": "Gwangalli M Drone × Laser Show (สะพานควังอัน)",
+    "f4Cap": "ทุกวันเสาร์ตลอดปี 19:00 · 21:00 ฟรี (ตารางฤดูหนาว ต.ค.–ก.พ.) — โดรนและเลเซอร์เหนือทะเลกลางคืนริมสะพานควังอัน",
+    "f4Link": "🔗 เว็บไซต์ทางการ",
+    "f5Name": "เทศกาลดอกไม้ไฟนานาชาติโซล 2026 (ยออีโด แม่น้ำฮัน)",
+    "f5Cap": "สิ้นสุด 5 ก.ย. 2026 — ดอกไม้ไฟเกาหลี · สหรัฐฯ · อังกฤษ เหนือแม่น้ำฮัน พร้อมชมย้อนหลัง 4K + โดรนทางการ",
+    "f5Link": "▶ ชมย้อนหลัง 4K ทางการ (Hanwha TV)",
+    "f6Name": "Seoul Light Hangang Bitseom Festival 2026 (โนดึลซอม)",
+    "f6Cap": "2–11 ต.ค. 2026 สิ้นสุดแล้ว — เกาะแสงศิลปะเลเซอร์ริมน้ำโนดึลซอม",
+    "f6Link": "🔗 คู่มือท่องเที่ยวทางการกรุงโซล",
+    "f7Name": "เทศกาลดอกไม้ไฟปูซานครั้งที่ 21 ปี 2026 (ควังอัลลี · สะพานควังอัน)",
+    "f7Cap": "สิ้นสุด 7 พ.ย. 2026 — โชว์ดอกไม้ไฟมัลติมีเดียเหนือทะเลริมสะพานควังอันและควังอัลลี",
+    "f7Link": "🔗 คู่มือทางการ VisitKorea"
+  },
+  "hi": {
+    "fTitle": "✨ 2026 सियोल · बुसान रोशनी महोत्सव संग्रह",
+    "fSub": "सर्दियों के मौसम में चल रहे आयोजन + 2026 के हैंगांग व ग्वांगान ब्रिज के प्रमुख महोत्सवों की झलक",
+    "fMore": "सूची खोलें ▾",
+    "fLess": "समेटें ▴",
+    "fOn": "चल रहा है",
+    "fEnd": "समाप्त",
+    "fEnd2026": "2026 समाप्त",
+    "fYear": "सालभर",
+    "f1Name": "सियोल लालटेन महोत्सव (चियोंगग्येचियोन)",
+    "f1Cap": "11 दिस॰ 2026 – 31 जन॰ 2027 · रोज़ 18:00–23:00 मुफ़्त — चियोंगग्येचियोन धारा के किनारे लालटेन की रोशनी में टहलें",
+    "f1Link": "▶ सियोल का आधिकारिक वीडियो",
+    "f2Name": "सियोल विंटर फ़ेस्टा (ग्वांगह्वामुन · DDP)",
+    "f2Cap": "10 जन॰ / 31 जन॰ 2027 तक — ग्वांगह्वामुन चौक और DDP को रोशन करता सियोल का प्रमुख शीतकालीन प्रकाश महोत्सव",
+    "f2Link": "🔗 आधिकारिक गाइड",
+    "f3Name": "हैउंडे लाइट महोत्सव (बुसान)",
+    "f3Cap": "28 नव॰ 2026 – 10 जन॰ 2027 · रोज़ 18:00–23:00 मुफ़्त — हैउंडे समुद्र तटीय सड़क पर सर्दियों की समुद्री रोशनी की मूर्तियाँ",
+    "f3Link": "🔗 हैउंडे-गु का आधिकारिक गाइड",
+    "f4Name": "ग्वांगाली M ड्रोन × लेज़र शो (ग्वांगान ब्रिज)",
+    "f4Cap": "सालभर हर शनिवार 19:00 · 21:00 मुफ़्त (अक्तू॰–फ़र॰ सर्दियों का समय) — ग्वांगान ब्रिज की रातरी समुद्र पर ड्रोन और लेज़र की संयुक्त प्रस्तुति",
+    "f4Link": "🔗 आधिकारिक वेबसाइट",
+    "f5Name": "सियोल अंतरराष्ट्रीय आतिशबाज़ी महोत्सव 2026 (योउइडो, हैंगांग)",
+    "f5Cap": "5 सित॰ 2026 समाप्त — कोरिया · अमेरिका · ब्रिटेन की आतिशबाज़ी से जगमगाता हैंगांग आकाश, आधिकारिक 4K + ड्रोन रीप्ले",
+    "f5Link": "▶ आधिकारिक 4K रीप्ले (हानवा TV)",
+    "f6Name": "सियोल लाइट हैंगांग बिटसियोम महोत्सव 2026 (नोदुलसियोम)",
+    "f6Cap": "2–11 अक्तू॰ 2026 समाप्त — नोदुलसियोम तट पर लेज़र कला की रोशनी वाले द्वीप",
+    "f6Link": "🔗 सियोल पर्यटन का आधिकारिक गाइड",
+    "f7Name": "21वाँ बुसान आतिशबाज़ी महोत्सव 2026 (ग्वांगाली · ग्वांगान ब्रिज)",
+    "f7Cap": "7 नव॰ 2026 समाप्त — ग्वांगान ब्रिज और ग्वांगाली समुद्र पर मल्टीमीडिया आतिशबाज़ी शो",
+    "f7Link": "🔗 VisitKorea का आधिकारिक गाइड"
+  },
+  "fil": {
+    "fTitle": "✨ 2026 Seoul · Busan Light Festivals",
+    "fSub": "Mga event ngayong taglamig + mga highlight ng 2026 sa Hangang at Gwangan Bridge",
+    "fMore": "Buksan ang listahan ▾",
+    "fLess": "Isara ▴",
+    "fOn": "Ngayon",
+    "fEnd": "Tapos na",
+    "fEnd2026": "Tapos 2026",
+    "fYear": "Buong taon",
+    "f1Name": "Seoul Lantern Festival (Cheonggyecheon)",
+    "f1Cap": "Dis 11, 2026 – Ene 31, 2027 · Araw-araw 18:00–23:00 libre — lakad sa liwanag ng mga lantern sa tabi ng Cheonggyecheon",
+    "f1Link": "▶ Opisyal na video ng Seoul",
+    "f2Name": "Seoul Winter Festa (Gwanghwamun · DDP)",
+    "f2Cap": "Hanggang Ene 10 / Ene 31, 2027 — ang tampok na light festival ng Seoul sa Gwanghwamun Square at DDP",
+    "f2Link": "🔗 Opisyal na gabay",
+    "f3Name": "Haeundae Light Festival (Busan)",
+    "f3Cap": "Nob 28, 2026 – Ene 10, 2027 · Araw-araw 18:00–23:00 libre — mga winter sea light sculpture sa Haeundae Beach Road",
+    "f3Link": "🔗 Opisyal na gabay ng Haeundae-gu",
+    "f4Name": "Gwangalli M Drone × Laser Show (Gwangan Bridge)",
+    "f4Cap": "Bawat Sabado buong taon 19:00 · 21:00 libre (winter schedule Okt–Peb) — drone at laser sa gabi ng dagat sa Gwangan Bridge",
+    "f4Link": "🔗 Opisyal na website",
+    "f5Name": "Seoul International Fireworks Festival 2026 (Yeouido, Hangang)",
+    "f5Cap": "Tapos na noong Set 5, 2026 — fireworks ng Korea · USA · UK sa kalangitan ng Hangang, opisyal na 4K + drone replay",
+    "f5Link": "▶ Opisyal na 4K replay (Hanwha TV)",
+    "f6Name": "Seoul Light Hangang Bitseom Festival 2026 (Nodeulseom)",
+    "f6Cap": "Okt 2–11, 2026 tapos na — laser art na light island sa tabi ng tubig ng Nodeulseom",
+    "f6Link": "🔗 Opisyal na gabay sa turismo ng Seoul",
+    "f7Name": "21st Busan Fireworks Festival 2026 (Gwangalli · Gwangan Bridge)",
+    "f7Cap": "Tapos na noong Nob 7, 2026 — multimedia fireworks show sa dagat ng Gwangan Bridge at Gwangalli",
+    "f7Link": "🔗 Opisyal na gabay ng VisitKorea"
+  },
+  "es": {
+    "fTitle": "✨ Festivales de luz de Seúl · Busan 2026",
+    "fSub": "Eventos en curso de la temporada de invierno + lo mejor de 2026 en el Hangang y el puente Gwangan",
+    "fMore": "Abrir lista ▾",
+    "fLess": "Cerrar ▴",
+    "fOn": "En curso",
+    "fEnd": "Finalizado",
+    "fEnd2026": "Finalizado 2026",
+    "fYear": "Todo el año",
+    "f1Name": "Festival de Farolillos de Seúl (Cheonggyecheon)",
+    "f1Cap": "11 dic 2026 – 31 ene 2027 · Todos los días 18:00–23:00, gratis — un paseo entre luces de farolillos junto al arroyo Cheonggyecheon",
+    "f1Link": "▶ Vídeo oficial de Seúl",
+    "f2Name": "Seoul Winter Festa (Gwanghwamun · DDP)",
+    "f2Cap": "Hasta el 10 ene / 31 ene 2027 — el festival de luces de invierno de Seúl en la plaza Gwanghwamun y DDP",
+    "f2Link": "🔗 Guía oficial",
+    "f3Name": "Festival de Luz de Haeundae (Busan)",
+    "f3Cap": "28 nov 2026 – 10 ene 2027 · Todos los días 18:00–23:00, gratis — esculturas de luz marina invernal a lo largo de la calle de la playa de Haeundae",
+    "f3Link": "🔗 Guía oficial del distrito de Haeundae",
+    "f4Name": "Gwangalli M Drone × Laser Show (puente Gwangan)",
+    "f4Cap": "Todos los sábados del año 19:00 · 21:00, gratis (horario de invierno oct–feb) — drones y láser sobre el mar nocturno del puente Gwangan",
+    "f4Link": "🔗 Sitio oficial",
+    "f5Name": "Festival Internacional de Fuegos Artificiales de Seúl 2026 (Yeouido, Hangang)",
+    "f5Cap": "Finalizado el 5 sep 2026 — fuegos artificiales de Corea · EE. UU. · Reino Unido sobre el Hangang; repetición oficial 4K + dron",
+    "f5Link": "▶ Repetición oficial 4K (Hanwha TV)",
+    "f6Name": "Seoul Light Hangang Bitseom Festival 2026 (Nodeulseom)",
+    "f6Cap": "2–11 oct 2026, finalizado — islas de luz con arte láser en la ribera de Nodeulseom",
+    "f6Link": "🔗 Guía turística oficial de Seúl",
+    "f7Name": "21.º Festival de Fuegos Artificiales de Busan 2026 (Gwangalli · puente Gwangan)",
+    "f7Cap": "Finalizado el 7 nov 2026 — espectáculo multimedia de fuegos artificiales sobre el puente Gwangan y el mar de Gwangalli",
+    "f7Link": "🔗 Guía oficial de VisitKorea"
+  },
+  "fr": {
+    "fTitle": "✨ Fêtes de la lumière de Séoul · Busan 2026",
+    "fSub": "Événements en cours de la saison hivernale + les temps forts 2026 sur le Hangang et le pont Gwangan",
+    "fMore": "Afficher la liste ▾",
+    "fLess": "Réduire ▴",
+    "fOn": "En cours",
+    "fEnd": "Terminé",
+    "fEnd2026": "Terminé 2026",
+    "fYear": "Toute l'année",
+    "f1Name": "Festival des lanternes de Séoul (Cheonggyecheon)",
+    "f1Cap": "11 déc. 2026 – 31 janv. 2027 · Tous les jours 18h00–23h00, gratuit — une balade dans les lumières de lanternes le long du ruisseau Cheonggyecheon",
+    "f1Link": "▶ Vidéo officielle de Séoul",
+    "f2Name": "Seoul Winter Festa (Gwanghwamun · DDP)",
+    "f2Cap": "Jusqu'au 10 janv. / 31 janv. 2027 — le grand festival des lumières d'hiver de Séoul sur la place Gwanghwamun et au DDP",
+    "f2Link": "🔗 Guide officiel",
+    "f3Name": "Festival de la lumière de Haeundae (Busan)",
+    "f3Cap": "28 nov. 2026 – 10 janv. 2027 · Tous les jours 18h00–23h00, gratuit — sculptures de lumière marine hivernale le long de la route de la plage de Haeundae",
+    "f3Link": "🔗 Guide officiel du district de Haeundae",
+    "f4Name": "Gwangalli M Drone × Laser Show (pont Gwangan)",
+    "f4Cap": "Tous les samedis de l'année 19h00 · 21h00, gratuit (horaires d'hiver oct.–fév.) — drones et lasers sur la mer nocturne du pont Gwangan",
+    "f4Link": "🔗 Site officiel",
+    "f5Name": "Festival international des feux d'artifice de Séoul 2026 (Yeouido, Hangang)",
+    "f5Cap": "Terminé le 5 sept. 2026 — feux d'artifice de Corée · États-Unis · Royaume-Uni sur le Hangang ; rediffusion officielle 4K + drone",
+    "f5Link": "▶ Rediffusion officielle 4K (Hanwha TV)",
+    "f6Name": "Seoul Light Hangang Bitseom Festival 2026 (Nodeulseom)",
+    "f6Cap": "2–11 oct. 2026, terminé — îles de lumière en art laser sur les quais de Nodeulseom",
+    "f6Link": "🔗 Guide touristique officiel de Séoul",
+    "f7Name": "21e Festival des feux d'artifice de Busan 2026 (Gwangalli · pont Gwangan)",
+    "f7Cap": "Terminé le 7 nov. 2026 — spectacle multimédia de feux d'artifice sur le pont Gwangan et la mer de Gwangalli",
+    "f7Link": "🔗 Guide officiel de VisitKorea"
+  },
+  "de": {
+    "fTitle": "✨ Lichtfestivals Seoul · Busan 2026",
+    "fSub": "Veranstaltungen der Wintersaison + Highlights 2026 am Hangang und an der Gwangan-Brücke",
+    "fMore": "Liste öffnen ▾",
+    "fLess": "Einklappen ▴",
+    "fOn": "Läuft",
+    "fEnd": "Beendet",
+    "fEnd2026": "Beendet 2026",
+    "fYear": "Ganzjährig",
+    "f1Name": "Seoul Laternenfestival (Cheonggyecheon)",
+    "f1Cap": "11. Dez. 2026 – 31. Jan. 2027 · Täglich 18:00–23:00 Uhr, kostenlos — ein Spaziergang im Laternenlicht am Cheonggyecheon-Bach",
+    "f1Link": "▶ Offizielles Seoul-Video",
+    "f2Name": "Seoul Winter Festa (Gwanghwamun · DDP)",
+    "f2Cap": "Bis 10. Jan. / 31. Jan. 2027 — Seouls winterliches Lichtfestival auf dem Gwanghwamun-Platz und am DDP",
+    "f2Link": "🔗 Offizieller Guide",
+    "f3Name": "Haeundae Lichtfestival (Busan)",
+    "f3Cap": "28. Nov. 2026 – 10. Jan. 2027 · Täglich 18:00–23:00 Uhr, kostenlos — winterliche Meereslicht-Skulpturen entlang der Haeundae-Strandstraße",
+    "f3Link": "🔗 Offizieller Guide des Bezirks Haeundae",
+    "f4Name": "Gwangalli M Drohnen- × Lasershow (Gwangan-Brücke)",
+    "f4Cap": "Ganzjährig jeden Samstag 19:00 · 21:00 Uhr, kostenlos (Winterzeit Okt.–Feb.) — Drohnen und Laser über dem Nachtmeer an der Gwangan-Brücke",
+    "f4Link": "🔗 Offizielle Website",
+    "f5Name": "Seoul International Fireworks Festival 2026 (Yeouido, Hangang)",
+    "f5Cap": "Beendet am 5. Sept. 2026 — Feuerwerk aus Korea · USA · UK über dem Hangang; offizielle 4K- + Drohnen-Wiederholung",
+    "f5Link": "▶ Offizielle 4K-Wiederholung (Hanwha TV)",
+    "f6Name": "Seoul Light Hangang Bitseom Festival 2026 (Nodeulseom)",
+    "f6Cap": "2.–11. Okt. 2026, beendet — Laser-Kunst-Lichtinseln am Ufer von Nodeulseom",
+    "f6Link": "🔗 Offizieller Tourismus-Guide Seouls",
+    "f7Name": "21. Busan Fireworks Festival 2026 (Gwangalli · Gwangan-Brücke)",
+    "f7Cap": "Beendet am 7. Nov. 2026 — multimediale Feuerwerksshow über der Gwangan-Brücke und dem Meer von Gwangalli",
+    "f7Link": "🔗 Offizieller VisitKorea-Guide"
+  },
+  "it": {
+    "fTitle": "✨ Festival della luce di Seul · Busan 2026",
+    "fSub": "Eventi della stagione invernale in corso + i momenti forti 2026 sull'Hangang e sul ponte Gwangan",
+    "fMore": "Apri elenco ▾",
+    "fLess": "Chiudi ▴",
+    "fOn": "In corso",
+    "fEnd": "Terminato",
+    "fEnd2026": "Terminato 2026",
+    "fYear": "Tutto l'anno",
+    "f1Name": "Festival delle lanterne di Seul (Cheonggyecheon)",
+    "f1Cap": "11 dic 2026 – 31 gen 2027 · Ogni giorno 18:00–23:00, gratis — una passeggiata tra le luci delle lanterne lungo il torrente Cheonggyecheon",
+    "f1Link": "▶ Video ufficiale di Seul",
+    "f2Name": "Seoul Winter Festa (Gwanghwamun · DDP)",
+    "f2Cap": "Fino al 10 gen / 31 gen 2027 — il festival invernale delle luci di Seul in piazza Gwanghwamun e al DDP",
+    "f2Link": "🔗 Guida ufficiale",
+    "f3Name": "Festival della luce di Haeundae (Busan)",
+    "f3Cap": "28 nov 2026 – 10 gen 2027 · Ogni giorno 18:00–23:00, gratis — sculture di luce marina invernale lungo la strada della spiaggia di Haeundae",
+    "f3Link": "🔗 Guida ufficiale del distretto di Haeundae",
+    "f4Name": "Gwangalli M Drone × Laser Show (ponte Gwangan)",
+    "f4Cap": "Ogni sabato tutto l'anno 19:00 · 21:00, gratis (orario invernale ott–feb) — droni e laser sul mare notturno del ponte Gwangan",
+    "f4Link": "🔗 Sito ufficiale",
+    "f5Name": "Festival internazionale dei fuochi d'artificio di Seul 2026 (Yeouido, Hangang)",
+    "f5Cap": "Terminato il 5 set 2026 — fuochi d'artificio di Corea · USA · Regno Unito sull'Hangang; replica ufficiale 4K + drone",
+    "f5Link": "▶ Replica ufficiale 4K (Hanwha TV)",
+    "f6Name": "Seoul Light Hangang Bitseom Festival 2026 (Nodeulseom)",
+    "f6Cap": "2–11 ott 2026, terminato — isole di luce con arte laser sulla riva di Nodeulseom",
+    "f6Link": "🔗 Guida turistica ufficiale di Seul",
+    "f7Name": "21° Festival dei fuochi d'artificio di Busan 2026 (Gwangalli · ponte Gwangan)",
+    "f7Cap": "Terminato il 7 nov 2026 — spettacolo multimediale di fuochi d'artificio sul ponte Gwangan e sul mare di Gwangalli",
+    "f7Link": "🔗 Guida ufficiale VisitKorea"
+  },
+  "pt": {
+    "fTitle": "✨ Festivais de luz de Seul · Busan 2026",
+    "fSub": "Eventos da temporada de inverno em cartaz + destaques de 2026 no Hangang e na ponte Gwangan",
+    "fMore": "Abrir lista ▾",
+    "fLess": "Recolher ▴",
+    "fOn": "Em cartaz",
+    "fEnd": "Encerrado",
+    "fEnd2026": "Encerrado 2026",
+    "fYear": "O ano todo",
+    "f1Name": "Festival de Lanternas de Seul (Cheonggyecheon)",
+    "f1Cap": "11 dez 2026 – 31 jan 2027 · Todos os dias 18:00–23:00, grátis — um passeio entre luzes de lanternas às margens do córrego Cheonggyecheon",
+    "f1Link": "▶ Vídeo oficial de Seul",
+    "f2Name": "Seoul Winter Festa (Gwanghwamun · DDP)",
+    "f2Cap": "Até 10 jan / 31 jan 2027 — o festival de luzes de inverno de Seul na praça Gwanghwamun e no DDP",
+    "f2Link": "🔗 Guia oficial",
+    "f3Name": "Festival de Luz de Haeundae (Busan)",
+    "f3Cap": "28 nov 2026 – 10 jan 2027 · Todos os dias 18:00–23:00, grátis — esculturas de luz do mar no inverno ao longo da avenida da praia de Haeundae",
+    "f3Link": "🔗 Guia oficial do distrito de Haeundae",
+    "f4Name": "Gwangalli M Drone × Laser Show (ponte Gwangan)",
+    "f4Cap": "Todo sábado o ano todo 19:00 · 21:00, grátis (horário de inverno out–fev) — drones e lasers sobre o mar noturno da ponte Gwangan",
+    "f4Link": "🔗 Site oficial",
+    "f5Name": "Festival Internacional de Fogos de Artifício de Seul 2026 (Yeouido, Hangang)",
+    "f5Cap": "Encerrado em 5 set 2026 — fogos da Coreia · EUA · Reino Unido no céu do Hangang; replay oficial 4K + drone",
+    "f5Link": "▶ Replay oficial 4K (Hanwha TV)",
+    "f6Name": "Seoul Light Hangang Bitseom Festival 2026 (Nodeulseom)",
+    "f6Cap": "2–11 out 2026, encerrado — ilhas de luz em arte a laser na orla de Nodeulseom",
+    "f6Link": "🔗 Guia turístico oficial de Seul",
+    "f7Name": "21º Festival de Fogos de Artifício de Busan 2026 (Gwangalli · ponte Gwangan)",
+    "f7Cap": "Encerrado em 7 nov 2026 — show multimídia de fogos sobre a ponte Gwangan e o mar de Gwangalli",
+    "f7Link": "🔗 Guia oficial do VisitKorea"
+  },
+  "ru": {
+    "fTitle": "✨ Световые фестивали Сеула · Пусана 2026",
+    "fSub": "События зимнего сезона + главное 2026 года на Хангане и мосту Кванан",
+    "fMore": "Открыть список ▾",
+    "fLess": "Свернуть ▴",
+    "fOn": "Идёт сейчас",
+    "fEnd": "Завершён",
+    "fEnd2026": "Завершён в 2026",
+    "fYear": "Круглый год",
+    "f1Name": "Фестиваль фонарей Сеула (Чхонгечхон)",
+    "f1Cap": "11 дек 2026 – 31 янв 2027 · Ежедневно 18:00–23:00, бесплатно — прогулка в свете фонарей вдоль ручья Чхонгечхон",
+    "f1Link": "▶ Официальное видео Сеула",
+    "f2Name": "Seoul Winter Festa (Кванхвамун · DDP)",
+    "f2Cap": "До 10 янв / 31 янв 2027 — главный зимний световой фестиваль Сеула на площади Кванхвамун и в DDP",
+    "f2Link": "🔗 Официальный гид",
+    "f3Name": "Фестиваль света Хэундэ (Пусан)",
+    "f3Cap": "28 ноя 2026 – 10 янв 2027 · Ежедневно 18:00–23:00, бесплатно — зимние морские световые скульптуры вдоль набережной Хэундэ",
+    "f3Link": "🔗 Официальный гид района Хэундэ",
+    "f4Name": "Gwangalli M Drone × Laser Show (мост Кванан)",
+    "f4Cap": "Каждую субботу круглый год 19:00 · 21:00, бесплатно (зимний график окт–фев) — дроны и лазеры над ночным морем у моста Кванан",
+    "f4Link": "🔗 Официальный сайт",
+    "f5Name": "Международный фестиваль фейерверков Сеула 2026 (Ёыйдо, Ханган)",
+    "f5Cap": "Завершён 5 сен 2026 — фейерверки Кореи · США · Великобритании над Ханганом; официальная запись 4K + дроны",
+    "f5Link": "▶ Официальная запись 4K (Hanwha TV)",
+    "f6Name": "Seoul Light Hangang Bitseom Festival 2026 (Нодыльсом)",
+    "f6Cap": "2–11 окт 2026, завершён — световые острова лазерного искусства на набережной Нодыльсома",
+    "f6Link": "🔗 Официальный туристический гид Сеула",
+    "f7Name": "21-й Пусанский фестиваль фейерверков 2026 (Кваналли · мост Кванан)",
+    "f7Cap": "Завершён 7 ноя 2026 — мультимедийное шоу фейерверков над мостом Кванан и морем Кваналли",
+    "f7Link": "🔗 Официальный гид VisitKorea"
+  },
+  "ar": {
+    "fTitle": "✨ مهرجانات الأضواء في سيول · بوسان 2026",
+    "fSub": "فعاليات موسم الشتاء الجارية + أبرز مهرجانات 2026 على نهر الهان وجسر غوانغان",
+    "fMore": "فتح القائمة ▾",
+    "fLess": "طي ▴",
+    "fOn": "جارٍ الآن",
+    "fEnd": "انتهى",
+    "fEnd2026": "انتهى 2026",
+    "fYear": "طوال العام",
+    "f1Name": "مهرجان فوانيس سيول (تشونغغي تشون)",
+    "f1Cap": "11 ديسمبر 2026 – 31 يناير 2027 · يوميًا 18:00–23:00 مجانًا — نزهة بين أضواء الفوانيس على امتداد جدول تشونغغي تشون",
+    "f1Link": "▶ فيديو سيول الرسمي",
+    "f2Name": "مهرجان سيول الشتوي (غوانغهوامون · DDP)",
+    "f2Cap": "حتى 10 يناير / 31 يناير 2027 — مهرجان أضواء الشتاء الأبرز في سيول بساحة غوانغهوامون وDDP",
+    "f2Link": "🔗 الدليل الرسمي",
+    "f3Name": "مهرجان أضواء هايونداي (بوسان)",
+    "f3Cap": "28 نوفمبر 2026 – 10 يناير 2027 · يوميًا 18:00–23:00 مجانًا — منحوتات ضوء البحر الشتوية على طول طريق شاطئ هايونداي",
+    "f3Link": "🔗 الدليل الرسمي لحي هايونداي",
+    "f4Name": "عرض غوانغالي M للطائرات المسيّرة × الليزر (جسر غوانغان)",
+    "f4Cap": "كل سبت طوال العام 19:00 · 21:00 مجانًا (جدول الشتاء أكتوبر–فبراير) — طائرات مسيّرة وليزر فوق بحر الليل عند جسر غوانغان",
+    "f4Link": "🔗 الموقع الرسمي",
+    "f5Name": "مهرجان سيول الدولي للألعاب النارية 2026 (يوييدو، نهر الهان)",
+    "f5Cap": "انتهى في 5 سبتمبر 2026 — ألعاب نارية من كوريا · أمريكا · بريطانيا فوق نهر الهان، مع إعادة رسمية بدقة 4K + طائرات مسيّرة",
+    "f5Link": "▶ الإعادة الرسمية 4K (Hanwha TV)",
+    "f6Name": "مهرجان سيول لايت هانغانغ بيتسوم 2026 (نودلسوم)",
+    "f6Cap": "2–11 أكتوبر 2026، انتهى — جزر ضوء بفن الليزر على ضفاف نودلسوم",
+    "f6Link": "🔗 دليل السياحة الرسمي لسيول",
+    "f7Name": "مهرجان بوسان للألعاب النارية الـ21 لعام 2026 (غوانغالي · جسر غوانغان)",
+    "f7Cap": "انتهى في 7 نوفمبر 2026 — عرض ألعاب نارية متعدد الوسائط فوق جسر غوانغان وبحر غوانغالي",
+    "f7Link": "🔗 الدليل الرسمي VisitKorea"
+  },
+  "tr": {
+    "fTitle": "✨ 2026 Seul · Busan Işık Festivalleri",
+    "fSub": "Kış sezonunda devam eden etkinlikler + 2026'da Hangang ve Gwangan Köprüsü'nün öne çıkanları",
+    "fMore": "Listeyi aç ▾",
+    "fLess": "Kapat ▴",
+    "fOn": "Devam ediyor",
+    "fEnd": "Sona erdi",
+    "fEnd2026": "2026'da bitti",
+    "fYear": "Yıl boyu",
+    "f1Name": "Seul Fener Festivali (Cheonggyecheon)",
+    "f1Cap": "11 Ara 2026 – 31 Oca 2027 · Her gün 18:00–23:00 ücretsiz — Cheonggyecheon deresi boyunca fener ışıkları arasında yürüyüş",
+    "f1Link": "▶ Seul resmî videosu",
+    "f2Name": "Seoul Winter Festa (Gwanghwamun · DDP)",
+    "f2Cap": "10 Oca / 31 Oca 2027'ye kadar — Gwanghwamun Meydanı ve DDP'yi aydınlatan Seul'ün simge kış ışık festivali",
+    "f2Link": "🔗 Resmî rehber",
+    "f3Name": "Haeundae Işık Festivali (Busan)",
+    "f3Cap": "28 Kas 2026 – 10 Oca 2027 · Her gün 18:00–23:00 ücretsiz — Haeundae sahil yolunu süsleyen kış denizi ışık heykelleri",
+    "f3Link": "🔗 Haeundae ilçesi resmî rehberi",
+    "f4Name": "Gwangalli M Drone × Lazer Gösterisi (Gwangan Köprüsü)",
+    "f4Cap": "Yıl boyunca her cumartesi 19:00 · 21:00 ücretsiz (kış takvimi Eki–Şub) — Gwangan Köprüsü'nün gece denizinde dronlar ve lazerler",
+    "f4Link": "🔗 Resmî site",
+    "f5Name": "2026 Seul Uluslararası Havai Fişek Festivali (Yeouido, Hangang)",
+    "f5Cap": "5 Eyl 2026'da sona erdi — Kore · ABD · İngiltere havai fişekleri Hangang gökyüzünde; resmî 4K + dron tekrarı",
+    "f5Link": "▶ Resmî 4K tekrar (Hanwha TV)",
+    "f6Name": "Seoul Light Hangang Bitseom Festivali 2026 (Nodeulseom)",
+    "f6Cap": "2–11 Eki 2026, sona erdi — Nodeulseom kıyısında lazer sanatı ışık adaları",
+    "f6Link": "🔗 Seul resmî turizm rehberi",
+    "f7Name": "21. Busan Havai Fişek Festivali 2026 (Gwangalli · Gwangan Köprüsü)",
+    "f7Cap": "7 Kas 2026'da sona erdi — Gwangan Köprüsü ve Gwangalli denizi üzerinde multimedya havai fişek gösterisi",
+    "f7Link": "🔗 Resmî VisitKorea rehberi"
+  },
+  "nl": {
+    "fTitle": "✨ Lichtfestivals Seoul · Busan 2026",
+    "fSub": "Evenementen van het winterseizoen + highlights van 2026 aan de Hangang en de Gwangan-brug",
+    "fMore": "Lijst openen ▾",
+    "fLess": "Samenvouwen ▴",
+    "fOn": "Nu bezig",
+    "fEnd": "Afgelopen",
+    "fEnd2026": "Afgelopen 2026",
+    "fYear": "Het hele jaar",
+    "f1Name": "Seoul Lantaarnfestival (Cheonggyecheon)",
+    "f1Cap": "11 dec 2026 – 31 jan 2027 · Elke dag 18:00–23:00 gratis — een wandeling langs lantaarnlichten langs de Cheonggyecheon-beek",
+    "f1Link": "▶ Officiële Seoul-video",
+    "f2Name": "Seoul Winter Festa (Gwanghwamun · DDP)",
+    "f2Cap": "Tot 10 jan / 31 jan 2027 — Seouls kenmerkende winterlichtfestival op het Gwanghwamun-plein en bij DDP",
+    "f2Link": "🔗 Officiële gids",
+    "f3Name": "Haeundae Lichtfestival (Busan)",
+    "f3Cap": "28 nov 2026 – 10 jan 2027 · Elke dag 18:00–23:00 gratis — winterse zeelichtsculpturen langs de Haeundae-strandweg",
+    "f3Link": "🔗 Officiële gids van het district Haeundae",
+    "f4Name": "Gwangalli M Drone × Lasershow (Gwangan-brug)",
+    "f4Cap": "Het hele jaar elke zaterdag 19:00 · 21:00 gratis (winterschema okt–feb) — drones en lasers boven de nachtzee bij de Gwangan-brug",
+    "f4Link": "🔗 Officiële website",
+    "f5Name": "Seoul International Fireworks Festival 2026 (Yeouido, Hangang)",
+    "f5Cap": "Afgelopen op 5 sep 2026 — vuurwerk uit Korea · VS · VK boven de Hangang; officiële 4K- + drone-herhaling",
+    "f5Link": "▶ Officiële 4K-herhaling (Hanwha TV)",
+    "f6Name": "Seoul Light Hangang Bitseom Festival 2026 (Nodeulseom)",
+    "f6Cap": "2–11 okt 2026, afgelopen — laser-kunst-lichteilanden langs de oever van Nodeulseom",
+    "f6Link": "🔗 Officiële toeristische gids van Seoul",
+    "f7Name": "21e Busan Fireworks Festival 2026 (Gwangalli · Gwangan-brug)",
+    "f7Cap": "Afgelopen op 7 nov 2026 — multimediale vuurwerkshow boven de Gwangan-brug en de zee van Gwangalli",
+    "f7Link": "🔗 Officiële VisitKorea-gids"
+  }
+};
+
+  /* 신세계스퀘어 빛 쇼: 2026.11.6 ~ 2027.1.31(KST) 노출, 2027-02-01(KST) 00:00부터 자동 숨김 */
+  var KTW_SHOW_END_YMD = 20270131;
+  function ktwKstYmd() {
+    var k = new Date(Date.now() + 9 * 3600 * 1000);
+    return k.getUTCFullYear() * 10000 + (k.getUTCMonth() + 1) * 100 + k.getUTCDate();
+  }
+  function ktwShowOpen() { return ktwKstYmd() <= KTW_SHOW_END_YMD; }
+  function ktwLang() { try { return (typeof lang !== "undefined" && lang) || "ko"; } catch (e) { return "ko"; } }
+  function ktwT() { return KTW[ktwLang()] || KTW.en; }
+  function ktfT() { return KTF[ktwLang()] || KTF.en; }
+  function ktwText(id, txt) { var el = document.getElementById(id); if (el && txt != null) el.textContent = txt; }
+  function ktwMapHref(nameKo, lat, lng) {
+    try { return kakaoTransitUrl(nameKo, nameKo, lat, lng); }
+    catch (e) { return "https://map.kakao.com/link/to/" + encodeURIComponent(nameKo) + "," + Number(lat).toFixed(6) + "," + Number(lng).toFixed(6); }
+  }
+  function ktwRender() {
+    var root = document.getElementById("ktWinter");
+    if (!root) return;
+    var T = ktwT();
+    var open = ktwShowOpen();
+    ktwText("ktwBadge", T.badge);
+    ktwText("ktwTitle", T.title);
+    ktwText("ktwSub", open ? T.sub : T.subSolo);
+    ktwText("ktwLsKicker", T.lsKicker);
+    ktwText("ktwLsCap", T.lsCap);
+    ktwText("ktwLsL1", T.lsL1);
+    ktwText("ktwLsL2", T.lsL2);
+    ktwText("ktwLsL3", T.lsL3);
+    ktwText("ktwVideoBtn", T.lsVideo);
+    ktwText("ktwLsSrc", T.lsSrc);
+    ktwText("ktwLsMap", T.lsMap);
+    ktwText("ktwNmKicker", open ? T.nmKicker : T.nmKickerSolo);
+    ktwText("ktwNmCap", open ? T.nmCap : T.nmCapSolo);
+    ktwText("ktwNmL1", T.nmL1);
+    ktwText("ktwNmL2", T.nmL2);
+    ktwText("ktwNmL3", T.nmL3);
+    ktwText("ktwNmL4", T.nmL4);
+    ktwText("ktwNmL5", T.nmL5);
+    ktwText("ktwNmMap", T.nmMap);
+    var ls = document.getElementById("ktwLightShow");
+    if (ls) { if (open) ls.removeAttribute("hidden"); else ls.setAttribute("hidden", ""); }
+    var a1 = document.getElementById("ktwLsMap");
+    if (a1) a1.setAttribute("href", ktwMapHref("신세계백화점 본점", 37.560944, 126.981003));
+    var a2 = document.getElementById("ktwNmMap");
+    if (a2) a2.setAttribute("href", ktwMapHref("명동역 6번 출구", 37.560926, 126.984915));
+  }
+  /* 빛 축제 배지: on(시즌 진행) / year(연중) / end2026(2026 종료) / end(기간 지나 자동 종료) */
+  function ktfBadgeKind(li) {
+    var st = li.getAttribute("data-status") || "";
+    if (st === "year") return "year";
+    if (st === "end2026") return "end2026";
+    var end = parseInt(li.getAttribute("data-end") || "0", 10);
+    if (end && ktwKstYmd() > end) return "end";
+    return "on";
+  }
+  function ktfRender() {
+    var root = document.getElementById("ktFest");
+    if (!root) return;
+    var T = ktfT();
+    ktwText("ktfTitle", T.fTitle);
+    ktwText("ktfSub", T.fSub);
+    var body = document.getElementById("ktfBody");
+    var expanded = body ? !body.hasAttribute("hidden") : false;
+    ktwText("ktfMore", expanded ? T.fLess : T.fMore);
+    for (var i = 1; i <= 7; i++) {
+      ktwText("ktf" + i + "Name", T["f" + i + "Name"]);
+      ktwText("ktf" + i + "Cap", T["f" + i + "Cap"]);
+      ktwText("ktf" + i + "Link", T["f" + i + "Link"]);
+      var li = document.getElementById("ktf" + i);
+      var badge = document.getElementById("ktf" + i + "St");
+      if (li && badge) {
+        var kind = ktfBadgeKind(li);
+        badge.className = "ktf-badge " + (kind === "on" ? "ktf-on" : kind === "year" ? "ktf-year" : "ktf-end");
+        badge.textContent = kind === "on" ? T.fOn : kind === "year" ? T.fYear : (kind === "end2026" ? T.fEnd2026 : T.fEnd);
+      }
+    }
+  }
+
+  window.ktWinterRender = ktwRender;
+  window.ktWinterShowOpen = ktwShowOpen;
+  window.ktWinterI18n = KTW;
+  window.ktfRender = ktfRender;
+  window.ktfI18n = KTF;
+  window.ktfBadgeKind = ktfBadgeKind;
+
+  /* 기존 render() 뒤에 항상 이 코너들을 다시 그린다 (언어 전환 · 탭 전환 · 재렌더) */
+  if (typeof window.render === "function" && !window.render.__ktWinterWrapped) {
+    var _ktwRender = window.render;
+    var _ktwWrapped = function () {
+      var out = _ktwRender.apply(this, arguments);
+      try { ktwRender(); } catch (e) {}
+      try { ktfRender(); } catch (e) {}
+      return out;
+    };
+    _ktwWrapped.__ktWinterWrapped = true;
+    window.render = _ktwWrapped;
+  }
+  var ktfTg = document.getElementById("ktfToggle");
+  if (ktfTg) ktfTg.addEventListener("click", function () {
+    var body = document.getElementById("ktfBody");
+    if (!body) return;
+    var open = body.hasAttribute("hidden");
+    if (open) body.removeAttribute("hidden"); else body.setAttribute("hidden", "");
+    ktfTg.setAttribute("aria-expanded", open ? "true" : "false");
+    ktfRender();
+  });
+  try { ktwRender(); } catch (e) {}
+  try { ktfRender(); } catch (e) {}
+  try { if (typeof geoWarm === "function") geoWarm(function () { try { ktwRender(); } catch (e) {} }); } catch (e) {}
 })();
 </script>
 </body>
