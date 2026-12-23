@@ -837,7 +837,7 @@ body{
    0px 로 보고되는 경우가 많다(2026-12-23 창근님 제보 '음성 칸이 뒤로가기 뒤에 있어 터치 불가').
    그래서 아래 여백을 26px→60px(안전영역 있으면 22px+안전영역)로 올려
    쉬움·소리·음성 줄과 ◀ · ▶ 가 내비게이션 바 위에 확실히 오게 한다. 좌우는 20px 유지. */
-#pad{flex-shrink:0;padding:2px 20px max(60px,calc(22px + env(safe-area-inset-bottom)));
+#pad{flex-shrink:0;padding:2px 20px max(52px,calc(22px + env(safe-area-inset-bottom)));
      touch-action:none;overscroll-behavior:none}
 .emblem-art{height:auto}
 /* 카피바라 그림이 찌그러지지 않게 : 캔버스에 박힌 96×94 고정 크기(inline)를 풀고
@@ -953,7 +953,7 @@ body{
 /* 700 이하 : 카피바라 그림을 조금 더 줄여 '출발!' 버튼 자리를 지킨다 */
 @media (max-height:700px){
   .emblem-art{width:76px}
-  #pad{padding-bottom:max(54px,calc(22px + env(safe-area-inset-bottom)))}   /* 2026-12-23 : 좁은 화면에서도 안드로이드 내비게이션 바(48px) 위에 오게 */
+  #pad{padding-bottom:max(52px,calc(22px + env(safe-area-inset-bottom)))}   /* 2026-12-23 : 좁은 화면에서도 안드로이드 내비게이션 바(48px) 위에 오게 */
 }
 
 /* T5 : ~660 (아주 작은 폰) */
