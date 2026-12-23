@@ -839,6 +839,8 @@ body{
    쉬움·소리·음성 줄과 ◀ · ▶ 가 내비게이션 바 위에 확실히 오게 한다. 좌우는 20px 유지. */
 #pad{flex-shrink:0;padding:2px 20px max(20px,calc(12px + env(safe-area-inset-bottom)));
      touch-action:none;overscroll-behavior:none}
+/* 2026-12-23 : 파이 브라우저·파이홈(pinet.com) 앱 모드에서만 60px — 일반 구글 크롬은 위 20px 그대로 */
+html.pi-app #pad{padding-bottom:max(60px,calc(12px + env(safe-area-inset-bottom))) !important}
 .emblem-art{height:auto}
 /* 카피바라 그림이 찌그러지지 않게 : 캔버스에 박힌 96×94 고정 크기(inline)를 풀고
    폭에 맞춰 원래 비율대로 줄인다 */
@@ -955,6 +957,7 @@ body{
   .emblem-art{width:76px}
   #pad{padding-bottom:max(16px,calc(10px + env(safe-area-inset-bottom)))}   /* 2026-12-23 : 좁은 화면에서도 안드로이드 내비게이션 바(48px) 위에 오게 */
 }
+@media (max-height:700px){ html.pi-app #pad{padding-bottom:max(56px,calc(10px + env(safe-area-inset-bottom))) !important} }
 
 /* T5 : ~660 (아주 작은 폰) */
 @media (max-height:660px){
@@ -1002,6 +1005,23 @@ body{
 
 </style>
 <script src="https://sdk.minepi.com/pi-sdk.js" async></script>
+<script>
+/* 2026-12-23 : 파이 브라우저 / 파이홈(pinet.com) 앱 모드에서만 html.pi-app — 일반 구글 크롬은 20px 그대로 */
+(function(){
+  try{
+    var ua=navigator.userAgent||'';
+    var ref=document.referrer||'';
+    var host=location.hostname||'';
+    var ao=(location.ancestorOrigins&&Array.prototype.slice.call(location.ancestorOrigins).join(' '))||'';
+    var inPi=/PiBrowser|Pi\s*Network|pinet\.com/i.test(ua)
+      || /pinet\.com/i.test(ref)
+      || /pinet\.com$/i.test(host)
+      || /pinet\.com/i.test(ao)
+      || (window.self!==window.top && /pinet/i.test(ref));
+    if(inPi) document.documentElement.classList.add('pi-app');
+  }catch(e){}
+})();
+</script>
 </head>
 <body>
 <div id="app">
