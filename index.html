@@ -1296,6 +1296,18 @@
     color: #FFE7A3; background: rgba(245, 196, 81, 0.12);
     border: 1px solid rgba(245, 196, 81, 0.55);
   }
+  /* 상단 1줄 바의 작은 스피커 토글 (닫기 ✕ 바로 왼쪽 · 2026-12-24) */
+  .ktw-video-snd-top {
+    flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+    min-width: 32px; min-height: 32px; padding: 3px 7px; border-radius: 999px;
+    font-size: 14px; line-height: 1.1; font-family: inherit; cursor: pointer;
+    color: #FFF6DC; background: rgba(126, 249, 255, 0.10);
+    border: 1px solid rgba(126, 249, 255, 0.45);
+  }
+  .ktw-video-snd-top[aria-pressed="true"] {
+    color: #142043; background: linear-gradient(180deg, #FFF0BE 0%, #F5C451 100%);
+    border-color: #FFE6A6;
+  }
   .ktw-video-stage {
     position: relative; width: 100%; height: 0; padding-bottom: 56.25%;
     background: #000; overflow: hidden;
@@ -1323,7 +1335,7 @@
     color: #FFE7A3; background: rgba(245, 196, 81, 0.10);
     border: 1.5px solid rgba(245, 196, 81, 0.55);
   }
-  .ktw-video-snd:active, .ktw-video-yt:active, .ktw-video-close:active, .ktw-video-reopen:active { transform: translateY(1px); }
+  .ktw-video-snd:active, .ktw-video-yt:active, .ktw-video-snd-top:active, .ktw-video-close:active, .ktw-video-reopen:active { transform: translateY(1px); }
   .ktw-video-reopen {
     display: flex; align-items: center; justify-content: center; gap: 6px;
     width: 100%; min-height: 40px; margin-top: 10px; padding: 8px 10px;
@@ -1360,6 +1372,7 @@
     .kt-winter > #ktwVideoBox { margin-top: 0; }
     .ktw-video-head { padding: 1px 4px 1px 6px; }
     .ktw-video-close { min-height: 24px; padding: 2px 8px; font-size: 10.5px; }
+    .ktw-video-snd-top { min-width: 26px; min-height: 24px; padding: 1px 5px; font-size: 12px; }
     .ktw-video-meta { padding: 4px 8px 0; gap: 0; }
     .ktw-video-title { font-size: 11.5px; line-height: 1.25; }
     .ktw-video-channel { display: inline-block; padding: 6px 0; font-size: 10px; line-height: 1.3; }
@@ -1637,6 +1650,7 @@
       <!-- 🎬 신세계스퀘어 빛 쇼 공식 유튜브 임베드 (영상 맨 위 · 2026-12-24 컴팩트) -->
       <div class="ktw-video" id="ktwVideoBox">
         <div class="ktw-video-head">
+          <button type="button" class="ktw-video-snd-top" id="ktwVideoSoundTop" aria-label="🔇 소리 켜기" aria-pressed="false">🔇</button>
           <button type="button" class="ktw-video-close" id="ktwVideoClose" aria-label="빛 쇼 영상 닫기">닫기 ✕</button>
         </div>
         <div class="ktw-video-stage" id="ktwVideoStage"></div>
@@ -5655,6 +5669,11 @@ function bgmVerifyPlayingSoon() {
   }, 150);
 }
 
+/* 코리아투어의 빛 쇼 영상이 소리를 내고 있으면 BGM 을 절대 다시 틀지 않는다 (2026-12-24 · BGM↔영상 소리 양방향 잠금 (2026-12-24)) */
+function bgmVideoSoundActive() {
+  try { return (typeof window.ktwVideoSoundActive === "function") && !!window.ktwVideoSoundActive(); } catch (e) { return false; }
+}
+
 /* 손짓 안에서: 곧바로 소리 있는 재생을 건다. */
 function bgmResumeGesture(e) {
   /* 방문객이 BGM 버튼을 직접 눌렀을 때는 버튼 동작에 맡긴다 */
@@ -5662,6 +5681,7 @@ function bgmResumeGesture(e) {
   /* BGM 버튼·카피바라로 넘어가는 링크 터치는 이 손짓에서 제외한다 (링크를 누르며 BGM 이 켜지지 않게) */
   if (t && t.closest && t.closest("#bgmBtn, #capyTopLink, #capyLink, #ktwVideoBox, #ktwVideoReopen")) return;
   if (!bgmOn || bgmSuspended || document.hidden) return;
+  if (bgmVideoSoundActive()) return;   /* 영상 소리가 켜져 있으면 어떤 손짓(터치·클릭·키)으로도 BGM 을 다시 켜지 않는다 */
   if (!bgmAudio.paused && !bgmAudio.muted) { bgmDisarmResume(); return; }  /* 이미 소리 나는 중 */
   try { bgmAudio.muted = false; } catch (err) {}
   let p = null;
@@ -5681,6 +5701,7 @@ function bgmResumeGesture(e) {
 /* 손짓 없이 재생을 시도한다(페이지 로드·곡 넘김·탭 전환). */
 function bgmPlay() {
   if (!bgmOn || bgmSuspended || document.hidden) return;   /* 가려졌거나 넘어가는 중에는 소리를 내지 않는다 */
+  if (bgmVideoSoundActive()) return;                        /* 영상 소리가 켜져 있으면 BGM 을 틀지 않는다 */
   let p = null;
   try { p = bgmAudio.play(); } catch (e) { p = null; }
   if (!p || !p.then) {
@@ -5731,6 +5752,8 @@ function bgmSetMood(mood) {
 }
 
 function bgmStart() {
+  /* 영상 소리가 켜져 있으면 먼저 영상을 무음으로 돌리고 BGM 은 단독으로 재생 (양방향 잠금 · 2026-12-24) */
+  try { if (typeof window.ktwVideoMuteForBgm === "function") window.ktwVideoMuteForBgm(); } catch (e) {}
   bgmOn = true;
   bgmSuspended = false;
   try { sessionStorage.setItem("kt_bgm_session", "1"); } catch (e) {}
@@ -5771,6 +5794,7 @@ function bgmSuspend() {
 /* 화면이 보이는 상태에서만, bgmOn === true 일 때만 다시 건다 */
 function bgmRetry() {
   if (!bgmOn || bgmSuspended || document.hidden) return;
+  if (bgmVideoSoundActive()) return;   /* 영상 소리가 켜져 있으면 BGM 을 다시 틀지 않는다 */
   if (!bgmAudio.paused && !bgmAudio.muted) return;
   try { bgmAudio.muted = false; } catch (e) {}
   bgmPlay();
@@ -5780,6 +5804,7 @@ function bgmResumeFromSuspend() {
   if (document.hidden) return;
   bgmSuspended = false;
   if (!bgmOn) return;                          /* 직접 끈 상태(bgmOn=false)면 복귀해도 켜지 않는다 */
+  if (bgmVideoSoundActive()) return;           /* 영상 소리가 켜져 있으면 BGM 을 다시 틀지 않는다 */
   try { bgmAudio.muted = false; } catch (e) {}
   try { bgmAudio.volume = bgmVoiceBusy ? BGM_DUCK_VOL : BGM_VOL; } catch (e) {}
   bgmRetry();
@@ -11522,6 +11547,8 @@ document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
   var ktwVidRetry = 0;             /* 초기 -1/5 상태 재시도 횟수 (최대 2) */
   var ktwVidInView = false;        /* IntersectionObserver 교차 상태 */
   var ktwVidGestureDone = false;   /* 첫 터치 보강 1회 소진 */
+  var ktwVidPollTimer = null;      /* iframe 안쪽 음소거 해제 감지 폴링(400ms) */
+  var ktwVidSoundCmdAt = 0;        /* 우리가 마지막으로 mute/unMute 명령을 보낸 시각(폴링 오탐 방지) */
 
   function ktwVidOrigin() {
     try {
@@ -11638,9 +11665,11 @@ document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
               }
             } catch (e) {}
             /* 무음 필수: 명시적으로 mute() → playVideo() (그사이 소리를 켰으면 unMute 유지) */
+            ktwVidSoundCmdAt = Date.now();
             try { if (ktwVidMuted && ev && ev.target && typeof ev.target.mute === "function") ev.target.mute(); } catch (e) {}
             try { if (ev && ev.target && typeof ev.target.playVideo === "function" && !ktwVidPaused) ev.target.playVideo(); } catch (e) {}
             try { ktwVidApplyState(); } catch (e) {}
+            ktwVidStartPoll();   /* iframe 안쪽 스피커 조작(직접 unMute) 감지 시작 */
             ktwVidRetryLater(500);
           },
           onStateChange: function (ev) {
@@ -11648,6 +11677,7 @@ document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
               var st = ev && typeof ev.data === "number" ? ev.data : null;
               if (st !== null) ktwVidLastState = st;
               if (st === 1) ktwVidEverPlayed = true;
+              if (st === 1 || st === 3) { try { ktwVidPollSound(); } catch (e) {} }   /* 재생 시작·버퍼링 때 소리 상태 한 번 확인 */
               if (st === 0 && !ktwVidClosed && !document.hidden && ktwVidPlayer) {
                 ktwVidPlayer.seekTo(0); ktwVidPlayer.playVideo();   /* 단일 영상 반복 보강 */
               }
@@ -11703,6 +11733,7 @@ document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
     ktwVidRequestApi();
   }
   function ktwVidDestroy() {
+    ktwVidStopPoll();
     try { ktwVidCmd("pauseVideo"); ktwVidCmd("mute"); } catch (e) {}   /* 정지·음소거 먼저 */
     var isApi = false;
     try {
@@ -11723,6 +11754,21 @@ document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
       clear();
     }, 120);
   }
+  /* ── BGM↔영상 소리 양방향 잠금 (2026-12-24) ───────────────────────────────
+     · 영상 소리를 켤 때: BGM 이 켜져 있거나 실제로 재생 중이면 "잠시 멈춤"으로 기억하고
+       즉시 정지한다 (bgmStop + bgmAudio.pause + 첫 손짓 재개 장치 해제)
+     · 다시 영상을 음소거할 때만(ktwVidBgmPaused === true) BGM 을 복원한다 */
+  function ktwVidBgmPlaying() {
+    try { return (typeof bgmAudio !== "undefined") && !!bgmAudio && !bgmAudio.paused; } catch (e) { return false; }
+  }
+  function ktwVidStopBgmForVideo() {
+    if (!ktwVidBgmIsOn() && !ktwVidBgmPlaying()) return false;
+    ktwVidBgmPaused = true;
+    try { if (typeof window.bgmStop === "function") window.bgmStop(); else if (typeof bgmStop === "function") bgmStop(); } catch (e) {}
+    try { if (typeof bgmAudio !== "undefined" && bgmAudio && !bgmAudio.paused) bgmAudio.pause(); } catch (e) {}
+    try { if (typeof window.bgmDisarmResume === "function") window.bgmDisarmResume(); } catch (e) {}
+    return true;
+  }
   function ktwVidRestoreBgm() {
     if (!ktwVidBgmPaused) return;
     ktwVidBgmPaused = false;
@@ -11733,12 +11779,10 @@ document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
   function ktwVidSetSound(on) {
     if (!ktwShowOpen() || ktwVidClosed) return;
     ktwVidMuted = !on;
+    ktwVidSoundCmdAt = Date.now();   /* 방금 보낸 mute/unMute 명령을 폴링이 곧바로 되돌리지 않게 유예 */
     if (on) {
-      /* 음원 겹침 방지: BGM 이 켜져 있으면 즉시 끄고(기억해 둠) 영상 소리를 켠다 */
-      if (ktwVidBgmIsOn()) {
-        ktwVidBgmPaused = true;
-        try { if (typeof window.bgmStop === "function") window.bgmStop(); } catch (e) {}
-      }
+      /* 음원 겹침 방지: BGM 이 켜져 있거나 재생 중이면 즉시 끄고(잠시 멈춤으로 기억) 영상 소리를 켠다 */
+      ktwVidStopBgmForVideo();
       ktwVidPaused = false;
       ktwVidCmd("unMute");
       ktwVidCmd("playVideo");
@@ -11757,6 +11801,7 @@ document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
     ktwVidRenderUI();
   }
   function ktwVidPauseForHide() {
+    ktwVidStopPoll();   /* 화면이 가려지면 폴링 중단 */
     if (ktwVidClosed || !ktwVidFrame()) return;
     ktwVidCmd("pauseVideo");
     if (!ktwVidMuted) { ktwVidMuted = true; ktwVidCmd("mute"); }
@@ -11766,6 +11811,7 @@ document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
   function ktwVidResumeOnShow() {
     if (document.hidden || ktwVidClosed || !ktwShowOpen() || !ktwVidFrame()) return;
     if (ktwVidPaused) { ktwVidPaused = false; ktwVidCmd("playVideo"); }
+    ktwVidStartPoll();   /* 다시 보이면 폴링 재개 */
     if (ktwVidBgmPaused && ktwVidMuted) ktwVidRestoreBgm();
   }
   function ktwVidClose() {
@@ -11800,6 +11846,14 @@ document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
       snd.setAttribute("aria-label", lbl);
       snd.setAttribute("aria-pressed", ktwVidMuted ? "false" : "true");
     }
+    /* 상단 1줄 바의 스피커 토글(🔇/🔊)도 아래 버튼과 100% 동기화 (20개국 aria-label 재활용) */
+    var sndTop = ktwVidEl("ktwVideoSoundTop");
+    if (sndTop) {
+      var lblTop = ktwVidMuted ? (T.videoSoundOn || "🔇 소리 켜기") : (T.videoSoundOff || "🔊 소리 끄기");
+      sndTop.textContent = ktwVidMuted ? "🔇" : "🔊";
+      sndTop.setAttribute("aria-label", lblTop);
+      sndTop.setAttribute("aria-pressed", ktwVidMuted ? "false" : "true");
+    }
     var cl = ktwVidEl("ktwVideoClose");
     if (cl) {
       cl.textContent = T.videoClose || "닫기 ✕";
@@ -11810,9 +11864,51 @@ document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
     var f = ktwVidFrame();
     if (f) f.setAttribute("title", T.videoIframeTitle || "Shinsegae Square light show official video");
   }
+  /* ── 유튜브 iframe 안쪽에서 직접 소리를 켜고 끈 것을 감지 (2026-12-24) ─────────────────────
+     · 임베드 안쪽 스피커 버튼은 iframe 내부에서 동작해 바깥으로 클릭 이벤트가 오지 않는다.
+     · 영상이 열려 있는 동안 400ms 간격으로 isMuted()/getVolume() 만 가볍게 읽는다.
+       (ktwVidClosed · document.hidden · 시즌 종료면 중단, 다시 열림·표시되면 재개)
+     · 재생(1)·버퍼링(3) 중 !isMuted() && getVolume() > 0 이면(안쪽에서 직접 소리를 켬):
+         ktwVidMuted = false 동기화 + UI 갱신 + BGM 즉시 정지(ktwVidBgmPaused 기억) → 겹침 완전 차단
+     · 안쪽에서 다시 음소거(isMuted() || getVolume() === 0)하면:
+         ktwVidMuted = true 동기화 + UI 갱신 + ktwVidRestoreBgm() (기존 정책대로) */
+  function ktwVidStopPoll() {
+    if (ktwVidPollTimer) { clearInterval(ktwVidPollTimer); ktwVidPollTimer = null; }
+  }
+  function ktwVidStartPoll() {
+    if (ktwVidPollTimer || ktwVidClosed || document.hidden || !ktwShowOpen()) return;
+    ktwVidPollTimer = setInterval(function () {
+      if (ktwVidClosed || document.hidden || !ktwShowOpen()) { ktwVidStopPoll(); return; }
+      ktwVidPollSound();
+    }, 400);
+  }
+  function ktwVidPollSound() {
+    if (ktwVidClosed || ktwVidPaused || document.hidden || !ktwShowOpen()) return;
+    if (!(ktwVidPlayer && ktwVidReady)) return;   /* API 미로딩 폴백 iframe 은 상태를 읽을 수 없어 건너뜀 */
+    try {
+      if (typeof ktwVidPlayer.isMuted !== "function" || typeof ktwVidPlayer.getVolume !== "function") return;
+      var st = (typeof ktwVidPlayer.getPlayerState === "function") ? ktwVidPlayer.getPlayerState() : 1;
+      if (st !== 1 && st !== 3) return;           /* 재생·버퍼링 중일 때만 소리 상태를 본다 */
+      var silent = !!ktwVidPlayer.isMuted() || !(Number(ktwVidPlayer.getVolume()) > 0);
+      if (silent === ktwVidMuted) return;         /* 이미 우리 상태와 같다 */
+      if (Date.now() - ktwVidSoundCmdAt < 900) return;   /* 우리가 방금 보낸 명령이 반영될 틈을 준다 */
+      if (!silent) {
+        /* ① iframe 안쪽 스피커를 직접 눌러 소리를 켠 경우 → BGM 즉시 정지 */
+        ktwVidMuted = false;
+        ktwVidStopBgmForVideo();
+        ktwVidRenderUI();
+      } else {
+        /* ② iframe 안쪽에서 다시 음소거로 되돌린 경우 → BGM 복원(기존 정책) */
+        ktwVidMuted = true;
+        ktwVidRenderUI();
+        ktwVidRestoreBgm();
+      }
+    } catch (e) {}
+  }
   function ktwVidSync() {
     if (!ktwShowOpen()) {
       /* 2027-02-01(KST) 이후: 임베드·컨트롤 숨김, iframe 도 만들지 않는다 */
+      ktwVidStopPoll();
       if (ktwVidFrame() || ktwVidPlayer) { ktwVidMuted = true; ktwVidPaused = true; ktwVidDestroy(); }
       ktwVidRenderUI();
       return;
@@ -11823,6 +11919,8 @@ document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
   (function ktwVidInit() {
     var snd = ktwVidEl("ktwVideoSound");
     if (snd) snd.addEventListener("click", function (e) { if (e && e.preventDefault) e.preventDefault(); ktwVidSetSound(ktwVidMuted); });
+    var sndTop = ktwVidEl("ktwVideoSoundTop");
+    if (sndTop) sndTop.addEventListener("click", function (e) { if (e && e.preventDefault) e.preventDefault(); ktwVidSetSound(ktwVidMuted); });
     var cl = ktwVidEl("ktwVideoClose");
     if (cl) cl.addEventListener("click", function (e) { if (e && e.preventDefault) e.preventDefault(); ktwVidClose(); });
     var re = ktwVidEl("ktwVideoReopen");
@@ -11857,7 +11955,7 @@ document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
     var ktwVidFirstGesture = function (e) {
       try {
         var t = e && e.target;
-        if (t && t.closest && t.closest("#ktwVideoClose, #ktwVideoSound, #ktwVideoReopen, #bgmBtn, #capyTopLink, #capyLink")) return;
+        if (t && t.closest && t.closest("#ktwVideoClose, #ktwVideoSound, #ktwVideoSoundTop, #ktwVideoReopen, #bgmBtn, #capyTopLink, #capyLink")) return;
       } catch (err) {}
       if (ktwVidGestureDone) return;
       ktwVidGestureDone = true;
@@ -11873,6 +11971,14 @@ document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
     window.addEventListener("pagehide", ktwVidPauseForHide);
     window.addEventListener("beforeunload", ktwVidPauseForHide);
     window.addEventListener("pageshow", ktwVidResumeOnShow);
+    /* iframe 안쪽(유튜브 컨트롤)을 누르면 창 포커스가 iframe 으로 옮겨간다 →
+       폴링 주기를 기다리지 않고 곧바로 가볍게 한 번 더 확인한다 (실제 isMuted/getVolume 상태 검사) */
+    window.addEventListener("blur", function () {
+      if (ktwVidClosed || ktwVidPaused || document.hidden || !ktwShowOpen()) return;
+      setTimeout(function () { try { ktwVidPollSound(); } catch (e) {} }, 120);
+      setTimeout(function () { try { ktwVidPollSound(); } catch (e) {} }, 600);
+      setTimeout(function () { try { ktwVidPollSound(); } catch (e) {} }, 1100);
+    });
     /* 상단 BGM 이 재생을 시작하면 영상 자동 무음 (음원 겹침 방지) */
     try {
       if (typeof window.bgmPlay === "function" && !window.bgmPlay.__ktwVidHooked) {
@@ -11888,6 +11994,14 @@ document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
       if (left > 0 && left < 48 * 3600 * 1000) setTimeout(function () { try { ktwRender(); } catch (e) {} }, left + 500);
     } catch (e) {}
   })();
+  /* BGM 스크립트가 호출하는 양방향 잠금 훅 (2026-12-24) */
+  window.ktwVideoSoundActive = function () { return !ktwVidMuted && !ktwVidClosed; };
+  window.ktwVideoMuteForBgm = function () {
+    if (ktwVidMuted || ktwVidClosed || !ktwShowOpen()) return false;
+    ktwVidBgmPaused = false;   /* BGM 쪽에서 부른 것이므로 복원 예약을 남기지 않는다 */
+    ktwVidSetSound(false);
+    return true;
+  };
   window.ktWinterRender = ktwRender;
   window.ktWinterShowOpen = ktwShowOpen;
   window.ktWinterI18n = KTW;
