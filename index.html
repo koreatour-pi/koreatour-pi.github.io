@@ -11472,6 +11472,11 @@ document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
   var ktwVidPlayer = null;         /* YT.Player (IFrame Player API 로딩 성공 시) */
   var ktwVidReady = false;
   var ktwVidApiState = "idle";     /* idle | loading | ready | failed */
+  var ktwVidLastState = -1;        /* YT onStateChange 마지막 상태 */
+  var ktwVidEverPlayed = false;    /* 한 번이라도 재생(state 1)에 도달했는지 */
+  var ktwVidRetry = 0;             /* 초기 -1/5 상태 재시도 횟수 (최대 2) */
+  var ktwVidInView = false;        /* IntersectionObserver 교차 상태 */
+  var ktwVidGestureDone = false;   /* 첫 터치 보강 1회 소진 */
 
   function ktwVidOrigin() {
     try {
@@ -11529,13 +11534,39 @@ document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
     f.setAttribute("loading", "eager");
     stage.appendChild(f);
   }
+  function ktwVidPlayerState() {
+    try {
+      if (ktwVidPlayer && ktwVidReady && typeof ktwVidPlayer.getPlayerState === "function") return ktwVidPlayer.getPlayerState();
+    } catch (e) {}
+    return null;
+  }
+  /* 자동 재생이 막혀 -1(unstarted)/5(cued) 에 머물 때 가볍게 무음 재생을 다시 건다 (무한 루프 금지) */
+  function ktwVidNudge() {
+    if (ktwVidClosed || ktwVidPaused || document.hidden || !ktwShowOpen()) return false;
+    if (!ktwVidFrame()) return false;
+    var st = ktwVidPlayerState();
+    if (st === 1 || st === 3) return false;            /* 이미 재생·버퍼링 중이면 건드리지 않는다 */
+    if (ktwVidMuted) ktwVidCmd("mute");
+    ktwVidCmd("playVideo");
+    return true;
+  }
+  function ktwVidRetryLater(ms) {
+    if (ktwVidRetry >= 2) return;
+    ktwVidRetry++;
+    setTimeout(function () {
+      if (ktwVidClosed || ktwVidPaused || document.hidden || !ktwShowOpen()) return;
+      var st = ktwVidPlayerState();
+      if (st === null || st === 1 || st === 3) return;
+      if (st === -1 || st === 5) { if (ktwVidMuted) ktwVidCmd("mute"); ktwVidCmd("playVideo"); }
+    }, ms);
+  }
   function ktwVidAttachApi() {
     var stage = ktwVidEl("ktwVideoStage");
     if (!stage || ktwVidClosed || !ktwShowOpen()) return;
     if (!(window.YT && window.YT.Player)) return;
     try {
       if (ktwVidPlayer) { try { if (typeof ktwVidPlayer.destroy === "function") ktwVidPlayer.destroy(); } catch (e) {} }
-      ktwVidPlayer = null; ktwVidReady = false;
+      ktwVidPlayer = null; ktwVidReady = false; ktwVidLastState = -1; ktwVidEverPlayed = false; ktwVidRetry = 0;
       try { stage.innerHTML = ""; } catch (e) {}
       var host = document.createElement("div");
       host.id = "ktwVideoHost";
@@ -11547,11 +11578,37 @@ document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
         host: KTW_YT_HOST,
         playerVars: vars,
         events: {
-          onReady: function () { ktwVidReady = true; try { ktwVidApplyState(); } catch (e) {} },
+          onReady: function (ev) {
+            ktwVidReady = true;
+            /* YT.Player 가 만든 iframe 에도 autoplay 허용·referrerpolicy·eager 를 보강 (모바일 크롬 자동 재생) */
+            try {
+              var fr = (ev && ev.target && typeof ev.target.getIframe === "function") ? ev.target.getIframe() : ktwVidFrame();
+              if (fr && fr.setAttribute) {
+                var al = fr.getAttribute("allow") || "";
+                if (al.toLowerCase().indexOf("autoplay") < 0) {
+                  fr.setAttribute("allow", ("autoplay; encrypted-media; picture-in-picture; fullscreen; " + al).replace(/;\s*$/, "").replace(/;\s*;\s*/g, "; "));
+                }
+                if (!fr.getAttribute("referrerpolicy")) fr.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+                if (fr.getAttribute("loading") !== "eager") fr.setAttribute("loading", "eager");
+              }
+            } catch (e) {}
+            /* 무음 필수: 명시적으로 mute() → playVideo() (그사이 소리를 켰으면 unMute 유지) */
+            try { if (ktwVidMuted && ev && ev.target && typeof ev.target.mute === "function") ev.target.mute(); } catch (e) {}
+            try { if (ev && ev.target && typeof ev.target.playVideo === "function" && !ktwVidPaused) ev.target.playVideo(); } catch (e) {}
+            try { ktwVidApplyState(); } catch (e) {}
+            ktwVidRetryLater(500);
+          },
           onStateChange: function (ev) {
             try {
-              if (ev && ev.data === 0 && !ktwVidClosed && !document.hidden && ktwVidPlayer) {
+              var st = ev && typeof ev.data === "number" ? ev.data : null;
+              if (st !== null) ktwVidLastState = st;
+              if (st === 1) ktwVidEverPlayed = true;
+              if (st === 0 && !ktwVidClosed && !document.hidden && ktwVidPlayer) {
                 ktwVidPlayer.seekTo(0); ktwVidPlayer.playVideo();   /* 단일 영상 반복 보강 */
+              }
+              /* 초기 -1/5 에 머물면 1~2회만 무음 재생 재시도 (사용자가 닫기·일시정지·백그라운드면 제외) */
+              if ((st === -1 || st === 5) && !ktwVidEverPlayed && !ktwVidClosed && !ktwVidPaused && !document.hidden) {
+                ktwVidRetryLater(600);
               }
             } catch (e) {}
           }
@@ -11568,6 +11625,11 @@ document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
     if (window.YT && window.YT.Player) { ktwVidApiState = "ready"; ktwVidAttachApi(); return; }
     ktwVidApiState = "loading";
     var done = false;
+    var fallback = function () {
+      ktwVidApiState = "failed";
+      /* 실패·타임아웃일 때만 직접 iframe + postMessage 폴백 (성공 시 이중 생성 없음) */
+      if (!ktwVidClosed && ktwShowOpen() && !ktwVidFrame()) { try { ktwVidFallbackIframe(); } catch (e) {} }
+    };
     window.onYouTubeIframeAPIReady = function () {
       if (done) return;
       done = true;
@@ -11578,19 +11640,21 @@ document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
       var s = document.createElement("script");
       s.src = "https://www.youtube.com/iframe_api";
       s.async = true;
-      s.onerror = function () { if (done) return; done = true; ktwVidApiState = "failed"; };
+      s.onerror = function () { if (done) return; done = true; fallback(); };
       (document.head || document.documentElement).appendChild(s);
-    } catch (e) { ktwVidApiState = "failed"; return; }
+    } catch (e) { fallback(); return; }
     setTimeout(function () {
       if (done) return;
       done = true;
-      if (!(window.YT && window.YT.Player)) ktwVidApiState = "failed";   /* 실패: 직접 iframe + postMessage 폴백 */
-    }, 8000);
+      if (!(window.YT && window.YT.Player)) fallback();   /* 실패: 직접 iframe + postMessage 폴백 */
+    }, 4000);
   }
   function ktwVidBuild() {
     if (ktwVidClosed || !ktwShowOpen()) return;
     if (window.YT && window.YT.Player) { ktwVidAttachApi(); return; }
-    ktwVidFallbackIframe();
+    if (ktwVidApiState === "failed") { ktwVidFallbackIframe(); return; }
+    /* 먼저 fallback iframe 을 붙였다가 API 가 지우고 다시 만드는 이중 생성을 피한다:
+       API 를 먼저 요청하고, 실패·타임아웃(4s)일 때만 직접 iframe + postMessage 로 폴백 */
     ktwVidRequestApi();
   }
   function ktwVidDestroy() {
@@ -11599,7 +11663,7 @@ document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
     try {
       if (ktwVidPlayer && typeof ktwVidPlayer.destroy === "function") { isApi = true; ktwVidPlayer.destroy(); }
     } catch (e) {}
-    ktwVidPlayer = null; ktwVidReady = false;
+    ktwVidPlayer = null; ktwVidReady = false; ktwVidLastState = -1; ktwVidEverPlayed = false; ktwVidRetry = 0;
     var stage = ktwVidEl("ktwVideoStage");
     if (!stage) return;
     var f = stage.querySelector("iframe");
@@ -11720,6 +11784,41 @@ document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
       el.addEventListener("pointerdown", ktwVidPauseForHide, { capture: true, passive: true });
       el.addEventListener("click", ktwVidPauseForHide, true);
     });
+    /* 화면 밖(below the fold)이라 모바일 크롬이 자동 재생을 보류할 수 있어,
+       #ktwVideoBox 가 15% 이상 보이기 시작할 때 한 번 무음 재생을 건다 */
+    try {
+      var vbox = ktwVidEl("ktwVideoBox");
+      if (vbox && typeof IntersectionObserver === "function") {
+        var vIO = new IntersectionObserver(function (entries) {
+          try {
+            for (var i = 0; i < entries.length; i++) {
+              var en = entries[i];
+              if (en.isIntersecting) {
+                if (!ktwVidInView) { ktwVidInView = true; ktwVidNudge(); }
+              } else {
+                ktwVidInView = false;
+              }
+            }
+          } catch (e) {}
+        }, { threshold: 0.15 });
+        vIO.observe(vbox);
+      }
+    } catch (e) {}
+    /* 로드 시점 자동 재생이 막혀 멈춰 있으면, 문서 첫 터치/포인터 1회에 무음 재생 재시도
+       (영상 컨트롤·BGM·카피바라 링크는 제외 · 닫은 뒤에는 nudge 가 스스로 막는다) */
+    var ktwVidFirstGesture = function (e) {
+      try {
+        var t = e && e.target;
+        if (t && t.closest && t.closest("#ktwVideoClose, #ktwVideoSound, #ktwVideoReopen, #bgmBtn, #capyTopLink, #capyLink")) return;
+      } catch (err) {}
+      if (ktwVidGestureDone) return;
+      ktwVidGestureDone = true;
+      try { document.removeEventListener("pointerdown", ktwVidFirstGesture, true); } catch (err) {}
+      try { document.removeEventListener("touchstart", ktwVidFirstGesture, true); } catch (err) {}
+      ktwVidNudge();
+    };
+    document.addEventListener("pointerdown", ktwVidFirstGesture, true);
+    document.addEventListener("touchstart", ktwVidFirstGesture, { capture: true, passive: true });
     document.addEventListener("visibilitychange", function () {
       if (document.hidden) ktwVidPauseForHide(); else ktwVidResumeOnShow();
     });
