@@ -1277,6 +1277,10 @@
     border-bottom: 1px solid rgba(245, 196, 81, 0.18);
   }
   .ktw-video-meta { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+  .ktw-video-meta { padding: 6px 10px 0; }
+  .ktw-video-head { justify-content: flex-end; }
+  .kt-winter > #ktwVideoBox { margin-top: 0; }
+  .kt-winter > .ktw-head { margin-top: 8px; }
   .ktw-video-title {
     margin: 0; font-size: 12px; font-weight: 800; line-height: 1.35; color: #FFF6DC;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
@@ -1332,15 +1336,43 @@
   .ktw-video-reopen[hidden] { display: none !important; }
 
   /* 2026-12-24 모바일 첫 화면(y=0, 390×844): 빛 쇼 영상이 화면 아래 1/4 구간에 빼꼼 보이도록 겨울 헤더·여백만 조인다 */
+  /* 2026-12-24 상단 컴팩트(390×720 실가시 높이): 영상 위 안내 문구는 영상 밑으로 내리고,
+     Hero·댓글란·2×2 메뉴·탭은 읽기 편한 선에서 빈 여백/패딩만 가볍게 조여 #ktwVideoStage top <= 540px */
   @media (max-width: 480px) {
-    .kt-winter { padding-top: 8px; }
+    .wrap { padding-top: 8px; }
+    header { padding: 12px 14px 8px; gap: 8px; margin-bottom: 6px; }
+    .domain-pill { margin-bottom: 4px; }
+    .hdr-main { row-gap: 6px; }
+    .sub { margin-top: 2px; }
+    .hdr-main .hdr-right { gap: 4px; }
+    .hdr-right .wx-box { padding: 5px 10px; gap: 1px; }
+    .kt-comm-strip { padding: 6px 12px; }
+    .kt-gb { padding: 8px 12px; margin-bottom: 6px; }
+    .kt-gb-top { padding: 3px; }
+    .kt-gb-toggle-t { padding: 5px 9px; }
+    .kt-gb-capy { padding: 3px 8px 3px 5px; }
+    .sticky-nav { padding: 3px 0 1px; }
+    .hdr-highlights { padding: 8px; gap: 6px; margin-bottom: 4px; }
+    .hl-pill { padding: 7px 6px; }
+    .tabs { padding-bottom: 4px; margin-bottom: 4px; }
+    .tab-btn { padding: 7px 11px; }
+    .kt-winter { padding-top: 2px; }
+    .kt-winter > #ktwVideoBox { margin-top: 0; }
+    .ktw-video-head { padding: 1px 4px 1px 6px; }
+    .ktw-video-close { min-height: 24px; padding: 2px 8px; font-size: 10.5px; }
+    .ktw-video-meta { padding: 4px 8px 0; gap: 0; }
+    .ktw-video-title { font-size: 11.5px; line-height: 1.25; }
+    .ktw-video-channel { display: inline-block; padding: 6px 0; font-size: 10px; line-height: 1.3; }
+    .ktw-video-ctrl { padding: 6px 8px; gap: 5px; }
+    .ktw-video-snd, .ktw-video-yt { min-height: 34px; padding: 5px 8px; font-size: 11.5px; }
+    .kt-winter > .ktw-video-reopen { margin-top: 4px; }
+    .kt-winter > .ktw-head { margin-top: 6px; }
     .ktw-head { display: flex; flex-wrap: wrap; align-items: center; column-gap: 8px; padding: 0 2px; }
     .ktw-badge { flex: 0 0 auto; margin: 0; }
     .ktw-title { flex: 1 1 auto; min-width: 0; margin: 0; }
     .ktw-sub { flex: 1 1 100%; margin-top: 2px; font-size: 11.5px; line-height: 1.4; }
     .ktw-course { margin-top: 6px; padding: 8px 10px 10px; }
     .ktw-kicker { margin-bottom: 4px; }
-    .ktw-video { margin-top: 4px; }
   }
 
   /* SVG 반짝임 (모두 3초 이상 느린 alternate 페이드) */
@@ -1602,6 +1634,22 @@
     <!-- ❄️✨ 「명동 겨울밤 코스」 (겨울 한정 특별 코너 · 자체 제작 SVG + CSS 반짝임만 · 공식 YouTube 임베드 ua_1AKw3i8Q 1곳만) -->
     <section class="kt-winter" id="ktWinter" aria-labelledby="ktwTitle">
       <div class="ktw-sparkles" aria-hidden="true"></div>
+      <!-- 🎬 신세계스퀘어 빛 쇼 공식 유튜브 임베드 (영상 맨 위 · 2026-12-24 컴팩트) -->
+      <div class="ktw-video" id="ktwVideoBox">
+        <div class="ktw-video-head">
+          <button type="button" class="ktw-video-close" id="ktwVideoClose" aria-label="빛 쇼 영상 닫기">닫기 ✕</button>
+        </div>
+        <div class="ktw-video-stage" id="ktwVideoStage"></div>
+        <div class="ktw-video-meta">
+          <p class="ktw-video-title" id="ktwVideoTitle" lang="en">💫Send Your Holiday Wishes💫</p>
+          <a class="ktw-video-channel" id="ktwVideoChannel" href="https://www.youtube.com/@ShinsegaeDep" target="_blank" rel="noopener noreferrer">신세계백화점_SHINSEGAE ↗</a>
+        </div>
+        <div class="ktw-video-ctrl">
+          <button type="button" class="ktw-video-snd" id="ktwVideoSound" aria-pressed="false">🔇 소리 켜기</button>
+          <a class="ktw-video-yt" id="ktwVideoYt" href="https://www.youtube.com/watch?v=ua_1AKw3i8Q" target="_blank" rel="noopener noreferrer">YouTube에서 보기</a>
+        </div>
+      </div>
+      <button type="button" class="ktw-video-reopen" id="ktwVideoReopen" hidden>▶ 빛 쇼 영상 다시 보기</button>
       <div class="ktw-head">
         <span class="ktw-badge" id="ktwBadge">❄️ 겨울 한정 특별 코스</span>
         <h2 class="ktw-title" id="ktwTitle">명동 겨울밤 코스</h2>
@@ -1610,22 +1658,6 @@
 
       <article class="ktw-course" id="ktwLightShow">
         <h3 class="ktw-kicker" id="ktwLsKicker">① 신세계스퀘어 겨울 빛 쇼 · A WISHFUL HOLIDAY</h3>
-        <!-- 🎬 신세계스퀘어 빛 쇼 공식 유튜브 임베드 (공식 IFrame embed · 다운로드/재업로드 0 · 무음 자동재생 + 무한 반복) -->
-        <div class="ktw-video" id="ktwVideoBox">
-          <div class="ktw-video-head">
-            <div class="ktw-video-meta">
-              <p class="ktw-video-title" id="ktwVideoTitle" lang="en">💫Send Your Holiday Wishes💫</p>
-              <a class="ktw-video-channel" id="ktwVideoChannel" href="https://www.youtube.com/@ShinsegaeDep" target="_blank" rel="noopener noreferrer">신세계백화점_SHINSEGAE ↗</a>
-            </div>
-            <button type="button" class="ktw-video-close" id="ktwVideoClose" aria-label="빛 쇼 영상 닫기">닫기 ✕</button>
-          </div>
-          <div class="ktw-video-stage" id="ktwVideoStage"></div>
-          <div class="ktw-video-ctrl">
-            <button type="button" class="ktw-video-snd" id="ktwVideoSound" aria-pressed="false">🔇 소리 켜기</button>
-            <a class="ktw-video-yt" id="ktwVideoYt" href="https://www.youtube.com/watch?v=ua_1AKw3i8Q" target="_blank" rel="noopener noreferrer">YouTube에서 보기</a>
-          </div>
-        </div>
-        <button type="button" class="ktw-video-reopen" id="ktwVideoReopen" hidden>▶ 빛 쇼 영상 다시 보기</button>
         <div class="ktw-banner ktw-banner-ls" aria-hidden="true">
           <svg viewBox="0 0 328 118" xmlns="http://www.w3.org/2000/svg" focusable="false">
             <defs>
