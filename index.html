@@ -1223,6 +1223,7 @@
     animation: ktwBorderFlow 6s linear infinite;
     pointer-events: none;
   }
+  .ktw-banner[hidden] { display: none !important; }
   .ktw-banner svg { display: block; width: 100%; height: auto; }
   .ktw-cap {
     margin: 9px 2px 0; padding: 0 2px;
@@ -1329,6 +1330,18 @@
     word-break: keep-all; overflow-wrap: anywhere;
   }
   .ktw-video-reopen[hidden] { display: none !important; }
+
+  /* 2026-12-24 모바일 첫 화면(y=0, 390×844): 빛 쇼 영상이 화면 아래 1/4 구간에 빼꼼 보이도록 겨울 헤더·여백만 조인다 */
+  @media (max-width: 480px) {
+    .kt-winter { padding-top: 8px; }
+    .ktw-head { display: flex; flex-wrap: wrap; align-items: center; column-gap: 8px; padding: 0 2px; }
+    .ktw-badge { flex: 0 0 auto; margin: 0; }
+    .ktw-title { flex: 1 1 auto; min-width: 0; margin: 0; }
+    .ktw-sub { flex: 1 1 100%; margin-top: 2px; font-size: 11.5px; line-height: 1.4; }
+    .ktw-course { margin-top: 6px; padding: 8px 10px 10px; }
+    .ktw-kicker { margin-bottom: 4px; }
+    .ktw-video { margin-top: 4px; }
+  }
 
   /* SVG 반짝임 (모두 3초 이상 느린 alternate 페이드) */
   .ktw-tw { animation: ktwTw 3.2s ease-in-out infinite alternate; }
@@ -1597,6 +1610,22 @@
 
       <article class="ktw-course" id="ktwLightShow">
         <h3 class="ktw-kicker" id="ktwLsKicker">① 신세계스퀘어 겨울 빛 쇼 · A WISHFUL HOLIDAY</h3>
+        <!-- 🎬 신세계스퀘어 빛 쇼 공식 유튜브 임베드 (공식 IFrame embed · 다운로드/재업로드 0 · 무음 자동재생 + 무한 반복) -->
+        <div class="ktw-video" id="ktwVideoBox">
+          <div class="ktw-video-head">
+            <div class="ktw-video-meta">
+              <p class="ktw-video-title" id="ktwVideoTitle" lang="en">💫Send Your Holiday Wishes💫</p>
+              <a class="ktw-video-channel" id="ktwVideoChannel" href="https://www.youtube.com/@ShinsegaeDep" target="_blank" rel="noopener noreferrer">신세계백화점_SHINSEGAE ↗</a>
+            </div>
+            <button type="button" class="ktw-video-close" id="ktwVideoClose" aria-label="빛 쇼 영상 닫기">닫기 ✕</button>
+          </div>
+          <div class="ktw-video-stage" id="ktwVideoStage"></div>
+          <div class="ktw-video-ctrl">
+            <button type="button" class="ktw-video-snd" id="ktwVideoSound" aria-pressed="false">🔇 소리 켜기</button>
+            <a class="ktw-video-yt" id="ktwVideoYt" href="https://www.youtube.com/watch?v=ua_1AKw3i8Q" target="_blank" rel="noopener noreferrer">YouTube에서 보기</a>
+          </div>
+        </div>
+        <button type="button" class="ktw-video-reopen" id="ktwVideoReopen" hidden>▶ 빛 쇼 영상 다시 보기</button>
         <div class="ktw-banner ktw-banner-ls" aria-hidden="true">
           <svg viewBox="0 0 328 118" xmlns="http://www.w3.org/2000/svg" focusable="false">
             <defs>
@@ -1701,22 +1730,6 @@
           <a class="ktw-btn ktw-btn-gold" id="ktwVideoBtn" href="https://www.youtube.com/watch?v=ua_1AKw3i8Q" target="_blank" rel="noopener noreferrer">▶ 공식 영상 미리보기</a>
           <a class="ktw-btn ktw-btn-line" id="ktwLsMap" href="https://map.kakao.com/link/to/%EC%8B%A0%EC%84%B8%EA%B3%84%EB%B0%B1%ED%99%94%EC%A0%90%20%EB%B3%B8%EC%A0%90,37.560944,126.981003" data-glat="37.560944" data-glng="126.981003" data-gname="신세계백화점 본점" data-gmode="transit" target="_blank" rel="noopener noreferrer">📍 길찾기 (명동 본점)</a>
         </div>
-        <!-- 🎬 신세계스퀘어 빛 쇼 공식 유튜브 임베드 (공식 IFrame embed · 다운로드/재업로드 0 · 무음 자동재생 + 무한 반복) -->
-        <div class="ktw-video" id="ktwVideoBox">
-          <div class="ktw-video-head">
-            <div class="ktw-video-meta">
-              <p class="ktw-video-title" id="ktwVideoTitle" lang="en">💫Send Your Holiday Wishes💫</p>
-              <a class="ktw-video-channel" id="ktwVideoChannel" href="https://www.youtube.com/@ShinsegaeDep" target="_blank" rel="noopener noreferrer">신세계백화점_SHINSEGAE ↗</a>
-            </div>
-            <button type="button" class="ktw-video-close" id="ktwVideoClose" aria-label="빛 쇼 영상 닫기">닫기 ✕</button>
-          </div>
-          <div class="ktw-video-stage" id="ktwVideoStage"></div>
-          <div class="ktw-video-ctrl">
-            <button type="button" class="ktw-video-snd" id="ktwVideoSound" aria-pressed="false">🔇 소리 켜기</button>
-            <a class="ktw-video-yt" id="ktwVideoYt" href="https://www.youtube.com/watch?v=ua_1AKw3i8Q" target="_blank" rel="noopener noreferrer">YouTube에서 보기</a>
-          </div>
-        </div>
-        <button type="button" class="ktw-video-reopen" id="ktwVideoReopen" hidden>▶ 빛 쇼 영상 다시 보기</button>
         <p class="ktw-src" id="ktwLsSrc">영상 출처: Shinsegae Dept. Store Official (신세계백화점 공식 유튜브)</p>
       </article>
 
@@ -11741,6 +11754,9 @@ document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
     var box = ktwVidEl("ktwVideoBox"), reopen = ktwVidEl("ktwVideoReopen");
     var open = ktwShowOpen();
     if (box) { if (open && !ktwVidClosed) box.removeAttribute("hidden"); else box.setAttribute("hidden", ""); }
+    /* 중복 SVG 배너(A WISHFUL HOLIDAY)는 영상이 열려 있을 때만 숨기고, 닫기 ✕ 로 닫았을 때만 보인다 */
+    var lsBan = document.querySelector("#ktwLightShow .ktw-banner-ls");
+    if (lsBan) { if (open && !ktwVidClosed) lsBan.setAttribute("hidden", ""); else lsBan.removeAttribute("hidden"); }
     if (reopen) {
       reopen.textContent = T.videoReopen || "▶ 빛 쇼 영상 다시 보기";
       if (open && ktwVidClosed) reopen.removeAttribute("hidden"); else reopen.setAttribute("hidden", "");
