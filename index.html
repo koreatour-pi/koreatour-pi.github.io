@@ -974,7 +974,8 @@
     scroll-margin-top: 10px;
   }
   /* 댓글란 머리줄 — 누르면 펼쳐지고, 입력칸은 화면 위쪽에 놓인다 */
-  .kt-gb-head { display: flex; align-items: center; gap: 5px; width: 100%; min-width: 0; }
+  /* 2026-12-27 (#26716) : 머리줄 한 줄 고정(26px) · 트레인투어→카피바라 알약 2개가 390px 20개국 모두 들어간다 */
+  .kt-gb-head { display: flex; align-items: center; gap: 4px; width: 100%; min-width: 0; min-height: 26px; }
   .kt-gb-top {
     display: flex; align-items: center; gap: 5px; flex: 0 1 auto; min-width: 0;
     margin: 0; padding: 2px; border: 0; background: transparent;
@@ -983,8 +984,8 @@
   }
   .kt-gb-title {
     font-family: "Do Hyeon", "Pretendard", sans-serif;
-    font-size: 15px; letter-spacing: -0.01em; line-height: 1.25;
-    min-width: 0; white-space: normal; word-break: keep-all; overflow-wrap: anywhere;
+    font-size: 14px; letter-spacing: -0.01em; line-height: 1.25;
+    min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;   /* 좁으면 말줄임 — 머리줄은 늘 1줄 */
   }
   .kt-gb-num {
     flex: 0 0 auto;
@@ -1002,21 +1003,37 @@
   .kt-gb-toggle-t:active { transform: translateY(1px); }
   /* 2026-12-20 : 댓글란 줄 안 '게임·카피바라' 알약 (인라인 SVG 카피바라 로고 + 게임 인지 문구) */
   .kt-gb-capy {
-    flex: 0 0 auto; display: inline-flex; align-items: center; gap: 3px;
-    margin-left: auto;                    /* 댓글란+쓰기 뒤, 줄 맨 오른쪽 끝에 붙인다 */
-    padding: 4px 9px 4px 5px; border-radius: 999px;
+    flex: 0 0 auto; display: inline-flex; align-items: center; gap: 2px;
+    padding: 3px 7px 3px 5px; border-radius: 999px;   /* 2026-12-27 (#26716) : 트레인투어 알약과 한 줄에 들어가게 11px 로 축소 */
     border: 1.5px solid rgba(200, 75, 49, 0.42);
     background: var(--dancheong-soft); color: var(--dancheong);
     font-family: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-    font-size: 13px; font-weight: 700; line-height: 1.2;
+    font-size: 11px; font-weight: 700; line-height: 1.2;
     text-decoration: none; white-space: nowrap;
     transition: border-color 0.15s ease, background 0.15s ease;
   }
   .kt-gb-capy:hover { border-color: var(--dancheong); background: rgba(229, 107, 82, 0.24); }
   .kt-gb-capy:active { transform: translateY(1px); }
-  .kt-gb-capy-logo { display: inline-flex; width: 18px; height: 18px; flex: 0 0 18px; }
-  .kt-gb-capy-logo svg { display: block; width: 18px; height: 18px; }
-  .kt-gb-capy-go { font-size: 14px; font-weight: 700; line-height: 1; }
+  .kt-gb-capy-logo { display: inline-flex; width: 15px; height: 15px; flex: 0 0 15px; }
+  .kt-gb-capy-logo svg { display: block; width: 15px; height: 15px; }
+  .kt-gb-capy-go { font-size: 12px; font-weight: 700; line-height: 1; }
+  /* 2026-12-27 (#26716) : 🚄 트레인투어 알약 — 카피바라 알약 바로 앞(왼쪽) · 같은 줄 맨 오른쪽 묶음 */
+  .kt-gb-train {
+    flex: 0 0 auto; display: inline-flex; align-items: center; gap: 2px;
+    margin-left: auto;
+    padding: 3px 7px 3px 5px; border-radius: 999px;
+    border: 1.5px solid rgba(22, 107, 94, 0.42);
+    background: var(--jade-soft); color: var(--jade);
+    font-family: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    font-size: 11px; font-weight: 700; line-height: 1.2;
+    text-decoration: none; white-space: nowrap;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  .kt-gb-train:hover { border-color: var(--jade); background: rgba(22, 107, 94, 0.2); }
+  .kt-gb-train:active { transform: translateY(1px); }
+  .kt-gb-train-ico { font-size: 13px; line-height: 1; flex: 0 0 auto; }
+  .kt-gb-train-go { font-size: 12px; font-weight: 700; line-height: 1; }
+  .kt-gb-head .kt-gb-train + .kt-gb-capy { margin-left: 0; }   /* 트레인투어 알약이 앞에서 margin-left:auto 를 가져간다 */
   .kt-gb-body { padding-top: 2px; }
   .kt-gb-body[hidden] { display: none; }
   .kt-gb-sub { margin: 8px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.55; }
@@ -1873,8 +1890,7 @@
       <b class="kt-cs-num" id="ktVisitNum">–</b>
       <span class="kt-cs-dot" aria-hidden="true">·</span>
       <span aria-hidden="true">💬</span>
-      <span id="ktCmtLbl">여행자 댓글</span>
-      <b class="kt-cs-num" id="ktCmtNum">0</b>
+      <span id="ktCmtLbl">댓글·쓰기</span>
       <span class="kt-cs-go" aria-hidden="true">›</span>
     </button>
   </header>
@@ -1884,9 +1900,10 @@
     <div class="kt-gb-head">
       <button class="kt-gb-top" id="ktGbToggle" type="button" aria-expanded="false" aria-controls="ktGbBody">
         <span class="kt-gb-title" id="ktGbTitle" role="heading" aria-level="2">💬 여행자 댓글란</span>
-        <b class="kt-gb-num" id="ktGbNum">0</b>
       </button>
-      <button class="kt-gb-toggle-t" id="ktGbToggleTxt" type="button" aria-controls="ktGbBody" aria-expanded="false">✍️ 쓰기</button>
+      <a class="kt-gb-train" id="trainLink" href="https://traintour-main.pages.dev/" target="_top" rel="noopener noreferrer" aria-label="트레인투어 · 전국 기차역·지하철·관광열차 여행 가이드 열기">
+        <span class="kt-gb-train-ico" aria-hidden="true">🚄</span><span class="kt-gb-train-txt" id="trainLinkTxt">트레인투어</span><span class="kt-gb-train-go" aria-hidden="true">›</span>
+      </a>
       <a class="kt-gb-capy" id="capyTopLink" href="https://capybara3586.pinet.com" target="_top" rel="noopener noreferrer" aria-label="카피바라 우주 대작전 · 여행 중 한 판, 게임 열기">
         <span class="kt-gb-capy-logo" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" focusable="false" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10.8" fill="#EAF5FF" stroke="#7FB2DE" stroke-width="1.3"/><path d="M5.2 8.4c1.2-2 3-3.3 5.2-3.8" fill="none" stroke="#FFFFFF" stroke-width="1.2" stroke-linecap="round" opacity=".9"/><circle cx="7.5" cy="8.6" r="1.9" fill="#A9784B"/><circle cx="16.5" cy="8.6" r="1.9" fill="#A9784B"/><ellipse cx="12" cy="13.3" rx="6" ry="5" fill="#C99A63"/><ellipse cx="12" cy="15.3" rx="3" ry="2.1" fill="#9E6E42"/><ellipse cx="11.05" cy="14.8" rx=".55" ry=".42" fill="#4A2E16"/><ellipse cx="12.95" cy="14.8" rx=".55" ry=".42" fill="#4A2E16"/><circle cx="9.1" cy="12.1" r=".95" fill="#2B1B0E"/><circle cx="14.9" cy="12.1" r=".95" fill="#2B1B0E"/><circle cx="9.4" cy="11.8" r=".32" fill="#FFFFFF"/><circle cx="15.2" cy="11.8" r=".32" fill="#FFFFFF"/><circle cx="7.9" cy="14.3" r=".8" fill="#E58B72" opacity=".65"/><circle cx="16.1" cy="14.3" r=".8" fill="#E58B72" opacity=".65"/><circle cx="12" cy="5.6" r="2.2" fill="#F6C343" stroke="#E29A1C" stroke-width=".55"/><circle cx="12" cy="5.6" r="1.55" fill="#FFE9A8"/><path d="M12 4.3v2.6M10.9 4.9l2.2 1.5M13.1 4.9l-2.2 1.5" stroke="#E29A1C" stroke-width=".42" stroke-linecap="round"/></svg></span><span class="kt-gb-capy-txt" id="capyTopLinkTxt">게임·카피바라</span><span class="kt-gb-capy-go" aria-hidden="true">›</span>
       </a>
@@ -6128,7 +6145,7 @@ function bgmResumeGesture(e) {
   /* 방문객이 BGM 버튼을 직접 눌렀을 때는 버튼 동작에 맡긴다 */
   const t = e && e.target;
   /* BGM 버튼·카피바라로 넘어가는 링크 터치는 이 손짓에서 제외한다 (링크를 누르며 BGM 이 켜지지 않게) */
-  if (t && t.closest && t.closest("#bgmBtn, #capyTopLink, #capyLink, #ktwVideoBox, #ktwVideoReopen, #ktwYtBox")) return;
+  if (t && t.closest && t.closest("#bgmBtn, #capyTopLink, #capyLink, #trainLink, #ktwVideoBox, #ktwVideoReopen, #ktwYtBox")) return;
   if (!bgmOn || bgmSuspended || document.hidden) return;
   if (bgmVideoSoundActive()) return;   /* 영상 소리가 켜져 있으면 어떤 손짓(터치·클릭·키)으로도 BGM 을 다시 켜지 않는다 */
   if (!bgmAudio.paused && !bgmAudio.muted) { bgmDisarmResume(); return; }  /* 이미 소리 나는 중 */
@@ -6341,7 +6358,7 @@ bgmAudio.addEventListener("error", () => {
    · document.hidden === true · pagehide · beforeunload 에서도 즉시 멈춘다
    · 코리아투어로 다시 돌아오면(pageshow · !document.hidden) bgmOn === true 일 때만 재개 */
 (function bgmGuardInit() {
-  const capyLinks = ["capyTopLink", "capyLink"].map((id) => document.getElementById(id)).filter(Boolean);
+  const capyLinks = ["capyTopLink", "capyLink", "trainLink"].map((id) => document.getElementById(id)).filter(Boolean);
   capyLinks.forEach((el) => {
     el.addEventListener("pointerdown", bgmSuspend, { capture: true, passive: true });
     el.addEventListener("click", bgmSuspend, true);
@@ -7372,7 +7389,11 @@ const I18N = {
     capyTitle: "카피바라 우주 대작전",
     capyShort: "게임·카피바라",
     capySub: "여행 중 한 판 · 잠깐 쉬어 가는 우주 슈팅",
-    capyAria: "카피바라 우주 대작전 · 여행 중 한 판, 게임 열기"
+    capyAria: "카피바라 우주 대작전 · 여행 중 한 판, 게임 열기",
+    trainTitle: "트레인투어",
+    trainSub: "전국 기차역 · 지하철 · 관광열차 여행 가이드",
+    trainAria: "트레인투어 · 전국 기차역·지하철·관광열차 여행 가이드 열기"
+
   },
   en: {
     appTitle: "KoreaTour", appTag: "Visit Korea Guide",
@@ -7397,7 +7418,11 @@ const I18N = {
     capyTitle: "Capybara Space Mission",
     capyShort: "Game · Capybara",
     capySub: "One quick round on your trip · a little space shooter",
-    capyAria: "Open Capybara Space Mission · one quick round on your trip"
+    capyAria: "Open Capybara Space Mission · one quick round on your trip",
+    trainTitle: "TrainTour",
+    trainSub: "Korea rail travel guide — stations, city subways & scenic trains",
+    trainAria: "Open TrainTour · Korea rail travel guide"
+
   },
   ja: {
     appTitle: "KoreaTour", appTag: "韓国旅行ガイド",
@@ -7422,7 +7447,11 @@ const I18N = {
     capyTitle: "カピバラ宇宙大作戦",
     capyShort: "ゲーム・カピバラ",
     capySub: "旅の合間に1プレイ · ちょっと休める宇宙シューティング",
-    capyAria: "カピバラ宇宙大作戦 · 旅の合間に1プレイ、ゲームを開く"
+    capyAria: "カピバラ宇宙大作戦 · 旅の合間に1プレイ、ゲームを開く",
+    trainTitle: "トレイントゥア",
+    trainSub: "全国の駅・都市鉄道・観光列車 旅行ガイド",
+    trainAria: "トレイントゥア · 韓国鉄道旅行ガイドを開く"
+
   },
   zh: {
     appTitle: "KoreaTour", appTag: "韩国旅游指南",
@@ -7447,7 +7476,11 @@ const I18N = {
     capyTitle: "水豚宇宙大作战",
     capyShort: "游戏 · 水豚",
     capySub: "旅途中来一局 · 轻松一下的太空射击",
-    capyAria: "打开水豚宇宙大作战 · 旅途中来一局"
+    capyAria: "打开水豚宇宙大作战 · 旅途中来一局",
+    trainTitle: "列车游",
+    trainSub: "韩国各地火车站 · 城市地铁 · 观光列车 旅行指南",
+    trainAria: "打开列车游 · 韩国铁路旅行指南"
+
   },
   zhTW: {
     appTitle: "KoreaTour", appTag: "韓國旅遊指南",
@@ -7472,7 +7505,11 @@ const I18N = {
     capyTitle: "水豚宇宙大作戰",
     capyShort: "遊戲 · 水豚",
     capySub: "旅途中來一局 · 輕鬆一下的太空射擊",
-    capyAria: "開啟水豚宇宙大作戰 · 旅途中來一局"
+    capyAria: "開啟水豚宇宙大作戰 · 旅途中來一局",
+    trainTitle: "列車遊",
+    trainSub: "韓國各地火車站 · 城市地鐵 · 觀光列車 旅行指南",
+    trainAria: "開啟列車遊 · 韓國鐵道旅行指南"
+
   },
   vi: {
     appTitle: "KoreaTour", appTag: "Cẩm nang du lịch Hàn Quốc",
@@ -7497,7 +7534,11 @@ const I18N = {
     capyTitle: "Capybara Đại Chiến Vũ Trụ",
     capyShort: "Game · Capybara",
     capySub: "Một ván giữa chuyến đi · game bắn súng không gian nhẹ nhàng",
-    capyAria: "Mở Capybara Đại Chiến Vũ Trụ · một ván giữa chuyến đi"
+    capyAria: "Mở Capybara Đại Chiến Vũ Trụ · một ván giữa chuyến đi",
+    trainTitle: "TrainTour",
+    trainSub: "Cẩm nang du lịch đường sắt Hàn Quốc — nhà ga, tàu điện ngầm & tàu du lịch",
+    trainAria: "Mở TrainTour · cẩm nang du lịch đường sắt Hàn Quốc"
+
   },
   id: {
     appTitle: "KoreaTour", appTag: "Panduan Wisata Korea",
@@ -7522,7 +7563,11 @@ const I18N = {
     capyTitle: "Capybara Misi Antariksa",
     capyShort: "Game · Capibara",
     capySub: "Satu ronde di tengah jalan-jalan · tembak-tembakan antariksa singkat",
-    capyAria: "Buka Capybara Misi Antariksa · satu ronde di tengah jalan-jalan"
+    capyAria: "Buka Capybara Misi Antariksa · satu ronde di tengah jalan-jalan",
+    trainTitle: "TrainTour",
+    trainSub: "Panduan wisata kereta Korea — stasiun, kereta bawah tanah & kereta wisata",
+    trainAria: "Buka TrainTour · panduan wisata kereta Korea"
+
   },
   ms: {
     appTitle: "KoreaTour", appTag: "Panduan Pelancongan Korea",
@@ -7547,7 +7592,11 @@ const I18N = {
     capyTitle: "Capybara Misi Angkasa",
     capyShort: "Game · Kapibara",
     capySub: "Satu pusingan di tengah perjalanan · permainan tembak angkasa ringkas",
-    capyAria: "Buka Capybara Misi Angkasa · satu pusingan di tengah perjalanan"
+    capyAria: "Buka Capybara Misi Angkasa · satu pusingan di tengah perjalanan",
+    trainTitle: "TrainTour",
+    trainSub: "Panduan perjalanan rel Korea — stesen, LRT/MRT & kereta pelancongan",
+    trainAria: "Buka TrainTour · panduan pelancongan rel Korea"
+
   },
   th: {
     appTitle: "KoreaTour", appTag: "คู่มือเที่ยวเกาหลี",
@@ -7572,7 +7621,11 @@ const I18N = {
     capyTitle: "คาปิบารา ปฏิบัติการอวกาศ",
     capyShort: "เกม · คาปิบารา",
     capySub: "เล่นสักรอบระหว่างเดินทาง · เกมยิงอวกาศพักสายตา",
-    capyAria: "เปิดคาปิบารา ปฏิบัติการอวกาศ · เล่นสักรอบระหว่างเดินทาง"
+    capyAria: "เปิดคาปิบารา ปฏิบัติการอวกาศ · เล่นสักรอบระหว่างเดินทาง",
+    trainTitle: "TrainTour",
+    trainSub: "คู่มือเดินทางรถไฟเกาหลี — สถานี รถไฟใต้ดิน และรถไฟท่องเที่ยว",
+    trainAria: "เปิด TrainTour · คู่มือเดินทางรถไฟเกาหลี"
+
   },
   hi: {
     appTitle: "KoreaTour", appTag: "कोरिया यात्रा गाइड",
@@ -7597,7 +7650,11 @@ const I18N = {
     capyTitle: "कैपीबारा अंतरिक्ष मिशन",
     capyShort: "गेम · कैपीबारा",
     capySub: "यात्रा के बीच एक राउंड · हल्का अंतरिक्ष शूटिंग गेम",
-    capyAria: "कैपीबारा अंतरिक्ष मिशन खोलें · यात्रा के बीच एक राउंड"
+    capyAria: "कैपीबारा अंतरिक्ष मिशन खोलें · यात्रा के बीच एक राउंड",
+    trainTitle: "ट्रेनटूर",
+    trainSub: "कोरिया रेल यात्रा गाइड — स्टेशन, मेट्रो और पर्यटन ट्रेनें",
+    trainAria: "ट्रेनटूर खोलें · कोरिया रेल यात्रा गाइड"
+
   },
   fil: {
     appTitle: "KoreaTour", appTag: "Gabay sa Korea",
@@ -7622,7 +7679,11 @@ const I18N = {
     capyTitle: "Capybara Misyon sa Kalawakan",
     capyShort: "Game · Capybara",
     capySub: "Isang rundang pahinga sa biyahe · maliit na space shooter",
-    capyAria: "Buksan ang Capybara Misyon sa Kalawakan · isang rundang pahinga sa biyahe"
+    capyAria: "Buksan ang Capybara Misyon sa Kalawakan · isang rundang pahinga sa biyahe",
+    trainTitle: "TrainTour",
+    trainSub: "Gabay sa paglalakbay sa tren ng Korea — istasyon, subway at tourist train",
+    trainAria: "Buksan ang TrainTour · gabay sa paglalakbay sa tren ng Korea"
+
   },
   es: {
     appTitle: "KoreaTour", appTag: "Guía de viaje de Corea",
@@ -7647,7 +7708,11 @@ const I18N = {
     capyTitle: "Misión Espacial Capibara",
     capyShort: "Juego · Capibara",
     capySub: "Una partida rápida en tu viaje · un pequeño shooter espacial",
-    capyAria: "Abrir Misión Espacial Capibara · una partida rápida en tu viaje"
+    capyAria: "Abrir Misión Espacial Capibara · una partida rápida en tu viaje",
+    trainTitle: "TrainTour",
+    trainSub: "Guía de viaje en tren por Corea: estaciones, metro y trenes turísticos",
+    trainAria: "Abrir TrainTour · guía de viaje en tren por Corea"
+
   },
   fr: {
     appTitle: "KoreaTour", appTag: "Guide de voyage en Corée",
@@ -7672,7 +7737,11 @@ const I18N = {
     capyTitle: "Mission spatiale Capybara",
     capyShort: "Jeu · Capybara",
     capySub: "Une partie rapide en voyage · un petit shooter spatial",
-    capyAria: "Ouvrir Mission spatiale Capybara · une partie rapide en voyage"
+    capyAria: "Ouvrir Mission spatiale Capybara · une partie rapide en voyage",
+    trainTitle: "TrainTour",
+    trainSub: "Guide des voyages en train en Corée : gares, métro et trains touristiques",
+    trainAria: "Ouvrir TrainTour · guide des voyages en train en Corée"
+
   },
   de: {
     appTitle: "KoreaTour", appTag: "Reiseführer Korea",
@@ -7697,7 +7766,11 @@ const I18N = {
     capyTitle: "Capybara Weltraum-Mission",
     capyShort: "Spiel · Capybara",
     capySub: "Eine schnelle Runde auf der Reise · ein kleiner Weltraum-Shooter",
-    capyAria: "Capybara Weltraum-Mission öffnen · eine schnelle Runde auf der Reise"
+    capyAria: "Capybara Weltraum-Mission öffnen · eine schnelle Runde auf der Reise",
+    trainTitle: "TrainTour",
+    trainSub: "Reiseführer für Bahnreisen in Korea: Bahnhöfe, U-Bahn & Ausflugszüge",
+    trainAria: "TrainTour öffnen · Reiseführer für Bahnreisen in Korea"
+
   },
   it: {
     appTitle: "KoreaTour", appTag: "Guida turistica della Corea",
@@ -7722,7 +7795,11 @@ const I18N = {
     capyTitle: "Missione spaziale Capibara",
     capyShort: "Gioco · Capibara",
     capySub: "Una partita veloce in viaggio · un piccolo sparatutto spaziale",
-    capyAria: "Apri Missione spaziale Capibara · una partita veloce in viaggio"
+    capyAria: "Apri Missione spaziale Capibara · una partita veloce in viaggio",
+    trainTitle: "TrainTour",
+    trainSub: "Guida ai viaggi in treno in Corea: stazioni, metro e treni turistici",
+    trainAria: "Apri TrainTour · guida ai viaggi in treno in Corea"
+
   },
   pt: {
     appTitle: "KoreaTour", appTag: "Guia de viagem da Coreia",
@@ -7747,7 +7824,11 @@ const I18N = {
     capyTitle: "Missão Espacial Capivara",
     capyShort: "Jogo · Capivara",
     capySub: "Uma partida rápida na viagem · um pequeno shooter espacial",
-    capyAria: "Abrir Missão Espacial Capivara · uma partida rápida na viagem"
+    capyAria: "Abrir Missão Espacial Capivara · uma partida rápida na viagem",
+    trainTitle: "TrainTour",
+    trainSub: "Guia de viagens de trem na Coreia: estações, metrô e trens turísticos",
+    trainAria: "Abrir TrainTour · guia de viagens de trem na Coreia"
+
   },
   ru: {
     appTitle: "KoreaTour", appTag: "Путеводитель по Корее",
@@ -7772,7 +7853,11 @@ const I18N = {
     capyTitle: "Космическая миссия Капибары",
     capyShort: "Игра · Капибара",
     capySub: "Одна быстрая партия в поездке · небольшой космический шутер",
-    capyAria: "Открыть Космическую миссию Капибары · одна быстрая партия в поездке"
+    capyAria: "Открыть Космическую миссию Капибары · одна быстрая партия в поездке",
+    trainTitle: "ТрейнТур",
+    trainSub: "Путеводитель по железным дорогам Кореи: вокзалы, метро и туристические поезда",
+    trainAria: "Открыть ТрейнТур · путеводитель по железным дорогам Кореи"
+
   },
   ar: {
     appTitle: "KoreaTour", appTag: "دليل السفر إلى كوريا",
@@ -7797,7 +7882,11 @@ const I18N = {
     capyTitle: "مهمة الفضاء كابيبارا",
     capyShort: "لعبة · كابيبارا",
     capySub: "جولة سريعة في الرحلة · لعبة تصويب فضائية قصيرة",
-    capyAria: "افتح مهمة الفضاء كابيبارا · جولة سريعة في الرحلة"
+    capyAria: "افتح مهمة الفضاء كابيبارا · جولة سريعة في الرحلة",
+    trainTitle: "ترين تور",
+    trainSub: "دليل السفر بالقطار في كوريا — المحطات والمترو وقطارات الرحلات",
+    trainAria: "افتح ترين تور · دليل السفر بالقطار في كوريا"
+
   },
   tr: {
     appTitle: "KoreaTour", appTag: "Kore Gezi Rehberi",
@@ -7822,7 +7911,11 @@ const I18N = {
     capyTitle: "Kapibara Uzay Görevi",
     capyShort: "Oyun · Kapibara",
     capySub: "Yolculukta bir el · kısa bir uzay atış oyunu",
-    capyAria: "Kapibara Uzay Görevi'ni aç · yolculukta bir el"
+    capyAria: "Kapibara Uzay Görevi'ni aç · yolculukta bir el",
+    trainTitle: "TrainTour",
+    trainSub: "Kore'de tren yolculuğu rehberi — istasyonlar, metro ve turistik trenler",
+    trainAria: "TrainTour'u aç · Kore tren yolculuğu rehberi"
+
   },
   nl: {
     appTitle: "KoreaTour", appTag: "Reizigersgids voor Korea",
@@ -7847,7 +7940,11 @@ const I18N = {
     capyTitle: "Capybara Ruimtemissie",
     capyShort: "Spel · Capybara",
     capySub: "Eén snel potje onderweg · een kleine ruimteshooter",
-    capyAria: "Capybara Ruimtemissie openen · één snel potje onderweg"
+    capyAria: "Capybara Ruimtemissie openen · één snel potje onderweg",
+    trainTitle: "TrainTour",
+    trainSub: "Reisgids voor treinreizen in Korea: stations, metro en toeristische treinen",
+    trainAria: "TrainTour openen · reisgids voor treinreizen in Korea"
+
   }
 };
 function tr() { return I18N[lang] || I18N.en; }
@@ -7855,6 +7952,30 @@ function tr() { return I18N[lang] || I18N.en; }
 function withLangQuery(href) {
   const base = String(href || "").split("#")[0].split("?")[0];
   return base ? base + "?lang=" + encodeURIComponent(lang) : href;
+}
+
+/* 2026-12-27 : 트레인투어 연결 — 호스트 자동 분기 + ?lang= 연동
+   · 파이 브라우저 / PiNet (pinet.com 래퍼 · PiBrowser UA · pinet referrer) → 메인넷 https://traintour7183.pinet.com
+   · 일반 브라우저 직접 접속 (pages.dev · github.io · 로컬 · 미니앱)        → https://traintour-main.pages.dev
+     (PiNet Unverified 경고 없이 바로 열린다) */
+var TRAINTOUR_PINET_URL = "https://traintour7183.pinet.com/";
+var TRAINTOUR_PAGES_URL = "https://traintour-main.pages.dev/";
+function trainTourBaseFor(host, ua, ref) {
+  host = String(host || "").toLowerCase();
+  ua = String(ua || "");
+  ref = String(ref || "").toLowerCase();
+  var inPi = /\.pinet\.com$/.test(host) || /PiBrowser|Pi\s*Network/i.test(ua) || /pinet\.com/.test(ref);
+  return inPi ? TRAINTOUR_PINET_URL : TRAINTOUR_PAGES_URL;
+}
+function trainTourBase() {
+  var host = "", ua = "", ref = "";
+  try { host = location.hostname || ""; } catch (e) {}
+  try { ua = navigator.userAgent || ""; } catch (e) {}
+  try { ref = document.referrer || ""; } catch (e) {}
+  return trainTourBaseFor(host, ua, ref);
+}
+function trainTourHref() {
+  return trainTourBase() + "?lang=" + encodeURIComponent(lang);
 }
 
 
@@ -7913,6 +8034,14 @@ function render() {
     if (capyTopTxt && T.capyShort) capyTopTxt.textContent = T.capyShort;
     capyTop.setAttribute("aria-label", T.capyAria || T.capyTitle || "Capybara Space Mission");
     capyTop.setAttribute("href", withLangQuery(capyTop.getAttribute("href")));
+  }
+  /* 2026-12-27 (#26716) : 댓글란 머리줄 트레인투어 알약 (카피바라 알약 바로 앞 · 20개국 문구 · 호스트 자동 분기 + ?lang=) */
+  const trainLink = document.getElementById("trainLink");
+  if (trainLink) {
+    const trainTxtEl = document.getElementById("trainLinkTxt");
+    if (trainTxtEl && T.trainTitle) trainTxtEl.textContent = T.trainTitle;
+    trainLink.setAttribute("aria-label", T.trainAria || T.trainTitle || "TrainTour");
+    trainLink.setAttribute("href", trainTourHref());
   }
 
   const pillEls = document.querySelectorAll("#hdrHighlights .hl-pill");
@@ -9862,7 +9991,7 @@ document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
   var GB_KEEP = 60;
 
   var COMM = {
-    ko: { visit: "방문자", comments: "여행자 댓글", title: "💬 여행자 댓글란",
+    ko: { visit: "방문자", comments: "여행자 댓글", write: "댓글·쓰기", title: "💬 여행자 댓글란",
       sub: "다녀가신 여행자분의 한 줄 후기나 궁금한 점을 남겨 주세요. 닉네임은 비워 두셔도 괜찮아요.",
       nickPh: "닉네임 (선택 · 예: 여행자)", msgPh: "한 줄 댓글을 남겨 주세요 (최대 200자)",
       submit: "등록", empty: "아직 댓글이 없어요. 첫 번째 여행자 후기를 남겨 보세요!",
@@ -9870,7 +9999,7 @@ document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
       removed: "댓글을 지웠어요.", anon: "익명 여행자",
       note: "이 방명록은 보신 기기에 저장돼요. Pi 로그인은 선택이며, 개인정보는 수집하지 않습니다.",
       go: "여행자 댓글란으로 이동" },
-    en: { visit: "Visitors", comments: "Traveler comments", title: "💬 Traveler Guestbook",
+    en: { visit: "Visitors", comments: "Traveler comments", write: "Comments · Write", title: "💬 Traveler Guestbook",
       sub: "Leave a one-line review or a question for other travelers. A nickname is optional.",
       nickPh: "Nickname (optional)", msgPh: "Write a one-line comment (up to 200 characters)",
       submit: "Post", empty: "No comments yet. Be the first to leave a travel note!",
@@ -9878,7 +10007,7 @@ document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
       removed: "Comment deleted.", anon: "Anonymous traveler",
       note: "This guestbook is saved on your own device. Pi sign-in is optional, and no personal data is collected.",
       go: "Go to the traveler guestbook" },
-    ja: { visit: "訪問者", comments: "旅行者コメント", title: "💬 旅行者コメント欄",
+    ja: { visit: "訪問者", comments: "旅行者コメント", write: "コメント・書く", title: "💬 旅行者コメント欄",
       sub: "訪れた方のひとこと感想や質問をお寄せください。ニックネームは任意です。",
       nickPh: "ニックネーム（任意）", msgPh: "ひとことコメントを入力（200文字まで）",
       submit: "投稿", empty: "まだコメントはありません。最初の旅行記念を残してみましょう！",
@@ -9886,7 +10015,7 @@ document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
       removed: "コメントを削除しました。", anon: "匿名の旅行者",
       note: "このコメント欄はご利用の端末に保存されます。Pi ログインは任意で、個人情報の収集はありません。",
       go: "旅行者コメント欄へ移動" },
-    zh: { visit: "访客", comments: "游客留言", title: "💬 游客留言板",
+    zh: { visit: "访客", comments: "游客留言", write: "留言 · 写留言", title: "💬 游客留言板",
       sub: "欢迎留下一句旅行感想或疑问，昵称可以不填。",
       nickPh: "昵称（可选）", msgPh: "写一句留言（最多200字）",
       submit: "发布", empty: "还没有留言，来写下第一条旅行感想吧！",
@@ -9894,7 +10023,7 @@ document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
       removed: "留言已删除。", anon: "匿名游客",
       note: "本留言板保存在您的设备上。Pi 登录为可选项，不收集个人信息。",
       go: "前往游客留言板" },
-    zhTW: { visit: "訪客", comments: "旅客留言", title: "💬 旅客留言板",
+    zhTW: { visit: "訪客", comments: "旅客留言", write: "留言 · 寫留言", title: "💬 旅客留言板",
       sub: "歡迎留下一句旅行心得或疑問，暱稱可以不填。",
       nickPh: "暱稱（選填）", msgPh: "寫一句留言（最多200字）",
       submit: "張貼", empty: "還沒有留言，來留下第一則旅行心得吧！",
@@ -9902,7 +10031,7 @@ document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
       removed: "留言已刪除。", anon: "匿名旅客",
       note: "本留言板保存在您的裝置上。Pi 登入為選填，不收集個人資料。",
       go: "前往旅客留言板" },
-    vi: { visit: "Lượt truy cập", comments: "Bình luận du khách", title: "💬 Sổ lưu bút du khách",
+    vi: { visit: "Lượt truy cập", comments: "Bình luận du khách", write: "Bình luận · Viết", title: "💬 Sổ lưu bút du khách",
       sub: "Hãy để lại một dòng cảm nhận hoặc câu hỏi cho du khách khác. Biệt danh không bắt buộc.",
       nickPh: "Biệt danh (không bắt buộc)", msgPh: "Viết một dòng bình luận (tối đa 200 ký tự)",
       submit: "Gửi", empty: "Chưa có bình luận nào. Hãy là người đầu tiên để lại cảm nhận!",
@@ -9910,7 +10039,7 @@ document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
       removed: "Đã xóa bình luận.", anon: "Du khách ẩn danh",
       note: "Sổ lưu bút này được lưu trên thiết bị của bạn. Đăng nhập Pi là tùy chọn và không thu thập thông tin cá nhân.",
       go: "Đi tới sổ lưu bút du khách" },
-    id: { visit: "Pengunjung", comments: "Komentar pelancong", title: "💬 Buku tamu pelancong",
+    id: { visit: "Pengunjung", comments: "Komentar pelancong", write: "Komentar · Tulis", title: "💬 Buku tamu pelancong",
       sub: "Tinggalkan satu baris ulasan atau pertanyaan untuk pelancong lain. Nama panggilan opsional.",
       nickPh: "Nama panggilan (opsional)", msgPh: "Tulis satu baris komentar (maks. 200 karakter)",
       submit: "Kirim", empty: "Belum ada komentar. Jadilah yang pertama meninggalkan catatan!",
@@ -9918,7 +10047,7 @@ document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
       removed: "Komentar dihapus.", anon: "Pelancong anonim",
       note: "Buku tamu ini disimpan di perangkat Anda. Login Pi bersifat opsional dan tidak mengumpulkan data pribadi.",
       go: "Buka buku tamu pelancong" },
-    ms: { visit: "Pelawat", comments: "Komen pelancong", title: "💬 Buku tetamu pelancong",
+    ms: { visit: "Pelawat", comments: "Komen pelancong", write: "Komen · Tulis", title: "💬 Buku tetamu pelancong",
       sub: "Tinggalkan satu baris ulasan atau soalan untuk pelancong lain. Nama samaran pilihan.",
       nickPh: "Nama samaran (pilihan)", msgPh: "Tulis satu baris komen (maksimum 200 aksara)",
       submit: "Hantar", empty: "Belum ada komen. Jadilah orang pertama meninggalkan catatan!",
@@ -9926,7 +10055,7 @@ document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
       removed: "Komen dipadam.", anon: "Pelancong tanpa nama",
       note: "Buku tetamu ini disimpan pada peranti anda. Log masuk Pi adalah pilihan dan tiada pengumpulan data peribadi.",
       go: "Pergi ke buku tetamu pelancong" },
-    th: { visit: "ผู้เข้าชม", comments: "ความคิดเห็นนักท่องเที่ยว", title: "💬 สมุดเยี่ยมชมนักท่องเที่ยว",
+    th: { visit: "ผู้เข้าชม", comments: "ความคิดเห็นนักท่องเที่ยว", write: "ความคิดเห็น · เขียน", title: "💬 สมุดเยี่ยมชมนักท่องเที่ยว",
       sub: "ฝากความประทับใจหนึ่งบรรทัดหรือคำถามถึงนักท่องเที่ยวคนอื่นได้เลย ไม่ต้องใส่ชื่อเล่นก็ได้",
       nickPh: "ชื่อเล่น (ไม่บังคับ)", msgPh: "เขียนความคิดเห็นหนึ่งบรรทัด (ไม่เกิน 200 ตัวอักษร)",
       submit: "ส่ง", empty: "ยังไม่มีความคิดเห็น มาเป็นคนแรกที่ฝากข้อความกันเถอะ!",
@@ -9934,7 +10063,7 @@ document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
       removed: "ลบความคิดเห็นแล้ว", anon: "นักท่องเที่ยวไม่ระบุชื่อ",
       note: "สมุดเยี่ยมชมนี้บันทึกไว้ในเครื่องของคุณ การเข้าสู่ระบบ Pi เป็นทางเลือก และไม่เก็บข้อมูลส่วนตัว",
       go: "ไปที่สมุดเยี่ยมชมนักท่องเที่ยว" },
-    hi: { visit: "आगंतुक", comments: "यात्री टिप्पणियाँ", title: "💬 यात्री अतिथि-पुस्तिका",
+    hi: { visit: "आगंतुक", comments: "यात्री टिप्पणियाँ", write: "टिप्पणी · लिखें", title: "💬 यात्री अतिथि-पुस्तिका",
       sub: "एक पंक्ति की समीक्षा या सवाल छोड़ें। उपनाम देना ज़रूरी नहीं है।",
       nickPh: "उपनाम (वैकल्पिक)", msgPh: "एक पंक्ति की टिप्पणी लिखें (अधिकतम 200 अक्षर)",
       submit: "पोस्ट करें", empty: "अभी कोई टिप्पणी नहीं है। पहली यात्रा-टिप्पणी आप लिखें!",
@@ -9942,7 +10071,7 @@ document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
       removed: "टिप्पणी हटा दी गई।", anon: "अज्ञात यात्री",
       note: "यह अतिथि-पुस्तिका आपके ही डिवाइस में सहेजी जाती है। Pi लॉगिन वैकल्पिक है और कोई व्यक्तिगत जानकारी नहीं ली जाती।",
       go: "यात्री अतिथि-पुस्तिका पर जाएँ" },
-    fil: { visit: "Bisita", comments: "Komento ng manlalakbay", title: "💬 Guestbook ng Manlalakbay",
+    fil: { visit: "Bisita", comments: "Komento ng manlalakbay", write: "Komento · Sumulat", title: "💬 Guestbook ng Manlalakbay",
       sub: "Mag-iwan ng isang linyang review o tanong para sa ibang manlalakbay. Opsyonal ang palayaw.",
       nickPh: "Palayaw (opsyonal)", msgPh: "Sumulat ng isang linyang komento (hanggang 200 karakter)",
       submit: "I-post", empty: "Wala pang komento. Ikaw ang maunang mag-iwan ng tala!",
@@ -9950,15 +10079,15 @@ document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
       removed: "Nabura ang komento.", anon: "Hindi kilalang manlalakbay",
       note: "Naka-save ang guestbook na ito sa iyong device. Opsyonal ang Pi login at walang kinokolektang personal na impormasyon.",
       go: "Pumunta sa guestbook ng manlalakbay" },
-    es: { visit: "Visitantes", comments: "Comentarios de viajeros", title: "💬 Libro de visitas de viajeros", sub: "Deja una opinión en una línea o una pregunta para otros viajeros. El apodo es opcional.", nickPh: "Apodo (opcional)", msgPh: "Escribe un comentario en una línea (máx. 200 caracteres)", submit: "Publicar", empty: "Aún no hay comentarios. ¡Sé el primero en dejar una nota de viaje!", needMsg: "Escribe primero un comentario.", saved: "¡Tu comentario se ha publicado. Gracias!", removed: "Comentario eliminado.", anon: "Viajero anónimo", note: "Este libro de visitas se guarda en tu propio dispositivo. El inicio de sesión con Pi es opcional y no se recogen datos personales.", go: "Ir al libro de visitas de viajeros" },
-    fr: { visit: "Visiteurs", comments: "Commentaires des voyageurs", title: "💬 Livre d'or des voyageurs", sub: "Laissez un avis en une ligne ou une question pour les autres voyageurs. Le pseudo est facultatif.", nickPh: "Pseudo (facultatif)", msgPh: "Écrivez un commentaire d'une ligne (200 caractères max)", submit: "Publier", empty: "Aucun commentaire pour l'instant. Soyez le premier à laisser une note de voyage !", needMsg: "Veuillez d'abord écrire un commentaire.", saved: "Votre commentaire est publié. Merci !", removed: "Commentaire supprimé.", anon: "Voyageur anonyme", note: "Ce livre d'or est enregistré sur votre appareil. La connexion Pi est facultative et aucune donnée personnelle n'est collectée.", go: "Aller au livre d'or des voyageurs" },
-    de: { visit: "Besucher", comments: "Reisenden-Kommentare", title: "💬 Gästebuch der Reisenden", sub: "Hinterlasse eine Zeile Bewertung oder eine Frage für andere Reisende. Ein Spitzname ist optional.", nickPh: "Spitzname (optional)", msgPh: "Eine Zeile Kommentar schreiben (max. 200 Zeichen)", submit: "Senden", empty: "Noch keine Kommentare. Sei die erste Person, die eine Reisenotiz hinterlässt!", needMsg: "Bitte zuerst einen Kommentar schreiben.", saved: "Dein Kommentar wurde gepostet. Danke!", removed: "Kommentar gelöscht.", anon: "Anonymer Reisender", note: "Dieses Gästebuch wird auf deinem eigenen Gerät gespeichert. Die Pi-Anmeldung ist optional, persönliche Daten werden nicht erhoben.", go: "Zum Gästebuch der Reisenden" },
-    it: { visit: "Visitatori", comments: "Commenti dei viaggiatori", title: "💬 Libro degli ospiti dei viaggiatori", sub: "Lascia una recensione di una riga o una domanda per altri viaggiatori. Il soprannome è facoltativo.", nickPh: "Soprannome (facoltativo)", msgPh: "Scrivi un commento di una riga (max 200 caratteri)", submit: "Pubblica", empty: "Ancora nessun commento. Lascia tu la prima nota di viaggio!", needMsg: "Scrivi prima un commento.", saved: "Il tuo commento è stato pubblicato. Grazie!", removed: "Commento eliminato.", anon: "Viaggiatore anonimo", note: "Questo libro degli ospiti è salvato sul tuo dispositivo. L'accesso con Pi è facoltativo e nessun dato personale viene raccolto.", go: "Vai al libro degli ospiti dei viaggiatori" },
-    pt: { visit: "Visitantes", comments: "Comentários de viajantes", title: "💬 Livro de visitas dos viajantes", sub: "Deixe uma avaliação de uma linha ou uma pergunta para outros viajantes. O apelido é opcional.", nickPh: "Apelido (opcional)", msgPh: "Escreva um comentário de uma linha (até 200 caracteres)", submit: "Publicar", empty: "Ainda não há comentários. Seja o primeiro a deixar uma nota de viagem!", needMsg: "Escreva primeiro um comentário.", saved: "Seu comentário foi publicado. Obrigado!", removed: "Comentário excluído.", anon: "Viajante anônimo", note: "Este livro de visitas fica salvo no seu próprio aparelho. O login com Pi é opcional e nenhum dado pessoal é coletado.", go: "Ir ao livro de visitas dos viajantes" },
-    ru: { visit: "Посетители", comments: "Комментарии путешественников", title: "💬 Гостевая книга путешественников", sub: "Оставьте отзыв в одну строку или вопрос другим путешественникам. Ник можно не указывать.", nickPh: "Ник (необязательно)", msgPh: "Напишите комментарий в одну строку (до 200 символов)", submit: "Отправить", empty: "Комментариев пока нет. Оставьте первую заметку о поездке!", needMsg: "Сначала напишите комментарий.", saved: "Комментарий опубликован. Спасибо!", removed: "Комментарий удалён.", anon: "Анонимный путешественник", note: "Эта гостевая книга хранится на вашем устройстве. Вход через Pi необязателен, личные данные не собираются.", go: "Перейти к гостевой книге путешественников" },
-    ar: { visit: "الزوار", comments: "تعليقات المسافرين", title: "💬 سجل زوار المسافرين", sub: "اترك مراجعة في سطر واحد أو سؤالًا للمسافرين الآخرين. الاسم المستعار اختياري.", nickPh: "الاسم المستعار (اختياري)", msgPh: "اكتب تعليقًا في سطر واحد (حتى 200 حرف)", submit: "نشر", empty: "لا توجد تعليقات بعد. كن أول من يترك ملاحظة سفر!", needMsg: "اكتب تعليقًا أولًا.", saved: "تم نشر تعليقك. شكرًا!", removed: "تم حذف التعليق.", anon: "مسافر مجهول", note: "يُحفظ سجل الزوار هذا على جهازك. تسجيل الدخول عبر Pi اختياري ولا تُجمع أي بيانات شخصية.", go: "الانتقال إلى سجل زوار المسافرين" },
-    tr: { visit: "Ziyaretçiler", comments: "Gezgin yorumları", title: "💬 Gezginler defteri", sub: "Diğer gezginler için tek satırlık bir yorum veya soru bırakın. Takma ad isteğe bağlıdır.", nickPh: "Takma ad (isteğe bağlı)", msgPh: "Tek satırlık yorum yazın (en fazla 200 karakter)", submit: "Gönder", empty: "Henüz yorum yok. İlk gezi notunu siz bırakın!", needMsg: "Önce bir yorum yazın.", saved: "Yorumunuz yayınlandı. Teşekkürler!", removed: "Yorum silindi.", anon: "Anonim gezgin", note: "Bu defter kendi cihazınızda saklanır. Pi ile giriş isteğe bağlıdır, kişisel veri toplanmaz.", go: "Gezgin defterine git" },
-    nl: { visit: "Bezoekers", comments: "Reacties van reizigers", title: "💬 Gastenboek van reizigers", sub: "Laat een recensie van één regel of een vraag achter voor andere reizigers. Een bijnaam is optioneel.", nickPh: "Bijnaam (optioneel)", msgPh: "Schrijf een reactie van één regel (max. 200 tekens)", submit: "Plaatsen", empty: "Nog geen reacties. Wees de eerste die een reisnotitie achterlaat!", needMsg: "Schrijf eerst een reactie.", saved: "Je reactie is geplaatst. Bedankt!", removed: "Reactie verwijderd.", anon: "Anonieme reiziger", note: "Dit gastenboek wordt op je eigen apparaat opgeslagen. Aanmelden met Pi is optioneel en er worden geen persoonlijke gegevens verzameld.", go: "Naar het gastenboek van reizigers" }
+    es: { visit: "Visitantes", comments: "Comentarios de viajeros", write: "Comentarios · Escribir", title: "💬 Libro de visitas de viajeros", sub: "Deja una opinión en una línea o una pregunta para otros viajeros. El apodo es opcional.", nickPh: "Apodo (opcional)", msgPh: "Escribe un comentario en una línea (máx. 200 caracteres)", submit: "Publicar", empty: "Aún no hay comentarios. ¡Sé el primero en dejar una nota de viaje!", needMsg: "Escribe primero un comentario.", saved: "¡Tu comentario se ha publicado. Gracias!", removed: "Comentario eliminado.", anon: "Viajero anónimo", note: "Este libro de visitas se guarda en tu propio dispositivo. El inicio de sesión con Pi es opcional y no se recogen datos personales.", go: "Ir al libro de visitas de viajeros" },
+    fr: { visit: "Visiteurs", comments: "Commentaires des voyageurs", write: "Commentaires · Écrire", title: "💬 Livre d'or des voyageurs", sub: "Laissez un avis en une ligne ou une question pour les autres voyageurs. Le pseudo est facultatif.", nickPh: "Pseudo (facultatif)", msgPh: "Écrivez un commentaire d'une ligne (200 caractères max)", submit: "Publier", empty: "Aucun commentaire pour l'instant. Soyez le premier à laisser une note de voyage !", needMsg: "Veuillez d'abord écrire un commentaire.", saved: "Votre commentaire est publié. Merci !", removed: "Commentaire supprimé.", anon: "Voyageur anonyme", note: "Ce livre d'or est enregistré sur votre appareil. La connexion Pi est facultative et aucune donnée personnelle n'est collectée.", go: "Aller au livre d'or des voyageurs" },
+    de: { visit: "Besucher", comments: "Reisenden-Kommentare", write: "Kommentare · Schreiben", title: "💬 Gästebuch der Reisenden", sub: "Hinterlasse eine Zeile Bewertung oder eine Frage für andere Reisende. Ein Spitzname ist optional.", nickPh: "Spitzname (optional)", msgPh: "Eine Zeile Kommentar schreiben (max. 200 Zeichen)", submit: "Senden", empty: "Noch keine Kommentare. Sei die erste Person, die eine Reisenotiz hinterlässt!", needMsg: "Bitte zuerst einen Kommentar schreiben.", saved: "Dein Kommentar wurde gepostet. Danke!", removed: "Kommentar gelöscht.", anon: "Anonymer Reisender", note: "Dieses Gästebuch wird auf deinem eigenen Gerät gespeichert. Die Pi-Anmeldung ist optional, persönliche Daten werden nicht erhoben.", go: "Zum Gästebuch der Reisenden" },
+    it: { visit: "Visitatori", comments: "Commenti dei viaggiatori", write: "Commenti · Scrivi", title: "💬 Libro degli ospiti dei viaggiatori", sub: "Lascia una recensione di una riga o una domanda per altri viaggiatori. Il soprannome è facoltativo.", nickPh: "Soprannome (facoltativo)", msgPh: "Scrivi un commento di una riga (max 200 caratteri)", submit: "Pubblica", empty: "Ancora nessun commento. Lascia tu la prima nota di viaggio!", needMsg: "Scrivi prima un commento.", saved: "Il tuo commento è stato pubblicato. Grazie!", removed: "Commento eliminato.", anon: "Viaggiatore anonimo", note: "Questo libro degli ospiti è salvato sul tuo dispositivo. L'accesso con Pi è facoltativo e nessun dato personale viene raccolto.", go: "Vai al libro degli ospiti dei viaggiatori" },
+    pt: { visit: "Visitantes", comments: "Comentários de viajantes", write: "Comentários · Escrever", title: "💬 Livro de visitas dos viajantes", sub: "Deixe uma avaliação de uma linha ou uma pergunta para outros viajantes. O apelido é opcional.", nickPh: "Apelido (opcional)", msgPh: "Escreva um comentário de uma linha (até 200 caracteres)", submit: "Publicar", empty: "Ainda não há comentários. Seja o primeiro a deixar uma nota de viagem!", needMsg: "Escreva primeiro um comentário.", saved: "Seu comentário foi publicado. Obrigado!", removed: "Comentário excluído.", anon: "Viajante anônimo", note: "Este livro de visitas fica salvo no seu próprio aparelho. O login com Pi é opcional e nenhum dado pessoal é coletado.", go: "Ir ao livro de visitas dos viajantes" },
+    ru: { visit: "Посетители", comments: "Комментарии путешественников", write: "Комментарии · Написать", title: "💬 Гостевая книга путешественников", sub: "Оставьте отзыв в одну строку или вопрос другим путешественникам. Ник можно не указывать.", nickPh: "Ник (необязательно)", msgPh: "Напишите комментарий в одну строку (до 200 символов)", submit: "Отправить", empty: "Комментариев пока нет. Оставьте первую заметку о поездке!", needMsg: "Сначала напишите комментарий.", saved: "Комментарий опубликован. Спасибо!", removed: "Комментарий удалён.", anon: "Анонимный путешественник", note: "Эта гостевая книга хранится на вашем устройстве. Вход через Pi необязателен, личные данные не собираются.", go: "Перейти к гостевой книге путешественников" },
+    ar: { visit: "الزوار", comments: "تعليقات المسافرين", write: "التعليقات · كتابة", title: "💬 سجل زوار المسافرين", sub: "اترك مراجعة في سطر واحد أو سؤالًا للمسافرين الآخرين. الاسم المستعار اختياري.", nickPh: "الاسم المستعار (اختياري)", msgPh: "اكتب تعليقًا في سطر واحد (حتى 200 حرف)", submit: "نشر", empty: "لا توجد تعليقات بعد. كن أول من يترك ملاحظة سفر!", needMsg: "اكتب تعليقًا أولًا.", saved: "تم نشر تعليقك. شكرًا!", removed: "تم حذف التعليق.", anon: "مسافر مجهول", note: "يُحفظ سجل الزوار هذا على جهازك. تسجيل الدخول عبر Pi اختياري ولا تُجمع أي بيانات شخصية.", go: "الانتقال إلى سجل زوار المسافرين" },
+    tr: { visit: "Ziyaretçiler", comments: "Gezgin yorumları", write: "Yorumlar · Yaz", title: "💬 Gezginler defteri", sub: "Diğer gezginler için tek satırlık bir yorum veya soru bırakın. Takma ad isteğe bağlıdır.", nickPh: "Takma ad (isteğe bağlı)", msgPh: "Tek satırlık yorum yazın (en fazla 200 karakter)", submit: "Gönder", empty: "Henüz yorum yok. İlk gezi notunu siz bırakın!", needMsg: "Önce bir yorum yazın.", saved: "Yorumunuz yayınlandı. Teşekkürler!", removed: "Yorum silindi.", anon: "Anonim gezgin", note: "Bu defter kendi cihazınızda saklanır. Pi ile giriş isteğe bağlıdır, kişisel veri toplanmaz.", go: "Gezgin defterine git" },
+    nl: { visit: "Bezoekers", comments: "Reacties van reizigers", write: "Reacties · Schrijven", title: "💬 Gastenboek van reizigers", sub: "Laat een recensie van één regel of een vraag achter voor andere reizigers. Een bijnaam is optioneel.", nickPh: "Bijnaam (optioneel)", msgPh: "Schrijf een reactie van één regel (max. 200 tekens)", submit: "Plaatsen", empty: "Nog geen reacties. Wees de eerste die een reisnotitie achterlaat!", needMsg: "Schrijf eerst een reactie.", saved: "Je reactie is geplaatst. Bedankt!", removed: "Reactie verwijderd.", anon: "Anonieme reiziger", note: "Dit gastenboek wordt op je eigen apparaat opgeslagen. Aanmelden met Pi is optioneel en er worden geen persoonlijke gegevens verzameld.", go: "Naar het gastenboek van reizigers" }
   };
 
   function T() {
@@ -10174,16 +10303,14 @@ document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
   function paintVisits() {
     var t = T();
     var vl = byId("ktVisitLbl"); if (vl) vl.textContent = t.visit;
-    var cl = byId("ktCmtLbl"); if (cl) cl.textContent = t.comments;
+    var cl = byId("ktCmtLbl"); if (cl) cl.textContent = t.write;   /* 2026-12-27 (#26716) : 숫자 대신 '댓글·쓰기' */
     var vn = byId("ktVisitNum");
     if (vn) vn.textContent = (visitsValue == null ? "–" : fmtNum(visitsValue));
-    var cn = byId("ktCmtNum");
-    if (cn) cn.textContent = fmtNum(gbItems.length);
     var strip = byId("ktCommStrip");
     if (strip) {
       strip.title = t.go;
       strip.setAttribute("aria-label", t.visit + " " + (visitsValue == null ? "-" : fmtNum(visitsValue)) +
-        " · " + t.comments + " " + gbItems.length + " · " + t.go);
+        " · " + t.write + " · " + t.go);
     }
   }
 
@@ -10321,10 +10448,6 @@ document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
         ul.appendChild(li);
       });
     }
-    var cn = byId("ktCmtNum");
-    if (cn) cn.textContent = fmtNum(gbItems.length);
-    var num = byId("ktGbNum");
-    if (num) num.textContent = fmtNum(gbItems.length);
   }
 
   function gbPost() {
@@ -13860,7 +13983,7 @@ document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
     if (cl) cl.addEventListener("click", function (e) { if (e && e.preventDefault) e.preventDefault(); ktwVidClose(); });
     var re = ktwVidEl("ktwVideoReopen");
     if (re) re.addEventListener("click", function (e) { if (e && e.preventDefault) e.preventDefault(); ktwVidReopen(); });
-    var links = ["capyTopLink", "capyLink"].map(function (id) { return document.getElementById(id); }).filter(Boolean);
+    var links = ["capyTopLink", "capyLink", "trainLink"].map(function (id) { return document.getElementById(id); }).filter(Boolean);
     links.forEach(function (el) {
       el.addEventListener("pointerdown", ktwVidPauseForHide, { capture: true, passive: true });
       el.addEventListener("click", ktwVidPauseForHide, true);
@@ -13890,7 +14013,7 @@ document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
     var ktwVidFirstGesture = function (e) {
       try {
         var t = e && e.target;
-        if (t && t.closest && t.closest("#ktwVideoClose, #ktwVideoSound, #ktwVideoSoundTop, #ktwVideoReopen, #bgmBtn, #capyTopLink, #capyLink, #ktwYtBox")) return;
+        if (t && t.closest && t.closest("#ktwVideoClose, #ktwVideoSound, #ktwVideoSoundTop, #ktwVideoReopen, #bgmBtn, #capyTopLink, #capyLink, #trainLink, #ktwYtBox")) return;
       } catch (err) {}
       if (ktwVidGestureDone) return;
       ktwVidGestureDone = true;
