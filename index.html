@@ -1403,6 +1403,136 @@
   .ktw-neon { animation: ktwGlow 5.2s ease-in-out infinite alternate; }
   .ktw-amber { animation: ktwGlow 6.4s ease-in-out infinite alternate; }
 
+  /* 🚇 서울 지하철 노선도 (서울교통공사 공식 수도권 노선도 4종 · 공공누리 제3유형 · 원본 무변경 · 2026-12-25) */
+  .kt-sub {
+    position: relative; margin: 0 0 10px; border-radius: 18px; padding: 12px 13px 13px;
+    background: linear-gradient(135deg, var(--jade-soft) 0%, var(--surface) 44%, var(--surface-2) 100%);
+    border: 1px solid rgba(22, 107, 94, 0.34); box-shadow: var(--shadow); color: var(--ink);
+    box-sizing: border-box; max-width: 100%;
+  }
+  .kts-head {
+    width: 100%; min-height: 44px; display: flex; align-items: center; gap: 9px;
+    padding: 0; margin: 0; background: transparent; border: 0; color: inherit;
+    font-family: inherit; text-align: left; cursor: pointer;
+  }
+  .kts-head-t {
+    flex: 1 1 auto; min-width: 0; font-size: 15px; font-weight: 800; line-height: 1.35;
+    color: var(--ink); word-break: keep-all; overflow-wrap: anywhere;
+  }
+  .kts-head-go {
+    flex: 0 0 auto; font-size: 11.5px; font-weight: 800; color: var(--jade);
+    border: 1.5px solid var(--jade); border-radius: 999px; padding: 4px 9px;
+    white-space: nowrap; background: var(--surface);
+  }
+  .kts-sub {
+    margin: 6px 0 0 2px; font-size: 11.5px; line-height: 1.5; color: var(--muted);
+    word-break: keep-all; overflow-wrap: anywhere;
+  }
+  .kts-body { padding-top: 10px; }
+  .kts-body[hidden] { display: none !important; }
+  .kts-langs, .kts-modal-langs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+  .kts-lang {
+    -webkit-appearance: none; appearance: none;
+    flex: 1 1 0; min-width: 0; min-height: 40px; padding: 7px 6px; border-radius: 10px;
+    border: 1.5px solid var(--line); background: var(--surface-2); color: var(--ink);
+    font-family: inherit; font-size: 12px; font-weight: 800; line-height: 1.2; cursor: pointer;
+    white-space: nowrap;
+  }
+  .kts-lang.kts-on, .kts-lang[aria-pressed="true"] {
+    background: var(--jade); border-color: var(--jade); color: var(--surface);
+  }
+  .kts-preview {
+    -webkit-appearance: none; appearance: none;
+    position: relative; display: block; width: 100%; padding: 0; margin: 0;
+    border: 1.5px solid var(--line); border-radius: 14px; overflow: hidden;
+    background: #0E1A33; cursor: zoom-in; font-family: inherit;
+  }
+  .kts-preview .kts-thumb {
+    display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: contain;
+    background: #0E1A33;
+  }
+  .kts-preview-go {
+    position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%);
+    display: inline-flex; align-items: center; gap: 4px; max-width: calc(100% - 20px);
+    padding: 6px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 800;
+    color: #142043; background: linear-gradient(180deg, #FFE39A 0%, #F5C451 100%);
+    box-shadow: 0 4px 14px rgba(7, 13, 36, 0.35); white-space: nowrap;
+    pointer-events: none;
+  }
+  .kts-note {
+    margin: 8px 0 0; padding: 7px 9px; border-radius: 10px;
+    background: rgba(245, 196, 81, 0.14); border: 1px solid rgba(245, 196, 81, 0.5);
+    font-size: 11.5px; line-height: 1.5; color: var(--ink); font-weight: 700;
+    word-break: keep-all; overflow-wrap: anywhere;
+  }
+  .kts-note[hidden] { display: none !important; }
+  .kts-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 9px; }
+  .kts-btn {
+    flex: 1 1 auto; min-height: 44px; display: inline-flex; align-items: center; justify-content: center;
+    gap: 5px; padding: 9px 11px; border-radius: 11px;
+    border: 1.5px solid var(--jade); background: var(--jade-soft); color: var(--jade);
+    font-size: 12.5px; font-weight: 800; line-height: 1.3; text-decoration: none;
+    text-align: center; word-break: keep-all; overflow-wrap: anywhere;
+  }
+  .kts-btn:active { transform: translateY(1px); }
+  .kts-src {
+    margin: 9px 0 0; font-size: 10.5px; line-height: 1.5; color: var(--muted);
+    word-break: keep-all; overflow-wrap: anywhere;
+  }
+  /* 🚇 서울 지하철 노선도 확대 뷰어 (원본 무변경 · CSS transform 확대/축소/이동만) */
+  .kts-modal {
+    position: fixed; inset: 0; z-index: 2000; display: flex; flex-direction: column;
+    background: #060A18; color: #EEF2FF;
+    padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+    box-sizing: border-box;
+  }
+  .kts-modal[hidden] { display: none !important; }
+  .kts-modal-bar {
+    flex: 0 0 auto; display: flex; align-items: center; gap: 8px;
+    padding: 9px 10px 6px; border-bottom: 1px solid rgba(245, 196, 81, 0.28);
+  }
+  .kts-modal-title {
+    flex: 1 1 auto; min-width: 0; font-size: 13.5px; font-weight: 800; color: #FFE7A3;
+    line-height: 1.35; word-break: keep-all; overflow-wrap: anywhere;
+  }
+  .kts-mbtn {
+    -webkit-appearance: none; appearance: none; flex: 0 0 auto; min-height: 40px; padding: 7px 11px;
+    border-radius: 10px; border: 1.5px solid rgba(245, 196, 81, 0.55); background: rgba(245, 196, 81, 0.12);
+    color: #FFE7A3; font-family: inherit; font-size: 12px; font-weight: 800; line-height: 1.2;
+    cursor: pointer; white-space: nowrap;
+  }
+  .kts-mclose { border-color: rgba(126, 249, 255, 0.6); background: rgba(126, 249, 255, 0.12); color: #BFF9FF; }
+  .kts-modal-tools { flex: 0 0 auto; display: flex; gap: 6px; padding: 8px 10px 4px; }
+  .kts-modal-tools .kts-mbtn { flex: 1 1 0; min-width: 0; text-align: center; }
+  .kts-modal-langs { flex: 0 0 auto; padding: 4px 10px 8px; margin-bottom: 0; }
+  .kts-modal-langs .kts-lang {
+    background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.22); color: #EEF2FF;
+    min-height: 38px;
+  }
+  .kts-modal-langs .kts-lang.kts-on, .kts-modal-langs .kts-lang[aria-pressed="true"] {
+    background: #F5C451; border-color: #F5C451; color: #142043;
+  }
+  .kts-stage {
+    flex: 1 1 auto; min-height: 0; position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    background:
+      radial-gradient(80% 60% at 50% 0%, rgba(64, 97, 196, 0.28) 0%, rgba(64, 97, 196, 0) 70%),
+      #0A0F24;
+    touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none;
+  }
+  .kts-stage:active { cursor: grabbing; }
+  .kts-stage .kts-zoom {
+    display: block; max-width: 100%; max-height: 100%; width: auto; height: auto;
+    transform-origin: 50% 50%; will-change: transform;
+    user-select: none; -webkit-user-select: none; -webkit-user-drag: none; pointer-events: none;
+    background: #FFFFFF; border-radius: 6px;
+  }
+  .kts-hint {
+    flex: 0 0 auto; margin: 0; padding: 8px 12px calc(10px + env(safe-area-inset-bottom, 0px));
+    font-size: 11px; line-height: 1.45; color: #C4D0F0; text-align: center;
+    word-break: keep-all; overflow-wrap: anywhere;
+  }
+
   /* ✨ 2026 서울 · 부산 빛의 축제 모음 (접고 펴는 목록) */
   .kt-fest {
     position: relative; overflow: hidden;
@@ -1988,6 +2118,55 @@
         </div>
       </article>
     </section>
+
+    <!-- 🚇 서울 지하철 노선도 (서울교통공사 공식 수도권 지하철 노선도 4종 · 공공누리 제3유형 · 원본 무변경 · 2026-12-25) -->
+    <section class="kt-sub" id="ktSubwayBox" aria-labelledby="ktsTitle">
+      <button class="kts-head" id="ktsToggle" type="button" aria-expanded="false" aria-controls="ktsBody">
+        <span class="kts-head-t" id="ktsTitle">🚇 서울 지하철 노선도</span>
+        <span class="kts-head-go" id="ktsMore">펼치기 ▾</span>
+      </button>
+      <p class="kts-sub" id="ktsSub">서울교통공사 공식 수도권 지하철 노선도 4종 — 한국어 · English · 中文 · 日本語</p>
+      <div class="kts-body" id="ktsBody" hidden>
+        <div class="kts-langs" id="ktsLangs" role="group" aria-label="노선도 언어 선택">
+          <button type="button" class="kts-lang" data-sub-lang="ko" aria-pressed="true">한국어</button>
+          <button type="button" class="kts-lang" data-sub-lang="en" aria-pressed="false">English</button>
+          <button type="button" class="kts-lang" data-sub-lang="zh" aria-pressed="false">中文</button>
+          <button type="button" class="kts-lang" data-sub-lang="ja" aria-pressed="false">日本語</button>
+        </div>
+        <button type="button" class="kts-preview" id="ktsOpen" aria-haspopup="dialog" aria-label="서울 지하철 노선도 크게 보기">
+          <img class="kts-thumb" id="ktsThumb" alt="서울교통공사 공식 수도권 지하철 노선도" loading="lazy" decoding="async" draggable="false">
+          <span class="kts-preview-go" id="ktsPreview">🔍 눌러서 크게 보기</span>
+        </button>
+        <p class="kts-note" id="ktsNote" hidden>영문 공식 노선도가 표시됩니다 (공식 원본 4종만 제공)</p>
+        <div class="kts-actions">
+          <a class="kts-btn" id="ktsCyber" href="https://www.seoulmetro.co.kr/kr/cyberStation.do" target="_blank" rel="noopener noreferrer">🧭 사이버스테이션 경로 검색</a>
+        </div>
+        <p class="kts-src" id="ktsSrc">출처: 서울교통공사 · 공공데이터포털 (공공누리 제3유형 · 원본 변경 금지)</p>
+      </div>
+    </section>
+
+    <!-- 🚇 서울 지하철 노선도 확대 뷰어 (원본 무변경 · CSS transform 확대/축소/이동만) -->
+    <div class="kts-modal" id="ktsModal" role="dialog" aria-modal="true" aria-labelledby="ktsModalTitle" hidden>
+      <div class="kts-modal-bar">
+        <span class="kts-modal-title" id="ktsModalTitle">🚇 서울 지하철 노선도 (공식 원본)</span>
+        <button type="button" class="kts-mbtn kts-mclose" id="ktsClose">닫기 ✕</button>
+      </div>
+      <div class="kts-modal-tools">
+        <button type="button" class="kts-mbtn" id="ktsZoomIn">＋ 확대</button>
+        <button type="button" class="kts-mbtn" id="ktsZoomOut">－ 축소</button>
+        <button type="button" class="kts-mbtn" id="ktsReset">↺ 원래대로</button>
+      </div>
+      <div class="kts-modal-langs" id="ktsModalLangs" role="group" aria-label="노선도 언어 선택">
+        <button type="button" class="kts-lang kts-mlang" data-sub-lang="ko" aria-pressed="true">한국어</button>
+        <button type="button" class="kts-lang kts-mlang" data-sub-lang="en" aria-pressed="false">English</button>
+        <button type="button" class="kts-lang kts-mlang" data-sub-lang="zh" aria-pressed="false">中文</button>
+        <button type="button" class="kts-lang kts-mlang" data-sub-lang="ja" aria-pressed="false">日本語</button>
+      </div>
+      <div class="kts-stage" id="ktsStage">
+        <img class="kts-zoom" id="ktsImg" alt="" loading="lazy" decoding="async" draggable="false">
+      </div>
+      <p class="kts-hint" id="ktsHint">두 손가락(핀치)이나 ＋/－ 버튼으로 확대하고, 끌어서 이동하세요</p>
+    </div>
 
     <!-- ✨ 2026 서울 · 부산 빛의 축제 모음 (접고 펴는 목록 · 공식 링크만 · 외부 사진/영상 0) -->
     <section class="kt-fest" id="ktFest" aria-labelledby="ktfTitle">
@@ -11804,6 +11983,636 @@ document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
   }
 };
 
+  /* 🚇 서울 지하철 노선도 (서울교통공사 공식 수도권 노선도 4종 · 공공누리 제3유형 · 원본 무변경) — 20개국 번역 키 (17키 × 20개국 · 2026-12-25) */
+  var KTS = {
+  "ko": {
+    "title": "🚇 서울 지하철 노선도",
+    "sub": "서울교통공사 공식 수도권 지하철 노선도 4종 — 한국어 · English · 中文 · 日本語",
+    "more": "펼치기 ▾",
+    "less": "접기 ▴",
+    "preview": "🔍 눌러서 크게 보기",
+    "note": "영문 공식 노선도가 표시됩니다 (공식 원본 4종만 제공)",
+    "src": "출처: 서울교통공사 · 공공데이터포털 (공공누리 제3유형 · 원본 변경 금지)",
+    "cyber": "🧭 사이버스테이션 경로 검색",
+    "zoomIn": "＋ 확대",
+    "zoomOut": "－ 축소",
+    "reset": "↺ 원래대로",
+    "close": "닫기 ✕",
+    "hint": "두 손가락(핀치)이나 ＋/－ 버튼으로 확대하고, 끌어서 이동하세요",
+    "imgAlt": "서울교통공사 공식 수도권 지하철 노선도",
+    "modalTitle": "🚇 서울 지하철 노선도 (공식 원본)",
+    "tabAria": "노선도 언어 선택",
+    "openAria": "서울 지하철 노선도 크게 보기"
+  },
+  "en": {
+    "title": "🚇 Seoul Subway Map",
+    "sub": "Seoul Metro official capital-area maps in 4 languages — Korean · English · 中文 · 日本語",
+    "more": "Open ▾",
+    "less": "Close ▴",
+    "preview": "🔍 Tap to enlarge",
+    "note": "The official English map is shown (official originals exist in 4 languages only)",
+    "src": "Source: Seoul Metro · Korea Public Data Portal (KOGL Type 3 · no modification)",
+    "cyber": "🧭 Route search on Cyber Station",
+    "zoomIn": "＋ Zoom in",
+    "zoomOut": "－ Zoom out",
+    "reset": "↺ Reset",
+    "close": "Close ✕",
+    "hint": "Pinch with two fingers or use ＋ / － to zoom, then drag to move around",
+    "imgAlt": "Seoul Metro official capital-area subway map",
+    "modalTitle": "🚇 Seoul Subway Map (official original)",
+    "tabAria": "Choose map language",
+    "openAria": "View the Seoul subway map larger"
+  },
+  "ja": {
+    "title": "🚇 ソウル地下鉄路線図",
+    "sub": "ソウル交通公社 公式の首都圏地下鉄路線図 4種 — Korean · English · 中文 · 日本語",
+    "more": "開く ▾",
+    "less": "閉じる ▴",
+    "preview": "🔍 タップして拡大",
+    "note": "英語の公式路線図を表示しています（公式原本は4言語のみ）",
+    "src": "出典: ソウル交通公社 · 公共データポータル（公共ヌリ第3類型 · 原本改変禁止）",
+    "cyber": "🧭 サイバーステーションで経路検索",
+    "zoomIn": "＋ 拡大",
+    "zoomOut": "－ 縮小",
+    "reset": "↺ 元に戻す",
+    "close": "閉じる ✕",
+    "hint": "2本指のピンチまたは＋/－ボタンで拡大し、ドラッグで移動できます",
+    "imgAlt": "ソウル交通公社 公式 首都圏地下鉄路線図",
+    "modalTitle": "🚇 ソウル地下鉄路線図（公式原本）",
+    "tabAria": "路線図の言語を選択",
+    "openAria": "ソウル地下鉄路線図を大きく表示"
+  },
+  "zh": {
+    "title": "🚇 首尔地铁线路图",
+    "sub": "首尔交通公社官方首都圈地铁线路图 4 种 — Korean · English · 中文 · 日本語",
+    "more": "展开 ▾",
+    "less": "收起 ▴",
+    "preview": "🔍 点击放大",
+    "note": "显示英文官方线路图（官方原版仅提供 4 种语言）",
+    "src": "来源：首尔交通公社 · 公共数据门户（KOGL 第3类 · 禁止修改原图）",
+    "cyber": "🧭 在网络站搜索路线",
+    "zoomIn": "＋ 放大",
+    "zoomOut": "－ 缩小",
+    "reset": "↺ 恢复原状",
+    "close": "关闭 ✕",
+    "hint": "双指捏合或点击＋/－放大，拖动可移动查看",
+    "imgAlt": "首尔交通公社官方首都圈地铁线路图",
+    "modalTitle": "🚇 首尔地铁线路图（官方原版）",
+    "tabAria": "选择线路图语言",
+    "openAria": "放大查看首尔地铁线路图"
+  },
+  "zhTW": {
+    "title": "🚇 首爾地鐵路線圖",
+    "sub": "首爾交通公社官方首都圈地鐵路線圖 4 種 — Korean · English · 中文 · 日本語",
+    "more": "展開 ▾",
+    "less": "收合 ▴",
+    "preview": "🔍 點一下放大",
+    "note": "顯示英文官方路線圖（官方原版僅提供 4 種語言）",
+    "src": "來源：首爾交通公社 · 公共資料入口（KOGL 第3類 · 禁止修改原圖）",
+    "cyber": "🧭 在網路站查詢路線",
+    "zoomIn": "＋ 放大",
+    "zoomOut": "－ 縮小",
+    "reset": "↺ 恢復原狀",
+    "close": "關閉 ✕",
+    "hint": "雙指捏合或按＋/－放大，拖曳即可移動",
+    "imgAlt": "首爾交通公社官方首都圈地鐵路線圖",
+    "modalTitle": "🚇 首爾地鐵路線圖（官方原版）",
+    "tabAria": "選擇路線圖語言",
+    "openAria": "放大查看首爾地鐵路線圖"
+  },
+  "vi": {
+    "title": "🚇 Bản đồ tàu điện ngầm Seoul",
+    "sub": "Bản đồ chính thức khu vực thủ đô của Seoul Metro, 4 ngôn ngữ — Korean · English · 中文 · 日本語",
+    "more": "Mở ▾",
+    "less": "Thu gọn ▴",
+    "preview": "🔍 Chạm để phóng to",
+    "note": "Đang hiển thị bản đồ tiếng Anh chính thức (bản gốc chính thức chỉ có 4 ngôn ngữ)",
+    "src": "Nguồn: Seoul Metro · Cổng dữ liệu công cộng Hàn Quốc (KOGL Loại 3 · không được chỉnh sửa)",
+    "cyber": "🧭 Tìm đường trên Cyber Station",
+    "zoomIn": "＋ Phóng to",
+    "zoomOut": "－ Thu nhỏ",
+    "reset": "↺ Đặt lại",
+    "close": "Đóng ✕",
+    "hint": "Dùng hai ngón tay hoặc nút ＋/－ để phóng to, kéo để di chuyển",
+    "imgAlt": "Bản đồ tàu điện ngầm chính thức Seoul Metro",
+    "modalTitle": "🚇 Bản đồ tàu điện ngầm Seoul (bản gốc chính thức)",
+    "tabAria": "Chọn ngôn ngữ bản đồ",
+    "openAria": "Xem bản đồ tàu điện ngầm Seoul lớn hơn"
+  },
+  "id": {
+    "title": "🚇 Peta Kereta Bawah Tanah Seoul",
+    "sub": "Peta resmi wilayah ibu kota Seoul Metro dalam 4 bahasa — Korean · English · 中文 · 日本語",
+    "more": "Buka ▾",
+    "less": "Tutup ▴",
+    "preview": "🔍 Ketuk untuk memperbesar",
+    "note": "Peta resmi berbahasa Inggris yang ditampilkan (versi asli resmi hanya tersedia dalam 4 bahasa)",
+    "src": "Sumber: Seoul Metro · Portal Data Publik Korea (KOGL Tipe 3 · dilarang mengubah)",
+    "cyber": "🧭 Cari rute di Cyber Station",
+    "zoomIn": "＋ Perbesar",
+    "zoomOut": "－ Perkecil",
+    "reset": "↺ Atur ulang",
+    "close": "Tutup ✕",
+    "hint": "Cubit dengan dua jari atau tekan ＋/－ untuk memperbesar, geser untuk berpindah",
+    "imgAlt": "Peta resmi kereta bawah tanah wilayah ibu kota Seoul Metro",
+    "modalTitle": "🚇 Peta Kereta Bawah Tanah Seoul (asli resmi)",
+    "tabAria": "Pilih bahasa peta",
+    "openAria": "Lihat peta kereta bawah tanah Seoul lebih besar"
+  },
+  "ms": {
+    "title": "🚇 Peta Laluan MRT Seoul",
+    "sub": "Peta rasmi kawasan ibu kota Seoul Metro dalam 4 bahasa — Korean · English · 中文 · 日本語",
+    "more": "Buka ▾",
+    "less": "Tutup ▴",
+    "preview": "🔍 Ketik untuk besarkan",
+    "note": "Peta rasmi bahasa Inggeris dipaparkan (asal rasmi hanya ada dalam 4 bahasa)",
+    "src": "Sumber: Seoul Metro · Portal Data Awam Korea (KOGL Jenis 3 · dilarang mengubah)",
+    "cyber": "🧭 Cari laluan di Cyber Station",
+    "zoomIn": "＋ Besarkan",
+    "zoomOut": "－ Kecilkan",
+    "reset": "↺ Tetapkan semula",
+    "close": "Tutup ✕",
+    "hint": "Cubit dua jari atau tekan ＋/－ untuk besarkan, seret untuk bergerak",
+    "imgAlt": "Peta rasmi MRT kawasan ibu kota Seoul Metro",
+    "modalTitle": "🚇 Peta Laluan MRT Seoul (asal rasmi)",
+    "tabAria": "Pilih bahasa peta",
+    "openAria": "Lihat peta MRT Seoul lebih besar"
+  },
+  "th": {
+    "title": "🚇 แผนที่รถไฟฟ้าใต้ดินโซล",
+    "sub": "แผนที่ทางการเขตเมืองหลวงของ Seoul Metro 4 ภาษา — Korean · English · 中文 · 日本語",
+    "more": "เปิด ▾",
+    "less": "ย่อ ▴",
+    "preview": "🔍 แตะเพื่อขยาย",
+    "note": "กำลังแสดงแผนที่ทางการภาษาอังกฤษ (ต้นฉบับทางการมีเพียง 4 ภาษา)",
+    "src": "ที่มา: Seoul Metro · พอร์ทัลข้อมูลสาธารณะเกาหลี (KOGL ประเภท 3 · ห้ามแก้ไขต้นฉบับ)",
+    "cyber": "🧭 ค้นหาเส้นทางที่ Cyber Station",
+    "zoomIn": "＋ ขยาย",
+    "zoomOut": "－ ย่อ",
+    "reset": "↺ รีเซ็ต",
+    "close": "ปิด ✕",
+    "hint": "ใช้สองนิ้วถ่างหรือปุ่ม ＋/－ เพื่อขยาย แล้วลากเพื่อเลื่อนดู",
+    "imgAlt": "แผนที่รถไฟฟ้าใต้ดินทางการเขตเมืองหลวง Seoul Metro",
+    "modalTitle": "🚇 แผนที่รถไฟฟ้าใต้ดินโซล (ต้นฉบับทางการ)",
+    "tabAria": "เลือกภาษาแผนที่",
+    "openAria": "ดูแผนที่รถไฟฟ้าใต้ดินโซลขนาดใหญ่"
+  },
+  "hi": {
+    "title": "🚇 सियोल मेट्रो मानचित्र",
+    "sub": "सियोल मेट्रो के राजधानी क्षेत्र के आधिकारिक मानचित्र, 4 भाषाओं में — Korean · English · 中文 · 日本語",
+    "more": "खोलें ▾",
+    "less": "बंद करें ▴",
+    "preview": "🔍 बड़ा करने के लिए टैप करें",
+    "note": "आधिकारिक अंग्रेज़ी मानचित्र दिखाया जा रहा है (आधिकारिक मूल केवल 4 भाषाओं में हैं)",
+    "src": "स्रोत: सियोल मेट्रो · कोरिया सार्वजनिक डेटा पोर्टल (KOGL प्रकार 3 · बदलाव वर्जित)",
+    "cyber": "🧭 साइबर स्टेशन पर मार्ग खोजें",
+    "zoomIn": "＋ ज़ूम इन",
+    "zoomOut": "－ ज़ूम आउट",
+    "reset": "↺ रीसेट",
+    "close": "बंद करें ✕",
+    "hint": "दो उँगलियों से पिंच करें या ＋/－ बटन दबाकर ज़ूम करें, खींचकर घुमाएँ",
+    "imgAlt": "सियोल मेट्रो का आधिकारिक राजधानी क्षेत्र मानचित्र",
+    "modalTitle": "🚇 सियोल मेट्रो मानचित्र (आधिकारिक मूल)",
+    "tabAria": "मानचित्र की भाषा चुनें",
+    "openAria": "सियोल मेट्रो मानचित्र को बड़ा करके देखें"
+  },
+  "fil": {
+    "title": "🚇 Mapa ng Seoul Subway",
+    "sub": "Opisyal na mapa ng Seoul Metro para sa capital area sa 4 na wika — Korean · English · 中文 · 日本語",
+    "more": "Buksan ▾",
+    "less": "Isara ▴",
+    "preview": "🔍 I-tap para palakihin",
+    "note": "Ang opisyal na mapa sa Ingles ang ipinapakita (4 na wika lang ang opisyal na orihinal)",
+    "src": "Pinagmulan: Seoul Metro · Korea Public Data Portal (KOGL Type 3 · bawal baguhin)",
+    "cyber": "🧭 Maghanap ng ruta sa Cyber Station",
+    "zoomIn": "＋ Palakihin",
+    "zoomOut": "－ Paliitin",
+    "reset": "↺ I-reset",
+    "close": "Isara ✕",
+    "hint": "I-pinch ang dalawang daliri o pindutin ang ＋/－ para palakihin, hilahin para gumalaw",
+    "imgAlt": "Opisyal na mapa ng Seoul Metro para sa capital area",
+    "modalTitle": "🚇 Mapa ng Seoul Subway (opisyal na orihinal)",
+    "tabAria": "Pumili ng wika ng mapa",
+    "openAria": "Tingnan nang mas malaki ang mapa ng Seoul Subway"
+  },
+  "es": {
+    "title": "🚇 Mapa del metro de Seúl",
+    "sub": "Mapas oficiales de Seoul Metro para el área capitalina en 4 idiomas — Korean · English · 中文 · 日本語",
+    "more": "Abrir ▾",
+    "less": "Cerrar ▴",
+    "preview": "🔍 Toca para ampliar",
+    "note": "Se muestra el mapa oficial en inglés (los originales oficiales solo existen en 4 idiomas)",
+    "src": "Fuente: Seoul Metro · Portal de Datos Públicos de Corea (KOGL Tipo 3 · prohibido modificar)",
+    "cyber": "🧭 Buscar ruta en Cyber Station",
+    "zoomIn": "＋ Ampliar",
+    "zoomOut": "－ Reducir",
+    "reset": "↺ Restablecer",
+    "close": "Cerrar ✕",
+    "hint": "Pellizca con dos dedos o usa ＋/－ para ampliar y arrastra para moverte",
+    "imgAlt": "Mapa oficial del metro de Seoul Metro para el área capitalina",
+    "modalTitle": "🚇 Mapa del metro de Seúl (original oficial)",
+    "tabAria": "Elegir idioma del mapa",
+    "openAria": "Ver más grande el mapa del metro de Seúl"
+  },
+  "fr": {
+    "title": "🚇 Plan du métro de Séoul",
+    "sub": "Plans officiels de Seoul Metro pour la région capitale en 4 langues — Korean · English · 中文 · 日本語",
+    "more": "Ouvrir ▾",
+    "less": "Réduire ▴",
+    "preview": "🔍 Touchez pour agrandir",
+    "note": "Le plan officiel en anglais est affiché (les originaux officiels n'existent qu'en 4 langues)",
+    "src": "Source : Seoul Metro · Portail des données publiques de Corée (KOGL Type 3 · modification interdite)",
+    "cyber": "🧭 Itinéraire sur Cyber Station",
+    "zoomIn": "＋ Agrandir",
+    "zoomOut": "－ Réduire",
+    "reset": "↺ Réinitialiser",
+    "close": "Fermer ✕",
+    "hint": "Pincez avec deux doigts ou utilisez ＋/－ pour zoomer, puis glissez pour vous déplacer",
+    "imgAlt": "Plan officiel du métro de Seoul Metro pour la région capitale",
+    "modalTitle": "🚇 Plan du métro de Séoul (original officiel)",
+    "tabAria": "Choisir la langue du plan",
+    "openAria": "Voir le plan du métro de Séoul en plus grand"
+  },
+  "de": {
+    "title": "🚇 U-Bahn-Plan Seoul",
+    "sub": "Offizielle Seoul-Metro-Pläne für die Hauptstadtregion in 4 Sprachen — Korean · English · 中文 · 日本語",
+    "more": "Öffnen ▾",
+    "less": "Schließen ▴",
+    "preview": "🔍 Tippen zum Vergrößern",
+    "note": "Der offizielle englische Plan wird angezeigt (offizielle Originale gibt es nur in 4 Sprachen)",
+    "src": "Quelle: Seoul Metro · Korea Open-Data-Portal (KOGL Typ 3 · Änderung verboten)",
+    "cyber": "🧭 Routensuche auf Cyber Station",
+    "zoomIn": "＋ Vergrößern",
+    "zoomOut": "－ Verkleinern",
+    "reset": "↺ Zurücksetzen",
+    "close": "Schließen ✕",
+    "hint": "Mit zwei Fingern oder ＋/－ zoomen, dann zum Verschieben ziehen",
+    "imgAlt": "Offizieller Seoul-Metro-Plan für die Hauptstadtregion",
+    "modalTitle": "🚇 U-Bahn-Plan Seoul (offizielles Original)",
+    "tabAria": "Sprache des Plans wählen",
+    "openAria": "Den U-Bahn-Plan Seoul größer ansehen"
+  },
+  "it": {
+    "title": "🚇 Mappa della metropolitana di Seul",
+    "sub": "Mappe ufficiali di Seoul Metro per l'area metropolitana in 4 lingue — Korean · English · 中文 · 日本語",
+    "more": "Apri ▾",
+    "less": "Chiudi ▴",
+    "preview": "🔍 Tocca per ingrandire",
+    "note": "Viene mostrata la mappa ufficiale in inglese (gli originali ufficiali esistono solo in 4 lingue)",
+    "src": "Fonte: Seoul Metro · Portale dei dati pubblici della Corea (KOGL Tipo 3 · modifica vietata)",
+    "cyber": "🧭 Cerca il percorso su Cyber Station",
+    "zoomIn": "＋ Ingrandisci",
+    "zoomOut": "－ Riduci",
+    "reset": "↺ Reimposta",
+    "close": "Chiudi ✕",
+    "hint": "Pizzica con due dita o usa ＋/－ per ingrandire, poi trascina per spostarti",
+    "imgAlt": "Mappa ufficiale della metropolitana di Seoul Metro per l'area metropolitana",
+    "modalTitle": "🚇 Mappa della metropolitana di Seul (originale ufficiale)",
+    "tabAria": "Scegli la lingua della mappa",
+    "openAria": "Vedi più grande la mappa della metropolitana di Seul"
+  },
+  "pt": {
+    "title": "🚇 Mapa do metrô de Seul",
+    "sub": "Mapas oficiais da Seoul Metro para a região metropolitana em 4 idiomas — Korean · English · 中文 · 日本語",
+    "more": "Abrir ▾",
+    "less": "Fechar ▴",
+    "preview": "🔍 Toque para ampliar",
+    "note": "Está sendo mostrado o mapa oficial em inglês (os originais oficiais existem apenas em 4 idiomas)",
+    "src": "Fonte: Seoul Metro · Portal de Dados Públicos da Coreia (KOGL Tipo 3 · proibido modificar)",
+    "cyber": "🧭 Buscar rota no Cyber Station",
+    "zoomIn": "＋ Ampliar",
+    "zoomOut": "－ Reduzir",
+    "reset": "↺ Redefinir",
+    "close": "Fechar ✕",
+    "hint": "Use dois dedos ou os botões ＋/－ para ampliar e arraste para mover",
+    "imgAlt": "Mapa oficial do metrô da Seoul Metro para a região metropolitana",
+    "modalTitle": "🚇 Mapa do metrô de Seul (original oficial)",
+    "tabAria": "Escolher idioma do mapa",
+    "openAria": "Ver o mapa do metrô de Seul ampliado"
+  },
+  "ru": {
+    "title": "🚇 Схема метро Сеула",
+    "sub": "Официальные схемы Seoul Metro для столичного региона на 4 языках — Korean · English · 中文 · 日本語",
+    "more": "Открыть ▾",
+    "less": "Свернуть ▴",
+    "preview": "🔍 Нажмите, чтобы увеличить",
+    "note": "Показана официальная схема на английском (официальные оригиналы есть только на 4 языках)",
+    "src": "Источник: Seoul Metro · Портал открытых данных Кореи (KOGL тип 3 · изменение запрещено)",
+    "cyber": "🧭 Поиск маршрута на Cyber Station",
+    "zoomIn": "＋ Увеличить",
+    "zoomOut": "－ Уменьшить",
+    "reset": "↺ Сбросить",
+    "close": "Закрыть ✕",
+    "hint": "Сведите или разведите два пальца либо нажимайте ＋/－, затем перетаскивайте схему",
+    "imgAlt": "Официальная схема метро Seoul Metro для столичного региона",
+    "modalTitle": "🚇 Схема метро Сеула (официальный оригинал)",
+    "tabAria": "Выберите язык схемы",
+    "openAria": "Открыть схему метро Сеула крупнее"
+  },
+  "ar": {
+    "title": "🚇 خريطة مترو سيول",
+    "sub": "خرائط Seoul Metro الرسمية لمنطقة العاصمة بأربع لغات — Korean · English · 中文 · 日本語",
+    "more": "فتح ▾",
+    "less": "طي ▴",
+    "preview": "🔍 اضغط للتكبير",
+    "note": "تُعرض الخريطة الرسمية بالإنجليزية (النسخ الأصلية الرسمية متوفرة بأربع لغات فقط)",
+    "src": "المصدر: Seoul Metro · بوابة البيانات العامة الكورية (KOGL النوع 3 · يُمنع التعديل)",
+    "cyber": "🧭 ابحث عن المسار في Cyber Station",
+    "zoomIn": "＋ تكبير",
+    "zoomOut": "－ تصغير",
+    "reset": "↺ إعادة ضبط",
+    "close": "إغلاق ✕",
+    "hint": "استخدم إصبعين للتكبير أو الزرين ＋/－ ثم اسحب للتنقل",
+    "imgAlt": "خريطة مترو Seoul Metro الرسمية لمنطقة العاصمة",
+    "modalTitle": "🚇 خريطة مترو سيول (النسخة الأصلية الرسمية)",
+    "tabAria": "اختر لغة الخريطة",
+    "openAria": "عرض خريطة مترو سيول بحجم أكبر"
+  },
+  "tr": {
+    "title": "🚇 Seul metro haritası",
+    "sub": "Seul Metro'nun başkent bölgesi resmî haritaları, 4 dilde — Korean · English · 中文 · 日本語",
+    "more": "Aç ▾",
+    "less": "Kapat ▴",
+    "preview": "🔍 Büyütmek için dokunun",
+    "note": "Resmî İngilizce harita gösteriliyor (resmî orijinaller yalnızca 4 dilde mevcut)",
+    "src": "Kaynak: Seoul Metro · Kore Kamu Verisi Portalı (KOGL Tür 3 · değiştirilemez)",
+    "cyber": "🧭 Cyber Station'da rota arayın",
+    "zoomIn": "＋ Büyüt",
+    "zoomOut": "－ Küçült",
+    "reset": "↺ Sıfırla",
+    "close": "Kapat ✕",
+    "hint": "İki parmakla kıstırın veya ＋/－ düğmelerini kullanın, ardından sürükleyerek gezinin",
+    "imgAlt": "Seoul Metro'nun başkent bölgesi resmî metro haritası",
+    "modalTitle": "🚇 Seul metro haritası (resmî orijinal)",
+    "tabAria": "Harita dilini seçin",
+    "openAria": "Seul metro haritasını büyük görüntüle"
+  },
+  "nl": {
+    "title": "🚇 Metrolijnkaart Seoul",
+    "sub": "Officiële Seoul Metro-kaarten voor de hoofdstedelijke regio in 4 talen — Korean · English · 中文 · 日本語",
+    "more": "Openen ▾",
+    "less": "Sluiten ▴",
+    "preview": "🔍 Tik om te vergroten",
+    "note": "De officiële Engelse kaart wordt getoond (officiële originelen bestaan alleen in 4 talen)",
+    "src": "Bron: Seoul Metro · Koreaans open overheidsportaal (KOGL Type 3 · wijzigen verboden)",
+    "cyber": "🧭 Route zoeken op Cyber Station",
+    "zoomIn": "＋ Vergroten",
+    "zoomOut": "－ Verkleinen",
+    "reset": "↺ Herstellen",
+    "close": "Sluiten ✕",
+    "hint": "Knijp met twee vingers of gebruik ＋/－ om te zoomen en sleep om te verplaatsen",
+    "imgAlt": "Officiële Seoul Metro-kaart voor de hoofdstedelijke regio",
+    "modalTitle": "🚇 Metrolijnkaart Seoul (officieel origineel)",
+    "tabAria": "Taal van de kaart kiezen",
+    "openAria": "De metrolijnkaart van Seoul groter bekijken"
+  }
+};
+
+  /* 🚇 서울 지하철 노선도 — 공식 원본 4종(국·영·중·일)만 존재. 20개국 중 나머지 언어는 영문 공식 노선도로 자동 매칭.
+     이미지 파일은 자르기·수정·리사이즈·재압축 없이 원본 그대로 두고 CSS transform(scale/translate)만 사용한다. */
+  var KTS_FILES = {
+    ko: "assets/subway/seoul-metro-map-ko.jpg",
+    en: "assets/subway/seoul-metro-map-en.jpg",
+    zh: "assets/subway/seoul-metro-map-zh.jpg",
+    ja: "assets/subway/seoul-metro-map-ja.jpg"
+  };
+  var ktsState = { tab: "ko", auto: true, uiLang: null, open: false, scale: 1, tx: 0, ty: 0, pointers: {}, pinch: null, drag: null };
+
+  function ktsLang() { try { return (typeof lang !== "undefined" && lang) || "ko"; } catch (e) { return "ko"; } }
+  function ktsT() { return KTS[ktsLang()] || KTS.en; }
+  function ktsMapLang(lg) {
+    if (lg === "ko") return "ko";
+    if (lg === "ja") return "ja";
+    if (lg === "zh" || lg === "zhTW") return "zh";
+    return "en";
+  }
+  function ktsText(id, txt) { var el = document.getElementById(id); if (el && txt != null) el.textContent = txt; }
+  function ktsExpanded() { var b = document.getElementById("ktsBody"); return !!(b && !b.hasAttribute("hidden")); }
+  function ktsImgSrc() { return KTS_FILES[ktsState.tab] || KTS_FILES.en; }
+  function ktsLoadThumb() {
+    var img = document.getElementById("ktsThumb");
+    if (!img) return;
+    var src = ktsImgSrc();
+    if (img.getAttribute("data-src") !== src) { img.setAttribute("data-src", src); img.src = src; }
+  }
+  function ktsLoadModalImg() {
+    var img = document.getElementById("ktsImg");
+    if (!img) return;
+    var src = ktsImgSrc();
+    if (img.getAttribute("data-src") !== src) { img.setAttribute("data-src", src); img.src = src; }
+  }
+  function ktsSyncTabs() {
+    var all = document.querySelectorAll("#ktSubwayBox [data-sub-lang], #ktsModal [data-sub-lang]");
+    for (var i = 0; i < all.length; i++) {
+      var on = all[i].getAttribute("data-sub-lang") === ktsState.tab;
+      all[i].setAttribute("aria-pressed", on ? "true" : "false");
+      all[i].classList.toggle("kts-on", on);
+    }
+  }
+  function ktsUpdateNote() {
+    var el = document.getElementById("ktsNote");
+    if (!el) return;
+    var lg = ktsLang();
+    var own = (lg === "ko" || lg === "ja" || lg === "zh" || lg === "zhTW" || lg === "en");
+    var show = ktsState.auto && ktsState.tab === "en" && !own;
+    if (show) el.removeAttribute("hidden"); else el.setAttribute("hidden", "");
+    el.textContent = ktsT().note;
+  }
+  function ktsApplyTransform() {
+    var img = document.getElementById("ktsImg");
+    if (!img) return;
+    img.style.transform = "translate(" + ktsState.tx.toFixed(2) + "px," + ktsState.ty.toFixed(2) + "px) scale(" + ktsState.scale.toFixed(4) + ")";
+  }
+  function ktsClamp() {
+    var img = document.getElementById("ktsImg");
+    var stage = document.getElementById("ktsStage");
+    if (!img || !stage) return;
+    var bw = img.offsetWidth || 0, bh = img.offsetHeight || 0;
+    if (!bw || !bh) return;
+    if (ktsState.scale <= 1.0001) { ktsState.scale = 1; ktsState.tx = 0; ktsState.ty = 0; return; }
+    var mw = Math.max(0, (bw * ktsState.scale - stage.clientWidth) / 2);
+    var mh = Math.max(0, (bh * ktsState.scale - stage.clientHeight) / 2);
+    ktsState.tx = Math.max(-mw, Math.min(mw, ktsState.tx));
+    ktsState.ty = Math.max(-mh, Math.min(mh, ktsState.ty));
+  }
+  function ktsSetScale(next, cx, cy) {
+    var stage = document.getElementById("ktsStage");
+    if (!stage) return;
+    next = Math.max(1, Math.min(8, next));
+    var prev = ktsState.scale || 1;
+    if (cx != null && cy != null && Math.abs(next - prev) > 0.0001) {
+      var ox = cx - stage.clientWidth / 2, oy = cy - stage.clientHeight / 2;
+      var k = next / prev;
+      ktsState.tx = ox - (ox - ktsState.tx) * k;
+      ktsState.ty = oy - (oy - ktsState.ty) * k;
+    }
+    ktsState.scale = next;
+    ktsClamp();
+    ktsApplyTransform();
+  }
+  function ktsSetTab(tab, manual) {
+    if (!KTS_FILES[tab]) tab = "en";
+    ktsState.tab = tab;
+    if (manual) ktsState.auto = false;
+    ktsState.scale = 1; ktsState.tx = 0; ktsState.ty = 0;
+    if (ktsExpanded()) ktsLoadThumb();
+    if (ktsState.open) { ktsLoadModalImg(); ktsApplyTransform(); }
+    ktsSyncTabs();
+    ktsUpdateNote();
+  }
+  function ktsOpenModal() {
+    var m = document.getElementById("ktsModal");
+    if (!m) return;
+    ktsState.open = true;
+    ktsState.scale = 1; ktsState.tx = 0; ktsState.ty = 0;
+    ktsState.pointers = {}; ktsState.pinch = null; ktsState.drag = null;
+    ktsLoadModalImg();
+    m.removeAttribute("hidden");
+    ktsApplyTransform();
+    ktsSyncTabs();
+    try { document.documentElement.style.overflow = "hidden"; document.body.style.overflow = "hidden"; } catch (e) {}
+    try { var c = document.getElementById("ktsClose"); if (c && c.focus) c.focus(); } catch (e) {}
+  }
+  function ktsCloseModal() {
+    var m = document.getElementById("ktsModal");
+    if (!m) return;
+    ktsState.open = false;
+    ktsState.pointers = {}; ktsState.pinch = null; ktsState.drag = null;
+    m.setAttribute("hidden", "");
+    try { document.documentElement.style.overflow = ""; document.body.style.overflow = ""; } catch (e) {}
+    try { var o = document.getElementById("ktsOpen"); if (o && o.focus) o.focus(); } catch (e) {}
+  }
+  function ktsRender() {
+    var root = document.getElementById("ktSubwayBox");
+    if (!root) return;
+    var T = ktsT();
+    var lg = ktsLang();
+    if (ktsState.uiLang !== lg) {
+      ktsState.uiLang = lg;
+      ktsState.auto = true;
+      ktsState.tab = ktsMapLang(lg);
+      ktsState.scale = 1; ktsState.tx = 0; ktsState.ty = 0;
+      if (ktsExpanded()) ktsLoadThumb();
+      if (ktsState.open) { ktsLoadModalImg(); ktsApplyTransform(); }
+    }
+    ktsText("ktsTitle", T.title);
+    ktsText("ktsSub", T.sub);
+    ktsText("ktsMore", ktsExpanded() ? T.less : T.more);
+    ktsText("ktsPreview", T.preview);
+    ktsText("ktsSrc", T.src);
+    ktsText("ktsCyber", T.cyber);
+    ktsText("ktsNote", T.note);
+    ktsText("ktsModalTitle", T.modalTitle);
+    ktsText("ktsZoomIn", T.zoomIn);
+    ktsText("ktsZoomOut", T.zoomOut);
+    ktsText("ktsReset", T.reset);
+    ktsText("ktsClose", T.close);
+    ktsText("ktsHint", T.hint);
+    var lgBox = document.getElementById("ktsLangs"); if (lgBox) lgBox.setAttribute("aria-label", T.tabAria);
+    var mlBox = document.getElementById("ktsModalLangs"); if (mlBox) mlBox.setAttribute("aria-label", T.tabAria);
+    var op = document.getElementById("ktsOpen"); if (op) op.setAttribute("aria-label", T.openAria);
+    var th = document.getElementById("ktsThumb"); if (th) th.alt = T.imgAlt;
+    var mi = document.getElementById("ktsImg"); if (mi) mi.alt = T.imgAlt;
+    ktsSyncTabs();
+    ktsUpdateNote();
+  }
+  /* 확대 뷰어 조작: ＋/－/원래대로 버튼 · 두 손가락 핀치 · 끌어서 이동 · 휠 */
+  (function ktsInit() {
+    var tg = document.getElementById("ktsToggle");
+    var body = document.getElementById("ktsBody");
+    if (tg && body) tg.addEventListener("click", function (e) {
+      if (e && e.preventDefault) e.preventDefault();
+      var open = body.hasAttribute("hidden");
+      if (open) { body.removeAttribute("hidden"); ktsLoadThumb(); }
+      else body.setAttribute("hidden", "");
+      tg.setAttribute("aria-expanded", open ? "true" : "false");
+      ktsRender();
+    });
+    var tabs = document.querySelectorAll("#ktSubwayBox [data-sub-lang], #ktsModal [data-sub-lang]");
+    for (var i = 0; i < tabs.length; i++) tabs[i].addEventListener("click", function (e) {
+      if (e && e.preventDefault) e.preventDefault();
+      ktsSetTab(this.getAttribute("data-sub-lang"), true);
+    });
+    var op = document.getElementById("ktsOpen");
+    if (op) op.addEventListener("click", function (e) { if (e && e.preventDefault) e.preventDefault(); ktsOpenModal(); });
+    var cl = document.getElementById("ktsClose");
+    if (cl) cl.addEventListener("click", function (e) { if (e && e.preventDefault) e.preventDefault(); ktsCloseModal(); });
+    var zi = document.getElementById("ktsZoomIn");
+    if (zi) zi.addEventListener("click", function () { ktsSetScale((ktsState.scale || 1) * 1.5); });
+    var zo = document.getElementById("ktsZoomOut");
+    if (zo) zo.addEventListener("click", function () { ktsSetScale((ktsState.scale || 1) / 1.5); });
+    var rs = document.getElementById("ktsReset");
+    if (rs) rs.addEventListener("click", function () { ktsState.tx = 0; ktsState.ty = 0; ktsSetScale(1); });
+    document.addEventListener("keydown", function (e) {
+      if (e && (e.key === "Escape" || e.key === "Esc") && ktsState.open) { ktsCloseModal(); }
+    });
+    var stage = document.getElementById("ktsStage");
+    if (stage) {
+      stage.addEventListener("wheel", function (e) {
+        if (!ktsState.open) return;
+        if (e && e.preventDefault) e.preventDefault();
+        var rect = stage.getBoundingClientRect();
+        var f = e.deltaY < 0 ? 1.25 : 0.8;
+        ktsSetScale((ktsState.scale || 1) * f, e.clientX - rect.left, e.clientY - rect.top);
+      }, { passive: false });
+      stage.addEventListener("pointerdown", function (e) {
+        if (!ktsState.open) return;
+        if (e.pointerType === "mouse" && e.button !== 0) return;
+        try { if (stage.setPointerCapture) stage.setPointerCapture(e.pointerId); } catch (e2) {}
+        ktsState.pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+        var ids = Object.keys(ktsState.pointers);
+        if (ids.length === 1) {
+          ktsState.drag = { x: e.clientX, y: e.clientY, tx: ktsState.tx, ty: ktsState.ty };
+          ktsState.pinch = null;
+        } else if (ids.length === 2) {
+          var a = ktsState.pointers[ids[0]], b = ktsState.pointers[ids[1]];
+          var rect = stage.getBoundingClientRect();
+          var mx = (a.x + b.x) / 2 - rect.left - stage.clientWidth / 2;
+          var my = (a.y + b.y) / 2 - rect.top - stage.clientHeight / 2;
+          ktsState.drag = null;
+          ktsState.pinch = { d: Math.sqrt((a.x - b.x) * (a.x - b.x) + (a.y - b.y) * (a.y - b.y)) || 1, scale: ktsState.scale || 1, tx: ktsState.tx, ty: ktsState.ty, ox: mx, oy: my };
+        }
+      });
+      stage.addEventListener("pointermove", function (e) {
+        if (!ktsState.pointers[e.pointerId]) return;
+        ktsState.pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+        var ids = Object.keys(ktsState.pointers);
+        if (ids.length === 2 && ktsState.pinch) {
+          var a = ktsState.pointers[ids[0]], b = ktsState.pointers[ids[1]];
+          var d = Math.sqrt((a.x - b.x) * (a.x - b.x) + (a.y - b.y) * (a.y - b.y)) || 1;
+          var p = ktsState.pinch;
+          var next = Math.max(1, Math.min(8, p.scale * d / p.d));
+          var rect = stage.getBoundingClientRect();
+          var mx = (a.x + b.x) / 2 - rect.left - stage.clientWidth / 2;
+          var my = (a.y + b.y) / 2 - rect.top - stage.clientHeight / 2;
+          var k = next / p.scale;
+          ktsState.scale = next;
+          ktsState.tx = mx - (p.ox - p.tx) * k;
+          ktsState.ty = my - (p.oy - p.ty) * k;
+          ktsClamp();
+          ktsApplyTransform();
+        } else if (ids.length === 1 && ktsState.drag) {
+          ktsState.tx = ktsState.drag.tx + (e.clientX - ktsState.drag.x);
+          ktsState.ty = ktsState.drag.ty + (e.clientY - ktsState.drag.y);
+          ktsClamp();
+          ktsApplyTransform();
+        }
+      });
+      function ktsUp(e) {
+        if (!ktsState.pointers[e.pointerId]) return;
+        delete ktsState.pointers[e.pointerId];
+        var ids = Object.keys(ktsState.pointers);
+        if (ids.length === 0) { ktsState.drag = null; ktsState.pinch = null; }
+        else if (ids.length === 1) {
+          var p = ktsState.pointers[ids[0]];
+          ktsState.pinch = null;
+          ktsState.drag = { x: p.x, y: p.y, tx: ktsState.tx, ty: ktsState.ty };
+        }
+      }
+      stage.addEventListener("pointerup", ktsUp);
+      stage.addEventListener("pointercancel", ktsUp);
+    }
+  })();
+
   /* 신세계스퀘어 빛 쇼: 2026.11.6 ~ 2027.1.31(KST) 노출, 2027-02-01(KST) 00:00부터 자동 숨김 */
   var KTW_SHOW_END_YMD = 20270131;
   function ktwKstYmd() {
@@ -12422,6 +13231,7 @@ document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
       var out = _ktwRender.apply(this, arguments);
       try { ktwRender(); } catch (e) {}
       try { ktfRender(); } catch (e) {}
+      try { ktsRender(); } catch (e) {}
       return out;
     };
     _ktwWrapped.__ktWinterWrapped = true;
@@ -12438,7 +13248,8 @@ document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
   });
   try { ktwRender(); } catch (e) {}
   try { ktfRender(); } catch (e) {}
-  try { if (typeof geoWarm === "function") geoWarm(function () { try { ktwRender(); } catch (e) {} }); } catch (e) {}
+  try { ktsRender(); } catch (e) {}
+  try { if (typeof geoWarm === "function") geoWarm(function () { try { ktwRender(); } catch (e) {} try { ktsRender(); } catch (e) {} }); } catch (e) {}
 })();
 </script>
 </body>
