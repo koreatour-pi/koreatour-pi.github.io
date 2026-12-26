@@ -1665,6 +1665,129 @@
     word-break: keep-all; overflow-wrap: anywhere;
   }
 
+  /* 🎆 2026→2027 서울 새해맞이 이벤트 (2026-12-26 · 20개국 시즌 카드 · 2027-01-02 00:00 KST 자동 숨김) */
+  .kt-newyear {
+    position: relative; overflow: hidden;
+    margin: 0 0 10px;
+    padding: 14px 12px 12px;
+    border-radius: 18px;
+    color: #EEF2FF;
+    background:
+      radial-gradient(120% 90% at 8% 0%, rgba(214, 72, 96, 0.40) 0%, rgba(214, 72, 96, 0) 55%),
+      radial-gradient(100% 80% at 100% 6%, rgba(245, 196, 81, 0.28) 0%, rgba(245, 196, 81, 0) 52%),
+      linear-gradient(160deg, #1B0A22 0%, #2B1230 46%, #3B1A2E 100%);
+    border: 1px solid rgba(245, 196, 81, 0.5);
+    box-shadow: 0 12px 34px rgba(20, 7, 30, 0.40), 0 0 26px rgba(245, 196, 81, 0.16), inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+    box-sizing: border-box; max-width: 100%;
+  }
+  .kt-newyear[hidden] { display: none !important; }
+  .ktny-sparkles {
+    position: absolute; inset: 0; pointer-events: none;
+    background-image:
+      radial-gradient(1.6px 1.6px at 9% 10%, #FFE7A3 55%, transparent 56%),
+      radial-gradient(1.2px 1.2px at 24% 5%, #FFF4CF 55%, transparent 56%),
+      radial-gradient(1.5px 1.5px at 41% 8%, #FFD978 55%, transparent 56%),
+      radial-gradient(1.1px 1.1px at 58% 4%, #FFE7A3 55%, transparent 56%),
+      radial-gradient(1.6px 1.6px at 74% 7%, #FFF4CF 55%, transparent 56%),
+      radial-gradient(1.2px 1.2px at 90% 5%, #FFD978 55%, transparent 56%),
+      radial-gradient(1.4px 1.4px at 96% 20%, #FFE7A3 55%, transparent 56%),
+      radial-gradient(1.2px 1.2px at 4% 38%, #FF9FC4 55%, transparent 56%),
+      radial-gradient(1.3px 1.3px at 96% 46%, #FFF4CF 55%, transparent 56%),
+      radial-gradient(1.1px 1.1px at 6% 70%, #FFD978 55%, transparent 56%),
+      radial-gradient(1.3px 1.3px at 94% 76%, #FFE7A3 55%, transparent 56%),
+      radial-gradient(1.2px 1.2px at 12% 94%, #FFF4CF 55%, transparent 56%),
+      radial-gradient(1.4px 1.4px at 90% 95%, #FF9FC4 55%, transparent 56%);
+    background-repeat: no-repeat;
+    opacity: .8;
+    animation: ktwTwinkleBg 4.2s ease-in-out infinite alternate;
+  }
+  .kt-newyear > :not(.ktny-sparkles) { position: relative; }
+  .ktny-head { padding: 0 2px 2px; }
+  .ktny-badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 11px; font-weight: 800; letter-spacing: .02em;
+    color: #2A1030; background: linear-gradient(180deg, #FFE39A 0%, #F5C451 100%);
+    border-radius: 999px; padding: 3px 10px; line-height: 1.4;
+    box-shadow: 0 0 12px rgba(245, 196, 81, 0.45);
+  }
+  .ktny-title {
+    margin: 7px 0 0;
+    font-family: "Do Hyeon", "Pretendard", sans-serif;
+    font-size: 21px; line-height: 1.25; letter-spacing: -.01em;
+    color: #FFF6DC; text-shadow: 0 0 16px rgba(245, 196, 81, 0.45), 0 0 30px rgba(255, 159, 196, 0.20);
+    word-break: keep-all; overflow-wrap: anywhere;
+  }
+  .ktny-sub {
+    margin: 4px 0 0; font-size: 12px; line-height: 1.5; color: #E5D3E6;
+    word-break: keep-all; overflow-wrap: anywhere;
+  }
+  .ktny-list { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; }
+  .ktny-item {
+    margin: 0; padding: 10px;
+    background: rgba(14, 5, 22, 0.52);
+    border: 1px solid rgba(245, 196, 81, 0.30);
+    border-radius: 14px;
+    box-shadow: inset 0 0 18px rgba(255, 159, 196, 0.06);
+  }
+  .ktny-name {
+    margin: 0 0 5px; font-size: 14px; font-weight: 800; line-height: 1.35;
+    color: #FFE7A3; text-shadow: 0 0 10px rgba(245, 196, 81, 0.3);
+    word-break: keep-all; overflow-wrap: anywhere;
+  }
+  .ktny-when, .ktny-where, .ktny-desc, .ktny-warn {
+    margin: 0; font-size: 12px; line-height: 1.55;
+    word-break: keep-all; overflow-wrap: anywhere;
+  }
+  .ktny-when { color: #FFF2CC; font-weight: 800; }
+  .ktny-where { margin-top: 2px; color: #F7C9D3; font-weight: 700; }
+  .ktny-desc { margin-top: 4px; color: #DCE4FA; }
+  .ktny-warn {
+    margin-top: 6px; padding: 6px 8px; border-radius: 9px;
+    color: #FFE9B8; background: rgba(245, 196, 81, 0.14);
+    border: 1px solid rgba(245, 196, 81, 0.46); font-weight: 700;
+  }
+  .ktny-transit {
+    margin-top: 10px; padding: 10px;
+    background: rgba(8, 14, 38, 0.55);
+    border: 1px solid rgba(126, 249, 255, 0.32);
+    border-radius: 14px;
+  }
+  .ktny-tr-h {
+    margin: 0 0 6px; font-size: 13px; font-weight: 800; line-height: 1.35;
+    color: #BFF9FF; word-break: keep-all; overflow-wrap: anywhere;
+  }
+  .ktny-tr-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
+  .ktny-tr-list li {
+    font-size: 12px; line-height: 1.55; color: #D8E6FF;
+    word-break: keep-all; overflow-wrap: anywhere;
+  }
+  .ktny-btns { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+  .ktny-btn {
+    flex: 1 1 140px; min-width: 0; min-height: 44px;
+    display: inline-flex; align-items: center; justify-content: center; text-align: center;
+    padding: 9px 10px; border-radius: 11px;
+    font-size: 12.5px; font-weight: 800; line-height: 1.3; text-decoration: none;
+    word-break: keep-all; overflow-wrap: anywhere;
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .ktny-btn-gold {
+    color: #2A1030; background: linear-gradient(180deg, #FFF0BE 0%, #F5C451 52%, #E9B23A 100%);
+    border: 1px solid #FFE6A6; box-shadow: 0 4px 14px rgba(245, 196, 81, 0.35), 0 0 18px rgba(245, 196, 81, 0.20);
+  }
+  .ktny-btn-line {
+    color: #FFE7A3; background: rgba(245, 196, 81, 0.10);
+    border: 1.5px solid rgba(245, 196, 81, 0.66);
+    box-shadow: 0 0 12px rgba(255, 159, 196, 0.12);
+  }
+  .ktny-btn:active { transform: translateY(1px); }
+  .ktny-src {
+    margin: 8px 2px 0; font-size: 10.5px; line-height: 1.45; color: #C0A9C8;
+    word-break: keep-all; overflow-wrap: anywhere;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ktny-sparkles { animation: none !important; opacity: .75; }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .kt-winter::before, .kt-winter::after, .kt-fest::before, .kt-fest::after, .ktw-banner::after,
     .ktw-sparkles, .ktw-tw, .ktw-halo, .ktw-beam, .ktw-beam2, .ktw-glow, .ktw-steam, .ktw-spark,
@@ -2117,6 +2240,56 @@
           <p class="ktw-yt-note" id="ktwYtNote"></p>
         </div>
       </article>
+    </section>
+
+    <!-- 🎆 2026→2027 서울 새해맞이 이벤트 4곳 (서울시·DDP·중구·롯데물산 공식 안내 · 20개국 · 2027-01-02 00:00 KST 자동 숨김 · 2026-12-26) -->
+    <section class="kt-newyear" id="ktNewYear" aria-labelledby="ktnyTitle" hidden>
+      <div class="ktny-sparkles" aria-hidden="true"></div>
+      <div class="ktny-head">
+        <span class="ktny-badge" id="ktnyBadge"></span>
+        <h2 class="ktny-title" id="ktnyTitle"></h2>
+        <p class="ktny-sub" id="ktnySub"></p>
+      </div>
+      <ol class="ktny-list">
+        <li class="ktny-item" id="ktnyE1">
+          <h3 class="ktny-name" id="ktnyE1Name"></h3>
+          <p class="ktny-when" id="ktnyE1When"></p>
+          <p class="ktny-where" id="ktnyE1Where"></p>
+          <p class="ktny-desc" id="ktnyE1Desc"></p>
+          <p class="ktny-warn" id="ktnyE1Warn"></p>
+        </li>
+        <li class="ktny-item" id="ktnyE2">
+          <h3 class="ktny-name" id="ktnyE2Name"></h3>
+          <p class="ktny-when" id="ktnyE2When"></p>
+          <p class="ktny-where" id="ktnyE2Where"></p>
+          <p class="ktny-desc" id="ktnyE2Desc"></p>
+        </li>
+        <li class="ktny-item" id="ktnyE3">
+          <h3 class="ktny-name" id="ktnyE3Name"></h3>
+          <p class="ktny-when" id="ktnyE3When"></p>
+          <p class="ktny-where" id="ktnyE3Where"></p>
+          <p class="ktny-desc" id="ktnyE3Desc"></p>
+        </li>
+        <li class="ktny-item" id="ktnyE4">
+          <h3 class="ktny-name" id="ktnyE4Name"></h3>
+          <p class="ktny-when" id="ktnyE4When"></p>
+          <p class="ktny-where" id="ktnyE4Where"></p>
+          <p class="ktny-desc" id="ktnyE4Desc"></p>
+        </li>
+      </ol>
+      <div class="ktny-transit" id="ktnyTransit">
+        <h3 class="ktny-tr-h" id="ktnyTrTitle"></h3>
+        <ul class="ktny-tr-list">
+          <li id="ktnyTr1"></li>
+          <li id="ktnyTr2"></li>
+          <li id="ktnyTr3"></li>
+        </ul>
+      </div>
+      <div class="ktny-btns">
+        <a class="ktny-btn ktny-btn-gold" id="ktnyBell" href="https://www.seoul.go.kr/story/bell/mobile.html" target="_blank" rel="noopener noreferrer"></a>
+        <a class="ktny-btn ktny-btn-line" id="ktnyFest" href="https://festival.seoul.go.kr/festival/main/festivalView.do?festacode=1008" target="_blank" rel="noopener noreferrer"></a>
+      </div>
+      <p class="ktny-src" id="ktnySrc"></p>
     </section>
 
     <!-- 🚇 서울 지하철 노선도 (서울교통공사 공식 수도권 지하철 노선도 4종 · 공공누리 제3유형 · 원본 무변경 · 2026-12-25) -->
@@ -11983,6 +12156,591 @@ document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
   }
 };
 
+  /* 🎆 2026→2027 서울 새해맞이 이벤트 — 20개국 번역 키 (27키 × 20개국 · 2026-12-26) */
+  var KTNY = {
+  "ko": {
+    "badge": "🎆 새해맞이 특별 안내",
+    "title": "🎆 2026→2027 서울 새해맞이 이벤트",
+    "sub": "서울시·DDP·중구·롯데물산 공식 안내 기준 · 12월 31일 밤, 서울 네 곳에서 새해를 맞이하세요",
+    "e1Name": "🔔 보신각 제야의 종 타종행사",
+    "e1When": "📅 2026.12.31(목) 23:15 ~ 2027.1.1(금) 00:25",
+    "e1Where": "📍 보신각 일대 · 무료",
+    "e1Desc": "🎶 식전공연(정선아리랑 창작 소리극) · 33회 타종 · 붉은 양 미디어파사드 · 축하공연 · 문의 02-120",
+    "e1Warn": "⚠️ 종각역은 23시부터 행사 종료까지 무정차 통과 — 안국·종로3가·을지로입구·광화문역을 이용하세요",
+    "e2Name": "🎇 명동스퀘어 카운트다운 페스티벌",
+    "e2When": "📅 2026.12.31(목) 21:30 ~ 자정 이후",
+    "e2Where": "📍 명동 롯데영플라자 앞 · 무료",
+    "e2Desc": "🎤 21:30 명동길 퍼레이드 · 23:00 K-팝 본무대(KBS 생방송) · 00:00 롯데타운 라이트 + 3분 불꽃·레이저 쇼",
+    "e3Name": "🗼 롯데월드타워 더 카운트다운",
+    "e3When": "📅 2026.12.31(목) 23:54 ~ 약 16분간",
+    "e3Where": "📍 잠실 롯데월드타워 · 석촌호수",
+    "e3Desc": "🎆 타워 6개 층 + 석촌호수 동호 불꽃 28,000발 · 레이저·XR 신년 인사 · 유튜브 롯데월드몰 생중계(23:00~)",
+    "e4Name": "✨ 서울라이트 DDP ‘2027 First Light’",
+    "e4When": "📅 2026.12.31(목) 22:30 ~ 2027.1.1(금) 01:00",
+    "e4Where": "📍 DDP 어울림광장 · 무료 · 동대문역사문화공원역 1번 출구",
+    "e4Desc": "🎧 장기하 · 힙노시스테라피 · 나이비스(nævis) DJ쇼 · 해치×카카오프렌즈 카운트다운 · 자정 불꽃쇼",
+    "trTitle": "🚇 공식 심야 교통 연장 안내",
+    "tr1": "🚇 지하철 1~9호선 · 우이신설선 · 신림선 막차 새벽 02:00까지 연장 (총 99회 추가)",
+    "tr2": "🚌 행사장 경유 버스 44개 노선 02:00까지 연장",
+    "tr3": "🚧 종로·청계천·남대문로 12/31 18:00 ~ 1/1 07:00 전면 통제",
+    "btnBell": "🔔 서울시 제야의 종 안내 ↗",
+    "btnFest": "🎆 펀서울 축제 안내 ↗",
+    "src": "출처: 서울특별시 · DDP · 중구 · 롯데물산 공식 안내 (2026.12.26 확인)"
+  },
+  "en": {
+    "badge": "🎆 New Year's Eve Special Guide",
+    "title": "🎆 2026→2027 Seoul New Year Events",
+    "sub": "Based on official notices from the Seoul Metropolitan Government, DDP, Jung-gu and Lotte · Four places to welcome the New Year on the night of December 31",
+    "e1Name": "🔔 Bosingak New Year's Eve Bell-Ringing Ceremony",
+    "e1When": "📅 Thu, Dec 31, 2026 · 23:15 – Fri, Jan 1, 2027 · 00:25",
+    "e1Where": "📍 Bosingak area (Jongno) · Free",
+    "e1Desc": "🎶 Pre-ceremony performance (Jeongseon Arirang creative sound drama) · 33 bell tolls · Red Sheep media façade · Celebration performance · Inquiries 02-120",
+    "e1Warn": "⚠️ Jonggak Station is passed without stopping from 23:00 until the event ends — use Anguk · Jongno 3-ga · Euljiro 1-ga · Gwanghwamun Station",
+    "e2Name": "🎇 Myeongdong Square Countdown Festival",
+    "e2When": "📅 Thu, Dec 31, 2026 · 21:30 – past midnight",
+    "e2Where": "📍 In front of Lotte Young Plaza, Myeongdong · Free",
+    "e2Desc": "🎤 21:30 Myeongdong-gil parade · 23:00 K-pop main stage (live on KBS) · 00:00 Lotte Town Light + 3-minute fireworks & laser show",
+    "e3Name": "🗼 Lotte World Tower The Countdown",
+    "e3When": "📅 Thu, Dec 31, 2026 · 23:54 – about 16 minutes",
+    "e3Where": "📍 Lotte World Tower · Seokchon Lake, Jamsil",
+    "e3Desc": "🎆 28,000 fireworks from 6 floors of the tower and Seokchon Lake's East Lake · Laser & XR New Year greeting · Live on YouTube (Lotte World Mall, from 23:00)",
+    "e4Name": "✨ Seoul Light DDP '2027 First Light'",
+    "e4When": "📅 Thu, Dec 31, 2026 · 22:30 – Fri, Jan 1, 2027 · 01:00",
+    "e4Where": "📍 DDP Eoullim Plaza · Free · Dongdaemun History & Culture Park Station Exit 1",
+    "e4Desc": "🎧 Chang Kiha · Hypnosis Therapy · nævis DJ show · Haechi × Kakao Friends countdown · Midnight fireworks",
+    "trTitle": "🚇 Official Late-Night Transit Extensions",
+    "tr1": "🚇 Subway Lines 1–9 · Ui-Sinseol Line · Sillim Line: last trains extended to 02:00 (99 extra runs)",
+    "tr2": "🚌 44 bus routes serving event venues extended to 02:00",
+    "tr3": "🚧 Jongno · Cheonggyecheon · Namdaemun-ro fully closed 12/31 18:00 – 1/1 07:00",
+    "btnBell": "🔔 Seoul Bosingak Bell Guide ↗",
+    "btnFest": "🎆 Fun Seoul Festival Guide ↗",
+    "src": "Source: Seoul Metropolitan Government · DDP · Jung-gu · Lotte Property & Development official notices (checked Dec 26, 2026)"
+  },
+  "ja": {
+    "badge": "🎆 新年カウントダウン特別ガイド",
+    "title": "🎆 2026→2027 ソウル新年イベント",
+    "sub": "ソウル市・DDP・中区・ロッテ物産の公式案内をもとに作成 · 12月31日の夜、ソウルの4か所で新年を迎えましょう",
+    "e1Name": "🔔 普信閣 除夜の鐘 撞鐘行事",
+    "e1When": "📅 2026.12.31(木) 23:15 ~ 2027.1.1(金) 00:25",
+    "e1Where": "📍 普信閣一帯 · 無料",
+    "e1Desc": "🎶 オープニング公演(旌善アリラン創作ソリ劇) · 33回の撞鐘 · 赤い羊のメディアファサード · 祝賀公演 · お問い合わせ 02-120",
+    "e1Warn": "⚠️ 鐘閣(チョンガク)駅は23時から行事終了まで通過扱い(停車なし) — 安国(アングク)・鍾路3街(チョンノサムガ)・乙支路入口(ウルチロイック)・光化門(クァンファムン)駅をご利用ください",
+    "e2Name": "🎇 明洞スクエア カウントダウン・フェスティバル",
+    "e2When": "📅 2026.12.31(木) 21:30 ~ 深夜0時以降",
+    "e2Where": "📍 明洞 ロッテヤングプラザ前 · 無料",
+    "e2Desc": "🎤 21:30 明洞通りパレード · 23:00 K-POPメインステージ(KBS生中継) · 00:00 ロッテタウンライト + 3分間の花火・レーザーショー",
+    "e3Name": "🗼 ロッテワールドタワー ザ・カウントダウン",
+    "e3When": "📅 2026.12.31(木) 23:54 ~ 約16分間",
+    "e3Where": "📍 蚕室(チャムシル)ロッテワールドタワー · 石村湖(ソクチョンホス)",
+    "e3Desc": "🎆 タワー6フロア + 石村湖 東湖の花火28,000発 · レーザー・XR新年の挨拶 · YouTubeロッテワールドモール生中継(23:00~)",
+    "e4Name": "✨ ソウルライト DDP「2027 First Light」",
+    "e4When": "📅 2026.12.31(木) 22:30 ~ 2027.1.1(金) 01:00",
+    "e4Where": "📍 DDP オウルリム広場 · 無料 · 東大門歴史文化公園駅 1番出口",
+    "e4Desc": "🎧 チャン・ギハ · ヒプノシス・セラピー · ネイビス(nævis) DJショー · ヘチ×カカオフレンズ カウントダウン · 0時の花火ショー",
+    "trTitle": "🚇 公式 深夜交通の延長案内",
+    "tr1": "🚇 地下鉄1~9号線 · 牛耳新設線 · 新林線の終電を深夜2:00まで延長(計99回追加)",
+    "tr2": "🚌 会場を経由するバス44路線を2:00まで延長",
+    "tr3": "🚧 鍾路・清渓川・南大門路 12/31 18:00 ~ 1/1 07:00 全面通行止め",
+    "btnBell": "🔔 ソウル市 除夜の鐘案内 ↗",
+    "btnFest": "🎆 ファンソウル フェスティバル案内 ↗",
+    "src": "出典: ソウル特別市 · DDP · 中区 · ロッテ物産 公式案内(2026.12.26確認)"
+  },
+  "zh": {
+    "badge": "🎆 新年倒计时特别指南",
+    "title": "🎆 2026→2027 首尔跨年活动",
+    "sub": "依据首尔市、DDP、中区、乐天物产的官方公告 · 12月31日夜晚，在首尔四个地方迎接新年",
+    "e1Name": "🔔 普信阁 除夕撞钟仪式",
+    "e1When": "📅 2026.12.31(周四) 23:15 ~ 2027.1.1(周五) 00:25",
+    "e1Where": "📍 普信阁一带 · 免费",
+    "e1Desc": "🎶 开场演出(旌善阿里郎创作说唱剧) · 撞钟33响 · 红羊媒体立面 · 庆祝演出 · 咨询 02-120",
+    "e1Warn": "⚠️ 钟阁站从23点起至活动结束不停站通过 — 请使用安国、钟路3街、乙支路入口、光化门站",
+    "e2Name": "🎇 明洞广场 倒计时嘉年华",
+    "e2When": "📅 2026.12.31(周四) 21:30 ~ 午夜之后",
+    "e2Where": "📍 明洞 乐天Young Plaza 前 · 免费",
+    "e2Desc": "🎤 21:30 明洞街巡游 · 23:00 K-POP主舞台(KBS直播) · 00:00 乐天城灯光 + 3分钟烟花·激光秀",
+    "e3Name": "🗼 乐天世界塔 The Countdown",
+    "e3When": "📅 2026.12.31(周四) 23:54 ~ 约16分钟",
+    "e3Where": "📍 蚕室 乐天世界塔 · 石村湖",
+    "e3Desc": "🎆 塔楼6层 + 石村湖东湖 烟花28,000发 · 激光·XR 新年问候 · YouTube 乐天世界购物中心直播(23:00~)",
+    "e4Name": "✨ 首尔之光 DDP「2027 First Light」",
+    "e4When": "📅 2026.12.31(周四) 22:30 ~ 2027.1.1(周五) 01:00",
+    "e4Where": "📍 DDP 和谐广场 · 免费 · 东大门历史文化公园站 1号出口",
+    "e4Desc": "🎧 张基河 · Hypnosis Therapy · nævis DJ秀 · 獬豸×Kakao Friends 倒计时 · 午夜烟花秀",
+    "trTitle": "🚇 官方深夜交通延长指南",
+    "tr1": "🚇 地铁1~9号线 · 牛耳新设线 · 新林线 末班车延长至凌晨02:00(共增加99班)",
+    "tr2": "🚌 途经会场的44条公交线路延长至02:00",
+    "tr3": "🚧 钟路·清溪川·南大门路 12/31 18:00 ~ 1/1 07:00 全面管制",
+    "btnBell": "🔔 首尔市 除夕撞钟指南 ↗",
+    "btnFest": "🎆 Fun Seoul 庆典指南 ↗",
+    "src": "来源：首尔特别市 · DDP · 中区 · 乐天物产 官方公告(2026.12.26 确认)"
+  },
+  "zhTW": {
+    "badge": "🎆 新年倒數特別指南",
+    "title": "🎆 2026→2027 首爾跨年活動",
+    "sub": "依據首爾市、DDP、中區、樂天物產的官方公告 · 12月31日夜晚，在首爾四個地方迎接新年",
+    "e1Name": "🔔 普信閣 除夕撞鐘儀式",
+    "e1When": "📅 2026.12.31(週四) 23:15 ~ 2027.1.1(週五) 00:25",
+    "e1Where": "📍 普信閣一帶 · 免費",
+    "e1Desc": "🎶 開場演出(旌善阿里郎創作說唱劇) · 撞鐘33響 · 紅羊媒體立面 · 慶祝演出 · 諮詢 02-120",
+    "e1Warn": "⚠️ 鐘閣站從23點起至活動結束不停站通過 — 請使用安國、鐘路3街、乙支路入口、光化門站",
+    "e2Name": "🎇 明洞廣場 倒數嘉年華",
+    "e2When": "📅 2026.12.31(週四) 21:30 ~ 午夜之後",
+    "e2Where": "📍 明洞 樂天Young Plaza 前 · 免費",
+    "e2Desc": "🎤 21:30 明洞街遊行 · 23:00 K-POP主舞台(KBS直播) · 00:00 樂天城燈光 + 3分鐘煙火·雷射秀",
+    "e3Name": "🗼 樂天世界塔 The Countdown",
+    "e3When": "📅 2026.12.31(週四) 23:54 ~ 約16分鐘",
+    "e3Where": "📍 蠶室 樂天世界塔 · 石村湖",
+    "e3Desc": "🎆 塔樓6層 + 石村湖東湖 煙火28,000發 · 雷射·XR 新年問候 · YouTube 樂天世界購物中心直播(23:00~)",
+    "e4Name": "✨ 首爾之光 DDP「2027 First Light」",
+    "e4When": "📅 2026.12.31(週四) 22:30 ~ 2027.1.1(週五) 01:00",
+    "e4Where": "📍 DDP 和諧廣場 · 免費 · 東大門歷史文化公園站 1號出口",
+    "e4Desc": "🎧 張基河 · Hypnosis Therapy · nævis DJ秀 · 獬豸×Kakao Friends 倒數 · 午夜煙火秀",
+    "trTitle": "🚇 官方深夜交通延長指南",
+    "tr1": "🚇 地鐵1~9號線 · 牛耳新設線 · 新林線 末班車延長至凌晨02:00(共增加99班)",
+    "tr2": "🚌 途經會場的44條公車路線延長至02:00",
+    "tr3": "🚧 鐘路·清溪川·南大門路 12/31 18:00 ~ 1/1 07:00 全面管制",
+    "btnBell": "🔔 首爾市 除夕撞鐘指南 ↗",
+    "btnFest": "🎆 Fun Seoul 慶典指南 ↗",
+    "src": "來源：首爾特別市 · DDP · 中區 · 樂天物產 官方公告(2026.12.26 確認)"
+  },
+  "vi": {
+    "badge": "🎆 Hướng dẫn đặc biệt đón năm mới",
+    "title": "🎆 Sự kiện năm mới Seoul 2026→2027",
+    "sub": "Theo thông báo chính thức của Seoul, DDP, quận Jung và Lotte · Bốn nơi đón năm mới trong đêm 31 tháng 12",
+    "e1Name": "🔔 Lễ gióng chuông đêm giao thừa tại Bosingak",
+    "e1When": "📅 31/12/2026 (Th 5) 23:15 ~ 01/01/2027 (Th 6) 00:25",
+    "e1Where": "📍 Khu vực Bosingak (Jongno) · Miễn phí",
+    "e1Desc": "🎶 Biểu diễn mở màn (nhạc kịch Jeongseon Arirang) · Gióng chuông 33 lần · Màn hình media cừu đỏ · Biểu diễn chúc mừng · Hỏi thăm 02-120",
+    "e1Warn": "⚠️ Ga Jonggak không dừng tàu từ 23:00 đến khi kết thúc — hãy dùng ga Anguk · Jongno 3-ga · Euljiro 1-ga · Gwanghwamun",
+    "e2Name": "🎇 Lễ hội đếm ngược Myeongdong Square",
+    "e2When": "📅 31/12/2026 (Th 5) 21:30 ~ sau nửa đêm",
+    "e2Where": "📍 Trước Lotte Young Plaza, Myeongdong · Miễn phí",
+    "e2Desc": "🎤 21:30 diễu hành phố Myeongdong · 23:00 sân khấu chính K-pop (KBS phát sóng trực tiếp) · 00:00 Lotte Town Light + màn pháo hoa & laser 3 phút",
+    "e3Name": "🗼 Lotte World Tower The Countdown",
+    "e3When": "📅 31/12/2026 (Th 5) 23:54 ~ khoảng 16 phút",
+    "e3Where": "📍 Tháp Lotte World · hồ Seokchon, Jamsil",
+    "e3Desc": "🎆 28.000 pháo hoa từ 6 tầng tháp và Đông Hồ Seokchon · Laser & XR lời chào năm mới · Trực tiếp trên YouTube (Lotte World Mall, từ 23:00)",
+    "e4Name": "✨ Seoul Light DDP '2027 First Light'",
+    "e4When": "📅 31/12/2026 (Th 5) 22:30 ~ 01/01/2027 (Th 6) 01:00",
+    "e4Where": "📍 Quảng trường Eoullim, DDP · Miễn phí · Lối ra 1 ga Dongdaemun History & Culture Park",
+    "e4Desc": "🎧 Chang Kiha · Hypnosis Therapy · nævis DJ · Đếm ngược Haechi × Kakao Friends · Pháo hoa lúc nửa đêm",
+    "trTitle": "🚇 Thông báo chính thức về kéo dài giao thông đêm",
+    "tr1": "🚇 Tàu điện ngầm tuyến 1–9 · Ui-Sinseol · Sillim: chuyến cuối kéo dài đến 02:00 (thêm 99 chuyến)",
+    "tr2": "🚌 44 tuyến xe buýt đi qua địa điểm sự kiện kéo dài đến 02:00",
+    "tr3": "🚧 Jongno · Cheonggyecheon · Namdaemun-ro cấm toàn bộ 18:00 31/12 – 07:00 01/01",
+    "btnBell": "🔔 Hướng dẫn chuông giao thừa Seoul ↗",
+    "btnFest": "🎆 Hướng dẫn lễ hội Fun Seoul ↗",
+    "src": "Nguồn: Seoul · DDP · quận Jung · Lotte thông báo chính thức (kiểm tra 26/12/2026)"
+  },
+  "id": {
+    "badge": "🎆 Panduan spesial Tahun Baru",
+    "title": "🎆 Acara Tahun Baru Seoul 2026→2027",
+    "sub": "Berdasarkan pengumuman resmi Pemerintah Seoul, DDP, Jung-gu, dan Lotte · Empat lokasi menyambut Tahun Baru pada malam 31 Desember",
+    "e1Name": "🔔 Upacara Pembunyian Lonceng Malam Tahun Baru di Bosingak",
+    "e1When": "📅 Kam, 31 Des 2026 · 23:15 – Jum, 1 Jan 2027 · 00:25",
+    "e1Where": "📍 Kawasan Bosingak (Jongno) · Gratis",
+    "e1Desc": "🎶 Pertunjukan pra-acara (drama suara Jeongseon Arirang) · Lonceng dibunyikan 33 kali · Fasad media domba merah · Pertunjukan perayaan · Info 02-120",
+    "e1Warn": "⚠️ Stasiun Jonggak dilewati tanpa berhenti mulai pukul 23:00 hingga acara selesai — gunakan Stasiun Anguk · Jongno 3-ga · Euljiro 1-ga · Gwanghwamun",
+    "e2Name": "🎇 Festival Hitung Mundur Myeongdong Square",
+    "e2When": "📅 Kam, 31 Des 2026 · 21:30 – lewat tengah malam",
+    "e2Where": "📍 Depan Lotte Young Plaza, Myeongdong · Gratis",
+    "e2Desc": "🎤 21:30 parade Myeongdong-gil · 23:00 panggung utama K-pop (siaran langsung KBS) · 00:00 Lotte Town Light + kembang api & laser 3 menit",
+    "e3Name": "🗼 Lotte World Tower The Countdown",
+    "e3When": "📅 Kam, 31 Des 2026 · 23:54 – sekitar 16 menit",
+    "e3Where": "📍 Lotte World Tower · Danau Seokchon, Jamsil",
+    "e3Desc": "🎆 28.000 kembang api dari 6 lantai menara dan Danau Timur Seokchon · Laser & XR salam Tahun Baru · Siaran langsung YouTube (Lotte World Mall, mulai 23:00)",
+    "e4Name": "✨ Seoul Light DDP '2027 First Light'",
+    "e4When": "📅 Kam, 31 Des 2026 · 22:30 – Jum, 1 Jan 2027 · 01:00",
+    "e4Where": "📍 Plaza Eoullim DDP · Gratis · Pintu Keluar 1 Stasiun Dongdaemun History & Culture Park",
+    "e4Desc": "🎧 Chang Kiha · Hypnosis Therapy · nævis DJ show · Hitung mundur Haechi × Kakao Friends · Kembang api tengah malam",
+    "trTitle": "🚇 Perpanjangan Transportasi Malam Resmi",
+    "tr1": "🚇 MRT Jalur 1–9 · Ui-Sinseol · Sillim: kereta terakhir diperpanjang hingga 02:00 (99 perjalanan tambahan)",
+    "tr2": "🚌 44 rute bus yang melewati lokasi acara diperpanjang hingga 02:00",
+    "tr3": "🚧 Jongno · Cheonggyecheon · Namdaemun-ro ditutup total 31/12 18:00 – 1/1 07:00",
+    "btnBell": "🔔 Panduan Lonceng Tahun Baru Seoul ↗",
+    "btnFest": "🎆 Panduan Festival Fun Seoul ↗",
+    "src": "Sumber: Pemerintah Seoul · DDP · Jung-gu · Lotte pengumuman resmi (dicek 26 Des 2026)"
+  },
+  "ms": {
+    "badge": "🎆 Panduan khas Tahun Baru",
+    "title": "🎆 Acara Tahun Baru Seoul 2026→2027",
+    "sub": "Berdasarkan pengumuman rasmi Kerajaan Seoul, DDP, Jung-gu dan Lotte · Empat lokasi menyambut Tahun Baru pada malam 31 Disember",
+    "e1Name": "🔔 Upacara Loceng Malam Tahun Baru di Bosingak",
+    "e1When": "📅 Kha, 31 Dis 2026 · 23:15 – Jum, 1 Jan 2027 · 00:25",
+    "e1Where": "📍 Kawasan Bosingak (Jongno) · Percuma",
+    "e1Desc": "🎶 Persembahan pra-acara (drama suara Jeongseon Arirang) · Loceng dibunyikan 33 kali · Fasad media biri-biri merah · Persembahan sambutan · Pertanyaan 02-120",
+    "e1Warn": "⚠️ Stesen Jonggak dilalui tanpa berhenti dari 23:00 hingga acara tamat — gunakan Stesen Anguk · Jongno 3-ga · Euljiro 1-ga · Gwanghwamun",
+    "e2Name": "🎇 Festival Kiraan Detik Myeongdong Square",
+    "e2When": "📅 Kha, 31 Dis 2026 · 21:30 – lewat tengah malam",
+    "e2Where": "📍 Depan Lotte Young Plaza, Myeongdong · Percuma",
+    "e2Desc": "🎤 21:30 perarakan Myeongdong-gil · 23:00 pentas utama K-pop (siaran langsung KBS) · 00:00 Lotte Town Light + bunga api & laser 3 minit",
+    "e3Name": "🗼 Lotte World Tower The Countdown",
+    "e3When": "📅 Kha, 31 Dis 2026 · 23:54 – kira-kira 16 minit",
+    "e3Where": "📍 Menara Lotte World · Tasik Seokchon, Jamsil",
+    "e3Desc": "🎆 28,000 bunga api dari 6 tingkat menara dan Tasik Timur Seokchon · Laser & XR ucapan Tahun Baru · Siaran langsung YouTube (Lotte World Mall, dari 23:00)",
+    "e4Name": "✨ Seoul Light DDP '2027 First Light'",
+    "e4When": "📅 Kha, 31 Dis 2026 · 22:30 – Jum, 1 Jan 2027 · 01:00",
+    "e4Where": "📍 Dataran Eoullim DDP · Percuma · Pintu Keluar 1 Stesen Dongdaemun History & Culture Park",
+    "e4Desc": "🎧 Chang Kiha · Hypnosis Therapy · nævis DJ show · Kiraan detik Haechi × Kakao Friends · Bunga api tengah malam",
+    "trTitle": "🚇 Pelanjutan Pengangkutan Malam Rasmi",
+    "tr1": "🚇 LRT Laluan 1–9 · Ui-Sinseol · Sillim: tren terakhir dilanjutkan hingga 02:00 (99 perjalanan tambahan)",
+    "tr2": "🚌 44 laluan bas melalui lokasi acara dilanjutkan hingga 02:00",
+    "tr3": "🚧 Jongno · Cheonggyecheon · Namdaemun-ro ditutup sepenuhnya 31/12 18:00 – 1/1 07:00",
+    "btnBell": "🔔 Panduan Loceng Tahun Baru Seoul ↗",
+    "btnFest": "🎆 Panduan Festival Fun Seoul ↗",
+    "src": "Sumber: Kerajaan Seoul · DDP · Jung-gu · Lotte pengumuman rasmi (disemak 26 Dis 2026)"
+  },
+  "th": {
+    "badge": "🎆 คู่มือพิเศษต้อนรับปีใหม่",
+    "title": "🎆 กิจกรรมปีใหม่โซล 2026→2027",
+    "sub": "ตามประกาศทางการของกรุงโซล DDP เขตจุง และลอตเต้ · สี่จุดฉลองปีใหม่ในคืนวันที่ 31 ธันวาคม",
+    "e1Name": "🔔 พิธีตีระฆังส่งท้ายปีเก่าที่โบซินกัก",
+    "e1When": "📅 พฤ 31 ธ.ค. 2026 · 23:15 – ศ 1 ม.ค. 2027 · 00:25",
+    "e1Where": "📍 บริเวณโบซินกัก (จงโน) · ฟรี",
+    "e1Desc": "🎶 การแสดงเปิดงาน (ละครเสียงช็อนซอนอารีรัง) · ตีระฆัง 33 ครั้ง · สื่อภาพแกะแดง · การแสดงเฉลิมฉลอง · สอบถาม 02-120",
+    "e1Warn": "⚠️ สถานีจงกัก (Jonggak) รถจะผ่านโดยไม่จอดตั้งแต่ 23:00 จนจบงาน — ใช้สถานีอันกุก · จงโน 3-กา · อึลจีโรอิบกู · ควังฮวามุน",
+    "e2Name": "🎇 เทศกาลนับถอยหลังเมียงดงสแควร์",
+    "e2When": "📅 พฤ 31 ธ.ค. 2026 · 21:30 – หลังเที่ยงคืน",
+    "e2Where": "📍 หน้าโลตเตยองพลาซ่า เมียงดง · ฟรี",
+    "e2Desc": "🎤 21:30 ขบวนพาเหรดถนนเมียงดง · 23:00 เวทีหลัก K-pop (ถ่ายทอดสด KBS) · 00:00 Lotte Town Light + พลุและเลเซอร์ 3 นาที",
+    "e3Name": "🗼 ลอตเตเวิลด์ทาวเวอร์ เดอะ เคานต์ดาวน์",
+    "e3When": "📅 พฤ 31 ธ.ค. 2026 · 23:54 – ประมาณ 16 นาที",
+    "e3Where": "📍 ลอตเตเวิลด์ทาวเวอร์ · ทะเลสาบซอกชอน จัมซิล",
+    "e3Desc": "🎆 พลุ 28,000 นัดจาก 6 ชั้นของอาคารและทะเลสาบซอกชอนฝั่งตะวันออก · เลเซอร์ & XR คำอวยพรปีใหม่ · ถ่ายทอดสดทาง YouTube (ลอตเตเวิลด์มอลล์ ตั้งแต่ 23:00)",
+    "e4Name": "✨ โซลไลต์ DDP '2027 First Light'",
+    "e4When": "📅 พฤ 31 ธ.ค. 2026 · 22:30 – ศ 1 ม.ค. 2027 · 01:00",
+    "e4Where": "📍 ลานออึลลิม DDP · ฟรี · ทางออก 1 สถานีดงแดมุนประวัติศาสตร์และวัฒนธรรม",
+    "e4Desc": "🎧 ชังกิฮา · ฮิปโนซิสเธอราพี · nævis ดีเจโชว์ · นับถอยหลังแฮชิ × คาเคาเฟรนด์ส · พลุเที่ยงคืน",
+    "trTitle": "🚇 ประกาศต่อเวลาขนส่งสาธารณะดึก (ทางการ)",
+    "tr1": "🚇 รถไฟใต้ดินสาย 1–9 · อุอีชินซอล · ชินริม: รถเที่ยวสุดท้ายต่อถึง 02:00 (เพิ่ม 99 เที่ยว)",
+    "tr2": "🚌 รถเมล์ 44 เส้นทางที่ผ่านสถานที่จัดงาน ต่อถึง 02:00",
+    "tr3": "🚧 จงโน · ชองกเยชอน · นัมแดมุนโน ปิดการจราจรทั้งหมด 31/12 18:00 – 1/1 07:00",
+    "btnBell": "🔔 คู่มือระฆังส่งท้ายปีเก่าโซล ↗",
+    "btnFest": "🎆 คู่มือเทศกาล Fun Seoul ↗",
+    "src": "ที่มา: กรุงโซล · DDP · เขตจุง · ลอตเต้ ประกาศทางการ (ตรวจสอบ 26 ธ.ค. 2026)"
+  },
+  "hi": {
+    "badge": "🎆 नववर्ष विशेष गाइड",
+    "title": "🎆 2026→2027 सियोल नववर्ष कार्यक्रम",
+    "sub": "सियोल सरकार, DDP, जंग-गु और लोट्टे की आधिकारिक घोषणाओं पर आधारित · 31 दिसंबर की रात सियोल में चार जगहों पर नए साल का स्वागत करें",
+    "e1Name": "🔔 बोसिनगाक नववर्ष पूर्व संध्या घंटी-ध्वनि समारोह",
+    "e1When": "📅 गुरु, 31 दिसंबर 2026 · 23:15 – शुक्र, 1 जनवरी 2027 · 00:25",
+    "e1Where": "📍 बोसिनगाक क्षेत्र (जोंगनो) · मुफ्त",
+    "e1Desc": "🎶 शुभारंभ प्रस्तुति (ज्योंगसन अरिरंग रचनात्मक ध्वनि नाट्य) · 33 बार घंटी · लाल भेड़ मीडिया फ़साड · अभिनंदन प्रस्तुति · पूछताछ 02-120",
+    "e1Warn": "⚠️ जोंगगाक स्टेशन से 23:00 बजे से कार्यक्रम समाप्त होने तक ट्रेन बिना रुके गुजरेगी — अंगुक · जोंगनो 3-गा · ईलजिरो 1-गा · ग्वांघ्वामुन स्टेशन का उपयोग करें",
+    "e2Name": "🎇 म्योंगडोंग स्क्वायर काउंटडाउन महोत्सव",
+    "e2When": "📅 गुरु, 31 दिसंबर 2026 · 21:30 – आधी रात के बाद तक",
+    "e2Where": "📍 म्योंगडोंग लोट्टे यंग प्लाज़ा के सामने · मुफ्त",
+    "e2Desc": "🎤 21:30 म्योंगडोंग-गिल परेड · 23:00 K-pop मुख्य मंच (KBS सीधा प्रसारण) · 00:00 लोट्टे टाउन लाइट + 3 मिनट आतिशबाज़ी और लेज़र शो",
+    "e3Name": "🗼 लोट्टे वर्ल्ड टावर द काउंटडाउन",
+    "e3When": "📅 गुरु, 31 दिसंबर 2026 · 23:54 – लगभग 16 मिनट",
+    "e3Where": "📍 लोट्टे वर्ल्ड टावर · सोकचोन झील, जमसिल",
+    "e3Desc": "🎆 टावर की 6 मंजिलों और सोकचोन झील की पूर्वी झील से 28,000 आतिशबाज़ी · लेज़र और XR नववर्ष शुभकामना · YouTube पर सीधा प्रसारण (लोट्टे वर्ल्ड मॉल, 23:00 से)",
+    "e4Name": "✨ सियोल लाइट DDP '2027 First Light'",
+    "e4When": "📅 गुरु, 31 दिसंबर 2026 · 22:30 – शुक्र, 1 जनवरी 2027 · 01:00",
+    "e4Where": "📍 DDP ओउलिम प्लाज़ा · मुफ्त · डोंगडेमुन हिस्ट्री एंड कल्चर पार्क स्टेशन निकास 1",
+    "e4Desc": "🎧 चांग किहा · हिप्नोसिस थेरेपी · nævis डीजे शो · हैची × काकाओ फ्रेंड्स काउंटडाउन · आधी रात आतिशबाज़ी शो",
+    "trTitle": "🚇 आधिकारिक रात्रि परिवहन विस्तार",
+    "tr1": "🚇 मेट्रो लाइन 1–9 · उई-सिनसोल लाइन · सिलिम लाइन: अंतिम ट्रेन 02:00 बजे तक (कुल 99 अतिरिक्त फेरे)",
+    "tr2": "🚌 आयोजन स्थल से गुजरने वाले 44 बस मार्ग 02:00 बजे तक विस्तारित",
+    "tr3": "🚧 जोंगनो · चोंगग्येचोन · नामडेमुन-रो 12/31 18:00 – 1/1 07:00 पूर्ण रूप से बंद",
+    "btnBell": "🔔 सियोल नववर्ष घंटी गाइड ↗",
+    "btnFest": "🎆 फन सियोल महोत्सव गाइड ↗",
+    "src": "स्रोत: सियोल महानगर सरकार · DDP · जंग-गु · लोट्टे आधिकारिक घोषणाएँ (26 दिसंबर 2026 को जाँची गईं)"
+  },
+  "fil": {
+    "badge": "🎆 Espesyal na Gabay sa Bagong Taon",
+    "title": "🎆 Mga Kaganapan sa Bagong Taon sa Seoul 2026→2027",
+    "sub": "Batay sa opisyal na anunsyo ng Seoul, DDP, Jung-gu at Lotte · Apat na lugar na pagsalubungan ng Bagong Taon sa gabi ng Disyembre 31",
+    "e1Name": "🔔 Seremonya ng Pagtunog ng Kampana sa Bisperas ng Bagong Taon sa Bosingak",
+    "e1When": "📅 Huw, Dis 31, 2026 · 23:15 – Biy, Ene 1, 2027 · 00:25",
+    "e1Where": "📍 Paligid ng Bosingak (Jongno) · Libre",
+    "e1Desc": "🎶 Pre-ceremony na pagtatanghal (Jeongseon Arirang creative sound drama) · 33 pagtunog ng kampana · Pulang tupa media façade · Pagtatanghal ng pagdiriwang · Katanungan 02-120",
+    "e1Warn": "⚠️ Hindi tumitigil ang tren sa Estasyon ng Jonggak mula 23:00 hanggang matapos ang kaganapan — gamitin ang Estasyon ng Anguk · Jongno 3-ga · Euljiro 1-ga · Gwanghwamun",
+    "e2Name": "🎇 Myeongdong Square Countdown Festival",
+    "e2When": "📅 Huw, Dis 31, 2026 · 21:30 – pagkatapos ng hatinggabi",
+    "e2Where": "📍 Sa harap ng Lotte Young Plaza, Myeongdong · Libre",
+    "e2Desc": "🎤 21:30 parada sa Myeongdong-gil · 23:00 pangunahing entablado ng K-pop (live sa KBS) · 00:00 Lotte Town Light + 3-minutong fireworks at laser show",
+    "e3Name": "🗼 Lotte World Tower The Countdown",
+    "e3When": "📅 Huw, Dis 31, 2026 · 23:54 – mga 16 minuto",
+    "e3Where": "📍 Lotte World Tower · Lawa ng Seokchon, Jamsil",
+    "e3Desc": "🎆 28,000 fireworks mula sa 6 palapag ng tore at Silangang Lawa ng Seokchon · Laser at XR na pagbati sa Bagong Taon · Live sa YouTube (Lotte World Mall, mula 23:00)",
+    "e4Name": "✨ Seoul Light DDP '2027 First Light'",
+    "e4When": "📅 Huw, Dis 31, 2026 · 22:30 – Biy, Ene 1, 2027 · 01:00",
+    "e4Where": "📍 DDP Eoullim Plaza · Libre · Exit 1 ng Dongdaemun History & Culture Park Station",
+    "e4Desc": "🎧 Chang Kiha · Hypnosis Therapy · nævis DJ show · Countdown ng Haechi × Kakao Friends · Midnight fireworks",
+    "trTitle": "🚇 Opisyal na Pagpapahaba ng Late-Night na Transportasyon",
+    "tr1": "🚇 Subway Lines 1–9 · Ui-Sinseol Line · Sillim Line: huling tren hanggang 02:00 (99 karagdagang biyahe)",
+    "tr2": "🚌 44 ruta ng bus na dumadaan sa mga venue hanggang 02:00",
+    "tr3": "🚧 Jongno · Cheonggyecheon · Namdaemun-ro ganap na sarado 12/31 18:00 – 1/1 07:00",
+    "btnBell": "🔔 Gabay sa Kampana ng Bagong Taon ng Seoul ↗",
+    "btnFest": "🎆 Gabay sa Fun Seoul Festival ↗",
+    "src": "Pinagmulan: Seoul · DDP · Jung-gu · Lotte opisyal na anunsyo (sinuri Dis 26, 2026)"
+  },
+  "es": {
+    "badge": "🎆 Guía especial de Año Nuevo",
+    "title": "🎆 Eventos de Año Nuevo en Seúl 2026→2027",
+    "sub": "Según avisos oficiales del Gobierno de Seúl, DDP, Jung-gu y Lotte · Cuatro lugares para dar la bienvenida al Año Nuevo la noche del 31 de diciembre",
+    "e1Name": "🔔 Ceremonia de campanadas de Nochevieja en Bosingak",
+    "e1When": "📅 Jue, 31 dic 2026 · 23:15 – Vie, 1 ene 2027 · 00:25",
+    "e1Where": "📍 Zona de Bosingak (Jongno) · Gratis",
+    "e1Desc": "🎶 Actuación previa (drama sonoro creativo de Jeongseon Arirang) · 33 campanadas · Fachada multimedia de la oveja roja · Actuación de celebración · Consultas 02-120",
+    "e1Warn": "⚠️ La estación Jonggak no admite paradas de 23:00 hasta el final del evento — use Anguk · Jongno 3-ga · Euljiro 1-ga · Gwanghwamun",
+    "e2Name": "🎇 Festival de cuenta atrás de Myeongdong Square",
+    "e2When": "📅 Jue, 31 dic 2026 · 21:30 – pasada la medianoche",
+    "e2Where": "📍 Frente a Lotte Young Plaza, Myeongdong · Gratis",
+    "e2Desc": "🎤 21:30 desfile por Myeongdong-gil · 23:00 escenario principal de K-pop (en directo por KBS) · 00:00 Lotte Town Light + 3 minutos de fuegos artificiales y láser",
+    "e3Name": "🗼 Lotte World Tower The Countdown",
+    "e3When": "📅 Jue, 31 dic 2026 · 23:54 – unos 16 minutos",
+    "e3Where": "📍 Lotte World Tower · Lago Seokchon, Jamsil",
+    "e3Desc": "🎆 28.000 fuegos artificiales desde 6 pisos de la torre y el Lago Este de Seokchon · Saludo de Año Nuevo con láser y XR · En directo por YouTube (Lotte World Mall, desde las 23:00)",
+    "e4Name": "✨ Seoul Light DDP '2027 First Light'",
+    "e4When": "📅 Jue, 31 dic 2026 · 22:30 – Vie, 1 ene 2027 · 01:00",
+    "e4Where": "📍 Plaza Eoullim del DDP · Gratis · Salida 1 de Dongdaemun History & Culture Park",
+    "e4Desc": "🎧 Chang Kiha · Hypnosis Therapy · sesión DJ de nævis · Cuenta atrás de Haechi × Kakao Friends · Fuegos artificiales a medianoche",
+    "trTitle": "🚇 Ampliación oficial del transporte nocturno",
+    "tr1": "🚇 Metro líneas 1–9 · Ui-Sinseol · Sillim: últimos trenes hasta las 02:00 (99 servicios extra)",
+    "tr2": "🚌 44 rutas de autobús que pasan por los lugares del evento hasta las 02:00",
+    "tr3": "🚧 Corte total en Jongno · Cheonggyecheon · Namdaemun-ro: 31/12 18:00 – 1/1 07:00",
+    "btnBell": "🔔 Guía de campanadas de Seúl ↗",
+    "btnFest": "🎆 Guía del festival Fun Seoul ↗",
+    "src": "Fuente: Gobierno de Seúl · DDP · Jung-gu · Lotte, avisos oficiales (comprobado el 26 dic 2026)"
+  },
+  "fr": {
+    "badge": "🎆 Guide spécial du Nouvel An",
+    "title": "🎆 Événements du Nouvel An à Séoul 2026→2027",
+    "sub": "D'après les annonces officielles de la Ville de Séoul, du DDP, de Jung-gu et de Lotte · Quatre lieux pour accueillir la nouvelle année la nuit du 31 décembre",
+    "e1Name": "🔔 Cérémonie des coups de cloche du réveillon à Bosingak",
+    "e1When": "📅 Jeu. 31 déc. 2026 · 23h15 – Ven. 1er janv. 2027 · 00h25",
+    "e1Where": "📍 Quartier de Bosingak (Jongno) · Gratuit",
+    "e1Desc": "🎶 Spectacle d'ouverture (théâtre sonore créatif de Jeongseon Arirang) · 33 coups de cloche · façade multimédia de la chèvre rouge · spectacle de célébration · Renseignements 02-120",
+    "e1Warn": "⚠️ La station Jonggak n'est plus desservie de 23h00 jusqu'à la fin de l'événement — utilisez Anguk · Jongno 3-ga · Euljiro 1-ga · Gwanghwamun",
+    "e2Name": "🎇 Festival du compte à rebours de Myeongdong Square",
+    "e2When": "📅 Jeu. 31 déc. 2026 · 21h30 – après minuit",
+    "e2Where": "📍 Devant Lotte Young Plaza, Myeongdong · Gratuit",
+    "e2Desc": "🎤 21h30 défilé sur Myeongdong-gil · 23h00 scène principale K-pop (en direct sur KBS) · 00h00 Lotte Town Light + 3 minutes de feux d'artifice et de lasers",
+    "e3Name": "🗼 Lotte World Tower The Countdown",
+    "e3When": "📅 Jeu. 31 déc. 2026 · 23h54 – environ 16 minutes",
+    "e3Where": "📍 Lotte World Tower · lac Seokchon, Jamsil",
+    "e3Desc": "🎆 28 000 feux d'artifice depuis 6 étages de la tour et le lac Est de Seokchon · vœux du Nouvel An au laser et en XR · en direct sur YouTube (Lotte World Mall, dès 23h00)",
+    "e4Name": "✨ Seoul Light DDP « 2027 First Light »",
+    "e4When": "📅 Jeu. 31 déc. 2026 · 22h30 – Ven. 1er janv. 2027 · 01h00",
+    "e4Where": "📍 Place Eoullim du DDP · Gratuit · sortie 1 de la station Dongdaemun History & Culture Park",
+    "e4Desc": "🎧 Chang Kiha · Hypnosis Therapy · DJ set de nævis · compte à rebours Haechi × Kakao Friends · feu d'artifice à minuit",
+    "trTitle": "🚇 Prolongations officielles des transports de nuit",
+    "tr1": "🚇 Métro lignes 1 à 9 · Ui-Sinseol · Sillim : derniers trains jusqu'à 02h00 (99 trajets en plus)",
+    "tr2": "🚌 44 lignes de bus desservant les lieux jusqu'à 02h00",
+    "tr3": "🚧 Jongno · Cheonggyecheon · Namdaemun-ro fermés complètement du 31/12 18h00 au 1/1 07h00",
+    "btnBell": "🔔 Guide des coups de cloche de Séoul ↗",
+    "btnFest": "🎆 Guide du festival Fun Seoul ↗",
+    "src": "Source : Ville de Séoul · DDP · Jung-gu · Lotte, annonces officielles (vérifié le 26 déc. 2026)"
+  },
+  "de": {
+    "badge": "🎆 Besonderer Neujahrs-Guide",
+    "title": "🎆 Neujahrs-Events in Seoul 2026→2027",
+    "sub": "Nach offiziellen Hinweisen von Seoul, DDP, Jung-gu und Lotte · Vier Orte, um am Abend des 31. Dezember das neue Jahr zu begrüßen",
+    "e1Name": "🔔 Glockenschlag-Zeremonie an Silvester in Bosingak",
+    "e1When": "📅 Do., 31. Dez. 2026 · 23:15 – Fr., 1. Jan. 2027 · 00:25",
+    "e1Where": "📍 Umgebung von Bosingak (Jongno) · Kostenlos",
+    "e1Desc": "🎶 Auftrittsprogramm (Jeongseon Arirang, kreatives Hörspiel) · 33 Glockenschläge · Medienfassade „Rotes Schaf“ · Feierprogramm · Information 02-120",
+    "e1Warn": "⚠️ Die Station Jonggak wird ab 23:00 bis zum Ende der Veranstaltung ohne Halt durchfahren — nutzen Sie Anguk · Jongno 3-ga · Euljiro 1-ga · Gwanghwamun",
+    "e2Name": "🎇 Countdown-Festival am Myeongdong Square",
+    "e2When": "📅 Do., 31. Dez. 2026 · 21:30 – nach Mitternacht",
+    "e2Where": "📍 Vor dem Lotte Young Plaza, Myeongdong · Kostenlos",
+    "e2Desc": "🎤 21:30 Parade auf der Myeongdong-gil · 23:00 K-Pop-Hauptbühne (live auf KBS) · 00:00 Lotte Town Light + 3 Minuten Feuerwerk und Lasershow",
+    "e3Name": "🗼 Lotte World Tower The Countdown",
+    "e3When": "📅 Do., 31. Dez. 2026 · 23:54 – ca. 16 Minuten",
+    "e3Where": "📍 Lotte World Tower · Seokchon-See, Jamsil",
+    "e3Desc": "🎆 28.000 Feuerwerkskörper von 6 Etagen des Turms und vom Ostsee des Seokchon-Sees · Laser- und XR-Neujahrsgruß · Live auf YouTube (Lotte World Mall, ab 23:00)",
+    "e4Name": "✨ Seoul Light DDP „2027 First Light“",
+    "e4When": "📅 Do., 31. Dez. 2026 · 22:30 – Fr., 1. Jan. 2027 · 01:00",
+    "e4Where": "📍 DDP Eoullim-Platz · Kostenlos · Ausgang 1 der Station Dongdaemun History & Culture Park",
+    "e4Desc": "🎧 Chang Kiha · Hypnosis Therapy · nævis DJ-Show · Countdown Haechi × Kakao Friends · Feuerwerk um Mitternacht",
+    "trTitle": "🚇 Offizielle Verlängerung des Nachtverkehrs",
+    "tr1": "🚇 U-Bahn-Linien 1–9 · Ui-Sinseol · Sillim: letzte Züge bis 02:00 (insgesamt 99 zusätzliche Fahrten)",
+    "tr2": "🚌 44 Buslinien, die die Veranstaltungsorte bedienen, bis 02:00 verlängert",
+    "tr3": "🚧 Jongno · Cheonggyecheon · Namdaemun-ro komplett gesperrt: 31.12. 18:00 – 1.1. 07:00",
+    "btnBell": "🔔 Seoul Glockenschlag-Guide ↗",
+    "btnFest": "🎆 Fun Seoul Festival-Guide ↗",
+    "src": "Quelle: Seoul · DDP · Jung-gu · Lotte, offizielle Hinweise (geprüft am 26.12.2026)"
+  },
+  "it": {
+    "badge": "🎆 Guida speciale di Capodanno",
+    "title": "🎆 Eventi di Capodanno a Seul 2026→2027",
+    "sub": "Dalle comunicazioni ufficiali del Comune di Seul, DDP, Jung-gu e Lotte · Quattro luoghi per accogliere il nuovo anno nella notte del 31 dicembre",
+    "e1Name": "🔔 Cerimonia dei rintocchi di fine anno a Bosingak",
+    "e1When": "📅 Gio 31 dic 2026 · 23:15 – Ven 1 gen 2027 · 00:25",
+    "e1Where": "📍 Zona di Bosingak (Jongno) · Gratis",
+    "e1Desc": "🎶 Spettacolo d'apertura (dramma sonoro di Jeongseon Arirang) · 33 rintocchi · facciata multimediale della pecora rossa · spettacolo di festeggiamento · Info 02-120",
+    "e1Warn": "⚠️ Dalle 23:00 fino alla fine dell'evento i treni non fermano a Jonggak — usate Anguk · Jongno 3-ga · Euljiro 1-ga · Gwanghwamun",
+    "e2Name": "🎇 Festival del conto alla rovescia di Myeongdong Square",
+    "e2When": "📅 Gio 31 dic 2026 · 21:30 – dopo mezzanotte",
+    "e2Where": "📍 Davanti al Lotte Young Plaza, Myeongdong · Gratis",
+    "e2Desc": "🎤 21:30 parata su Myeongdong-gil · 23:00 palco principale K-pop (diretta KBS) · 00:00 Lotte Town Light + 3 minuti di fuochi d'artificio e laser",
+    "e3Name": "🗼 Lotte World Tower The Countdown",
+    "e3When": "📅 Gio 31 dic 2026 · 23:54 – circa 16 minuti",
+    "e3Where": "📍 Lotte World Tower · lago Seokchon, Jamsil",
+    "e3Desc": "🎆 28.000 fuochi d'artificio da 6 piani della torre e dal Lago Est di Seokchon · auguri di Capodanno con laser e XR · diretta su YouTube (Lotte World Mall, dalle 23:00)",
+    "e4Name": "✨ Seoul Light DDP «2027 First Light»",
+    "e4When": "📅 Gio 31 dic 2026 · 22:30 – Ven 1 gen 2027 · 01:00",
+    "e4Where": "📍 Piazza Eoullim del DDP · Gratis · uscita 1 di Dongdaemun History & Culture Park",
+    "e4Desc": "🎧 Chang Kiha · Hypnosis Therapy · DJ set di nævis · conto alla rovescia Haechi × Kakao Friends · fuochi d'artificio a mezzanotte",
+    "trTitle": "🚇 Proroga ufficiale dei trasporti notturni",
+    "tr1": "🚇 Metro linee 1–9 · Ui-Sinseol · Sillim: ultime corse fino alle 02:00 (99 corse in più)",
+    "tr2": "🚌 44 linee di autobus che passano per le sedi fino alle 02:00",
+    "tr3": "🚧 Jongno · Cheonggyecheon · Namdaemun-ro chiuse completamente 31/12 18:00 – 1/1 07:00",
+    "btnBell": "🔔 Guida ai rintocchi di Seul ↗",
+    "btnFest": "🎆 Guida al festival Fun Seoul ↗",
+    "src": "Fonte: Comune di Seul · DDP · Jung-gu · Lotte, comunicazioni ufficiali (verificato il 26 dic 2026)"
+  },
+  "pt": {
+    "badge": "🎆 Guia especial de Ano Novo",
+    "title": "🎆 Eventos de Ano Novo em Seul 2026→2027",
+    "sub": "Segundo avisos oficiais do Governo de Seul, DDP, Jung-gu e Lotte · Quatro lugares para receber o Ano Novo na noite de 31 de dezembro",
+    "e1Name": "🔔 Cerimônia de badaladas da véspera de Ano Novo em Bosingak",
+    "e1When": "📅 Qui, 31 dez 2026 · 23h15 – Sex, 1 jan 2027 · 00h25",
+    "e1Where": "📍 Zona de Bosingak (Jongno) · Grátis",
+    "e1Desc": "🎶 Apresentação de abertura (drama sonoro criativo de Jeongseon Arirang) · 33 badaladas · fachada multimídia da ovelha vermelha · apresentação de celebração · Informações 02-120",
+    "e1Warn": "⚠️ A estação Jonggak não para trens das 23h00 até o fim do evento — use Anguk · Jongno 3-ga · Euljiro 1-ga · Gwanghwamun",
+    "e2Name": "🎇 Festival de contagem regressiva do Myeongdong Square",
+    "e2When": "📅 Qui, 31 dez 2026 · 21h30 – após a meia-noite",
+    "e2Where": "📍 Em frente ao Lotte Young Plaza, Myeongdong · Grátis",
+    "e2Desc": "🎤 21h30 desfile na Myeongdong-gil · 23h00 palco principal de K-pop (ao vivo na KBS) · 00h00 Lotte Town Light + 3 minutos de fogos de artifício e laser",
+    "e3Name": "🗼 Lotte World Tower The Countdown",
+    "e3When": "📅 Qui, 31 dez 2026 · 23h54 – cerca de 16 minutos",
+    "e3Where": "📍 Lotte World Tower · lago Seokchon, Jamsil",
+    "e3Desc": "🎆 28.000 fogos de artifício de 6 andares da torre e do Lago Leste de Seokchon · cumprimento de Ano Novo com laser e XR · ao vivo no YouTube (Lotte World Mall, a partir das 23h00)",
+    "e4Name": "✨ Seoul Light DDP «2027 First Light»",
+    "e4When": "📅 Qui, 31 dez 2026 · 22h30 – Sex, 1 jan 2027 · 01h00",
+    "e4Where": "📍 Praça Eoullim do DDP · Grátis · saída 1 de Dongdaemun History & Culture Park",
+    "e4Desc": "🎧 Chang Kiha · Hypnosis Therapy · DJ set de nævis · contagem regressiva Haechi × Kakao Friends · fogos à meia-noite",
+    "trTitle": "🚇 Prorrogação oficial do transporte noturno",
+    "tr1": "🚇 Metrô linhas 1–9 · Ui-Sinseol · Sillim: últimos trens até as 02h00 (99 viagens extras)",
+    "tr2": "🚌 44 linhas de ônibus que passam pelos locais até as 02h00",
+    "tr3": "🚧 Jongno · Cheonggyecheon · Namdaemun-ro totalmente interditadas 31/12 18h00 – 1/1 07h00",
+    "btnBell": "🔔 Guia das badaladas de Seul ↗",
+    "btnFest": "🎆 Guia do festival Fun Seoul ↗",
+    "src": "Fonte: Governo de Seul · DDP · Jung-gu · Lotte, avisos oficiais (verificado em 26 dez 2026)"
+  },
+  "ru": {
+    "badge": "🎆 Особый гид на Новый год",
+    "title": "🎆 Новогодние события Сеула 2026→2027",
+    "sub": "По официальным анонсам правительства Сеула, DDP, района Чун-гу и Lotte · Четыре места, где можно встретить Новый год в ночь на 31 декабря",
+    "e1Name": "🔔 Церемония новогоднего звона колокола в Посингак",
+    "e1When": "📅 Чт, 31 дек. 2026 · 23:15 – Пт, 1 янв. 2027 · 00:25",
+    "e1Where": "📍 Район Посингак (Чонно) · Бесплатно",
+    "e1Desc": "🎶 Вступительное выступление (творческая звуковая драма «Чонсон Ариран») · 33 удара в колокол · медиафасад «Красная овца» · праздничное выступление · Справки 02-120",
+    "e1Warn": "⚠️ С 23:00 до окончания мероприятия поезда проходят станцию Чонгак без остановки — пользуйтесь станциями Ангук · Чонно 3-га · Ыльджиро 1-га · Кванхвамун",
+    "e2Name": "🎇 Фестиваль обратного отсчёта на площади Мёндон",
+    "e2When": "📅 Чт, 31 дек. 2026 · 21:30 – после полуночи",
+    "e2Where": "📍 Перед Lotte Young Plaza, Мёндон · Бесплатно",
+    "e2Desc": "🎤 21:30 парад по улице Мёндон-гиль · 23:00 главная сцена K-pop (прямой эфир KBS) · 00:00 Lotte Town Light + 3-минутное шоу фейерверков и лазеров",
+    "e3Name": "🗼 Lotte World Tower The Countdown",
+    "e3When": "📅 Чт, 31 дек. 2026 · 23:54 – около 16 минут",
+    "e3Where": "📍 Lotte World Tower · озеро Сокчхон, Чамсиль",
+    "e3Desc": "🎆 28 000 фейерверков с 6 этажей башни и с Восточного озера Сокчхон · Новогоднее приветствие с лазерами и XR · Прямая трансляция на YouTube (Lotte World Mall, с 23:00)",
+    "e4Name": "✨ Seoul Light DDP «2027 First Light»",
+    "e4When": "📅 Чт, 31 дек. 2026 · 22:30 – Пт, 1 янв. 2027 · 01:00",
+    "e4Where": "📍 Площадь Оуллим в DDP · Бесплатно · выход 1 станции Тондэмун историко-культурный парк",
+    "e4Desc": "🎧 Чан Киха · Hypnosis Therapy · DJ-шоу nævis · обратный отсчёт Хэчи × Kakao Friends · фейерверк в полночь",
+    "trTitle": "🚇 Официальное продление ночного транспорта",
+    "tr1": "🚇 Метро линии 1–9 · Уи-Синсольская · Силлим: последние поезда продлены до 02:00 (всего +99 рейсов)",
+    "tr2": "🚌 44 автобусных маршрута, проходящих мимо площадок, — до 02:00",
+    "tr3": "🚧 Чонно · Чхонгечхон · Намдэмун-ро полностью перекрыты 31.12 18:00 – 1.1 07:00",
+    "btnBell": "🔔 Гид по новогоднему колоколу Сеула ↗",
+    "btnFest": "🎆 Гид по фестивалю Fun Seoul ↗",
+    "src": "Источник: правительство Сеула · DDP · Чун-гу · Lotte, официальные анонсы (проверено 26.12.2026)"
+  },
+  "ar": {
+    "badge": "🎆 دليل خاص لرأس السنة",
+    "title": "🎆 فعاليات رأس السنة في سيول 2026→2027",
+    "sub": "استنادًا إلى الإعلانات الرسمية لبلدية سيول وDDP وحي جونغ ولوتي · أربعة أماكن لاستقبال العام الجديد في ليلة 31 ديسمبر",
+    "e1Name": "🔔 مراسم دق جرس ليلة رأس السنة في بوسينغاك",
+    "e1When": "📅 الخميس 31 ديسمبر 2026 · 23:15 – الجمعة 1 يناير 2027 · 00:25",
+    "e1Where": "📍 منطقة بوسينغاك (جونغ نو) · مجاني",
+    "e1Desc": "🎶 عرض تمهيدي (مسرحية صوتية إبداعية لجيونغسون أرييرانغ) · 33 دقة للجرس · واجهة إعلامية للخروف الأحمر · عرض احتفالي · استفسارات 02-120",
+    "e1Warn": "⚠️ محطة جونغاك لا يتوقف فيها القطار من 23:00 حتى انتهاء الفعالية — استخدم محطات أنغوك · جونغ نو 3-غا · أولجيرو 1-غا · غوانغهوامون",
+    "e2Name": "🎇 مهرجان العد التنازلي في ساحة ميونغدونغ",
+    "e2When": "📅 الخميس 31 ديسمبر 2026 · 21:30 – بعد منتصف الليل",
+    "e2Where": "📍 أمام لوتي يونغ بلازا، ميونغدونغ · مجاني",
+    "e2Desc": "🎤 21:30 موكب شارع ميونغدونغ · 23:00 المسرح الرئيسي للـ K-pop (بث مباشر على KBS) · 00:00 لوتي تاون لايت + عرض ألعاب نارية وليزر لمدة 3 دقائق",
+    "e3Name": "🗼 لوتي وورلد تاور ذا كاونت داون",
+    "e3When": "📅 الخميس 31 ديسمبر 2026 · 23:54 – نحو 16 دقيقة",
+    "e3Where": "📍 برج لوتي وورلد · بحيرة سوكتشون، جامسيل",
+    "e3Desc": "🎆 28,000 قذيفة ألعاب نارية من 6 طوابق في البرج والبحيرة الشرقية لسوكتشون · تحية العام الجديد بالليزر وXR · بث مباشر على يوتيوب (لوتي وورلد مول، من 23:00)",
+    "e4Name": "✨ سيول لايت DDP «2027 First Light»",
+    "e4When": "📅 الخميس 31 ديسمبر 2026 · 22:30 – الجمعة 1 يناير 2027 · 01:00",
+    "e4Where": "📍 ساحة أوليم DDP · مجاني · المخرج 1 لمحطة دونغديمون للتاريخ والثقافة",
+    "e4Desc": "🎧 تشانغ كيها · هيبنوسيس ثيرابي · عرض DJ لـ nævis · العد التنازلي هاتشي × كاكاو فريندز · عرض ألعاب نارية منتصف الليل",
+    "trTitle": "🚇 تمديد المواصلات الليلية الرسمي",
+    "tr1": "🚇 مترو الخطوط 1–9 · خط أوي-سينسول · خط سيليم: آخر القطارات حتى 02:00 (99 رحلة إضافية)",
+    "tr2": "🚌 44 خط حافلات تمر بأماكن الفعاليات حتى 02:00",
+    "tr3": "🚧 جونغ نو · تشونغغي تشون · نامديمون-رو مغلقة بالكامل 31/12 18:00 – 1/1 07:00",
+    "btnBell": "🔔 دليل جرس رأس السنة في سيول ↗",
+    "btnFest": "🎆 دليل مهرجان فن سيول ↗",
+    "src": "المصدر: بلدية سيول · DDP · حي جونغ · لوتي، الإعلانات الرسمية (تم التحقق في 26 ديسمبر 2026)"
+  },
+  "tr": {
+    "badge": "🎆 Yeni Yıl Özel Rehberi",
+    "title": "🎆 2026→2027 Seul Yeni Yıl Etkinlikleri",
+    "sub": "Seul Büyükşehir Belediyesi, DDP, Jung-gu ve Lotte'nin resmi duyurularına göre · 31 Aralık gecesi Seul'de yeni yılı karşılayabileceğiniz dört nokta",
+    "e1Name": "🔔 Bosingak Yılbaşı Gecesi Çan Töreni",
+    "e1When": "📅 Per, 31 Ara 2026 · 23:15 – Cum, 1 Oca 2027 · 00:25",
+    "e1Where": "📍 Bosingak bölgesi (Jongno) · Ücretsiz",
+    "e1Desc": "🎶 Açılış gösterisi (Jeongseon Arirang yaratıcı ses draması) · 33 çan vuruşu · kırmızı koyun medya cephesi · kutlama gösterisi · Bilgi 02-120",
+    "e1Warn": "⚠️ Jonggak İstasyonu'nda 23:00'ten etkinlik bitimine kadar trenler durmaz — Anguk · Jongno 3-ga · Euljiro 1-ga · Gwanghwamun istasyonlarını kullanın",
+    "e2Name": "🎇 Myeongdong Square Geri Sayım Festivali",
+    "e2When": "📅 Per, 31 Ara 2026 · 21:30 – gece yarısından sonra",
+    "e2Where": "📍 Lotte Young Plaza önü, Myeongdong · Ücretsiz",
+    "e2Desc": "🎤 21:30 Myeongdong-gil geçit töreni · 23:00 K-pop ana sahnesi (KBS canlı yayını) · 00:00 Lotte Town Light + 3 dakikalık havai fişek ve lazer gösterisi",
+    "e3Name": "🗼 Lotte World Tower The Countdown",
+    "e3When": "📅 Per, 31 Ara 2026 · 23:54 – yaklaşık 16 dakika",
+    "e3Where": "📍 Lotte World Tower · Seokchon Gölü, Jamsil",
+    "e3Desc": "🎆 Kulenin 6 katından ve Seokchon Gölü Doğu Gölü'nden 28.000 havai fişek · lazer ve XR yeni yıl selamı · YouTube'da canlı yayın (Lotte World Mall, 23:00'dan itibaren)",
+    "e4Name": "✨ Seoul Light DDP '2027 First Light'",
+    "e4When": "📅 Per, 31 Ara 2026 · 22:30 – Cum, 1 Oca 2027 · 01:00",
+    "e4Where": "📍 DDP Eoullim Meydanı · Ücretsiz · Dongdaemun History & Culture Park İstasyonu 1. çıkış",
+    "e4Desc": "🎧 Chang Kiha · Hypnosis Therapy · nævis DJ şovu · Haechi × Kakao Friends geri sayımı · gece yarısı havai fişek gösterisi",
+    "trTitle": "🚇 Resmi Gece Ulaşım Uzatması",
+    "tr1": "🚇 Metro Hatları 1–9 · Ui-Sinseol · Sillim: son trenler 02:00'ye kadar uzatıldı (toplam 99 ek sefer)",
+    "tr2": "🚌 Etkinlik alanlarından geçen 44 otobüs hattı 02:00'ye kadar uzatıldı",
+    "tr3": "🚧 Jongno · Cheonggyecheon · Namdaemun-ro 31/12 18:00 – 1/1 07:00 tamamen kapatıldı",
+    "btnBell": "🔔 Seul Yeni Yıl Çanı Rehberi ↗",
+    "btnFest": "🎆 Fun Seoul Festival Rehberi ↗",
+    "src": "Kaynak: Seul Büyükşehir Belediyesi · DDP · Jung-gu · Lotte resmi duyuruları (26 Ara 2026'da doğrulandı)"
+  },
+  "nl": {
+    "badge": "🎆 Speciale nieuwjaarsgids",
+    "title": "🎆 Nieuwjaarsevenementen in Seoul 2026→2027",
+    "sub": "Op basis van officiële aankondigingen van de stad Seoul, DDP, Jung-gu en Lotte · Vier plekken om op oudejaarsavond het nieuwe jaar te verwelkomen",
+    "e1Name": "🔔 Klokkenluidersceremonie op oudejaarsavond in Bosingak",
+    "e1When": "📅 Do 31 dec 2026 · 23:15 – Vr 1 jan 2027 · 00:25",
+    "e1Where": "📍 Omgeving Bosingak (Jongno) · Gratis",
+    "e1Desc": "🎶 Voorprogramma (Jeongseon Arirang creatief hoorspel) · 33 klokslagen · mediafaçade rode schaap · feestoptreden · Informatie 02-120",
+    "e1Warn": "⚠️ Station Jonggak wordt van 23:00 tot het einde van het evenement zonder stop gepasseerd — gebruik Anguk · Jongno 3-ga · Euljiro 1-ga · Gwanghwamun",
+    "e2Name": "🎇 Myeongdong Square Countdown Festival",
+    "e2When": "📅 Do 31 dec 2026 · 21:30 – na middernacht",
+    "e2Where": "📍 Voor Lotte Young Plaza, Myeongdong · Gratis",
+    "e2Desc": "🎤 21:30 parade door Myeongdong-gil · 23:00 K-pop hoofdpodium (live op KBS) · 00:00 Lotte Town Light + 3 minuten vuurwerk en lasershow",
+    "e3Name": "🗼 Lotte World Tower The Countdown",
+    "e3When": "📅 Do 31 dec 2026 · 23:54 – ongeveer 16 minuten",
+    "e3Where": "📍 Lotte World Tower · Seokchon-meer, Jamsil",
+    "e3Desc": "🎆 28.000 vuurpijlen vanaf 6 verdiepingen van de toren en het Oostmeer van Seokchon · laser- en XR-nieuwjaarsgroet · live op YouTube (Lotte World Mall, vanaf 23:00)",
+    "e4Name": "✨ Seoul Light DDP '2027 First Light'",
+    "e4When": "📅 Do 31 dec 2026 · 22:30 – Vr 1 jan 2027 · 01:00",
+    "e4Where": "📍 DDP Eoullim-plein · Gratis · Uitgang 1 van station Dongdaemun History & Culture Park",
+    "e4Desc": "🎧 Chang Kiha · Hypnosis Therapy · nævis dj-show · countdown Haechi × Kakao Friends · vuurwerk om middernacht",
+    "trTitle": "🚇 Officiële verlenging van het nachtvervoer",
+    "tr1": "🚇 Metro lijnen 1–9 · Ui-Sinseol · Sillim: laatste treinen tot 02:00 (99 extra ritten)",
+    "tr2": "🚌 44 buslijnen langs de evenementenlocaties tot 02:00 verlengd",
+    "tr3": "🚧 Jongno · Cheonggyecheon · Namdaemun-ro volledig afgesloten 31/12 18:00 – 1/1 07:00",
+    "btnBell": "🔔 Gids klokkenluiden Seoul ↗",
+    "btnFest": "🎆 Gids Fun Seoul Festival ↗",
+    "src": "Bron: stad Seoul · DDP · Jung-gu · Lotte officiële aankondigingen (gecontroleerd op 26 dec 2026)"
+  }
+  };
+
+
   /* 🚇 서울 지하철 노선도 (서울교통공사 공식 수도권 노선도 4종 · 공공누리 제3유형 · 원본 무변경) — 20개국 번역 키 (17키 × 20개국 · 2026-12-25) */
   var KTS = {
   "ko": {
@@ -13186,6 +13944,48 @@ document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
   window.ktfI18n = KTF;
   window.ktfBadgeKind = ktfBadgeKind;
 
+  /* ══ 🎆 2026→2027 서울 새해맞이 이벤트 (2026-12-26 · 20개국 · 2027-01-02 00:00 KST 자동 숨김) ══
+     · Date.now() >= Date.parse('2027-01-02T00:00:00+09:00') 이면 숨김 (hidden attr)
+     · 언어 전환·재렌더 때 window.render 래퍼에서 항상 다시 그린다 */
+  var KTNY_END_MS = Date.parse("2027-01-02T00:00:00+09:00");
+  function ktnyOpen() { return Date.now() < KTNY_END_MS; }
+  function ktnyT() { return KTNY[ktwLang()] || KTNY.en; }
+  function ktnyRender() {
+    var root = document.getElementById("ktNewYear");
+    if (!root) return;
+    if (!ktnyOpen()) { root.setAttribute("hidden", ""); return; }
+    root.removeAttribute("hidden");
+    var T = ktnyT();
+    ktwText("ktnyBadge", T.badge);
+    ktwText("ktnyTitle", T.title);
+    ktwText("ktnySub", T.sub);
+    for (var i = 1; i <= 4; i++) {
+      ktwText("ktnyE" + i + "Name", T["e" + i + "Name"]);
+      ktwText("ktnyE" + i + "When", T["e" + i + "When"]);
+      ktwText("ktnyE" + i + "Where", T["e" + i + "Where"]);
+      ktwText("ktnyE" + i + "Desc", T["e" + i + "Desc"]);
+    }
+    ktwText("ktnyE1Warn", T.e1Warn);
+    ktwText("ktnyTrTitle", T.trTitle);
+    ktwText("ktnyTr1", T.tr1);
+    ktwText("ktnyTr2", T.tr2);
+    ktwText("ktnyTr3", T.tr3);
+    ktwText("ktnyBell", T.btnBell);
+    ktwText("ktnyFest", T.btnFest);
+    ktwText("ktnySrc", T.src);
+  }
+  /* 2027-01-02 00:00 KST 시각에 자동으로 다시 그려 숨긴다 */
+  (function ktnyInit() {
+    try {
+      var nyLeft = KTNY_END_MS - Date.now();
+      if (nyLeft > 0 && nyLeft < 48 * 3600 * 1000) setTimeout(function () { try { ktnyRender(); } catch (e) {} }, nyLeft + 500);
+    } catch (e) {}
+  })();
+  window.ktNewYearRender = ktnyRender;
+  window.ktNewYearOpen = ktnyOpen;
+  window.ktNewYearI18n = KTNY;
+
+
   /* 📺 서울 빛축제·야시장 공식 유튜브 카드 — 접기/닫기(다시 열기) + 링크 클릭 순간 BGM·영상 소리 즉시 정지 (2026-12-24) */
   var ktwYtCollapsed = false;
   function ktwYtRenderUI() {
@@ -13232,6 +14032,7 @@ document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
       try { ktwRender(); } catch (e) {}
       try { ktfRender(); } catch (e) {}
       try { ktsRender(); } catch (e) {}
+      try { ktnyRender(); } catch (e) {}
       return out;
     };
     _ktwWrapped.__ktWinterWrapped = true;
@@ -13249,6 +14050,7 @@ document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
   try { ktwRender(); } catch (e) {}
   try { ktfRender(); } catch (e) {}
   try { ktsRender(); } catch (e) {}
+  try { ktnyRender(); } catch (e) {}
   try { if (typeof geoWarm === "function") geoWarm(function () { try { ktwRender(); } catch (e) {} try { ktsRender(); } catch (e) {} }); } catch (e) {}
 })();
 </script>
