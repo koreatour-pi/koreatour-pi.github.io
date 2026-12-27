@@ -1815,6 +1815,137 @@
   }
 </style>
 <script src="https://sdk.minepi.com/pi-sdk.js" async></script>
+<style id="kt-search-css">
+  /* ══ 2026-12-27 (#27155·#27249·#27262·#27319·#27333·#27358·#27370·#27382) ══
+     · 3칸 찾기(찾기 🔍 · 명칭 · 주소로) — 날씨 옆 2열 그리드
+     · 헤더 맨 아래 줄 = 공유링크 + 🚄 트레인투어 + 🐹 게임·카피바라
+     · 댓글란 머리줄 = 👀 방문자 N · 💬 댓글·쓰기 ›                                   */
+  #ktSearchBox { display: flex; flex-direction: column; gap: 3px; width: 210px; min-width: 0; flex: 0 0 auto; }
+  .kt-srch-row {
+    display: flex; align-items: center; gap: 3px; min-width: 0; height: 22px;
+    padding: 0; border: 1.5px solid var(--line); border-radius: 8px;
+    background: var(--surface-2); box-sizing: border-box; overflow: hidden;
+  }
+  .kt-srch-row:focus-within { border-color: var(--jade); background: var(--surface); box-shadow: 0 0 0 2px rgba(22, 107, 94, 0.16); }
+  .kt-srch-lab {
+    flex: 0 0 auto; white-space: nowrap; padding: 0 1px 0 8px;
+    font-family: "Pretendard", -apple-system, sans-serif;
+    font-size: 10.5px; font-weight: 800; line-height: 1; color: var(--jade); letter-spacing: -0.01em;
+  }
+  .kt-srch-in {
+    flex: 1 1 auto; min-width: 0; width: 100%; height: 100%; margin: 0; padding: 0 2px 0 0;
+    border: 0; outline: none; background: transparent; color: var(--ink);
+    font-family: "Pretendard", -apple-system, sans-serif;
+    font-size: 11.5px; font-weight: 600; line-height: 1.2;
+    -webkit-appearance: none; appearance: none;
+  }
+  .kt-srch-in::placeholder { color: var(--muted); opacity: 0.82; font-weight: 500; }
+  .kt-srch-x {
+    flex: 0 0 auto; width: 17px; height: 17px; margin: 0 2px 0 0; padding: 0;
+    border: 0; border-radius: 999px; background: rgba(29, 27, 24, 0.14); color: var(--ink);
+    font-size: 9px; font-weight: 900; line-height: 1; cursor: pointer;
+  }
+  .kt-srch-x[hidden] { display: none; }
+  .kt-srch-go {
+    flex: 0 0 auto; width: 31px; height: 100%; margin: 0 -1.5px 0 0; padding: 0;
+    display: inline-flex; align-items: center; justify-content: center;
+    border: 0; border-left: 1.5px solid rgba(22, 107, 94, 0.36); border-radius: 0 6px 6px 0;
+    background: var(--jade-soft); color: var(--jade); cursor: pointer;
+  }
+  .kt-srch-go svg { width: 14px; height: 14px; display: block; }
+  .kt-srch-go:active { transform: translateY(1px); }
+
+  /* 결과 패널 (헤더 바로 아래 · 닫기 ✕ · 바깥 탭/ESC 로 닫기) */
+  .kt-srch-panel {
+    margin: 0 0 10px; border: 1.5px solid rgba(22, 107, 94, 0.42); border-radius: 14px;
+    background: var(--surface); box-shadow: var(--shadow); overflow: hidden;
+  }
+  .kt-srch-panel[hidden] { display: none !important; }
+  .kt-srch-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 8px 6px 12px; border-bottom: 1px solid var(--line); }
+  .kt-srch-count { font-family: "Pretendard", -apple-system, sans-serif; font-size: 12px; font-weight: 800; color: var(--jade); }
+  .kt-srch-close { flex: 0 0 auto; width: 30px; height: 30px; padding: 0; border-radius: 999px; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); font-size: 13px; font-weight: 800; cursor: pointer; }
+  .kt-srch-list { max-height: 46vh; overflow-y: auto; padding: 5px 6px 7px; display: flex; flex-direction: column; gap: 4px; }
+  .kt-srch-item {
+    display: flex; align-items: center; gap: 6px; width: 100%; min-height: 40px; text-align: left;
+    padding: 6px 8px; border: 1px solid var(--line); border-radius: 10px;
+    background: var(--surface-2); color: var(--ink); cursor: pointer;
+    font-family: "Pretendard", -apple-system, sans-serif;
+  }
+  .kt-srch-item:active { transform: translateY(1px); }
+  .kt-srch-badge { flex: 0 0 auto; font-size: 10.5px; font-weight: 800; color: var(--jade); background: var(--jade-soft); border-radius: 999px; padding: 2px 6px; white-space: nowrap; }
+  .kt-srch-name { flex: 1 1 auto; min-width: 0; font-size: 13px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .kt-srch-ctx { flex: 0 1 auto; max-width: 42%; font-size: 11px; font-weight: 600; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .kt-srch-empty { padding: 12px 12px 14px; display: flex; flex-direction: column; gap: 8px; }
+  .kt-srch-msg { margin: 0; font-size: 13.5px; font-weight: 700; line-height: 1.42; color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; }
+  .kt-srch-kakao { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 11px 12px; border-radius: 12px; background: #fee500; color: #191919; border: 1.5px solid #d6bd00; font-size: 13px; font-weight: 800; text-decoration: none; word-break: keep-all; }
+  .kt-srch-kakao:active { transform: translateY(1px); }
+  .kt-srch-hit { outline: 3px solid rgba(22, 107, 94, 0.95); outline-offset: 2px; border-radius: 12px; animation: ktSrchHit 2.6s ease-out forwards; }
+  @keyframes ktSrchHit { 0%, 55% { outline-color: rgba(22, 107, 94, 0.95); } 100% { outline-color: rgba(22, 107, 94, 0); } }
+
+  /* #27358 · #27370 · #27382 : 헤더 맨 아래 줄 — 작은 글자 '공유링크' + 트레인투어 · 게임·카피바라 알약 */
+  .kt-share-row { position: relative; z-index: 2; display: flex; align-items: center; gap: 6px; width: 100%; min-width: 0; }
+  .kt-share-lbl {
+    flex: 0 0 auto; white-space: nowrap; padding-left: 2px;
+    font-family: "Pretendard", -apple-system, sans-serif;
+    font-size: 10.5px; font-weight: 800; line-height: 1.2; letter-spacing: 0.01em; color: var(--jade);
+  }
+  .kt-share-row .kt-gb-train, .kt-share-row .kt-gb-capy {
+    flex: 1 1 0; min-width: 0; justify-content: center; margin-left: 0;
+    padding: 5px 4px; gap: 1px; font-size: 11.5px; border-radius: 999px;
+  }
+  .kt-share-row .kt-gb-train-txt, .kt-share-row .kt-gb-capy-txt { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .kt-share-row .kt-gb-capy-logo { flex: 0 0 15px; width: 15px; height: 15px; }
+  .kt-share-row .kt-gb-train-ico { font-size: 13px; }
+  /* #27358 : 댓글란 머리줄 — 👀 방문자 N (왼쪽) · 💬 댓글·쓰기 › (오른쪽) */
+  .kt-gb-head { justify-content: space-between; gap: 6px; }
+  .kt-gb-vis { display: inline-flex; align-items: center; gap: 5px; min-width: 0; white-space: nowrap; font-family: "Pretendard", -apple-system, sans-serif; font-size: 12.5px; font-weight: 800; line-height: 1.25; color: var(--ink); }
+  .kt-gb-vis .kt-cs-num { color: var(--jade); font-weight: 900; font-variant-numeric: tabular-nums; }
+  .kt-gb-head .kt-comm-strip.kt-gb-write {
+    flex: 0 0 auto; width: auto; margin: 0; padding: 4px 11px; gap: 5px; flex-wrap: nowrap;
+    justify-content: center; box-shadow: none; border-radius: 999px;
+    font-size: 12.5px; font-weight: 800; line-height: 1.3;
+  }
+  .kt-sr-only { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  /* #27333 : 맛집 카드 전체가 탭 대상 (카카오맵 링크·메뉴 줄 제외) */
+  #foodGrid .panel-card { cursor: pointer; }
+  #foodGrid .panel-card:focus-visible, #spotsGrid .card:focus-visible { outline: 3px solid var(--jade); outline-offset: 2px; }
+  .tm-grid.kt-four { grid-template-columns: 1fr; }
+  @media (min-width: 520px) { .tm-grid.kt-four { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+  @media (max-width: 560px) {
+    /* #27155 · #27262 : 날씨(왼) ↔ 3칸 찾기(오른) 2열 그리드 — 간격 8px · 위아래 높이 stretch */
+    .hdr-main .hdr-right {
+      display: grid; grid-template-columns: 144px minmax(0, 1fr);
+      column-gap: 8px; row-gap: 4px; align-items: stretch; justify-content: stretch;
+    }
+    .hdr-main .hdr-right > #langSelect { grid-column: 1; grid-row: 1; width: 100%; min-width: 0; }
+    .hdr-main .hdr-right > #hdrTalkBtn { grid-column: 2; grid-row: 1; justify-self: end; align-self: center; }
+    .hdr-main .hdr-right > #wxHeaderBox { grid-column: 1; grid-row: 2; align-self: stretch; justify-self: stretch; width: 100%; min-width: 0; max-width: none; justify-content: space-between; }
+    .hdr-main .hdr-right > #ktSearchBox { grid-column: 2; grid-row: 2; align-self: stretch; width: auto; }
+    .hdr-main .hdr-right > #mustAppBtn { grid-column: 1; grid-row: 3; justify-self: start; align-self: center; min-width: 0; max-width: 100%; }
+    .hdr-main .hdr-right > #bgmBtn { grid-column: 2; grid-row: 3; justify-self: stretch; align-self: center; min-width: 0; max-width: none; overflow: hidden; }
+  }
+  @media (max-width: 480px) {
+    /* #27262 : 헤더 높이 보존(영상 top 이 내려가지 않게) + 필수앱·BGM 한 줄 슬림 */
+    .wrap { padding-top: 6px; }
+    header { padding: 10px 14px 6px; gap: 5px; }
+    .hdr-main { row-gap: 4px; }
+    .domain-pill { margin-bottom: 2px; }
+    .hdr-tag { margin-top: 0; }
+    .sub { font-size: 12px; line-height: 1.3; margin-top: 1px; }
+    .kt-gb { padding: 6px 12px; margin-bottom: 4px; }
+    #bgmBtn { padding: 4px 8px !important; gap: 4px !important; }
+    #bgmBtn .bgm-ico { font-size: 11px; }
+    #bgmBtn .bgm-txt { font-size: 11px; }
+    #bgmBtn .bgm-mood { flex: 0 1 auto; min-width: 0; max-width: 84px; padding-left: 4px; font-size: 9.5px; overflow: hidden; text-overflow: ellipsis; }
+    #mustAppBtn { padding: 4px 6px !important; gap: 3px !important; }
+    #mustAppBtn .must-spark { font-size: 9px; }
+    #mustAppBtn .bgm-ico { font-size: 11px; }
+    #mustAppBtn .bgm-txt { font-size: 11px !important; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+    html[lang="ru"] #mustAppBtn .bgm-txt { font-size: 10px !important; }
+    #langSelect { padding: 4px 8px; }
+  }
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -1871,6 +2002,24 @@
           <span class="wx-sub">날씨 불러오는 중...</span>
           <span class="wx-hint">주간·장소날씨 ▾</span>
         </button>
+        <div class="kt-srch" id="ktSearchBox" role="search" aria-label="찾기">
+          <div class="kt-srch-row" id="ktSrchRowQuick">
+            <label class="kt-srch-lab" id="ktSrchLabQuick" for="ktSearchQuick">찾기</label>
+            <input class="kt-srch-in" id="ktSearchQuick" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="통합 검색" aria-label="찾기 · 도시·명소·맛집·교통 통합 검색" />
+            <button class="kt-srch-x" id="ktSearchQuickX" type="button" aria-label="지우기" hidden>✕</button>
+            <button class="kt-srch-go" id="ktSearchGo" type="button" aria-label="찾기"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.6"/><path d="M15.4 15.4 21 21"/></svg></button>
+          </div>
+          <div class="kt-srch-row">
+            <label class="kt-srch-lab" id="ktSrchLabName" for="ktSearchName">명칭</label>
+            <input class="kt-srch-in" id="ktSearchName" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="예: 광한루" aria-label="명칭으로 찾기" />
+            <button class="kt-srch-x" id="ktSearchNameX" type="button" aria-label="지우기" hidden>✕</button>
+          </div>
+          <div class="kt-srch-row">
+            <label class="kt-srch-lab" id="ktSrchLabAddr" for="ktSearchAddr">주소로</label>
+            <input class="kt-srch-in" id="ktSearchAddr" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="예: 전북 남원시.." aria-label="주소로 찾기" />
+            <button class="kt-srch-x" id="ktSearchAddrX" type="button" aria-label="지우기" hidden>✕</button>
+          </div>
+        </div>
         <button class="bgm-pill" id="bgmBtn" type="button" aria-pressed="false" aria-label="배경음악 켜기">
           <span class="bgm-ico">🎵</span>
           <span class="bgm-txt" id="bgmTxt">BGM 켜기</span>
@@ -1884,23 +2033,8 @@
         </button>
       </div>
     </div>
-    <button class="kt-comm-strip" id="ktCommStrip" type="button">
-      <span aria-hidden="true">👀</span>
-      <span id="ktVisitLbl">방문자</span>
-      <b class="kt-cs-num" id="ktVisitNum">–</b>
-      <span class="kt-cs-dot" aria-hidden="true">·</span>
-      <span aria-hidden="true">💬</span>
-      <span id="ktCmtLbl">댓글·쓰기</span>
-      <span class="kt-cs-go" aria-hidden="true">›</span>
-    </button>
-  </header>
-
-  <!-- TRAVELER GUESTBOOK — 화면 위쪽 배치: 입력칸이 문자판(키보드)에 가리지 않는다 -->
-  <section class="kt-gb" id="ktGuestbook" aria-labelledby="ktGbTitle">
-    <div class="kt-gb-head">
-      <button class="kt-gb-top" id="ktGbToggle" type="button" aria-expanded="false" aria-controls="ktGbBody">
-        <span class="kt-gb-title" id="ktGbTitle" role="heading" aria-level="2">💬 여행자 댓글란</span>
-      </button>
+    <div class="kt-share-row" id="ktShareRow">
+      <span class="kt-share-lbl" id="ktShareLbl">공유링크</span>
       <a class="kt-gb-train" id="trainLink" href="https://traintour-main.pages.dev/" target="_top" rel="noopener noreferrer" aria-label="트레인투어 · 전국 기차역·지하철·관광열차 여행 가이드 열기">
         <span class="kt-gb-train-ico" aria-hidden="true">🚄</span><span class="kt-gb-train-txt" id="trainLinkTxt">트레인투어</span><span class="kt-gb-train-go" aria-hidden="true">›</span>
       </a>
@@ -1908,6 +2042,21 @@
         <span class="kt-gb-capy-logo" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" focusable="false" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10.8" fill="#EAF5FF" stroke="#7FB2DE" stroke-width="1.3"/><path d="M5.2 8.4c1.2-2 3-3.3 5.2-3.8" fill="none" stroke="#FFFFFF" stroke-width="1.2" stroke-linecap="round" opacity=".9"/><circle cx="7.5" cy="8.6" r="1.9" fill="#A9784B"/><circle cx="16.5" cy="8.6" r="1.9" fill="#A9784B"/><ellipse cx="12" cy="13.3" rx="6" ry="5" fill="#C99A63"/><ellipse cx="12" cy="15.3" rx="3" ry="2.1" fill="#9E6E42"/><ellipse cx="11.05" cy="14.8" rx=".55" ry=".42" fill="#4A2E16"/><ellipse cx="12.95" cy="14.8" rx=".55" ry=".42" fill="#4A2E16"/><circle cx="9.1" cy="12.1" r=".95" fill="#2B1B0E"/><circle cx="14.9" cy="12.1" r=".95" fill="#2B1B0E"/><circle cx="9.4" cy="11.8" r=".32" fill="#FFFFFF"/><circle cx="15.2" cy="11.8" r=".32" fill="#FFFFFF"/><circle cx="7.9" cy="14.3" r=".8" fill="#E58B72" opacity=".65"/><circle cx="16.1" cy="14.3" r=".8" fill="#E58B72" opacity=".65"/><circle cx="12" cy="5.6" r="2.2" fill="#F6C343" stroke="#E29A1C" stroke-width=".55"/><circle cx="12" cy="5.6" r="1.55" fill="#FFE9A8"/><path d="M12 4.3v2.6M10.9 4.9l2.2 1.5M13.1 4.9l-2.2 1.5" stroke="#E29A1C" stroke-width=".42" stroke-linecap="round"/></svg></span><span class="kt-gb-capy-txt" id="capyTopLinkTxt">게임·카피바라</span><span class="kt-gb-capy-go" aria-hidden="true">›</span>
       </a>
     </div>
+  </header>
+
+  <section class="kt-srch-panel" id="ktSearchPanel" aria-live="polite" hidden></section>
+
+  <!-- TRAVELER GUESTBOOK — 화면 위쪽 배치: 입력칸이 문자판(키보드)에 가리지 않는다 -->
+  <section class="kt-gb" id="ktGuestbook" aria-labelledby="ktGbTitle">
+    <div class="kt-gb-head">
+      <span class="kt-gb-vis" id="ktGbVis"><span aria-hidden="true">👀</span><span id="ktVisitLbl">방문자</span><b class="kt-cs-num" id="ktVisitNum">–</b></span>
+      <button class="kt-comm-strip kt-gb-write" id="ktCommStrip" type="button" aria-expanded="false" aria-controls="ktGbBody">
+        <span aria-hidden="true">💬</span>
+        <span id="ktCmtLbl">댓글·쓰기</span>
+        <span class="kt-cs-go" aria-hidden="true">›</span>
+      </button>
+    </div>
+    <span class="kt-sr-only" id="ktGbTitle"></span>
     <div class="kt-gb-body" id="ktGbBody" hidden>
       <p class="kt-gb-sub" id="ktGbSub">다녀가신 여행자분의 한 줄 후기나 궁금한 점을 남겨 주세요.</p>
       <div class="kt-gb-form">
@@ -5808,7 +5957,7 @@ function transportCompareHtml(km, opts) {
   };
   /* 자가운전 카드는 평소 비교에서 빼 두고, 상단에서 자가용을 고르면 내비 안내 카드로만 올린다. */
   const modes = five ? (active === "car" ? ["car", "bus", "taxi", "walk", "train"] : ["bus", "taxi", "walk", "train"])
-                     : ["bus", "taxi", "car"];
+                     : (o.withTrain ? ["bus", "taxi", "train", "car"] : ["bus", "taxi", "car"]);
   /* The chosen mode takes the first row of the grid at full width; the rest stay for comparison. */
   const hero = modes.indexOf(active) >= 0 ? active : "";
   const seq = hero ? [hero].concat(modes.filter(m => m !== hero)) : modes;
@@ -5905,7 +6054,7 @@ function transportCompareHtml(km, opts) {
       </div>`;
   };
   return `
-    <div class="tm-grid${five ? " five" : ""}">${seq.map(card).join("")}
+    <div class="tm-grid${five ? " five" : ""}${o.withTrain ? " kt-four" : ""}">${seq.map(card).join("")}
     </div>`;
 }
 function isFav(id) { return localStorage.getItem("kt_fav_" + id) === "1"; }
@@ -6394,14 +6543,14 @@ function renderSpotTransport(s) {
   box.innerHTML = `
     <div class="tm-wrap">
       <div class="tm-title">
-        <span>${X.title} · ${spotDistKm}km</span>
+        <span>${X.title.replace("🚕🚌🚗", "🚆🚌🚕🚗")} · ${spotDistKm}km</span>
         <button type="button" class="gps-btn" id="gpsMeasureBtn">${X.gps}</button>
       </div>
       <div class="dist-row">
         ${DIST_TICKS_SPOT.map(d => `<button type="button" class="dist-chip ${spotDistKm === d ? "active" : ""}" data-km="${d}">${d}km</button>`).join("")}
       </div>
       ${spotGpsStatus ? `<div style="font-size:12px;color:var(--jade);margin-bottom:8px;">${escHtml(spotGpsStatus)}</div>` : ""}
-      ${transportCompareHtml(spotDistKm, { transitHref, driveHref, chosen, interactiveTaxi: true })}
+      ${transportCompareHtml(spotDistKm, { transitHref, driveHref, chosen, interactiveTaxi: true, withTrain: true })}
       ${chosen ? `
         <div class="taxi-card">
           <div style="font-size:11.5px;font-weight:700;color:var(--jade);">${X.driverCard} · ${chosen === "regular" ? X.regular : X.deluxe}</div>
@@ -6813,6 +6962,13 @@ function renderFood() {
   FOODS.filter(f => activeFoodCity === "all" || f.city === activeFoodCity).forEach(f => {
     const card = document.createElement("article");
     card.className = "panel-card";
+    const _fidx = FOODS.indexOf(f);
+    card.dataset.fid = String(_fidx);
+    card.setAttribute("role", "button");
+    card.setAttribute("tabindex", "0");
+    card.setAttribute("aria-label", `${ko ? f.nameKo : f.nameEn} — ${tr().cardMore}`);
+    card.onclick = (ev) => { if (ev.target && ev.target.closest && ev.target.closest("a, .menu-item")) return; openFoodModal(_fidx); };
+    card.onkeydown = (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); openFoodModal(_fidx); } };
     card.innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
         <span class="badge">${ko ? f.cityKo : f.cityEn}</span>
@@ -7127,6 +7283,7 @@ function renderItinerary() {
   SUBWAY_TRIPS.filter(x => activeSubwayRegion === "all" || x.region === activeSubwayRegion).forEach(x => {
     const card = document.createElement("article");
     card.className = "card";
+    card.dataset.subi = String(SUBWAY_TRIPS.indexOf(x));
     const subHit = findCityCoords(x.nameKo);
     const gTransit = kakaoTransitUrl(x.nameKo, x.nameEn, subHit ? subHit.lat : NaN, subHit ? subHit.lng : NaN);
     const kMap = `https://map.kakao.com/link/search/${encodeURIComponent(x.nameKo)}`;
@@ -8160,6 +8317,11 @@ function render() {
           <span>›</span>
         </div>
       `;
+      card.dataset.sid = s.id;
+      card.setAttribute("role", "button");
+      card.setAttribute("tabindex", "0");
+      card.setAttribute("aria-label", `${ko ? s.nameKo : s.nameEn} — ${T.cardMore}`);
+      card.onkeydown = (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); openSpotModal(s.id); } };
       card.onclick = () => openSpotModal(s.id);
       grid.appendChild(card);
     });
@@ -8178,6 +8340,8 @@ function render() {
   TIPS.forEach(t => {
     const card = document.createElement("article");
     card.className = "card";
+    card.dataset.tipid = t.id;
+    card.setAttribute("aria-label", `${ko ? t.titleKo : t.titleEn} — ${ko ? "단계별 이용 방법 보기" : "View step-by-step guide"}`);
     card.innerHTML = `
       <div class="card-top"><span class="badge">${ko ? t.badgeKo : t.badgeEn}</span></div>
       <h2>${ko ? t.titleKo : t.titleEn}</h2>
@@ -10309,8 +10473,7 @@ document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
     var strip = byId("ktCommStrip");
     if (strip) {
       strip.title = t.go;
-      strip.setAttribute("aria-label", t.visit + " " + (visitsValue == null ? "-" : fmtNum(visitsValue)) +
-        " · " + t.write + " · " + t.go);
+      strip.setAttribute("aria-label", t.write + " · " + t.go);
     }
   }
 
@@ -10522,6 +10685,8 @@ document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
       t.setAttribute("aria-expanded", open ? "true" : "false");
     }
     if (b) b.setAttribute("aria-expanded", open ? "true" : "false");
+    var sb = byId("ktCommStrip");
+    if (sb) sb.setAttribute("aria-expanded", open ? "true" : "false");
   }
 
   /* 고정된 상단 바(.sticky-nav)가 화면 위에 붙어 있으면 그 높이만큼 비켜 준다 */
@@ -10599,7 +10764,7 @@ document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
     });
   }
   var stripBtn = byId("ktCommStrip");
-  if (stripBtn) stripBtn.onclick = goGuestbook;
+  if (stripBtn) stripBtn.onclick = gbToggleClick;
 
   function gbToggleClick() {
     var next = !gbIsOpen();
@@ -14004,10 +14169,18 @@ document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
               }
             }
           } catch (e) {}
-        }, { threshold: 0.15 });
+        }, { threshold: 0 });   /* 2026-12-27 (#27234·#27249): 1px 만 보여도 즉시 무음 재생 보강 */
         vIO.observe(vbox);
       }
     } catch (e) {}
+    /* 2026-12-27 (#27234·#27249): 페이지 로드 시 #ktwVideoBox 가 닫혀 있지 않으면 바로 한 번 더 보강
+       (무음 자동 재생 · 소리를 켜면 BGM 정지 원칙은 그대로) */
+    setTimeout(function () {
+      try {
+        var vb0 = ktwVidEl("ktwVideoBox");
+        if (vb0 && !vb0.hasAttribute("hidden") && !ktwVidClosed) ktwVidNudge();
+      } catch (e) {}
+    }, 700);
     /* 로드 시점 자동 재생이 막혀 멈춰 있으면, 문서 첫 터치/포인터 1회에 무음 재생 재시도
        (영상 컨트롤·BGM·카피바라 링크는 제외 · 닫은 뒤에는 nudge 가 스스로 막는다) */
     var ktwVidFirstGesture = function (e) {
@@ -14175,6 +14348,471 @@ document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
   try { ktsRender(); } catch (e) {}
   try { ktnyRender(); } catch (e) {}
   try { if (typeof geoWarm === "function") geoWarm(function () { try { ktwRender(); } catch (e) {} try { ktsRender(); } catch (e) {} }); } catch (e) {}
+})();
+</script>
+<script id="kt-search-js">
+/* ══ 2026-12-27 (#27155·#27249·#27262·#27319·#27333) 3칸 찾기 + 결과 탭 → 상세·길찾기 ══ */
+(function () {
+  "use strict";
+  var LGS = ["ko", "en", "ja", "zh", "zhTW", "vi", "id", "ms", "th", "hi", "fil", "es", "fr", "de", "it", "pt", "ru", "ar", "tr", "nl"];
+  var D = {"quick": ["찾기", "Search", "検索", "搜索", "搜尋", "Tìm", "Cari", "Cari", "ค้นหา", "खोजें", "Hanapin", "Buscar", "Rechercher", "Suchen", "Cerca", "Buscar", "Поиск", "بحث", "Ara", "Zoeken"], "quickPh": ["통합 검색", "Search all", "一括検索", "综合搜索", "綜合搜尋", "Tìm tất cả", "Cari semua", "Cari semua", "ค้นหาทั้งหมด", "सभी खोजें", "Hanapin lahat", "Buscar todo", "Tout rechercher", "Alles suchen", "Cerca tutto", "Buscar tudo", "Искать везде", "بحث شامل", "Tümünde ara", "Alles zoeken"], "ariaQuick": ["찾기 · 도시·명소·맛집·교통 통합 검색", "Search cities, spots, food and transit", "都市・名所・グルメ・交通をまとめて検索", "综合搜索城市、景点、美食、交通", "綜合搜尋城市、景點、美食、交通", "Tìm thành phố, điểm đến, ẩm thực, giao thông", "Cari kota, wisata, kuliner, transportasi", "Cari bandar, tarikan, makanan, pengangkutan", "ค้นหาเมือง แหล่งเที่ยว อาหาร ขนส่ง", "शहर, दर्शनीय, खाना, परिवहन खोजें", "Hanapin ang lungsod, atraksyon, pagkain at transportasyon", "Buscar ciudades, sitios, comida y transporte", "Rechercher villes, sites, restos et transports", "Städte, Sehenswertes, Essen und Verkehr suchen", "Cerca città, attrazioni, cibo e trasporti", "Buscar cidades, atrações, comida e transporte", "Искать города, места, еду и транспорт", "ابحث عن المدن والمعالم والمطاعم والمواصلات", "Şehir, gezi, yemek ve ulaşım ara", "Zoek steden, bezienswaardigheden, eten en vervoer"], "name": ["명칭", "Name", "名称", "名称", "名稱", "Tên", "Nama", "Nama", "ชื่อ", "नाम", "Pangalan", "Nombre", "Nom", "Name", "Nome", "Nome", "Название", "الاسم", "Ad", "Naam"], "namePh": ["예: 광한루", "e.g. Gwanghallu", "例: 広寒楼", "例：广寒楼", "例：廣寒樓", "VD: Gwanghallu", "cth: Gwanghallu", "cth: Gwanghallu", "เช่น Gwanghallu", "उदा. Gwanghallu", "hal. Gwanghallu", "ej. Gwanghallu", "ex. Gwanghallu", "z.B. Gwanghallu", "es. Gwanghallu", "ex. Gwanghallu", "напр. Gwanghallu", "مثال: Gwanghallu", "örn. Gwanghallu", "bijv. Gwanghallu"], "addr": ["주소로", "Address", "住所で", "按地址", "按地址", "Theo địa chỉ", "Alamat", "Alamat", "ตามที่อยู่", "पता", "Address", "Dirección", "Adresse", "Adresse", "Indirizzo", "Endereço", "Адрес", "العنوان", "Adres", "Adres"], "addrPh": ["예: 전북 남원시..", "e.g. Namwon-si", "例: 南原市..", "例：南原市..", "例：南原市..", "VD: Namwon-si", "cth: Namwon", "cth: Namwon", "เช่น Namwon", "उदा. Namwon", "hal. Namwon", "ej. Namwon", "ex. Namwon", "z.B. Namwon", "es. Namwon", "ex. Namwon", "напр. Намвон", "مثال: Namwon", "örn. Namwon", "bijv. Namwon"], "ariaName": ["명칭으로 찾기", "Search by name", "名称で検索", "按名称搜索", "按名稱搜尋", "Tìm theo tên", "Cari dengan nama", "Cari ikut nama", "ค้นหาตามชื่อ", "नाम से खोजें", "Hanapin sa pangalan", "Buscar por nombre", "Rechercher par nom", "Nach Namen suchen", "Cerca per nome", "Buscar por nome", "Искать по названию", "ابحث بالاسم", "Ada göre ara", "Zoek op naam"], "ariaAddr": ["주소로 찾기", "Search by address", "住所で検索", "按地址搜索", "按地址搜尋", "Tìm theo địa chỉ", "Cari dengan alamat", "Cari ikut alamat", "ค้นหาตามที่อยู่", "पते से खोजें", "Hanapin sa address", "Buscar por dirección", "Rechercher par adresse", "Nach Adresse suchen", "Cerca per indirizzo", "Buscar por endereço", "Искать по адресу", "ابحث بالعنوان", "Adrese göre ara", "Zoek op adres"], "clear": ["지우기", "Clear", "消去", "清除", "清除", "Xóa", "Hapus", "Padam", "ล้าง", "साफ़ करें", "Burahin", "Borrar", "Effacer", "Löschen", "Cancella", "Limpar", "Очистить", "مسح", "Temizle", "Wissen"], "close": ["닫기", "Close", "閉じる", "关闭", "關閉", "Đóng", "Tutup", "Tutup", "ปิด", "बंद करें", "Isara", "Cerrar", "Fermer", "Schließen", "Chiudi", "Fechar", "Закрыть", "إغلاق", "Kapat", "Sluiten"], "count": ["검색 결과 {n}건", "{n} results", "検索結果 {n}件", "搜索结果 {n}条", "搜尋結果 {n}筆", "{n} kết quả", "{n} hasil", "{n} hasil", "ผลการค้นหา {n} รายการ", "{n} परिणाम", "{n} resulta", "{n} resultados", "{n} résultats", "{n} Treffer", "{n} risultati", "{n} resultados", "Найдено: {n}", "{n} نتيجة", "{n} sonuç", "{n} resultaten"], "empty": ["앱 내 목록에 없어요", "Not in this app's list", "アプリ内のリストにありません", "应用内列表中没有", "應用程式內清單中沒有", "Không có trong danh sách ứng dụng", "Tidak ada di daftar aplikasi", "Tiada dalam senarai aplikasi", "ไม่มีในรายการของแอป", "ऐप की सूची में नहीं है", "Wala sa listahan ng app", "No está en la lista de la app", "Absent de la liste de l'app", "Nicht in der App-Liste", "Non è nella lista dell'app", "Não está na lista do app", "Нет в списке приложения", "غير موجود في قائمة التطبيق", "Uygulama listesinde yok", "Niet in de lijst van de app"], "emptySub": ["「{q}」에 맞는 곳을 찾지 못했어요. 아래 카카오맵에서 바로 찾아보세요.", "No match for “{q}”. Try KakaoMap below.", "「{q}」に一致する場所が見つかりません。下の KakaoMap で探してください。", "未找到与「{q}」匹配的地点。请在下方 KakaoMap 中查找。", "找不到與「{q}」相符的地點。請在下方 KakaoMap 中尋找。", "Không tìm thấy “{q}”. Hãy thử KakaoMap bên dưới.", "Tidak ada yang cocok dengan “{q}”. Coba KakaoMap di bawah.", "Tiada padanan untuk “{q}”. Cuba KakaoMap di bawah.", "ไม่พบ “{q}” ในแอป ลองใช้ KakaoMap ด้านล่าง", "“{q}” से मेल नहीं मिला। नीचे KakaoMap आज़माएँ।", "Walang katugma ang “{q}”. Subukan ang KakaoMap sa ibaba.", "No hay resultados para «{q}». Prueba KakaoMap abajo.", "Aucun résultat pour « {q} ». Essayez KakaoMap ci-dessous.", "Kein Treffer für „{q}“. Versuche es unten mit KakaoMap.", "Nessun risultato per «{q}». Prova KakaoMap qui sotto.", "Nada encontrado para “{q}”. Tente o KakaoMap abaixo.", "По запросу «{q}» ничего нет. Попробуйте KakaoMap ниже.", "لا نتائج لـ «{q}». جرّب KakaoMap أدناه.", "“{q}” için sonuç yok. Aşağıda KakaoMap'i deneyin.", "Geen resultaat voor “{q}”. Probeer hieronder KakaoMap."], "kakao": ["카카오맵에서 「{q}」 검색·길찾기", "Search & directions for “{q}” on KakaoMap", "KakaoMap で「{q}」を検索・ルート案内", "在 KakaoMap 搜索「{q}」并查看路线", "在 KakaoMap 搜尋「{q}」並查看路線", "Tìm và chỉ đường “{q}” trên KakaoMap", "Cari & rute “{q}” di KakaoMap", "Cari & arah “{q}” di KakaoMap", "ค้นหาและนำทาง “{q}” ใน KakaoMap", "KakaoMap पर “{q}” खोजें और रास्ता देखें", "Hanapin at ruta ang “{q}” sa KakaoMap", "Buscar y cómo llegar a «{q}» en KakaoMap", "Rechercher et itinéraire « {q} » sur KakaoMap", "„{q}“ auf KakaoMap suchen & Route", "Cerca e indicazioni per «{q}» su KakaoMap", "Buscar e rota para “{q}” no KakaoMap", "Поиск и маршрут «{q}» в KakaoMap", "ابحث واعرض الاتجاهات لـ «{q}» على KakaoMap", "KakaoMap'te “{q}” ara ve yol tarifi al", "“{q}” zoeken & route op KakaoMap"], "hint": ["찾을 이름이나 주소를 입력해 주세요.", "Type a name or address to search.", "名前か住所を入力してください。", "请输入名称或地址。", "請輸入名稱或地址。", "Nhập tên hoặc địa chỉ để tìm.", "Ketik nama atau alamat untuk mencari.", "Taip nama atau alamat untuk mencari.", "พิมพ์ชื่อหรือที่อยู่เพื่อค้นหา", "खोजने के लिए नाम या पता लिखें।", "Maglagay ng pangalan o address.", "Escribe un nombre o dirección.", "Saisissez un nom ou une adresse.", "Namen oder Adresse eingeben.", "Inserisci un nome o indirizzo.", "Digite um nome ou endereço.", "Введите название или адрес.", "اكتب اسمًا أو عنوانًا للبحث.", "Aramak için ad veya adres yazın.", "Typ een naam of adres om te zoeken."], "openAria": ["상세·길찾기 열기", "Open details & directions", "詳細・ルートを開く", "打开详情·路线", "開啟詳情·路線", "Mở chi tiết và chỉ đường", "Buka detail & rute", "Buka butiran & arah", "เปิดรายละเอียดและเส้นทาง", "विवरण और रास्ता खोलें", "Buksan ang detalye at ruta", "Ver detalles y cómo llegar", "Voir détails et itinéraire", "Details & Route öffnen", "Apri dettagli e indicazioni", "Ver detalhes e rota", "Подробнее и маршрут", "عرض التفاصيل والاتجاهات", "Ayrıntı ve yol tarifi", "Details & route openen"], "share": ["공유링크", "Share Links", "共有リンク", "分享链接", "分享連結", "Chia sẻ", "Bagikan", "Kongsi", "แชร์ลิงก์", "शेयर लिंक", "I-share", "Compartir", "Partager", "Teilen", "Condividi", "Partilhar", "Поделиться", "مشاركة", "Paylaş", "Delen"], "foodAddr": ["📌 주소", "📌 Address", "📌 住所", "📌 地址", "📌 地址", "📌 Địa chỉ", "📌 Alamat", "📌 Alamat", "📌 ที่อยู่", "📌 पता", "📌 Address", "📌 Dirección", "📌 Adresse", "📌 Adresse", "📌 Indirizzo", "📌 Endereço", "📌 Адрес", "📌 العنوان", "📌 Adres", "📌 Adres"], "foodGo": ["카카오맵에서 검색·길찾기", "Search & directions on KakaoMap", "KakaoMap で検索・ルート案内", "在 KakaoMap 搜索·路线", "在 KakaoMap 搜尋·路線", "Tìm & chỉ đường trên KakaoMap", "Cari & rute di KakaoMap", "Cari & arah di KakaoMap", "ค้นหาและนำทางใน KakaoMap", "KakaoMap पर खोजें व रास्ता", "Hanapin at ruta sa KakaoMap", "Buscar y cómo llegar en KakaoMap", "Rechercher et itinéraire sur KakaoMap", "Auf KakaoMap suchen & Route", "Cerca e indicazioni su KakaoMap", "Buscar e rota no KakaoMap", "Поиск и маршрут в KakaoMap", "ابحث واتجاهات على KakaoMap", "KakaoMap'te ara ve yol tarifi", "Zoeken & route op KakaoMap"], "foodMenu": ["대표 메뉴 · 누르면 주문 음성 재생", "Signature dishes · tap to hear the order", "看板メニュー · タップで注文音声", "招牌菜 · 点击播放点餐语音", "招牌菜 · 點擊播放點餐語音", "Món đặc trưng · chạm để nghe gọi món", "Menu andalan · ketuk untuk suara pesanan", "Menu utama · ketik untuk suara pesanan", "เมนูเด็ด · แตะเพื่อฟังเสียงสั่งอาหาร", "खास मेनू · टैप पर ऑर्डर आवाज़", "Signature · i-tap para marinig ang order", "Platos estrella · toca para oír el pedido", "Plats phares · touchez pour la commande audio", "Spezialitäten · tippen für Bestellung", "Piatti tipici · tocca per l'ordine audio", "Pratos típicos · toque para ouvir o pedido", "Фирменные блюда · нажмите для озвучки заказа", "أطباق مميزة · اضغط لسماع الطلب", "Öne çıkan yemekler · dokun, sipariş sesi", "Specialiteiten · tik voor bestelstem"], "kSpot": ["명소", "Spot", "名所", "景点", "景點", "Điểm đến", "Wisata", "Tarikan", "แหล่งเที่ยว", "दर्शनीय", "Atraksyon", "Sitio", "Site", "Sehenswert", "Attrazione", "Atração", "Место", "معلم", "Gezi", "Bezienswaardigheid"], "kFood": ["맛집", "Food", "グルメ", "美食", "美食", "Quán ăn", "Kuliner", "Makanan", "ร้านอาหาร", "भोजन", "Pagkain", "Comida", "Resto", "Essen", "Cibo", "Comida", "Еда", "مطعم", "Yemek", "Eten"], "kMenu": ["메뉴", "Dish", "メニュー", "菜品", "菜色", "Món ăn", "Menu", "Menu", "เมนู", "मेनू", "Menu", "Platillo", "Plat", "Gericht", "Piatto", "Prato", "Блюдо", "طبق", "Yemek", "Gerecht"], "kSub": ["지하철", "Subway", "地下鉄", "地铁", "捷運", "Tàu điện", "MRT", "MRT", "รถไฟใต้ดิน", "मेट्रो", "Subway", "Metro", "Métro", "U-Bahn", "Metro", "Metrô", "Метро", "مترو", "Metro", "Metro"], "kCourse": ["코스", "Course", "コース", "路线", "路線", "Lộ trình", "Rute", "Laluan", "เส้นทาง", "कोर्स", "Ruta", "Ruta", "Parcours", "Route", "Itinerario", "Roteiro", "Маршрут", "مسار", "Rota", "Route"], "kTip": ["꿀팁", "Tip", "ヒント", "贴士", "撇步", "Mẹo", "Tips", "Tip", "เคล็ดลับ", "सुझाव", "Tip", "Consejo", "Astuce", "Tipp", "Consiglio", "Dica", "Совет", "نصيحة", "İpucu", "Tip"], "kSpeak": ["회화", "Phrase", "会話", "会话", "會話", "Câu nói", "Frasa", "Frasa", "ประโยค", "वाक्य", "Parirala", "Frase", "Phrase", "Satz", "Frase", "Frase", "Фраза", "عبارة", "Cümle", "Zin"], "kAir": ["공항", "Airport", "空港", "机场", "機場", "Sân bay", "Bandara", "Lapangan terbang", "สนามบิน", "हवाई अड्डा", "Paliparan", "Aeropuerto", "Aéroport", "Flughafen", "Aeroporto", "Aeroporto", "Аэропорт", "مطار", "Havalimanı", "Luchthaven"], "kKtx": ["KTX·SRT", "KTX·SRT", "KTX・SRT", "KTX·SRT", "KTX·SRT", "KTX·SRT", "KTX·SRT", "KTX·SRT", "KTX·SRT", "KTX·SRT", "KTX·SRT", "KTX·SRT", "KTX·SRT", "KTX·SRT", "KTX·SRT", "KTX·SRT", "KTX·SRT", "KTX·SRT", "KTX·SRT", "KTX·SRT"], "kFerry": ["여객선", "Ferry", "フェリー", "客船", "客船", "Phà", "Kapal feri", "Feri", "เรือเฟอร์รี่", "फ़ेरी", "Ferry", "Ferry", "Ferry", "Fähre", "Traghetto", "Balsa", "Паром", "عبارة", "Feribot", "Veerboot"], "kHw": ["고속도로", "Expressway", "高速道路", "高速公路", "高速公路", "Cao tốc", "Tol", "Lebuh raya", "ทางด่วน", "एक्सप्रेसवे", "Expressway", "Autopista", "Autoroute", "Autobahn", "Autostrada", "Rodovia", "Автострада", "طريق سريع", "Otoyol", "Snelweg"], "kRest": ["휴게소", "Rest area", "休憩所", "服务区", "休息站", "Trạm nghỉ", "Rest area", "Kawasan rehat", "จุดพักรถ", "विश्राम क्षेत्र", "Rest area", "Área de descanso", "Aire de repos", "Raststätte", "Area di sosta", "Parada", "Зона отдыха", "استراحة", "Dinlenme tesisi", "Parkeerplaats"], "kH2": ["수소충전", "H2 station", "水素充填", "加氢站", "加氫站", "Trạm H2", "Stasiun H2", "Stesen H2", "ปั๊มไฮโดรเจน", "H2 स्टेशन", "H2 station", "Hidrogenera", "Borne H2", "H2-Tankstelle", "Stazione H2", "Posto H2", "Водород", "محطة هيدروجين", "H2 istasyonu", "H2-station"], "kNat": ["국도", "Nat'l road", "国道", "国道", "國道", "Quốc lộ", "Jalan nasional", "Jalan persekutuan", "ทางหลวง", "राष्ट्रीय मार्ग", "Pambansang kalsada", "Carretera", "Route nationale", "Bundesstraße", "Strada statale", "Rodovia federal", "Нац. трасса", "طريق وطني", "Devlet yolu", "Rijksweg"], "kRoadFood": ["국도 맛집", "Roadside food", "国道グルメ", "国道美食", "國道美食", "Quán ven đường", "Kuliner jalan", "Makanan jalan", "ร้าน roadside", "सड़क किनारे भोजन", "Pagkain sa daan", "Comida en ruta", "Resto de route", "Raststätten-Essen", "Cibo di strada", "Comida de estrada", "Придорожная еда", "مطعم على الطريق", "Yol kenarı yemek", "Wegrestaurant"], "kMust": ["필수앱", "Must-have app", "必須アプリ", "必备应用", "必備應用", "Ứng dụng cần thiết", "Aplikasi wajib", "Apl wajib", "แอปจำเป็น", "ज़रूरी ऐप", "Kailangang app", "App imprescindible", "Appli indispensable", "Pflicht-App", "App indispensabile", "App essencial", "Нужное приложение", "تطبيق ضروري", "Zorunlu uygulama", "Onmisbare app"], "kCity": ["도시", "City", "都市", "城市", "城市", "Thành phố", "Kota", "Bandar", "เมือง", "शहर", "Lungsod", "Ciudad", "Ville", "Stadt", "Città", "Cidade", "Город", "مدينة", "Şehir", "Stad"], "kFest": ["축제", "Festival", "祭り", "节庆", "節慶", "Lễ hội", "Festival", "Festival", "เทศกาล", "उत्सव", "Pista", "Festival", "Festival", "Festival", "Festival", "Festival", "Фестиваль", "مهرجان", "Festival", "Festival"]};
+  var KIND = {
+    spot: { ic: "🏛️", key: "kSpot" }, food: { ic: "🍜", key: "kFood" }, menu: { ic: "🍽️", key: "kMenu" },
+    subway: { ic: "🚇", key: "kSub" }, course: { ic: "🗓️", key: "kCourse" }, tip: { ic: "💡", key: "kTip" },
+    speak: { ic: "🗣️", key: "kSpeak" }, airport: { ic: "✈️", key: "kAir" }, ktx: { ic: "🚄", key: "kKtx" },
+    ferry: { ic: "⛴️", key: "kFerry" }, highway: { ic: "🛣️", key: "kHw" }, rest: { ic: "☕", key: "kRest" },
+    h2: { ic: "⛽", key: "kH2" }, natroad: { ic: "🛤️", key: "kNat" }, roadfood: { ic: "🍲", key: "kRoadFood" },
+    must: { ic: "📲", key: "kMust" }, city: { ic: "🏙️", key: "kCity" }, fest: { ic: "🎆", key: "kFest" }
+  };
+  var BONUS = { spot: 6, food: 5, menu: 4, fest: 4, city: 3, subway: 3, course: 3, tip: 2, speak: 2, must: 2,
+    airport: 2, ktx: 2, ferry: 2, highway: 2, rest: 2, h2: 2, natroad: 2, roadfood: 2 };
+  var STATE = { open: false, mode: "all", q: "", total: 0, rows: [] };
+  var IDX = null;
+
+  function id(x) { return document.getElementById(x); }
+  function langIdx() { var i = LGS.indexOf(String(typeof lang === "string" ? lang : "ko")); return i < 0 ? 1 : i; }
+  function tt(key, vars) {
+    var a = D[key] || [];
+    var s = String(a[langIdx()] || a[0] || "");
+    if (vars) for (var k in vars) s = s.split("{" + k + "}").join(String(vars[k]));
+    return s;
+  }
+  function escH(s) {
+    return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function n1(s) { return String(s == null ? "" : s).toLowerCase().replace(/\u00a0/g, " ").replace(/\s+/g, " ").trim(); }
+  function n0(s) { return n1(s).replace(/\s+/g, ""); }
+
+  /* ── 앱 내 전체 색인 (도시·명소·맛집·메뉴·지하철·코스·팁·회화·공항·KTX·여객선·고속도로·휴게소·수소·국도·국도맛집·필수앱·축제) ── */
+  function push(I, e) {
+    e.nm = e.nm || []; e.ad = e.ad || []; e.ds = e.ds || [];
+    e.nmN = n1(e.nm.join(" | ")); e.adN = n1(e.ad.join(" | ")); e.dsN = n1(e.ds.join(" | "));
+    e.nm0 = n0(e.nmN); e.ad0 = n0(e.adN);
+    I.push(e);
+  }
+  function buildIndex() {
+    if (IDX) return IDX;
+    var I = [];
+    var ko = function (s) { return s == null ? "" : s; };
+    var seenCity = {};
+    SPOTS.forEach(function (s) {
+      if (!seenCity[s.city]) {
+        seenCity[s.city] = 1;
+        var cnt = 0; SPOTS.forEach(function (x) { if (x.city === s.city) cnt++; });
+        push(I, { k: "city", id: s.city, nk: s.cityKo, ne: s.cityEn, sk: "명소 " + cnt + "곳", se: cnt + " spots",
+          nm: [s.cityKo, s.cityEn], ad: [s.cityKo, s.cityEn], ds: [] });
+      }
+    });
+    SPOTS.forEach(function (s) {
+      push(I, { k: "spot", id: s.id, nk: s.nameKo, ne: s.nameEn,
+        sk: s.cityKo + " · " + s.addressKo, se: s.cityEn + " · " + s.addressKo,
+        nm: [s.nameKo, s.nameEn, s.taxiNameKo], ad: [s.addressKo, s.cityKo, s.cityEn],
+        ds: [s.descKo, s.descEn, s.nearbyKo, s.nearbyEn, s.tipKo, s.tipEn, s.trainKo, s.trainEn, s.busKo, s.busEn, s.carKo, s.carEn] });
+    });
+    FOODS.forEach(function (f, i) {
+      var mn = (f.menus || []).map(function (m) { return m.ko + " " + (m.en || ""); }).join(" ");
+      push(I, { k: "food", id: i, nk: f.nameKo, ne: f.nameEn, sk: f.cityKo + " · " + f.addressKo, se: f.cityEn + " · " + f.addressKo,
+        nm: [f.nameKo, f.nameEn], ad: [f.addressKo, f.cityKo, f.cityEn], ds: [f.descKo, f.descEn, mn] });
+      (f.menus || []).forEach(function (m, mi) {
+        push(I, { k: "menu", id: i, mi: mi, nk: m.ko, ne: m.en, sk: f.nameKo + " · " + m.price, se: f.nameEn + " · " + m.price,
+          nm: [m.ko, m.en, m.orderKo, m.orderEn], ad: [f.addressKo, f.cityKo, f.cityEn], ds: [f.nameKo, f.nameEn] });
+      });
+    });
+    SUBWAY_TRIPS.forEach(function (x, i) {
+      push(I, { k: "subway", id: i, nk: x.nameKo, ne: x.nameEn, sk: x.lineKo + " · " + x.stationKo, se: x.lineEn + " · " + x.stationEn,
+        nm: [x.nameKo, x.nameEn], ad: [x.stationKo, x.stationEn, x.lineKo, x.lineEn, x.region], ds: [x.descKo, x.descEn] });
+    });
+    COURSES.forEach(function (c) {
+      var items = (c.items || []).map(function (it) { return it.spotKo + " " + it.spotEn + " " + it.descKo; }).join(" ");
+      push(I, { k: "course", id: c.id, nk: c.titleKo, ne: c.titleEn, sk: c.descKo.slice(0, 40), se: c.descEn.slice(0, 40),
+        nm: [c.titleKo, c.titleEn], ad: [], ds: [c.descKo, c.descEn, items] });
+    });
+    TIPS.forEach(function (t) {
+      push(I, { k: "tip", id: t.id, nk: t.titleKo, ne: t.titleEn, sk: t.badgeKo, se: t.badgeEn,
+        nm: [t.titleKo, t.titleEn], ad: [], ds: [t.bodyKo, t.bodyEn, (t.stepsKo || []).join(" "), (t.stepsEn || []).join(" ")] });
+    });
+    SPEECH_CARDS.forEach(function (s, i) {
+      push(I, { k: "speak", id: i, cat: s.cat, nk: s.kr, ne: s.en, sk: s.pron, se: s.pron,
+        nm: [s.kr, s.en], ad: [], ds: [s.pron] });
+    });
+    AIRPORTS_DATA.forEach(function (a) {
+      push(I, { k: "airport", id: a.code, nk: a.ko, ne: a.en, sk: a.region + " · " + a.code, se: a.region + " · " + a.code,
+        nm: [a.ko, a.en, a.code], ad: [a.region, a.ko, a.en], ds: [a.routesKo, a.routesEn] });
+    });
+    KTX_STATIONS_DATA.forEach(function (st) {
+      push(I, { k: "ktx", id: st.code, nk: st.ko, ne: st.en, sk: st.line, se: st.line,
+        nm: [st.ko, st.en, st.code], ad: [st.line, st.code], ds: [st.descKo, st.descEn] });
+    });
+    FERRIES_DATA.forEach(function (f, i) {
+      push(I, { k: "ferry", id: i, nk: f.routeKo, ne: f.routeEn, sk: f.portKo + " · " + f.freqKo, se: f.portEn + " · " + f.freqEn,
+        nm: [f.routeKo, f.routeEn, f.portKo, f.portEn], ad: [f.portKo, f.portEn], ds: [f.ship, f.statusKo, f.statusEn] });
+    });
+    HIGHWAYS_DATA.forEach(function (h) {
+      push(I, { k: "highway", id: h.id, nk: h.ko, ne: h.en, sk: h.routeKo, se: h.routeEn,
+        nm: [h.ko, h.en, h.mapSearch || ""], ad: [h.routeKo, h.routeEn], ds: [h.bottleneckKo, h.bottleneckEn] });
+    });
+    REST_AREAS_DATA.forEach(function (r, i) {
+      push(I, { k: "rest", id: i, nk: r.nameKo, ne: r.nameEn, sk: r.lineKo + " · " + r.foodKo, se: r.lineKo + " · " + (r.foodEn || r.foodKo),
+        nm: [r.nameKo, r.nameEn, r.search || ""], ad: [r.lineKo], ds: [r.foodKo, r.facKo] });
+    });
+    HYDROGEN_STATIONS_DATA.forEach(function (s, i) {
+      push(I, { k: "h2", id: i, nk: s.nameKo, ne: s.nameEn, sk: s.lineKo + " · " + s.kind, se: s.lineKo + " · " + s.kind,
+        nm: [s.nameKo, s.nameEn, s.search || ""], ad: [s.lineKo], ds: [s.noteKo] });
+    });
+    NATIONAL_ROADS_DATA.forEach(function (n) {
+      push(I, { k: "natroad", id: n.id, nk: n.ko, ne: n.en, sk: n.routeKo, se: n.routeEn,
+        nm: [n.ko, n.en, n.mapSearch || ""], ad: [n.routeKo, n.routeEn], ds: [n.highlightKo] });
+    });
+    NATIONAL_FOOD_DATA.forEach(function (f, i) {
+      push(I, { k: "roadfood", id: i, nk: f.nameKo, ne: f.nameKo, sk: f.roadKo + " · " + f.placeKo + " · " + f.menuKo, se: f.roadKo + " · " + f.placeKo,
+        nm: [f.nameKo, f.search || ""], ad: [f.placeKo, f.roadKo], ds: [f.menuKo, f.descKo] });
+    });
+    MUST_APPS.forEach(function (g, i) {
+      var tn = g.title || {};
+      var tk = tn.ko || ""; var te = tn.en || "";
+      push(I, { k: "must", id: i, nk: tk, ne: te, sk: "외국인 필수앱", se: "Must-have apps",
+        nm: [tk, te], ad: [], ds: [g.descKo, g.descEn] });
+    });
+    /* 축제·시즌 카드 (지금 언어의 제목을 화면에서 그대로 읽는다) */
+    [["ktWinter", "🎆"], ["ktNewYear", "🎆"], ["ktwYtBox", "📺"], ["ktSubwayBox", "🚇"], ["ktFest", "✨"]].forEach(function (p) {
+      var el = id(p[0]); if (!el) return;
+      var h = el.querySelector("h2, .ktw-video-title, .kts-head-t, .ktf-head-t, .ktw-title, .ktny-title");
+      var nm = h ? String(h.textContent || "").replace(/\s+/g, " ").trim() : "";
+      if (!nm) nm = p[0];
+      var el2 = el.innerText ? el.innerText.replace(/\s+/g, " ").slice(0, 120) : "";
+      push(I, { k: "fest", id: p[0], nk: nm, ne: nm, sk: "", se: "", nm: [nm], ad: [], ds: [el2, p[0]] });
+    });
+    IDX = I;
+    return I;
+  }
+
+  function hasAll(hay, hay0, toks) {
+    for (var i = 0; i < toks.length; i++) { if (hay.indexOf(toks[i]) < 0 && hay0.indexOf(toks[i]) < 0) return false; }
+    return true;
+  }
+  function search(mode, rawq) {
+    var idx = buildIndex();
+    var q = n1(rawq);
+    if (!q) return { total: 0, rows: [] };
+    var q0 = n0(q), toks = q.split(" ").filter(Boolean), out = [];
+    for (var n = 0; n < idx.length; n++) {
+      var e = idx[n], sc = 0, b = BONUS[e.k] || 0;
+      if (mode !== "addr") {
+        if (hasAll(e.nmN, e.nm0, toks)) {
+          if (e.nmN.indexOf(q) >= 0 || e.nm0.indexOf(q0) >= 0) {
+            var first = e.nmN.split(" | ")[0] || "", f0 = first.replace(/\s+/g, "");
+            if (first === q || f0 === q0) sc = 120;
+            else if (first.indexOf(q) === 0 || f0.indexOf(q0) === 0) sc = 95;
+            else sc = 76;
+          } else sc = 58;
+          sc += b;
+        } else if (mode === "all" && e.dsN && hasAll(e.dsN, "", toks)) {
+          sc = 20 + b;
+        }
+      }
+      if (mode !== "name" && e.adN && hasAll(e.adN, e.ad0, toks)) {
+        var asc = (e.adN.indexOf(q) === 0 || e.ad0.indexOf(q0) === 0) ? 52 : ((e.adN.indexOf(q) >= 0 || e.ad0.indexOf(q0) >= 0) ? 46 : 38);
+        asc += b;
+        if (asc > sc) sc = asc;
+      }
+      if (sc > 0) out.push({ e: e, sc: sc });
+    }
+    out.sort(function (a, b2) { return b2.sc - a.sc || (a.e.k < b2.e.k ? -1 : a.e.k > b2.e.k ? 1 : 0) || (a.e.nmN.length - b2.e.nmN.length); });
+    return { total: out.length, rows: out.slice(0, 40).map(function (x) { return x.e; }) };
+  }
+  function dispName(e) { return lang === "ko" ? (e.nk || e.ne) : (e.ne || e.nk); }
+  function dispSub(e) { return lang === "ko" ? (e.sk || "") : (e.se || ""); }
+
+  function renderPanel() {
+    var p = id("ktSearchPanel"); if (!p) return;
+    var q = STATE.q, h = "";
+    var head = function (txt) {
+      return '<div class="kt-srch-head"><span class="kt-srch-count">' + escH(txt) + '</span>' +
+        '<button class="kt-srch-close" id="ktSearchClose" type="button" aria-label="' + escH(tt("close")) + '">✕</button></div>';
+    };
+    if (STATE.total > 0) {
+      h += head(tt("count", { n: STATE.total }));
+      h += '<div class="kt-srch-list" id="ktSearchList">';
+      STATE.rows.forEach(function (e, i) {
+        var kd = KIND[e.k] || KIND.spot, nm = dispName(e), sub = dispSub(e);
+        h += '<button type="button" class="kt-srch-item" data-ki="' + i + '" aria-label="' + escH(nm + " · " + tt(kd.key) + " · " + tt("openAria")) + '">' +
+          '<span class="kt-srch-badge">' + kd.ic + " " + escH(tt(kd.key)) + "</span>" +
+          '<span class="kt-srch-name">' + escH(nm) + "</span>" +
+          (sub ? '<span class="kt-srch-ctx">' + escH(sub) + "</span>" : "") + "</button>";
+      });
+      h += "</div>";
+    } else if (q) {
+      var kurl = "https://map.kakao.com/link/search/" + encodeURIComponent(q);
+      h += head(tt("count", { n: 0 }));
+      h += '<div class="kt-srch-empty">' +
+        '<p class="kt-srch-msg"><strong>' + escH(tt("empty")) + "</strong><br>" + escH(tt("emptySub", { q: q })) + "</p>" +
+        '<a class="kt-srch-kakao" id="ktSearchKakao" href="' + escH(kurl) + '" target="_blank" rel="noopener noreferrer"><span>🗺️ ' +
+        escH(tt("kakao", { q: q })) + '</span><span aria-hidden="true">↗</span></a></div>';
+    } else {
+      h += head("🔍 " + tt("quick"));
+      h += '<div class="kt-srch-empty"><p class="kt-srch-msg">' + escH(tt("hint")) + "</p></div>";
+    }
+    p.innerHTML = h;
+    p.hidden = false;
+    STATE.open = true;
+  }
+  function closePanel() {
+    var p = id("ktSearchPanel"); if (!p) return;
+    p.hidden = true; p.innerHTML = ""; STATE.open = false;
+  }
+  function inputEl(mode) { return id(mode === "all" ? "ktSearchQuick" : mode === "name" ? "ktSearchName" : "ktSearchAddr"); }
+  function runSearch(mode, explicit) {
+    var inp = inputEl(mode), q = inp ? String(inp.value || "").trim() : "";
+    STATE.mode = mode; STATE.q = q;
+    if (!q && !explicit) { STATE.total = 0; STATE.rows = []; closePanel(); return; }
+    var res = q ? search(mode, q) : { total: 0, rows: [] };
+    STATE.total = res.total; STATE.rows = res.rows;
+    renderPanel();
+  }
+
+  /* ── 결과 탭 → 상세·카드·탭으로 바로 이동 + 스크롤 + 강조 (#27319 · #27333) ── */
+  function pulse(el) {
+    if (!el) return;
+    try {
+      el.classList.remove("kt-srch-hit"); void el.offsetWidth; el.classList.add("kt-srch-hit");
+      setTimeout(function () { try { el.classList.remove("kt-srch-hit"); } catch (e2) {} }, 2700);
+    } catch (e) {}
+  }
+  function pauseFlow(tab) {
+    try {
+      (panelFlowStates || []).forEach(function (st) {
+        if (st.tab === tab) { st.pausedUntil = Date.now() + 15000; st.ty = 0; if (st.grid) st.grid.style.transform = ""; }
+      });
+    } catch (e) {}
+  }
+  function stickyOff() {
+    var sn = id("stickyNav");
+    return (sn ? sn.getBoundingClientRect().height : 0) + 10;
+  }
+  function scrollElBelowSticky(el) {
+    if (!el) return;
+    try {
+      var r = el.getBoundingClientRect();
+      var y = window.pageYOffset + r.top - stickyOff();
+      window.scrollTo(0, Math.max(0, Math.round(y)));
+    } catch (e) {}
+  }
+  function scrollCard(vpSel, el) {
+    if (!el) return;
+    var vp = vpSel ? document.querySelector(vpSel) : null;
+    if (vp && vp.contains(el)) {
+      try {
+        var r1 = vp.getBoundingClientRect(), r2 = el.getBoundingClientRect();
+        vp.scrollTop = Math.max(0, vp.scrollTop + (r2.top - r1.top) - Math.max(8, (vp.clientHeight - r2.height) / 2));
+      } catch (e) {}
+    }
+    scrollElBelowSticky(vp || el);
+  }
+  function setTab(tab) {
+    activeTab = tab;
+    try { sessionStorage.setItem("kt_tab", activeTab); } catch (e) {}
+    if (tab === "mustapp" && typeof markMustSeen === "function") markMustSeen();
+    try { if (typeof resetPanelFlowForTab === "function") resetPanelFlowForTab(tab); } catch (e) {}
+    render();
+  }
+  function resetSpotFilter() {
+    activeSeason = "all"; activeCity = "all"; onlyFav = false;
+    try { sessionStorage.setItem("kt_season", "all"); sessionStorage.setItem("kt_city", "all"); } catch (e) {}
+  }
+  function findCard(gridId, e) {
+    var g = id(gridId); if (!g) return null;
+    var qs = [n0(e.nk), n0(e.ne)].filter(Boolean);
+    var cards = g.querySelectorAll(".card, .panel-card");
+    for (var i = 0; i < cards.length; i++) {
+      var h = cards[i].querySelector("h2, h3"), t = n0(h ? h.textContent : "");
+      if (!t) continue;
+      for (var j = 0; j < qs.length; j++) { if (t === qs[j] || t.indexOf(qs[j]) >= 0 || qs[j].indexOf(t) >= 0) return cards[i]; }
+    }
+    return null;
+  }
+  function focusSpotTransport() {
+    var modal = document.querySelector("#detailModal .modal");
+    var tw = document.querySelector("#mTaxiArea .tm-wrap") || id("mTaxiArea");
+    if (!modal || !tw) return;
+    try {
+      var mr = modal.getBoundingClientRect(), tr = tw.getBoundingClientRect();
+      modal.scrollTop = Math.max(0, modal.scrollTop + (tr.top - mr.top) - 8);
+      pulse(tw);
+    } catch (e) {}
+  }
+  function jump(e) {
+    if (!e) return;
+    var k = e.k;
+    try {
+      if (k === "spot") {
+        resetSpotFilter(); setTab("spots");
+        setTimeout(function () {
+          var el = document.querySelector('#spotsGrid .card[data-sid="' + e.id + '"]');
+          pauseFlow("spots"); scrollCard("#spotsViewport", el); pulse(el);
+          if (typeof openSpotModal === "function") openSpotModal(e.id);
+          setTimeout(focusSpotTransport, 70);
+        }, 40);
+      } else if (k === "food" || k === "menu") {
+        activeFoodCity = "all"; try { sessionStorage.setItem("kt_food_city", "all"); } catch (x) {}
+        setTab("food");
+        setTimeout(function () {
+          var el = document.querySelector('#foodGrid .panel-card[data-fid="' + e.id + '"]');
+          pauseFlow("food"); scrollCard("#foodViewport", el); pulse(el);
+          if (k === "menu" && el) { var mi = el.querySelector('.menu-item[data-idx="' + e.mi + '"]'); if (mi) { try { mi.scrollIntoView({ block: "center" }); } catch (x2) {} pulse(mi); } }
+        }, 40);
+      } else if (k === "subway") {
+        activeSubwayRegion = "all"; try { sessionStorage.setItem("kt_sub_reg", "all"); } catch (x) {}
+        setTab("subway");
+        setTimeout(function () { var el = document.querySelector('#subwayGrid .card[data-subi="' + e.id + '"]'); scrollElBelowSticky(el); pulse(el); }, 40);
+      } else if (k === "course") {
+        activeCourse = e.id; try { sessionStorage.setItem("kt_course", activeCourse); } catch (x) {}
+        setTab("itinerary");
+        setTimeout(function () { var el = id("courseDetailCard"); scrollElBelowSticky(el); pulse(el); }, 40);
+      } else if (k === "tip") {
+        setTab("tips");
+        setTimeout(function () {
+          var el = document.querySelector('#tipsGrid .card[data-tipid="' + e.id + '"]');
+          scrollElBelowSticky(el); pulse(el);
+          if (typeof openTipModal === "function") openTipModal(e.id);
+        }, 40);
+      } else if (k === "speak") {
+        if (e.cat) { activeSpeakCat = e.cat; try { sessionStorage.setItem("kt_speak_cat", e.cat); } catch (x) {} }
+        setTab("speak");
+        setTimeout(function () { var el = id("panelSpeak"); scrollElBelowSticky(el); pulse(el); }, 40);
+      } else if (k === "airport" || k === "ktx" || k === "ferry") {
+        activeAirSeaMode = k === "airport" ? "air" : (k === "ktx" ? "ktx" : "ferry");
+        try { sessionStorage.setItem("kt_airsea_mode", activeAirSeaMode); } catch (x) {}
+        if (k === "ferry") { activeFerryPort = "all"; try { sessionStorage.setItem("kt_ferry_port", "all"); } catch (x) {} }
+        setTab("airsea");
+        setTimeout(function () { var el = findCard("airSeaGrid", e) || id("airSeaGrid"); scrollElBelowSticky(el); pulse(el); }, 60);
+      } else if (k === "highway" || k === "rest" || k === "h2" || k === "natroad" || k === "roadfood") {
+        activeHighwayMode = k === "highway" ? "roads" : k === "rest" ? "rest" : k === "h2" ? "h2" : k === "natroad" ? "national" : "nfood";
+        activeHighwayLine = "all";
+        try { sessionStorage.setItem("kt_hw_mode", activeHighwayMode); sessionStorage.setItem("kt_hw_line", "all"); } catch (x) {}
+        setTab("highway");
+        setTimeout(function () { var el = findCard("highwayGrid", e) || id("highwayGrid"); scrollElBelowSticky(el); pulse(el); }, 60);
+      } else if (k === "must") {
+        setTab("mustapp");
+        setTimeout(function () { var el = findCard("mustGrid", e) || id("mustGrid"); scrollElBelowSticky(el); pulse(el); }, 60);
+      } else if (k === "city") {
+        resetSpotFilter(); activeCity = e.id;
+        try { sessionStorage.setItem("kt_city", activeCity); } catch (x) {}
+        setTab("spots");
+        setTimeout(function () {
+          var chip = document.querySelector("#cityChips .chip.active");
+          var el = id("seasonChips") || id("cityChips");
+          scrollElBelowSticky(el); pulse(chip || el);
+        }, 40);
+      } else if (k === "fest") {
+        resetSpotFilter(); setTab("spots");
+        setTimeout(function () { var el = id(e.id); if (el) { scrollElBelowSticky(el); pulse(el); } }, 40);
+      }
+    } catch (err) {}
+  }
+
+  /* ── 맛집 상세 모달 (#27333) — 카드 탭 → 주소·카카오맵 길찾기·대표 메뉴(음성) ── */
+  function openFoodModal(fi) {
+    var f = FOODS[Number(fi)]; if (!f) return;
+    modalState = { type: "food", id: Number(fi) };
+    var ko = lang === "ko";
+    id("mBadge").textContent = ko ? f.cityKo : f.cityEn;
+    id("mTitle").textContent = ko ? f.nameKo : f.nameEn;
+    id("mDesc").textContent = ko ? f.descKo : f.descEn;
+    id("mWxArea").innerHTML = "";
+    id("mTaxiArea").innerHTML = "";
+    var kurl = foodMapUrl(f.nameKo, f.addressKo);
+    id("mMapArea").innerHTML = '<div class="map-box">' +
+      '<div style="padding:10px 12px 8px;font-size:13px;line-height:1.5;color:var(--ink);">' +
+      '<div style="font-weight:800;margin-bottom:2px;">' + escH(tt("foodAddr")) + "</div>" +
+      "<div>" + escH(f.addressKo) + "</div></div>" +
+      '<a class="map-link" href="' + escH(kurl) + '" target="_blank" rel="noopener noreferrer" style="border-top:0;font-size:13px;font-weight:800;">🗺️ ' +
+      escH(tt("foodGo")) + " ↗</a></div>";
+    var list = id("mDetails"); list.innerHTML = "";
+    var box = document.createElement("div");
+    box.className = "detail-row";
+    var mh = '<strong>🔊 ' + escH(tt("foodMenu")) + "</strong>";
+    (f.menus || []).forEach(function (m, idx) {
+      mh += '<div class="kt-food-menu" data-mi="' + idx + '" role="button" tabindex="0" style="cursor:pointer;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:9px 11px;margin-top:6px;">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;"><strong style="font-size:13.5px;color:var(--ink);">🔊 ' +
+        escH(ko ? m.ko : m.en) + '</strong><span style="font-family:\'JetBrains Mono\',monospace;font-size:11.5px;color:var(--muted);">' + escH(m.price) + "</span></div>" +
+        '<div style="font-size:13px;font-weight:700;color:var(--dancheong);margin-top:3px;">"' + escH(m.orderKo) + '"</div>' +
+        '<div style="font-size:11.5px;color:var(--muted);">' + escH(m.orderEn) + "</div></div>";
+    });
+    box.innerHTML = mh;
+    list.appendChild(box);
+    box.querySelectorAll(".kt-food-menu").forEach(function (el) {
+      var m = f.menus[Number(el.dataset.mi)];
+      var go = function () { try { speakText(m.orderKo, m.audio); } catch (e) {} };
+      el.onclick = go;
+      el.onkeydown = function (ev) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); go(); } };
+    });
+    id("mFavBtn").classList.add("hidden");
+    id("mCloseBtn").textContent = tr().wxClose;
+    var dm = id("detailModal"); dm.classList.remove("hidden");
+    var modal = dm.querySelector(".modal"); if (modal) modal.scrollTop = 0;
+  }
+  window.openFoodModal = openFoodModal;
+
+  /* ── 언어 전환 시 라벨·문구 다시 적용 ── */
+  function applyLang() {
+    var ql = id("ktSrchLabQuick"), nl = id("ktSrchLabName"), al = id("ktSrchLabAddr");
+    if (ql) ql.textContent = tt("quick");
+    if (nl) nl.textContent = tt("name");
+    if (al) al.textContent = tt("addr");
+    var qi = id("ktSearchQuick"), ni = id("ktSearchName"), ai = id("ktSearchAddr");
+    if (qi) { qi.placeholder = tt("quickPh"); qi.setAttribute("aria-label", tt("ariaQuick")); }
+    if (ni) { ni.placeholder = tt("namePh"); ni.setAttribute("aria-label", tt("ariaName")); }
+    if (ai) { ai.placeholder = tt("addrPh"); ai.setAttribute("aria-label", tt("ariaAddr")); }
+    ["ktSearchQuickX", "ktSearchNameX", "ktSearchAddrX"].forEach(function (x) { var b = id(x); if (b) b.setAttribute("aria-label", tt("clear")); });
+    var gb2 = id("ktSearchGo"); if (gb2) gb2.setAttribute("aria-label", tt("quick"));
+    var sh = id("ktShareLbl"); if (sh) sh.textContent = tt("share");
+    if (STATE.open) { try { if (STATE.q) runSearch(STATE.mode, true); else renderPanel(); } catch (e) {} }
+  }
+
+  /* ── 이벤트 ── */
+  ["ktSearchQuick", "ktSearchName", "ktSearchAddr"].forEach(function (i) {
+    var el = id(i); if (!el) return;
+    var mode = i === "ktSearchQuick" ? "all" : i === "ktSearchName" ? "name" : "addr";
+    var xb = id(i + "X");
+    el.addEventListener("input", function () { if (xb) xb.hidden = !el.value; runSearch(mode, false); });
+    el.addEventListener("keydown", function (ev) { if (ev.key === "Enter") { ev.preventDefault(); runSearch(mode, true); } });
+    if (xb) xb.addEventListener("click", function (ev) {
+      if (ev && ev.preventDefault) ev.preventDefault();
+      if (ev && ev.stopPropagation) ev.stopPropagation();
+      el.value = ""; xb.hidden = true; closePanel(); try { el.focus(); } catch (e) {}
+    });
+  });
+  var goBtn = id("ktSearchGo");
+  if (goBtn) goBtn.addEventListener("click", function (ev) { if (ev && ev.preventDefault) ev.preventDefault(); runSearch("all", true); });
+  var panel = id("ktSearchPanel");
+  if (panel) panel.addEventListener("click", function (ev) {
+    var t = ev.target;
+    if (!t || !t.closest) return;
+    if (t.closest("#ktSearchClose")) { closePanel(); return; }
+    var it = t.closest(".kt-srch-item");
+    if (it) { var i = Number(it.getAttribute("data-ki")); var e = STATE.rows[i]; closePanel(); jump(e); }
+  });
+  document.addEventListener("click", function (ev) {
+    if (!STATE.open) return;
+    var t = ev.target;
+    if (t && t.closest && (t.closest("#ktSearchBox") || t.closest("#ktSearchPanel"))) return;
+    closePanel();
+  }, true);
+  document.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && STATE.open) closePanel(); });
+
+  /* 기존 render() 뒤에 항상 라벨을 다시 적용 */
+  try {
+    if (typeof window.render === "function" && !window.render.__ktSrchWrapped) {
+      var _kr = window.render;
+      window.render = function () {
+        var out = _kr.apply(this, arguments);
+        try { applyLang(); } catch (e) {}
+        return out;
+      };
+      window.render.__ktSrchWrapped = true;
+    }
+  } catch (e) {}
+  try { applyLang(); } catch (e) {}
 })();
 </script>
 </body>
