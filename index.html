@@ -1867,19 +1867,36 @@
   @keyframes ktSrchHit { 0%, 55% { outline-color: rgba(22, 107, 94, 0.95); } 100% { outline-color: rgba(22, 107, 94, 0); } }
 
   /* #27358 · #27370 · #27382 : 헤더 맨 아래 줄 — 작은 글자 '공유링크' + 트레인투어 · 게임·카피바라 알약 */
-  .kt-share-row { position: relative; z-index: 2; display: flex; align-items: center; gap: 6px; width: 100%; min-width: 0; }
+  /* 2026-12-30: 공유링크 줄 — 라벨 위, 자매 앱 3칸(트레인투어·카피바라·키즈랜드) 균등 3열 그리드 */
+  .kt-share-row { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: stretch; gap: 4px; width: 100%; min-width: 0; }
   .kt-share-lbl {
-    flex: 0 0 auto; white-space: nowrap; padding-left: 2px;
+    flex: 0 0 auto; align-self: flex-start; white-space: nowrap; padding-left: 2px;
     font-family: "Pretendard", -apple-system, sans-serif;
     font-size: 10.5px; font-weight: 800; line-height: 1.2; letter-spacing: 0.01em; color: var(--jade);
   }
-  .kt-share-row .kt-gb-train, .kt-share-row .kt-gb-capy {
-    flex: 1 1 0; min-width: 0; justify-content: center; margin-left: 0;
-    padding: 5px 4px; gap: 1px; font-size: 11.5px; border-radius: 999px;
+  .kt-share-chips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; width: 100%; min-width: 0; }
+  .kt-share-row .kt-gb-train, .kt-share-row .kt-gb-capy, .kt-share-row .kt-gb-kid {
+    min-width: 0; justify-content: center; margin-left: 0;
+    padding: 5px 2px; gap: 0; font-size: 10.8px; border-radius: 999px; width: 100%; box-sizing: border-box;
   }
-  .kt-share-row .kt-gb-train-txt, .kt-share-row .kt-gb-capy-txt { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .kt-share-row .kt-gb-train-txt, .kt-share-row .kt-gb-capy-txt, .kt-share-row .kt-gb-kid-txt { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .kt-share-row .kt-gb-capy-logo { flex: 0 0 15px; width: 15px; height: 15px; }
-  .kt-share-row .kt-gb-train-ico { font-size: 13px; }
+  .kt-share-row .kt-gb-train-ico, .kt-share-row .kt-gb-kid-ico { font-size: 13px; }
+  /* 2026-12-30: 🧸 키즈랜드 알약 (KidLand · 하루에 한글 원리 마스터) */
+  .kt-gb-kid {
+    flex: 0 0 auto; display: inline-flex; align-items: center; gap: 2px;
+    padding: 3px 7px 3px 5px; border-radius: 999px;
+    border: 1.5px solid rgba(217, 91, 38, 0.42);
+    background: #FFF1DC; color: #B4530E;
+    font-family: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    font-size: 11px; font-weight: 700; line-height: 1.2;
+    text-decoration: none; white-space: nowrap;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  .kt-gb-kid:hover { border-color: #D95B26; background: rgba(217, 91, 38, 0.16); }
+  .kt-gb-kid:active { transform: translateY(1px); }
+  .kt-gb-kid-ico { font-size: 13px; line-height: 1; flex: 0 0 auto; }
+  .kt-gb-kid-go { font-size: 12px; font-weight: 700; line-height: 1; }
   /* #27358 : 댓글란 머리줄 — 👀 방문자 N (왼쪽) · 💬 댓글·쓰기 › (오른쪽) */
   .kt-gb-head { justify-content: space-between; gap: 6px; }
   .kt-gb-vis { display: inline-flex; align-items: center; gap: 5px; min-width: 0; white-space: nowrap; font-family: "Pretendard", -apple-system, sans-serif; font-size: 12.5px; font-weight: 800; line-height: 1.25; color: var(--ink); }
@@ -2020,12 +2037,17 @@
     </div>
     <div class="kt-share-row" id="ktShareRow">
       <span class="kt-share-lbl" id="ktShareLbl">공유링크</span>
-      <a class="kt-gb-train" id="trainLink" href="https://traintour-main.pages.dev/" target="_top" rel="noopener noreferrer" aria-label="트레인투어 · 전국 기차역·지하철·관광열차 여행 가이드 열기">
+      <div class="kt-share-chips" id="ktShareChips">
+      <a class="kt-gb-train" id="trainLink" href="https://traintour7491.pinet.com/" target="_top" rel="noopener noreferrer" aria-label="트레인투어 · 전국 기차역·지하철·관광열차 여행 가이드 열기">
         <span class="kt-gb-train-ico" aria-hidden="true">🚄</span><span class="kt-gb-train-txt" id="trainLinkTxt">트레인투어</span><span class="kt-gb-train-go" aria-hidden="true">›</span>
       </a>
       <a class="kt-gb-capy" id="capyTopLink" href="https://capybara3586.pinet.com" target="_top" rel="noopener noreferrer" aria-label="카피바라 우주 대작전 · 여행 중 한 판, 게임 열기">
         <span class="kt-gb-capy-logo" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" focusable="false" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10.8" fill="#EAF5FF" stroke="#7FB2DE" stroke-width="1.3"/><path d="M5.2 8.4c1.2-2 3-3.3 5.2-3.8" fill="none" stroke="#FFFFFF" stroke-width="1.2" stroke-linecap="round" opacity=".9"/><circle cx="7.5" cy="8.6" r="1.9" fill="#A9784B"/><circle cx="16.5" cy="8.6" r="1.9" fill="#A9784B"/><ellipse cx="12" cy="13.3" rx="6" ry="5" fill="#C99A63"/><ellipse cx="12" cy="15.3" rx="3" ry="2.1" fill="#9E6E42"/><ellipse cx="11.05" cy="14.8" rx=".55" ry=".42" fill="#4A2E16"/><ellipse cx="12.95" cy="14.8" rx=".55" ry=".42" fill="#4A2E16"/><circle cx="9.1" cy="12.1" r=".95" fill="#2B1B0E"/><circle cx="14.9" cy="12.1" r=".95" fill="#2B1B0E"/><circle cx="9.4" cy="11.8" r=".32" fill="#FFFFFF"/><circle cx="15.2" cy="11.8" r=".32" fill="#FFFFFF"/><circle cx="7.9" cy="14.3" r=".8" fill="#E58B72" opacity=".65"/><circle cx="16.1" cy="14.3" r=".8" fill="#E58B72" opacity=".65"/><circle cx="12" cy="5.6" r="2.2" fill="#F6C343" stroke="#E29A1C" stroke-width=".55"/><circle cx="12" cy="5.6" r="1.55" fill="#FFE9A8"/><path d="M12 4.3v2.6M10.9 4.9l2.2 1.5M13.1 4.9l-2.2 1.5" stroke="#E29A1C" stroke-width=".42" stroke-linecap="round"/></svg></span><span class="kt-gb-capy-txt" id="capyTopLinkTxt">게임·카피바라</span><span class="kt-gb-capy-go" aria-hidden="true">›</span>
       </a>
+      <a class="kt-gb-kid" id="kidlandLink" href="https://kidland1878.pinet.com/" target="_top" rel="noopener noreferrer" aria-label="키즈랜드 · 하루에 한글 원리 마스터, 한글 놀이 앱 열기">
+        <span class="kt-gb-kid-ico" aria-hidden="true">🧸</span><span class="kt-gb-kid-txt" id="kidlandLinkTxt">키즈랜드</span><span class="kt-gb-kid-go" aria-hidden="true">›</span>
+      </a>
+      </div>
     </div>
   </header>
 
@@ -6276,7 +6298,7 @@ function bgmResumeGesture(e) {
   /* 방문객이 BGM 버튼을 직접 눌렀을 때는 버튼 동작에 맡긴다 */
   const t = e && e.target;
   /* BGM 버튼·카피바라로 넘어가는 링크 터치는 이 손짓에서 제외한다 (링크를 누르며 BGM 이 켜지지 않게) */
-  if (t && t.closest && t.closest("#bgmBtn, #capyTopLink, #capyLink, #trainLink, #ktwVideoBox, #ktwVideoReopen, #ktwYtBox")) return;
+  if (t && t.closest && t.closest("#bgmBtn, #capyTopLink, #capyLink, #trainLink, #ktwVideoBox, #ktwVideoReopen, #ktwYtBox, #kidlandLink")) return;
   if (!bgmOn || bgmSuspended || document.hidden) return;
   if (bgmVideoSoundActive()) return;   /* 영상 소리가 켜져 있으면 어떤 손짓(터치·클릭·키)으로도 BGM 을 다시 켜지 않는다 */
   if (!bgmAudio.paused && !bgmAudio.muted) { bgmDisarmResume(); return; }  /* 이미 소리 나는 중 */
@@ -6489,7 +6511,7 @@ bgmAudio.addEventListener("error", () => {
    · document.hidden === true · pagehide · beforeunload 에서도 즉시 멈춘다
    · 코리아투어로 다시 돌아오면(pageshow · !document.hidden) bgmOn === true 일 때만 재개 */
 (function bgmGuardInit() {
-  const capyLinks = ["capyTopLink", "capyLink", "trainLink"].map((id) => document.getElementById(id)).filter(Boolean);
+  const capyLinks = ["capyTopLink", "capyLink", "trainLink", "kidlandLink"].map((id) => document.getElementById(id)).filter(Boolean);
   capyLinks.forEach((el) => {
     el.addEventListener("pointerdown", bgmSuspend, { capture: true, passive: true });
     el.addEventListener("click", bgmSuspend, true);
@@ -7531,7 +7553,10 @@ const I18N = {
     capyAria: "카피바라 우주 대작전 · 여행 중 한 판, 게임 열기",
     trainTitle: "트레인투어",
     trainSub: "전국 기차역 · 지하철 · 관광열차 여행 가이드",
-    trainAria: "트레인투어 · 전국 기차역·지하철·관광열차 여행 가이드 열기"
+    trainAria: "트레인투어 · 전국 기차역·지하철·관광열차 여행 가이드 열기",
+    capyName: "카피바라",
+    kidName: "키즈랜드",
+    kidAria: "키즈랜드(KidLand) · 하루에 한글 원리 마스터, 한글 놀이 앱 열기"
 
   },
   en: {
@@ -7560,7 +7585,10 @@ const I18N = {
     capyAria: "Open Capybara Space Mission · one quick round on your trip",
     trainTitle: "TrainTour",
     trainSub: "Korea rail travel guide — stations, city subways & scenic trains",
-    trainAria: "Open TrainTour · Korea rail travel guide"
+    trainAria: "Open TrainTour · Korea rail travel guide",
+    capyName: "Capybara",
+    kidName: "KidLand",
+    kidAria: "Open KidLand · master Hangul basics in a day"
 
   },
   ja: {
@@ -7589,7 +7617,10 @@ const I18N = {
     capyAria: "カピバラ宇宙大作戦 · 旅の合間に1プレイ、ゲームを開く",
     trainTitle: "トレイントゥア",
     trainSub: "全国の駅・都市鉄道・観光列車 旅行ガイド",
-    trainAria: "トレイントゥア · 韓国鉄道旅行ガイドを開く"
+    trainAria: "トレイントゥア · 韓国鉄道旅行ガイドを開く",
+    capyName: "カピバラ",
+    kidName: "キッズランド",
+    kidAria: "キッズランド(KidLand)を開く · 一日でハングルの原理をマスター"
 
   },
   zh: {
@@ -7618,7 +7649,10 @@ const I18N = {
     capyAria: "打开水豚宇宙大作战 · 旅途中来一局",
     trainTitle: "列车游",
     trainSub: "韩国各地火车站 · 城市地铁 · 观光列车 旅行指南",
-    trainAria: "打开列车游 · 韩国铁路旅行指南"
+    trainAria: "打开列车游 · 韩国铁路旅行指南",
+    capyName: "水豚",
+    kidName: "儿童乐园",
+    kidAria: "打开儿童乐园(KidLand) · 一天掌握韩文原理"
 
   },
   zhTW: {
@@ -7647,7 +7681,10 @@ const I18N = {
     capyAria: "開啟水豚宇宙大作戰 · 旅途中來一局",
     trainTitle: "列車遊",
     trainSub: "韓國各地火車站 · 城市地鐵 · 觀光列車 旅行指南",
-    trainAria: "開啟列車遊 · 韓國鐵道旅行指南"
+    trainAria: "開啟列車遊 · 韓國鐵道旅行指南",
+    capyName: "水豚",
+    kidName: "兒童樂園",
+    kidAria: "開啟兒童樂園(KidLand) · 一天掌握韓文原理"
 
   },
   vi: {
@@ -7676,7 +7713,10 @@ const I18N = {
     capyAria: "Mở Capybara Đại Chiến Vũ Trụ · một ván giữa chuyến đi",
     trainTitle: "TrainTour",
     trainSub: "Cẩm nang du lịch đường sắt Hàn Quốc — nhà ga, tàu điện ngầm & tàu du lịch",
-    trainAria: "Mở TrainTour · cẩm nang du lịch đường sắt Hàn Quốc"
+    trainAria: "Mở TrainTour · cẩm nang du lịch đường sắt Hàn Quốc",
+    capyName: "Capybara",
+    kidName: "KidLand",
+    kidAria: "Mở KidLand · học nguyên lý Hangul trong một ngày"
 
   },
   id: {
@@ -7705,7 +7745,10 @@ const I18N = {
     capyAria: "Buka Capybara Misi Antariksa · satu ronde di tengah jalan-jalan",
     trainTitle: "TrainTour",
     trainSub: "Panduan wisata kereta Korea — stasiun, kereta bawah tanah & kereta wisata",
-    trainAria: "Buka TrainTour · panduan wisata kereta Korea"
+    trainAria: "Buka TrainTour · panduan wisata kereta Korea",
+    capyName: "Capibara",
+    kidName: "KidLand",
+    kidAria: "Buka KidLand · kuasai dasar Hangul dalam sehari"
 
   },
   ms: {
@@ -7734,7 +7777,10 @@ const I18N = {
     capyAria: "Buka Capybara Misi Angkasa · satu pusingan di tengah perjalanan",
     trainTitle: "TrainTour",
     trainSub: "Panduan perjalanan rel Korea — stesen, LRT/MRT & kereta pelancongan",
-    trainAria: "Buka TrainTour · panduan pelancongan rel Korea"
+    trainAria: "Buka TrainTour · panduan pelancongan rel Korea",
+    capyName: "Kapibara",
+    kidName: "KidLand",
+    kidAria: "Buka KidLand · kuasai asas Hangul dalam sehari"
 
   },
   th: {
@@ -7763,7 +7809,10 @@ const I18N = {
     capyAria: "เปิดคาปิบารา ปฏิบัติการอวกาศ · เล่นสักรอบระหว่างเดินทาง",
     trainTitle: "TrainTour",
     trainSub: "คู่มือเดินทางรถไฟเกาหลี — สถานี รถไฟใต้ดิน และรถไฟท่องเที่ยว",
-    trainAria: "เปิด TrainTour · คู่มือเดินทางรถไฟเกาหลี"
+    trainAria: "เปิด TrainTour · คู่มือเดินทางรถไฟเกาหลี",
+    capyName: "คาปิบารา",
+    kidName: "คิดส์แลนด์",
+    kidAria: "เปิด KidLand · เรียนหลักอักษรฮันกึลให้จบในวันเดียว"
 
   },
   hi: {
@@ -7792,7 +7841,10 @@ const I18N = {
     capyAria: "कैपीबारा अंतरिक्ष मिशन खोलें · यात्रा के बीच एक राउंड",
     trainTitle: "ट्रेनटूर",
     trainSub: "कोरिया रेल यात्रा गाइड — स्टेशन, मेट्रो और पर्यटन ट्रेनें",
-    trainAria: "ट्रेनटूर खोलें · कोरिया रेल यात्रा गाइड"
+    trainAria: "ट्रेनटूर खोलें · कोरिया रेल यात्रा गाइड",
+    capyName: "कैपीबारा",
+    kidName: "किड्सलैंड",
+    kidAria: "KidLand खोलें · एक दिन में हंगुल के सिद्धांत सीखें"
 
   },
   fil: {
@@ -7821,7 +7873,10 @@ const I18N = {
     capyAria: "Buksan ang Capybara Misyon sa Kalawakan · isang rundang pahinga sa biyahe",
     trainTitle: "TrainTour",
     trainSub: "Gabay sa paglalakbay sa tren ng Korea — istasyon, subway at tourist train",
-    trainAria: "Buksan ang TrainTour · gabay sa paglalakbay sa tren ng Korea"
+    trainAria: "Buksan ang TrainTour · gabay sa paglalakbay sa tren ng Korea",
+    capyName: "Capybara",
+    kidName: "KidLand",
+    kidAria: "Buksan ang KidLand · matutunan ang batayan ng Hangul sa isang araw"
 
   },
   es: {
@@ -7850,7 +7905,10 @@ const I18N = {
     capyAria: "Abrir Misión Espacial Capibara · una partida rápida en tu viaje",
     trainTitle: "TrainTour",
     trainSub: "Guía de viaje en tren por Corea: estaciones, metro y trenes turísticos",
-    trainAria: "Abrir TrainTour · guía de viaje en tren por Corea"
+    trainAria: "Abrir TrainTour · guía de viaje en tren por Corea",
+    capyName: "Capibara",
+    kidName: "KidLand",
+    kidAria: "Abrir KidLand · domina los principios del hangul en un día"
 
   },
   fr: {
@@ -7879,7 +7937,10 @@ const I18N = {
     capyAria: "Ouvrir Mission spatiale Capybara · une partie rapide en voyage",
     trainTitle: "TrainTour",
     trainSub: "Guide des voyages en train en Corée : gares, métro et trains touristiques",
-    trainAria: "Ouvrir TrainTour · guide des voyages en train en Corée"
+    trainAria: "Ouvrir TrainTour · guide des voyages en train en Corée",
+    capyName: "Capybara",
+    kidName: "KidLand",
+    kidAria: "Ouvrir KidLand · maîtrisez les bases du hangul en un jour"
 
   },
   de: {
@@ -7908,7 +7969,10 @@ const I18N = {
     capyAria: "Capybara Weltraum-Mission öffnen · eine schnelle Runde auf der Reise",
     trainTitle: "TrainTour",
     trainSub: "Reiseführer für Bahnreisen in Korea: Bahnhöfe, U-Bahn & Ausflugszüge",
-    trainAria: "TrainTour öffnen · Reiseführer für Bahnreisen in Korea"
+    trainAria: "TrainTour öffnen · Reiseführer für Bahnreisen in Korea",
+    capyName: "Capybara",
+    kidName: "KidLand",
+    kidAria: "KidLand öffnen · die Grundlagen von Hangeul an einem Tag lernen"
 
   },
   it: {
@@ -7937,7 +8001,10 @@ const I18N = {
     capyAria: "Apri Missione spaziale Capibara · una partita veloce in viaggio",
     trainTitle: "TrainTour",
     trainSub: "Guida ai viaggi in treno in Corea: stazioni, metro e treni turistici",
-    trainAria: "Apri TrainTour · guida ai viaggi in treno in Corea"
+    trainAria: "Apri TrainTour · guida ai viaggi in treno in Corea",
+    capyName: "Capibara",
+    kidName: "KidLand",
+    kidAria: "Apri KidLand · impara i fondamenti dell'hangul in un giorno"
 
   },
   pt: {
@@ -7966,7 +8033,10 @@ const I18N = {
     capyAria: "Abrir Missão Espacial Capivara · uma partida rápida na viagem",
     trainTitle: "TrainTour",
     trainSub: "Guia de viagens de trem na Coreia: estações, metrô e trens turísticos",
-    trainAria: "Abrir TrainTour · guia de viagens de trem na Coreia"
+    trainAria: "Abrir TrainTour · guia de viagens de trem na Coreia",
+    capyName: "Capivara",
+    kidName: "KidLand",
+    kidAria: "Abrir KidLand · aprenda os princípios do hangul em um dia"
 
   },
   ru: {
@@ -7995,7 +8065,10 @@ const I18N = {
     capyAria: "Открыть Космическую миссию Капибары · одна быстрая партия в поездке",
     trainTitle: "ТрейнТур",
     trainSub: "Путеводитель по железным дорогам Кореи: вокзалы, метро и туристические поезда",
-    trainAria: "Открыть ТрейнТур · путеводитель по железным дорогам Кореи"
+    trainAria: "Открыть ТрейнТур · путеводитель по железным дорогам Кореи",
+    capyName: "Капибара",
+    kidName: "Кидлэнд",
+    kidAria: "Открыть Кидлэнд (KidLand) · основы хангыля за один день"
 
   },
   ar: {
@@ -8024,7 +8097,10 @@ const I18N = {
     capyAria: "افتح مهمة الفضاء كابيبارا · جولة سريعة في الرحلة",
     trainTitle: "ترين تور",
     trainSub: "دليل السفر بالقطار في كوريا — المحطات والمترو وقطارات الرحلات",
-    trainAria: "افتح ترين تور · دليل السفر بالقطار في كوريا"
+    trainAria: "افتح ترين تور · دليل السفر بالقطار في كوريا",
+    capyName: "كابيبارا",
+    kidName: "كيدلاند",
+    kidAria: "افتح كيدلاند (KidLand) · تعلّم أساسيات الهانغول في يوم واحد"
 
   },
   tr: {
@@ -8053,7 +8129,10 @@ const I18N = {
     capyAria: "Kapibara Uzay Görevi'ni aç · yolculukta bir el",
     trainTitle: "TrainTour",
     trainSub: "Kore'de tren yolculuğu rehberi — istasyonlar, metro ve turistik trenler",
-    trainAria: "TrainTour'u aç · Kore tren yolculuğu rehberi"
+    trainAria: "TrainTour'u aç · Kore tren yolculuğu rehberi",
+    capyName: "Kapibara",
+    kidName: "KidLand",
+    kidAria: "KidLand'ı aç · Hangul'un temellerini bir günde öğren"
 
   },
   nl: {
@@ -8082,7 +8161,10 @@ const I18N = {
     capyAria: "Capybara Ruimtemissie openen · één snel potje onderweg",
     trainTitle: "TrainTour",
     trainSub: "Reisgids voor treinreizen in Korea: stations, metro en toeristische treinen",
-    trainAria: "TrainTour openen · reisgids voor treinreizen in Korea"
+    trainAria: "TrainTour openen · reisgids voor treinreizen in Korea",
+    capyName: "Capybara",
+    kidName: "KidLand",
+    kidAria: "KidLand openen · leer de basis van Hangul in één dag"
 
   }
 };
@@ -8093,29 +8175,21 @@ function withLangQuery(href) {
   return base ? base + "?lang=" + encodeURIComponent(lang) : href;
 }
 
-/* 2026-12-27 : 트레인투어 연결 — 호스트 자동 분기 + ?lang= 연동
-   · 파이 브라우저 / PiNet (pinet.com 래퍼 · PiBrowser UA · pinet referrer) → 메인넷 https://traintour7183.pinet.com
-   · 일반 브라우저 직접 접속 (pages.dev · github.io · 로컬 · 미니앱)        → https://traintour-main.pages.dev
-     (PiNet Unverified 경고 없이 바로 열린다) */
-var TRAINTOUR_PINET_URL = "https://traintour7183.pinet.com/";
-var TRAINTOUR_PAGES_URL = "https://traintour-main.pages.dev/";
-function trainTourBaseFor(host, ua, ref) {
-  host = String(host || "").toLowerCase();
-  ua = String(ua || "");
-  ref = String(ref || "").toLowerCase();
-  var inPi = /\.pinet\.com$/.test(host) || /PiBrowser|Pi\s*Network/i.test(ua) || /pinet\.com/.test(ref);
-  return inPi ? TRAINTOUR_PINET_URL : TRAINTOUR_PAGES_URL;
+/* 2026-12-30: 자매 앱 3칸(트레인투어·카피바라·키즈랜드) — 테스트넷↔테스트넷 · 메인넷↔메인넷 pinet 주소 + ?lang=
+   · 메인넷 호스트(koreatour-main.pages.dev · koreatour3844.pinet.com 등) → 메인넷 pinet 주소
+   · 그 밖(koreatour-pi.github.io · koreatour4226 · 미니앱 · 로컬) → 테스트넷 pinet 주소 */
+var SISTER_PINET_MAIN = { train: "https://traintour7183.pinet.com/", capy: "https://capybara5150.pinet.com/", kid: "https://kidland5116.pinet.com/" };
+var SISTER_PINET_TEST = { train: "https://traintour7491.pinet.com/", capy: "https://capybara3586.pinet.com/", kid: "https://kidland1878.pinet.com/" };
+function sisterIsMainnet() {
+  var h = "";
+  try { h = String((location.hostname || "")).toLowerCase(); } catch (e) { h = ""; }
+  return /^(koreatour-main\.pages\.dev|koreatour3844\.pinet\.com|capybara-main\.pages\.dev|capybara5150\.pinet\.com|traintour-main\.pages\.dev|traintour7183\.pinet\.com|kidland-main\.pages\.dev|kidland5116\.pinet\.com)$/.test(h);
 }
-function trainTourBase() {
-  var host = "", ua = "", ref = "";
-  try { host = location.hostname || ""; } catch (e) {}
-  try { ua = navigator.userAgent || ""; } catch (e) {}
-  try { ref = document.referrer || ""; } catch (e) {}
-  return trainTourBaseFor(host, ua, ref);
+function sisterHref(kind) {
+  var set = sisterIsMainnet() ? SISTER_PINET_MAIN : SISTER_PINET_TEST;
+  return (set[kind] || "") + "?lang=" + encodeURIComponent(lang);
 }
-function trainTourHref() {
-  return trainTourBase() + "?lang=" + encodeURIComponent(lang);
-}
+function trainTourHref() { return sisterHref("train"); }
 
 
 // ### Today's travel snapshot: a soft, rotating spotlight into one place ###
@@ -8164,15 +8238,15 @@ function render() {
     if (T.capyTitle) document.getElementById("capyLinkTitle").textContent = T.capyTitle;
     if (T.capySub) document.getElementById("capyLinkSub").textContent = T.capySub;
     capyLink.setAttribute("aria-label", T.capyAria || T.capyTitle || "Capybara Space Mission");
-    capyLink.setAttribute("href", withLangQuery(capyLink.getAttribute("href")));
+    capyLink.setAttribute("href", sisterHref("capy"));
   }
   /* 상단 빠른 이동 알약 (20개 언어 짧은 이름 · aria 는 아래 카드와 같은 풀네임) */
   const capyTop = document.getElementById("capyTopLink");
   if (capyTop) {
     const capyTopTxt = document.getElementById("capyTopLinkTxt");
-    if (capyTopTxt && T.capyShort) capyTopTxt.textContent = T.capyShort;
+    if (capyTopTxt) capyTopTxt.textContent = T.capyName || T.capyShort || "Capybara";
     capyTop.setAttribute("aria-label", T.capyAria || T.capyTitle || "Capybara Space Mission");
-    capyTop.setAttribute("href", withLangQuery(capyTop.getAttribute("href")));
+    capyTop.setAttribute("href", sisterHref("capy"));
   }
   /* 2026-12-27 (#26716) : 댓글란 머리줄 트레인투어 알약 (카피바라 알약 바로 앞 · 20개국 문구 · 호스트 자동 분기 + ?lang=) */
   const trainLink = document.getElementById("trainLink");
@@ -8180,7 +8254,15 @@ function render() {
     const trainTxtEl = document.getElementById("trainLinkTxt");
     if (trainTxtEl && T.trainTitle) trainTxtEl.textContent = T.trainTitle;
     trainLink.setAttribute("aria-label", T.trainAria || T.trainTitle || "TrainTour");
-    trainLink.setAttribute("href", trainTourHref());
+    trainLink.setAttribute("href", sisterHref("train"));
+  }
+  /* 2026-12-30: 공유링크 셋째 칸 🧸 키즈랜드 (20개국 문구 · 호스트 분기 + ?lang=) */
+  const kidLink = document.getElementById("kidlandLink");
+  if (kidLink) {
+    const kidTxtEl = document.getElementById("kidlandLinkTxt");
+    if (kidTxtEl && T.kidName) kidTxtEl.textContent = T.kidName;
+    kidLink.setAttribute("aria-label", T.kidAria || T.kidName || "KidLand");
+    kidLink.setAttribute("href", sisterHref("kid"));
   }
 
   const pillEls = document.querySelectorAll("#hdrHighlights .hl-pill");
@@ -14118,7 +14200,7 @@ document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
     if (cl) cl.addEventListener("click", function (e) { if (e && e.preventDefault) e.preventDefault(); ktwVidClose(); });
     var re = ktwVidEl("ktwVideoReopen");
     if (re) re.addEventListener("click", function (e) { if (e && e.preventDefault) e.preventDefault(); ktwVidReopen(); });
-    var links = ["capyTopLink", "capyLink", "trainLink"].map(function (id) { return document.getElementById(id); }).filter(Boolean);
+    var links = ["capyTopLink", "capyLink", "trainLink", "kidlandLink"].map(function (id) { return document.getElementById(id); }).filter(Boolean);
     links.forEach(function (el) {
       el.addEventListener("pointerdown", ktwVidPauseForHide, { capture: true, passive: true });
       el.addEventListener("click", ktwVidPauseForHide, true);
@@ -14156,7 +14238,7 @@ document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
     var ktwVidFirstGesture = function (e) {
       try {
         var t = e && e.target;
-        if (t && t.closest && t.closest("#ktwVideoClose, #ktwVideoSound, #ktwVideoReopen, #bgmBtn, #capyTopLink, #capyLink, #trainLink, #ktwYtBox")) return;
+        if (t && t.closest && t.closest("#ktwVideoClose, #ktwVideoSound, #ktwVideoReopen, #bgmBtn, #capyTopLink, #capyLink, #trainLink, #ktwYtBox, #kidlandLink")) return;
       } catch (err) {}
       if (ktwVidGestureDone) return;
       ktwVidGestureDone = true;
