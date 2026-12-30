@@ -295,6 +295,8 @@
     -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 18px, #000 calc(100% - 18px), transparent 100%);
     mask-image: linear-gradient(to bottom, transparent 0%, #000 18px, #000 calc(100% - 18px), transparent 100%);
     -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: auto;      /* 2026-12-30 #35638: 목록 끝에서 바깥 페이지로 자연스럽게 이어 스크롤 */
+    touch-action: pan-y pinch-zoom;   /* 세로 스크롤·핀치 확대만 허용 (터치 가로채기 없음) */
     padding: 8px 2px;
     scroll-behavior: auto;
   }
@@ -10077,6 +10079,19 @@ const FLOW_VIEWPORTS = [
   { id: "stayViewport", tab: "stay", gridId: "stayGrid" }
 ];
 let panelFlowStates = [];   /* initPanelAutoFlow가 채운다 (탭 전환 시 되감기에 쓴다) */
+/* 2026-12-30 (#35651) 손가락이 닿아 있거나 사용자가 터치·휠로 스크롤 중이면
+   자동 흐름(scrollTop·scrollLeft 변경)을 절대 돌리지 않는다 — 스크롤 중 scrollTop 을 건드리면
+   손가락 이동이 되튕긴다(티티딕). 손을 뗀 뒤에도 잠시 쉰다. */
+let ktTouchCount = 0;
+let ktUserScrollUntil = 0;
+const ktMarkUserScroll = (ms) => { ktUserScrollUntil = Math.max(ktUserScrollUntil, Date.now() + (ms || 4000)); };
+const ktUserBusy = () => ktTouchCount > 0 || Date.now() < ktUserScrollUntil;
+window.addEventListener("touchstart", (ev) => { ktTouchCount = ev.touches ? ev.touches.length : 0; ktMarkUserScroll(6000); }, { passive: true });
+window.addEventListener("touchmove", (ev) => { ktTouchCount = ev.touches ? ev.touches.length : 0; ktMarkUserScroll(6000); }, { passive: true });
+const ktTouchEndGuard = (ev) => { ktTouchCount = ev.touches ? ev.touches.length : 0; ktMarkUserScroll(4000); };
+window.addEventListener("touchend", ktTouchEndGuard, { passive: true });
+window.addEventListener("touchcancel", ktTouchEndGuard, { passive: true });
+window.addEventListener("wheel", () => { ktMarkUserScroll(4000); }, { passive: true });
 (function initPanelAutoFlow() {
   const flowBtn = document.getElementById("autoFlowBtn");
   const states = FLOW_VIEWPORTS.map(cfg => {
@@ -10132,6 +10147,7 @@ let panelFlowStates = [];   /* initPanelAutoFlow가 채운다 (탭 전환 시 �
 
   setInterval(() => {
     if (!spotsAutoFlow || document.hidden || modalState) return;
+    if (ktUserBusy()) return;                  /* 터치·휠 스크롤 중에는 scrollTop 을 건드리지 않는다 (#35651) */
     const now = Date.now();
     states.forEach(st => {
       const vp = st.vp;
@@ -10187,36 +10203,10 @@ document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
   });
 });
 
-/* 화면 쓸어올리기: 네 패널의 카드 목록 위에서 손가락을 위로 밀면, 헤더가 화면에 남아 있는 동안은
-   목록칸 내부 스크롤 대신 바깥 페이지를 먼저 올려 목록칸이 화면 위까지 올라오게 한다.
-   헤더가 올라간 뒤에는 평소처럼 목록칸(#spotsViewport·#foodViewport·#airseaViewport·#stayViewport)
-   안에서 스크롤된다. */
-(function initPanelPullUp() {
-  const hdr = document.querySelector("header");
-  FLOW_VIEWPORTS.forEach(cfg => {
-    const vp = document.getElementById(cfg.id);
-    if (!vp) return;
-    let lastY = null;
-    vp.addEventListener("touchstart", (e) => {
-      lastY = e.touches && e.touches.length ? e.touches[0].clientY : null;
-    }, { passive: true });
-    vp.addEventListener("touchmove", (e) => {
-      if (lastY === null || !e.touches || !e.touches.length) return;
-      const y = e.touches[0].clientY;
-      const dy = lastY - y;          /* 손가락이 위로 움직이면 양수 */
-      lastY = y;
-      if (dy <= 0) return;           /* 아래로 미는 중이면 목록칸 내부 스크롤 그대로 */
-      if (hdr && hdr.getBoundingClientRect().bottom <= 2) return;   /* 헤더가 이미 올라갔으면 내부 스크롤 */
-      const doc = document.scrollingElement || document.documentElement;
-      if (doc.scrollTop >= (doc.scrollHeight - window.innerHeight) - 1) return; /* 페이지 끝이면 내부 스크롤 */
-      e.preventDefault();            /* 목록칸 내부 대신 바깥 페이지를 먼저 올린다 */
-      window.scrollBy(0, dy);
-    }, { passive: false });
-    const reset = () => { lastY = null; };
-    vp.addEventListener("touchend", reset, { passive: true });
-    vp.addEventListener("touchcancel", reset, { passive: true });
-  });
-})();
+/* 2026-12-30 (#35638·#35651): 예전 '화면 쓸어올리기'(initPanelPullUp)는 touchmove 에서
+   preventDefault 후 window.scrollBy 를 직접 호출해 네이티브 관성 스크롤을 가로챘고, 손가락을
+   떼는 순간 멈추거나 헤더 경계에서 뚝 끊기는 느낌을 만들었다 → 통째로 제거.
+   이제 목록칸과 바깥 페이지는 브라우저 기본 스크롤 체이닝(overscroll-behavior-y: auto)으로 이어진다. */
 
 /* Warm the traveler's position once, and refresh any map link right before it opens. */
 (function initGeoWarm() {
@@ -10257,6 +10247,7 @@ document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
 
   setInterval(() => {
     if (Date.now() < pausedUntil) return;
+    if (ktUserBusy()) return;                  /* 터치·휠 스크롤 중에는 scrollLeft 를 건드리지 않는다 (#35651) */
     const maxScroll = tabsEl.scrollWidth - tabsEl.clientWidth;
     if (maxScroll > 8) {
       tabsEl.scrollLeft += dir;
@@ -15277,49 +15268,22 @@ document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
 })();
 </script>
 <script id="kt-fest-subway-stop">
-/* === 2026-12-30 (#35330·#35383·#35397) : ✨ 빛의 축제 모음 → 🚇 서울 지하철 노선도 순서 + 스크롤 체크포인트 ===
-   · 스티키 상단바 바로 아래에 '✨ 2026 서울 · 부산 빛의 축제 모음' 윗변이 맞물리는 지점(P1)과
-     '오늘의 추천 여행 한 컷' 윗변이 맞물리는 지점(P2)을 체크포인트로 둔다.
-   · 사용자가 손으로 스크롤하다 체크포인트를 건너가려 하면 그 자리에서 한 번 붙잡아 멈춘다
-     (명동 겨울밤 코스·새해맞이 안내를 지나칠 때 너무 멀리 튀지 않게).
-   · 한 번 더 스크롤(새 제스처 · 새 휠)하면 그대로 통과한다 — 영구 잠금이 아니다.
-       아래로 : 새해맞이 → [P1 빛 축제 · 지하철 노선도] → [P2 오늘의 추천] → 명소 목록
-       위로   : 명소 목록 → [P2 오늘의 추천] → [P1 빛 축제 · 지하철 노선도] → 새해맞이 → 명동 → 맨 위
-   · 프로그램이 하는 스크롤(scrollElBelowSticky · 해시 이동 · 검색 점프 등)은 건드리지 않는다.
-     터치 · 휠처럼 사용자가 직접 스크롤할 때만 동작한다. */
+/* === 2026-12-30 (#35330·#35383·#35397 → #35638·#35651 수정) : ✨ 빛의 축제 → 🚇 서울 지하철 노선도 → 오늘의 추천 순서 보존 ===
+   · 예전 P1/P2 스크롤 체크포인트(터치·휠·관성 가로채기, window.scrollTo 되돌림)는 실폰에서
+     작은 손가락 이동을 붙잡고 되튕겨 '티티딕' 튕김을 일으켰다(#35638·#35651) → 통째로 제거.
+   · 여기서는 순서 보존에 필요한 두 가지만 남긴다.
+       1) #ktFest · #ktSubwayBox · #curioCard 의 scroll-margin-top (해시·프로그램 이동 시 스티키 바 바로 아래 정렬)
+       2) 상단 고정 메뉴(#stickyNav)를 아래로 끌어내리면 첫 대문으로 — stickyNav 내부 터치에만 국한
+   · 페이지 스크롤(바깥 본문·목록칸)은 어떤 터치·휠 핸들러도 건드리지 않는다. */
 (function () {
-  if (window.__ktFestSubwayStop) return;
-  window.__ktFestSubwayStop = true;
-
-  var EPS = 3;        /* 체크포인트에 이만큼 안에서 서 있으면 다음 동작은 통과를 허용한다 */
-  var IDLE_MS = 180;  /* 이 시간 동안 스크롤 변화가 없으면 한 동작(제스처·관성)이 끝난 것으로 본다 */
-  var GAP = 10;       /* 스티키 상단바와 칸 사이 여백 — scrollElBelowSticky 와 같은 값 */
-
+  if (window.__ktScrollMarginFix) return;
+  window.__ktScrollMarginFix = true;
+  var GAP = 10;                /* 스티키 상단바와 칸 사이 여백 — scrollElBelowSticky 와 같은 값 */
   var sn = document.getElementById("stickyNav") || document.querySelector(".sticky-nav");
-  var fest = document.getElementById("ktFest");
-  var sub = document.getElementById("ktSubwayBox");
-  var curio = document.getElementById("curioCard");
-  var panel = document.getElementById("panelSpots");
-  if (!fest || !sub || !curio) return;
-
-  function curY() { return window.pageYOffset || document.documentElement.scrollTop || 0; }
   function stickyH() {
     if (!sn) return 0;
     return sn.offsetHeight || Math.round(sn.getBoundingClientRect().height) || 0;
   }
-  function topOf(el) { return curY() + el.getBoundingClientRect().top; }
-  /* 이 scrollY 에서 칸 윗변이 스티키 상단바 바로 아래(GAP)에 온다 */
-  function points() {
-    if (panel && panel.classList.contains("hidden")) return [];
-    if (!fest.getBoundingClientRect().height) return [];
-    var off = stickyH() + GAP;
-    var a = Math.round(topOf(fest) - off);
-    var b = Math.round(topOf(curio) - off);
-    if (a < 0) a = 0;
-    if (b < 0) b = 0;
-    return a <= b ? [a, b] : [b, a];
-  }
-
   /* 해시(#ktSubwayBox)·scrollIntoView 로 들어와도 스티키 바 아래로 맞도록 */
   function applyCss() {
     try {
@@ -15330,113 +15294,13 @@ document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
   }
   applyCss();
   window.addEventListener("resize", applyCss);
-
-  var lastY = curY();
-  var userActive = false;   /* 사용자가 직접 스크롤 중(제스처 + 관성)인지 */
-  var touching = 0;
-  var wheelHot = false;     /* 방금 휠이 돌았음 */
-  var released = {};        /* 이번 동작에서 통과가 허용된 체크포인트 */
-  var pinned = -1;          /* 이번 동작에서 붙잡아 멈춘 체크포인트 */
-  var idleT = 0;
-  var skipUntil = 0;   /* 첫 대문으로 부드럽게 올라가는 중에는 체크포인트를 건너뛴다 */
-
-  window.__ktSkipCheckpointsUntil = function (ms) {
-    skipUntil = Date.now() + (ms || 0);
-    userActive = false;
-    pinned = -1;
-  };
-
-  function beginGestureFrom(y0) {
-    var pts = points();
-    released = {};
-    for (var i = 0; i < pts.length; i++) {
-      if (Math.abs(y0 - pts[i]) <= EPS) released[i] = true;
-    }
-    pinned = -1;
-    userActive = true;
-    lastY = y0;
-  }
-  function bumpIdle() {
-    clearTimeout(idleT);
-    idleT = setTimeout(function () {
-      if (touching > 0) return;
-      userActive = false;
-      wheelHot = false;
-      pinned = -1;
-      lastY = curY();
-    }, IDLE_MS);
-  }
-  function holdAt(q) {
-    try { window.scrollTo(0, q); } catch (e) {}
-    lastY = q;
-  }
-
-  window.addEventListener("touchstart", function (ev) {
-    if (ev && ev.touches && ev.touches.length > 1) return;   /* 두 손가락(지도 확대 등)은 제외 */
-    touching++;
-    bumpIdle();
-  }, { passive: true });
-  function touchEnd() {
-    if (touching > 0) touching--;
-    bumpIdle();
-  }
-  window.addEventListener("touchend", touchEnd, { passive: true });
-  window.addEventListener("touchcancel", touchEnd, { passive: true });
-
-  window.addEventListener("wheel", function () {
-    wheelHot = true;   /* 스크롤이 실제로 움직이면 scroll 쪽에서 beginGestureFrom 으로 시작한다 */
-    bumpIdle();
-  }, { passive: true });
-
-  /* 목록칸(#spotsViewport) 안 스크롤이 이어지는 동안에도 '한 동작'으로 본다.
-     (휠·터치가 목록 안에서 돌다가 끝에 닿아 바깥 페이지로 이어질 때 체크포인트를 놓치지 않도록) */
-  (function () {
-    var vp = document.getElementById("spotsViewport");
-    if (!vp) return;
-    vp.addEventListener("scroll", function () {
-      if (userActive || wheelHot || touching > 0) bumpIdle();
-    }, { passive: true });
-  })();
-
-  window.addEventListener("scroll", function () {
-    var y = curY();
-    if (Date.now() < skipUntil) { userActive = false; pinned = -1; lastY = y; return; }
-    if (!userActive) {
-      if (touching > 0 || wheelHot) beginGestureFrom(lastY);
-      else { lastY = y; return; }
-    }
-    var pts = points();
-    if (!pts.length) { lastY = y; return; }
-    if (pinned >= 0 && pinned < pts.length) {
-      var p = pts[pinned];
-      if (Math.abs(y - p) > 0.5) holdAt(p); else lastY = y;
-      bumpIdle();
-      return;
-    }
-    /* 진행 방향에서 '가장 먼저 만나는' 체크포인트 하나만 붙잡는다
-       (아래로 갈 땐 작은 쪽 → 큰 쪽, 위로 갈 땐 큰 쪽 → 작은 쪽) */
-    var best = -1;
-    if (y > lastY) {
-      for (var i = 0; i < pts.length; i++) {
-        if (released[i]) continue;
-        if (lastY < pts[i] && y >= pts[i] && (best < 0 || pts[i] < pts[best])) best = i;
-      }
-    } else if (y < lastY) {
-      for (var j = pts.length - 1; j >= 0; j--) {
-        if (released[j]) continue;
-        if (lastY > pts[j] && y <= pts[j] && (best < 0 || pts[j] > pts[best])) best = j;
-      }
-    }
-    if (best >= 0) { pinned = best; holdAt(pts[best]); }
-    if (pinned < 0) lastY = y;
-    bumpIdle();
-  }, { passive: true });
 })();
 
 /* === 2026-12-30 (#35426) : 상단 고정 메뉴(2×2 4칸 + 가로 탭 줄)를 아래로 끌어내리면 첫 대문(광화문 4K)으로 ===
    · 세로로 46px 넘게 끌어내리고, 가로 이동보다 세로 이동이 뚜렷이 클 때만(세로 > 가로×1.5) 한 번 동작.
    · 가로 칩 스크롤·버튼 탭은 건드리지 않는다 — 임계값을 못 넘으면 preventDefault 도 click 막기도 하지 않는다.
-   · 임계값을 넘은 그 손가락 동작에서 이어지는 click 한 번만 무시한다. */
+   · 임계값을 넘은 그 손가락 동작에서 이어지는 click 한 번만 무시한다.
+   · 이 핸들러는 #stickyNav 안에서 시작한 터치에만 붙는다(바깥 본문·목록 스크롤과 무관). */
 (function () {
   var nav = document.getElementById("stickyNav");
   if (!nav || window.__ktStickyPullDown) return;
@@ -15449,7 +15313,6 @@ document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
     suppressClick = true;
     clearTimeout(supT);
     supT = setTimeout(function () { suppressClick = false; }, 600);
-    try { if (window.__ktSkipCheckpointsUntil) window.__ktSkipCheckpointsUntil(2000); } catch (e) {}
     try { window.scrollTo({ top: 0, behavior: "smooth" }); }
     catch (e) { try { window.scrollTo(0, 0); } catch (e2) {} }
   }
