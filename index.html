@@ -1962,6 +1962,47 @@
     #langSelect { padding: 4px 8px; }
   }
 </style>
+<style id="kt-jump-pills-css">
+  /* === 2026-12-30: 20개국 바로가기 알약 (우측 아래 · ✨ 축제·지하철 → #ktFest / ▲ 맨 위 → y=0)
+     · window.scrollY > 400 일 때만 부드럽게 표시 · 모달(#detailModal·#ktsModal)이 열리면 숨김
+     · z-index 90 (스티키 바 30 위 · 모달 100/2000 아래) · 높이 32px · 우측 정렬 · 안전 여백
+     · CSS 스크롤 스냅(scroll-snap-type) 없음 — 페이지 스크롤은 브라우저 순정 그대로 */
+  .kt-jump-pills {
+    position: fixed;
+    right: 10px;
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    z-index: 90;
+    display: flex; flex-direction: column; align-items: flex-end; gap: 6px;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity .22s ease, transform .22s ease;
+  }
+  .kt-jump-pills.kt-on { opacity: 1; transform: none; pointer-events: auto; }
+  .kt-jump-pill {
+    display: inline-flex; align-items: center; justify-content: center;
+    height: 32px; padding: 0 12px;
+    max-width: 76vw; overflow: hidden; text-overflow: ellipsis;
+    white-space: nowrap;
+    font: inherit; font-size: 12.5px; font-weight: 700; line-height: 1;
+    letter-spacing: -0.1px;
+    color: var(--ink);
+    background: rgba(255, 253, 249, 0.86);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    box-shadow: 0 4px 14px rgba(29, 27, 24, 0.16);
+    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-user-select: none; user-select: none;
+  }
+  .kt-jump-pill:active { transform: scale(0.96); }
+  .kt-jump-pill:focus-visible { outline: 2px solid var(--jade); outline-offset: 2px; }
+  @media (prefers-color-scheme: dark) {
+    .kt-jump-pill { background: rgba(30, 29, 26, 0.86); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45); }
+  }
+  html[dir="rtl"] .kt-jump-pills { right: auto; left: 10px; align-items: flex-start; }
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -2849,6 +2890,12 @@
     </a>
   </footer>
 
+</div>
+
+<!-- 2026-12-30: 20개국 바로가기 알약 (우측 아래 · ✨ 축제·지하철 → #ktFest / ▲ 맨 위 → y=0) -->
+<div class="kt-jump-pills" id="ktJumpPills" aria-hidden="true">
+  <button type="button" class="kt-jump-pill" id="ktJumpFest" tabindex="-1">✨ 축제·지하철</button>
+  <button type="button" class="kt-jump-pill" id="ktJumpTop" tabindex="-1">▲ 맨 위</button>
 </div>
 
 <div class="modal-backdrop hidden" id="detailModal">
@@ -15344,6 +15391,96 @@ document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
     if (e && e.stopPropagation) e.stopPropagation();
     try { if (e.stopImmediatePropagation) e.stopImmediatePropagation(); } catch (x) {}
   }, true);
+})();
+</script>
+<script id="kt-jump-pills-js">
+/* === 2026-12-30: 20개국 바로가기 알약 (✨ 축제·지하철 · ▲ 맨 위) ===
+   · 화면 우측 아래 고정 · window.scrollY > 400 일 때만 표시
+   · 스크롤은 passive: true 리스너로 읽기만 한다 (터치·휠·스크롤 가로채기 0)
+   · ✨ 축제·지하철 → #ktFest 로 scrollIntoView (기존 scroll-margin-top: 146px = 스티키 바 바로 아래 정지)
+   · ▲ 맨 위 → window.scrollTo({ top: 0, behavior: "smooth" })
+   · #ktsModal(지하철 확대 뷰어)·#detailModal(상세 시트)이 열리면 자동 숨김 (z-index 도 모달보다 낮음) */
+(function () {
+  if (window.__ktJumpPills) return;
+  window.__ktJumpPills = true;
+  var box = document.getElementById("ktJumpPills");
+  var bFest = document.getElementById("ktJumpFest");
+  var bTop = document.getElementById("ktJumpTop");
+  if (!box || !bFest || !bTop) return;
+  var L10N = {
+    ko:   ["✨ 축제·지하철", "▲ 맨 위"],
+    en:   ["✨ Festivals·Subway", "▲ Top"],
+    ja:   ["✨ 祭り·地下鉄", "▲ トップ"],
+    zh:   ["✨ 庆典·地铁", "▲ 顶部"],
+    zhTW: ["✨ 慶典·地鐵", "▲ 頂部"],
+    vi:   ["✨ Lễ hội·Tàu điện", "▲ Lên đầu"],
+    id:   ["✨ Festival·Kereta", "▲ Ke atas"],
+    ms:   ["✨ Pesta·Tren", "▲ Ke atas"],
+    th:   ["✨ เทศกาล·รถไฟ", "▲ ขึ้นบน"],
+    hi:   ["✨ त्योहार·मेट्रो", "▲ ऊपर"],
+    fil:  ["✨ Pista·Subway", "▲ Taas"],
+    es:   ["✨ Festivales·Metro", "▲ Arriba"],
+    fr:   ["✨ Festivals·Métro", "▲ Haut"],
+    de:   ["✨ Feste·U-Bahn", "▲ Oben"],
+    it:   ["✨ Festival·Metro", "▲ Su"],
+    pt:   ["✨ Festivais·Metrô", "▲ Topo"],
+    ru:   ["✨ Фестивали·Метро", "▲ Наверх"],
+    ar:   ["✨ مهرجانات·مترو", "▲ للأعلى"],
+    tr:   ["✨ Festivaller·Metro", "▲ Yukarı"],
+    nl:   ["✨ Festivals·Metro", "▲ Boven"]
+  };
+  function curLang() {
+    try { return (typeof lang !== "undefined" && lang) ? String(lang) : String(document.documentElement.lang || "ko"); }
+    catch (e) { return "ko"; }
+  }
+  function applyLang() {
+    var L = L10N[curLang()] || L10N.en;
+    bFest.textContent = L[0];
+    bTop.textContent = L[1];
+  }
+  function isBlocked() {
+    try {
+      if (typeof modalState !== "undefined" && modalState) return true;
+      if (typeof ktsState !== "undefined" && ktsState && ktsState.open) return true;
+      var d = document.getElementById("detailModal");
+      if (d && !d.classList.contains("hidden")) return true;
+      var k = document.getElementById("ktsModal");
+      if (k && !k.hasAttribute("hidden")) return true;
+    } catch (e) {}
+    return false;
+  }
+  function sync() {
+    var y = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0;
+    var on = y > 400 && !isBlocked();
+    if (on === box.classList.contains("kt-on")) return;
+    box.classList.toggle("kt-on", on);
+    box.setAttribute("aria-hidden", on ? "false" : "true");
+    bFest.tabIndex = on ? 0 : -1;
+    bTop.tabIndex = on ? 0 : -1;
+  }
+  bFest.addEventListener("click", function () {
+    var el = document.getElementById("ktFest");
+    if (!el) return;
+    try { el.scrollIntoView({ behavior: "smooth", block: "start" }); }
+    catch (e) { try { el.scrollIntoView(true); } catch (e2) {} }
+  });
+  bTop.addEventListener("click", function () {
+    try { window.scrollTo({ top: 0, behavior: "smooth" }); }
+    catch (e) { try { window.scrollTo(0, 0); } catch (e2) {} }
+  });
+  window.addEventListener("scroll", sync, { passive: true });
+  window.addEventListener("resize", sync, { passive: true });
+  try {
+    var mo = new MutationObserver(function () { sync(); });
+    ["detailModal", "ktsModal"].forEach(function (id) {
+      var m = document.getElementById(id);
+      if (m) mo.observe(m, { attributes: true, attributeFilter: ["class", "hidden"] });
+    });
+    var moLang = new MutationObserver(function () { applyLang(); });
+    moLang.observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+  } catch (e) {}
+  applyLang();
+  sync();
 })();
 </script>
 </body>
