@@ -90,46 +90,60 @@
     padding: 6px 0 2px;
   }
   .hdr-highlights {
-    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr;
-    align-items: stretch; gap: 8px;
+    /* 2027-01-02: 상단 요약 알약 2×2 4칸 → 3×2 6칸 (가로로 살짝 축소) */
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 1fr;
+    align-items: stretch; gap: 7px;
     margin: 0 0 8px;
-    padding: 10px;
+    padding: 10px 9px;
     background: var(--surface);
     border: 1px solid var(--line);
     border-radius: 14px;
     box-shadow: 0 1px 2px rgba(29, 27, 24, 0.05);
   }
   .hl-pill {
-    display: inline-flex; align-items: center; justify-content: center; gap: 4px;
-    width: 100%; text-align: center;
+    display: inline-flex; align-items: center; justify-content: center; gap: 3px;
+    width: 100%; min-width: 0; text-align: center;
     white-space: nowrap; overflow: hidden;      /* 2026-12-18 : 4칸 모두 한 줄 높이로 */
-    font-size: 13.5px; font-weight: 700;
+    font-size: 13px; font-weight: 700;
     color: var(--ink);
     background: var(--surface);
     border: 1px solid var(--line);
     border-width: 1.5px;
     box-shadow: 0 2px 6px rgba(29, 27, 24, 0.06);
-    padding: 9px 12px; border-radius: 999px;
+    padding: 9px 6px; border-radius: 999px;
     cursor: pointer;
+  }
+  /* 2027-01-02: 3칸 폭에 긴 외국어(ru·nl·pt·fil 등)는 두 줄로 자연 줄바꿈 (높이는 행마다 균등) */
+  .hl-pill.hl-wrap {
+    white-space: normal; overflow-wrap: anywhere; line-height: 1.18;
+    padding-top: 5px; padding-bottom: 5px;
   }
   /* 상단 4칸 — 칸마다 은은한 색 포인트 (명소·맛집·교통·가이드) */
   .hl-pill[data-jump="spots"]  { background: var(--jade-soft);      border-color: rgba(22, 107, 94, 0.35); }
   .hl-pill[data-jump="food"]   { background: var(--dancheong-soft); border-color: rgba(200, 75, 49, 0.35); }
   .hl-pill[data-jump="airsea"] { background: rgba(37, 99, 235, 0.10); border-color: rgba(37, 99, 235, 0.35); }
+  .hl-pill[data-jump="ferry"]  { background: rgba(14, 116, 144, 0.10); border-color: rgba(14, 116, 144, 0.36); }
+  .hl-pill[data-jump="fishing"]{ background: rgba(109, 40, 217, 0.09); border-color: rgba(109, 40, 217, 0.32); }
   .hl-pill[data-jump="stay"]   { background: var(--pi-bg);          border-color: rgba(184, 122, 8, 0.38); }
   .hl-pill[data-jump="spots"]:hover  { border-color: rgba(22, 107, 94, 0.62);  color: var(--jade); }
   .hl-pill[data-jump="food"]:hover   { border-color: rgba(200, 75, 49, 0.62);  color: var(--dancheong); }
   .hl-pill[data-jump="airsea"]:hover { border-color: rgba(37, 99, 235, 0.62);  color: #2563EB; }
+  .hl-pill[data-jump="ferry"]:hover  { border-color: rgba(14, 116, 144, 0.62); color: #0E7490; }
+  .hl-pill[data-jump="fishing"]:hover{ border-color: rgba(109, 40, 217, 0.60); color: #6D28D9; }
   .hl-pill[data-jump="stay"]:hover   { border-color: rgba(184, 122, 8, 0.62);  color: var(--pi); }
   @media (prefers-color-scheme: dark) {
     .hl-pill { box-shadow: 0 2px 8px rgba(0, 0, 0, 0.30); }
     .hl-pill[data-jump="spots"]  { border-color: rgba(61, 181, 162, 0.45); }
     .hl-pill[data-jump="food"]   { border-color: rgba(229, 107, 82, 0.46); }
     .hl-pill[data-jump="airsea"] { background: rgba(96, 165, 250, 0.16); border-color: rgba(96, 165, 250, 0.45); }
+    .hl-pill[data-jump="ferry"]  { background: rgba(34, 211, 238, 0.14); border-color: rgba(34, 211, 238, 0.42); }
+    .hl-pill[data-jump="fishing"]{ background: rgba(167, 139, 250, 0.15); border-color: rgba(167, 139, 250, 0.42); }
     .hl-pill[data-jump="stay"]   { border-color: rgba(217, 155, 38, 0.48); }
     .hl-pill[data-jump="spots"]:hover  { border-color: rgba(61, 181, 162, 0.72); }
     .hl-pill[data-jump="food"]:hover   { border-color: rgba(229, 107, 82, 0.72); }
     .hl-pill[data-jump="airsea"]:hover { border-color: rgba(96, 165, 250, 0.72); color: #60A5FA; }
+    .hl-pill[data-jump="ferry"]:hover  { border-color: rgba(34, 211, 238, 0.72); color: #67E8F9; }
+    .hl-pill[data-jump="fishing"]:hover{ border-color: rgba(167, 139, 250, 0.72); color: #C4B5FD; }
     .hl-pill[data-jump="stay"]:hover   { border-color: rgba(217, 155, 38, 0.72); }
   }
   .brand { min-width: 0; }
@@ -958,10 +972,10 @@
     .hdr-right .wx-box { min-width: 0; align-items: flex-start; text-align: left; }
     .hdr-right .wx-sub { max-width: 170px; }
     h1 { font-size: 21px; }
-    .hl-pill { font-size: 12.5px; padding: 9px 6px; gap: 3px; }
+    .hl-pill { font-size: 12px; padding: 8px 4px; gap: 2px; }
   }
-  @media (max-width: 360px) {                 /* 아주 좁은 폰 : 4칸 글자를 한 단계 더 줄여 한 줄 유지 */
-    .hl-pill { font-size: 11.5px; padding: 9px 4px; }
+  @media (max-width: 360px) {                 /* 아주 좁은 폰 : 3칸 글자를 한 단계 더 줄여 한 줄 유지 */
+    .hl-pill { font-size: 10.5px; padding: 8px 3px; }
   }
 </style>
 <style id="kt-ferry-css">
@@ -1442,8 +1456,8 @@
     .kt-gb-toggle-t { padding: 5px 9px; }
     .kt-gb-capy { padding: 3px 8px 3px 5px; }
     .sticky-nav { padding: 3px 0 1px; }
-    .hdr-highlights { padding: 8px; gap: 6px; margin-bottom: 4px; }
-    .hl-pill { padding: 7px 6px; }
+    .hdr-highlights { padding: 8px 7px; gap: 5px; margin-bottom: 4px; }
+    .hl-pill { padding: 7px 4px; }
     .tabs { padding-bottom: 4px; margin-bottom: 4px; }
     .tab-btn { padding: 7px 11px; }
     .kt-winter { padding-top: 2px; }
@@ -2212,10 +2226,12 @@
 
   <div class="sticky-nav" id="stickyNav">
     <div class="hdr-highlights" id="hdrHighlights">
+      <button type="button" class="hl-pill" data-jump="airsea"></button>
+      <button type="button" class="hl-pill" data-jump="ferry"></button>
+      <button type="button" class="hl-pill" data-jump="stay"></button>
+      <button type="button" class="hl-pill" data-jump="fishing"></button>
       <button type="button" class="hl-pill" data-jump="spots"></button>
       <button type="button" class="hl-pill" data-jump="food"></button>
-      <button type="button" class="hl-pill" data-jump="airsea"></button>
-      <button type="button" class="hl-pill" data-jump="stay"></button>
     </div>
 
     <div class="tabs">
@@ -7705,7 +7721,7 @@ const I18N = {
     showAll: "전체 보기", savedOnly: "찜한 곳만",
     seasons: ["사계절 전체", "🌸 봄 (벚꽃)", "☀️ 여름 (바다·휴양)", "🍁 가을 (단풍)", "❄️ 겨울 (설경·야경)"],
     allCities: "전체 지역 (310곳)",
-    pills: ["🏛️ {c}도시 · {s}명소", "🍽️ 맛집·음성 {v}", "🚄 공항·KTX·배", "🏨 숙박·안전"],
+    pills: ["🚄 공항·KTX", "🚢 배편·섬여행", "🏨 숙박·안전", "🎣 바다낚시", "🏛️ {c}도시·{s}명소", "🍽️ 맛집·음성 {v}"],
     curio: "오늘의 추천 여행 한 컷",
     transit4: "4종 교통 안내", cardMore: "지도 · 열차/버스/택시/자가용 상세",
     favSaved: "★ 찜함", favSave: "☆ 찜하기",
@@ -7737,7 +7753,7 @@ const I18N = {
     showAll: "Show All", savedOnly: "Saved Only",
     seasons: ["All Seasons", "🌸 Spring", "☀️ Summer", "🍁 Autumn", "❄️ Winter"],
     allCities: "All Cities (310)",
-    pills: ["🏛️ {c} Cities · {s} Spots", "🍽️ {f} Eats · {v} Audio", "🚄 Air · KTX · Ferry", "🏨 Stay · Safety"],
+    pills: ["🛫 Air·KTX", "🚢 Ferries·Islands", "🏨 Stay·Safety", "🎣 Sea Fishing", "🏛️ {c} Cities·{s} Spots", "🍽️ Eats·Audio {v}"],
     curio: "Today's Travel Snapshot",
     transit4: "4 Transit Modes", cardMore: "Map · Train/Bus/Taxi/Car",
     favSaved: "★ Saved", favSave: "☆ Save",
@@ -7769,7 +7785,7 @@ const I18N = {
     showAll: "すべて表示", savedOnly: "お気に入りのみ",
     seasons: ["四季すべて", "🌸 春 (桜)", "☀️ 夏 (海)", "🍁 秋 (紅葉)", "❄️ 冬 (雪景色)"],
     allCities: "全地域 (310)",
-    pills: ["🏛️ {c}都市 · {s}名所", "🍽️ グルメ{f} · 音声{v}", "🚄 空港·KTX·フェリー", "🏨 宿泊·安全"],
+    pills: ["🛫 空港・KTX", "🚢 船便・島旅", "🏨 宿泊·安全", "🎣 海釣り", "🏛️ {c}都市·{s}名所", "🍽️ グルメ·音声{v}"],
     curio: "今日のおすすめ旅の一枚",
     transit4: "4種の交通案内", cardMore: "地図・電車/バス/タクシー/車",
     favSaved: "★ 保存済み", favSave: "☆ 保存",
@@ -7801,7 +7817,7 @@ const I18N = {
     showAll: "查看全部", savedOnly: "仅看收藏",
     seasons: ["四季全部", "🌸 春季 (樱花)", "☀️ 夏季 (海滨)", "🍁 秋季 (红叶)", "❄️ 冬季 (雪景)"],
     allCities: "全部地区 (310)",
-    pills: ["🏛️ {c}城 · {s}景点", "🍽️ {f}美食 · {v}语音", "🚄 机场·KTX·轮渡", "🏨 住宿·安全"],
+    pills: ["🛫 机场·KTX", "🚢 渡轮·海岛游", "🏨 住宿·安全", "🎣 海钓", "🏛️ {c}城·{s}景点", "🍽️ 美食·语音{v}"],
     curio: "今日推荐旅行一景",
     transit4: "4种交通方式", cardMore: "地图 · 火车/公交/出租车/自驾",
     favSaved: "★ 已收藏", favSave: "☆ 收藏",
@@ -7833,7 +7849,7 @@ const I18N = {
     showAll: "查看全部", savedOnly: "僅看收藏",
     seasons: ["四季全部", "🌸 春季 (櫻花)", "☀️ 夏季 (海濱)", "🍁 秋季 (楓葉)", "❄️ 冬季 (雪景)"],
     allCities: "全部地區 (310)",
-    pills: ["🏛️ {c}城 · {s}景點", "🍽️ {f}美食 · {v}語音", "🚄 機場·KTX·渡輪", "🏨 住宿·安全"],
+    pills: ["🛫 機場·KTX", "🚢 渡輪·海島遊", "🏨 住宿·安全", "🎣 海釣", "🏛️ {c}城·{s}景點", "🍽️ 美食·語音{v}"],
     curio: "今日推薦旅行一景",
     transit4: "4種交通方式", cardMore: "地圖 · 火車/公車/計程車/自駕",
     favSaved: "★ 已收藏", favSave: "☆ 收藏",
@@ -7865,7 +7881,7 @@ const I18N = {
     showAll: "Xem tất cả", savedOnly: "Chỉ đã lưu",
     seasons: ["Tất cả mùa", "🌸 Mùa xuân", "☀️ Mùa hè", "🍁 Mùa thu", "❄️ Mùa đông"],
     allCities: "Tất cả (310)",
-    pills: ["🏛️ {c} đô thị · {s} điểm", "🍽️ {f} món · {v} audio", "🚄 Bay · KTX · Phà", "🏨 Lưu trú · An toàn"],
+    pills: ["🛫 Bay·KTX", "🚢 Phà·Đảo", "🏨 Lưu trú·An toàn", "🎣 Câu cá biển", "🏛️ {c} TP·{s} điểm", "🍽️ Món·Audio {v}"],
     curio: "Khoảnh khắc du lịch hôm nay",
     transit4: "4 phương tiện", cardMore: "Bản đồ · Tàu/Xe buýt/Taxi/Ô tô",
     favSaved: "★ Đã lưu", favSave: "☆ Lưu",
@@ -7897,7 +7913,7 @@ const I18N = {
     showAll: "Semua", savedOnly: "Tersimpan",
     seasons: ["Semua Musim", "🌸 Musim Semi", "☀️ Musim Panas", "🍁 Musim Gugur", "❄️ Musim Dingin"],
     allCities: "Semua Kota (310)",
-    pills: ["🏛️ {c} kota · {s} tempat", "🍽️ {f} kuliner · {v} audio", "🚄 Bandara · KTX · Kapal", "🏨 Hotel · Aman"],
+    pills: ["🛫 Bandara·KTX", "🚢 Kapal Feri·Pulau", "🏨 Hotel·Aman", "🎣 Memancing laut", "🏛️ {c} kota·{s} spot", "🍽️ Kuliner·Audio {v}"],
     curio: "Pemandangan Wisata Hari Ini",
     transit4: "4 Moda Transportasi", cardMore: "Peta · Kereta/Bus/Taksi/Mobil",
     favSaved: "★ Disimpan", favSave: "☆ Simpan",
@@ -7929,7 +7945,7 @@ const I18N = {
     showAll: "Semua", savedOnly: "Disimpan",
     seasons: ["Semua Musim", "🌸 Musim Bunga", "☀️ Musim Panas", "🍁 Musim Luruh", "❄️ Musim Sejuk"],
     allCities: "Semua Bandar (310)",
-    pills: ["🏛️ {c} bandar · {s} tempat", "🍽️ {f} menu · {v} audio", "🚄 Lapangan · KTX · Feri", "🏨 Penginapan · Aman"],
+    pills: ["🛫 Lapangan Terbang·KTX", "🚢 Feri·Pulau", "🏨 Hotel·Aman", "🎣 Memancing laut", "🏛️ {c} bandar·{s} spot", "🍽️ Menu·Audio {v}"],
     curio: "Gambar Pelancongan Hari Ini",
     transit4: "4 Cara Perjalanan", cardMore: "Peta · Tren/Bas/Teksi/Kereta",
     favSaved: "★ Disimpan", favSave: "☆ Simpan",
@@ -7961,7 +7977,7 @@ const I18N = {
     showAll: "ทั้งหมด", savedOnly: "ที่บันทึก",
     seasons: ["ทุกฤดู", "🌸 ใบไม้ผลิ", "☀️ ฤดูร้อน", "🍁 ใบไม้ร่วง", "❄️ ฤดูหนาว"],
     allCities: "ทุกเมือง (310)",
-    pills: ["🏛️ {c} เมือง · {s} ที่", "🍽️ อาหาร {f} · เสียง {v}", "🚄 สนามบิน · KTX · เรือ", "🏨 ที่พัก · ปลอดภัย"],
+    pills: ["🛫 สนามบิน·KTX", "🚢 เรือเฟอร์รี·เกาะ", "🏨 ที่พัก·ปลอดภัย", "🎣 ตกปลาทะเล", "🏛️ {c} เมือง·{s} ที่", "🍽️ อาหาร·เสียง {v}"],
     curio: "ภาพท่องเที่ยววันนี้",
     transit4: "4 วิธีเดินทาง", cardMore: "แผนที่ · รถไฟ/รถเมล์/แท็กซี่/รถยนต์",
     favSaved: "★ บันทึกแล้ว", favSave: "☆ บันทึก",
@@ -7993,7 +8009,7 @@ const I18N = {
     showAll: "सभी देखें", savedOnly: "सहेजे गए",
     seasons: ["सभी मौसम", "🌸 वसंत", "☀️ ग्रीष्म", "🍁 शरद", "❄️ शीत"],
     allCities: "सभी शहर (310)",
-    pills: ["🏛️ {c} शहर · {s} स्थान", "🍽️ {f} व्यंजन · {v} ऑडियो", "🚄 एयरपोर्ट · KTX · फेरी", "🏨 ठहराव · सुरक्षा"],
+    pills: ["🛫 हवाई अड्डा·KTX", "🚢 फेरी·द्वीप", "🏨 ठहराव·सुरक्षा", "🎣 समुद्री मछली पकड़ना", "🏛️ {c} शहर·{s} स्थान", "🍽️ व्यंजन·ऑडियो {v}"],
     curio: "आज का यात्रा दृश्य",
     transit4: "4 यात्रा विकल्प", cardMore: "मैप · ट्रेन/बस/टैक्सी/कार",
     favSaved: "★ सहेजा गया", favSave: "☆ सहेजें",
@@ -8025,7 +8041,7 @@ const I18N = {
     showAll: "Lahat", savedOnly: "Naka-save",
     seasons: ["Lahat ng Panahon", "🌸 Tagsibol", "☀️ Tag-init", "🍁 Taglagas", "❄️ Taglamig"],
     allCities: "Lahat ng Lungsod (310)",
-    pills: ["🏛️ {c} lungsod · {s} lugar", "🍽️ {f} kainan · {v} audio", "🚄 Airport · KTX · Ferry", "🏨 Tuluyan · Ligtas"],
+    pills: ["🛫 Airport·KTX", "🚢 Ferri·Pulo", "🏨 Tuluyan·Ligtas", "🎣 Pangingisda sa dagat", "🏛️ {c} lungsod·{s} spot", "🍽️ Kainan·Audio {v}"],
     curio: "Travel Snapshot Ngayon",
     transit4: "4 Paraan ng Biyahe", cardMore: "Mapa · Tren/Bus/Taxi/Kotse",
     favSaved: "★ Naka-save", favSave: "☆ I-save",
@@ -8057,7 +8073,7 @@ const I18N = {
     showAll: "Ver todo", savedOnly: "Solo guardados",
     seasons: ["Todas las estaciones", "🌸 Primavera (cerezo)", "☀️ Verano (playa · descanso)", "🍁 Otoño (hojas rojas)", "❄️ Invierno (nieve · luces)"],
     allCities: "Todas las regiones (310)",
-    pills: ["🏛️ {c} ciudades · {s} lugares", "🍽️ {f} restaurantes · {v} audios", "🚄 Aeropuerto · KTX · Ferry", "🏨 Alojamiento · Seguridad"],
+    pills: ["🛫 Aire·KTX", "🚢 Ferris·Islas", "🏨 Hotel·Seguridad", "🎣 Pesca en el mar", "🏛️ {c} urbes·{s} sitios", "🍽️ Comida·Audio {v}"],
     curio: "La foto viajera de hoy",
     transit4: "4 medios de transporte", cardMore: "Mapa · tren/bus/taxi/coche",
     favSaved: "★ Guardado", favSave: "☆ Guardar",
@@ -8089,7 +8105,7 @@ const I18N = {
     showAll: "Tout afficher", savedOnly: "Favoris seulement",
     seasons: ["Toutes les saisons", "🌸 Printemps (cerisiers)", "☀️ Été (mer · détente)", "🍁 Automne (feuillages)", "❄️ Hiver (neige · lumières)"],
     allCities: "Toutes les régions (310)",
-    pills: ["🏛️ {c} villes · {s} sites", "🍽️ {f} restaurants · {v} audios", "🚄 Aéroport · KTX · Ferry", "🏨 Hébergement · Sécurité"],
+    pills: ["🛫 Avion·KTX", "🚢 Ferries·Îles", "🏨 Hôtel·Sécurité", "🎣 Pêche en mer", "🏛️ {c} villes·{s} sites", "🍽️ Cuisine·Audio {v}"],
     curio: "La photo voyage du jour",
     transit4: "4 modes de transport", cardMore: "Carte · train/bus/taxi/voiture",
     favSaved: "★ Enregistré", favSave: "☆ Enregistrer",
@@ -8121,7 +8137,7 @@ const I18N = {
     showAll: "Alle anzeigen", savedOnly: "Nur Gespeicherte",
     seasons: ["Alle Jahreszeiten", "🌸 Frühling (Kirschblüte)", "☀️ Sommer (Meer · Erholung)", "🍁 Herbst (Laub)", "❄️ Winter (Schnee · Lichter)"],
     allCities: "Alle Regionen (310)",
-    pills: ["🏛️ {c} Städte · {s} Orte", "🍽️ {f} Restaurants · {v} Audios", "🚄 Flughafen · KTX · Fähre", "🏨 Unterkunft · Sicherheit"],
+    pills: ["🛫 Flug·KTX", "🚢 Fähren·Inseln", "🏨 Hotel·Sicherheit", "🎣 Meeresangeln", "🏛️ {c} Städte·{s} Orte", "🍽️ Essen·Audio {v}"],
     curio: "Das Reisebild des Tages",
     transit4: "4 Verkehrsmittel", cardMore: "Karte · Zug/Bus/Taxi/Auto",
     favSaved: "★ Gespeichert", favSave: "☆ Speichern",
@@ -8153,7 +8169,7 @@ const I18N = {
     showAll: "Mostra tutto", savedOnly: "Solo salvati",
     seasons: ["Tutte le stagioni", "🌸 Primavera (ciliegi)", "☀️ Estate (mare · vacanza)", "🍁 Autunno (foglie)", "❄️ Inverno (neve · luci)"],
     allCities: "Tutte le regioni (310)",
-    pills: ["🏛️ {c} città · {s} luoghi", "🍽️ {f} ristoranti · {v} audio", "🚄 Aeroporto · KTX · Ferry", "🏨 Alloggio · Sicurezza"],
+    pills: ["🛫 Aereo·KTX", "🚢 Traghetti·Isole", "🏨 Alloggio·Sicurezza", "🎣 Pesca in mare", "🏛️ {c} città·{s} luoghi", "🍽️ Cibo·Audio {v}"],
     curio: "La foto di viaggio di oggi",
     transit4: "4 mezzi di trasporto", cardMore: "Mappa · treno/bus/taxi/auto",
     favSaved: "★ Salvato", favSave: "☆ Salva",
@@ -8185,7 +8201,7 @@ const I18N = {
     showAll: "Ver tudo", savedOnly: "Só salvos",
     seasons: ["Todas as estações", "🌸 Primavera (cerejeiras)", "☀️ Verão (praia · descanso)", "🍁 Outono (folhagem)", "❄️ Inverno (neve · luzes)"],
     allCities: "Todas as regiões (310)",
-    pills: ["🏛️ {c} cidades · {s} lugares", "🍽️ {f} restaurantes · {v} áudios", "🚄 Aeroporto · KTX · Balsa", "🏨 Hospedagem · Segurança"],
+    pills: ["🛫 Aéreo·KTX", "🚢 Balsas·Ilhas", "🏨 Hotel·Segurança", "🎣 Pesca no mar", "🏛️ {c} cidades·{s} locais", "🍽️ Comida·Áudio {v}"],
     curio: "A foto de viagem de hoje",
     transit4: "4 meios de transporte", cardMore: "Mapa · trem/ônibus/táxi/carro",
     favSaved: "★ Salvo", favSave: "☆ Salvar",
@@ -8217,7 +8233,7 @@ const I18N = {
     showAll: "Показать все", savedOnly: "Только сохранённые",
     seasons: ["Все сезоны", "🌸 Весна (сакура)", "☀️ Лето (море · отдых)", "🍁 Осень (листья)", "❄️ Зима (снег · огни)"],
     allCities: "Все регионы (310)",
-    pills: ["🏛️ {c} городов · {s} мест", "🍽️ {f} ресторанов · {v} аудио", "🚄 Аэропорт · KTX · Паром", "🏨 Проживание · Безопасность"],
+    pills: ["🛫 Авиа·KTX", "🚢 Паромы·Острова", "🏨 Отель·Безопасность", "🎣 Морская рыбалка", "🏛️ {c} городов·{s} мест", "🍽️ Еда·Аудио {v}"],
     curio: "Фото дня о путешествиях",
     transit4: "4 вида транспорта", cardMore: "Карта · поезд/автобус/такси/авто",
     favSaved: "★ Сохранено", favSave: "☆ Сохранить",
@@ -8249,7 +8265,7 @@ const I18N = {
     showAll: "عرض الكل", savedOnly: "المحفوظة فقط",
     seasons: ["كل الفصول", "🌸 الربيع (أزهار الكرز)", "☀️ الصيف (البحر · الاستجمام)", "🍁 الخريف (أوراق الخريف)", "❄️ الشتاء (الثلج · الأضواء)"],
     allCities: "كل المناطق (310)",
-    pills: ["🏛️ {c} مدينة · {s} مكانًا", "🍽️ {f} مطعمًا · {v} صوتًا", "🚄 مطار · KTX · عبّارة", "🏨 الإقامة · السلامة"],
+    pills: ["🛫 طيران·KTX", "🚢 العبارات·الجزر", "🏨 الإقامة·السلامة", "🎣 صيد البحر", "🏛️ {c} مدينة·{s} مكانًا", "🍽️ طعام·صوت {v}"],
     curio: "لقطة السفر اليومية",
     transit4: "4 وسائل للنقل", cardMore: "الخريطة · قطار/حافلة/تاكسي/سيارة",
     favSaved: "★ محفوظ", favSave: "☆ حفظ",
@@ -8281,7 +8297,7 @@ const I18N = {
     showAll: "Tümünü göster", savedOnly: "Sadece kaydedilenler",
     seasons: ["Tüm mevsimler", "🌸 İlkbahar (kiraz çiçeği)", "☀️ Yaz (deniz · dinlenme)", "🍁 Sonbahar (sonbahar yaprakları)", "❄️ Kış (kar · ışıklar)"],
     allCities: "Tüm bölgeler (310)",
-    pills: ["🏛️ {c} şehir · {s} yer", "🍽️ {f} restoran · {v} ses", "🚄 Havalimanı · KTX · Feribot", "🏨 Konaklama · Güvenlik"],
+    pills: ["🛫 Uçak·KTX", "🚢 Feribotlar·Adalar", "🏨 Otel·Güvenlik", "🎣 Deniz balıkçılığı", "🏛️ {c} şehir·{s} yer", "🍽️ Yemek·Ses {v}"],
     curio: "Günün gezi karesi",
     transit4: "4 ulaşım türü", cardMore: "Harita · tren/otobüs/taksi/araba",
     favSaved: "★ Kaydedildi", favSave: "☆ Kaydet",
@@ -8313,7 +8329,7 @@ const I18N = {
     showAll: "Alles tonen", savedOnly: "Alleen opgeslagen",
     seasons: ["Alle seizoenen", "🌸 Lente (kersenbloesem)", "☀️ Zomer (zee · ontspanning)", "🍁 Herfst (herfstbladeren)", "❄️ Winter (sneeuw · lichtjes)"],
     allCities: "Alle regio's (310)",
-    pills: ["🏛️ {c} steden · {s} plekken", "🍽️ {f} restaurants · {v} audio", "🚄 Luchthaven · KTX · Veerboot", "🏨 Verblijf · Veiligheid"],
+    pills: ["🛫 Vlucht·KTX", "🚢 Veerboten·Eilanden", "🏨 Verblijf·Veiligheid", "🎣 Zeevissen", "🏛️ {c} steden·{s} plekken", "🍽️ Eten·Audio {v}"],
     curio: "De reisfoto van vandaag",
     transit4: "4 vervoersmiddelen", cardMore: "Kaart · trein/bus/taxi/auto",
     favSaved: "★ Opgeslagen", favSave: "☆ Opslaan",
@@ -8412,6 +8428,59 @@ function ktSyncTabActive() {
   });
 }
 
+/* 2027-01-02: 상단 3×2 요약 알약 글씨 맞춤.
+   한 언어의 6칸은 같은 글씨 크기를 쓰고, 3칸 폭에 넘치면 0.25px씩 줄여 맞춘다.
+   그래도 안 들어가는 긴 언어(ru·nl·pt·fil 등)는 두 줄 줄바꿈(.hl-wrap)으로 넘긴다. */
+function ktPillTextW(el) {
+  try {
+    var r = document.createRange();
+    r.selectNodeContents(el);
+    return r.getBoundingClientRect().width;
+  } catch (e) { return el.scrollWidth; }
+}
+function ktFitPills() {
+  var box = document.getElementById("hdrHighlights");
+  if (!box) return;
+  var els = Array.prototype.slice.call(box.querySelectorAll(".hl-pill"));
+  if (!els.length) return;
+  els.forEach(function (el) {
+    el.classList.remove("hl-wrap"); el.style.fontSize = "";
+    if (el.textContent.indexOf("\u200b") >= 0) el.textContent = el.textContent.split("\u200b").join("");
+  });
+  var base = parseFloat(getComputedStyle(els[0]).fontSize) || 12;
+  var room = function (el) {
+    var cs = getComputedStyle(el);
+    return el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+  };
+  var tight = function () {
+    return els.some(function (el) { return ktPillTextW(el) > room(el) - 1; });
+  };
+  var fs = base;
+  while (tight() && fs > 10) {
+    fs = Math.round((fs - 0.25) * 100) / 100;
+    els.forEach(function (el) { el.style.fontSize = fs + "px"; });
+  }
+  if (tight()) {
+    /* 긴 언어: 두 줄 줄바꿈. 가운뎃점(·) 뒤에 보이지 않는 줄바꿈 표시를 넣어 단어 중간이 아니라 점에서 끊는다 */
+    els.forEach(function (el) { el.style.fontSize = ""; });
+    els.forEach(function (el) {
+      if (ktPillTextW(el) > room(el)) el.textContent = el.textContent.replace(/·/g, "·\u200b");
+    });
+    els.forEach(function (el) { el.classList.add("hl-wrap"); });
+    var fs2 = base;
+    while (els.some(function (el) { return el.scrollWidth > el.clientWidth + 1; }) && fs2 > 8) {
+      fs2 = Math.round((fs2 - 0.25) * 100) / 100;
+      els.forEach(function (el) { el.style.fontSize = fs2 + "px"; });
+    }
+  }
+}
+var _ktPillFitT = null;
+window.addEventListener("resize", function () {
+  if (_ktPillFitT) clearTimeout(_ktPillFitT);
+  _ktPillFitT = setTimeout(function () { try { ktFitPills(); } catch (e) {} }, 120);
+});
+try { if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { try { ktFitPills(); } catch (e) {} }); } catch (e) {}
+
 function render() {
   const ko = lang === "ko";
   const T = tr();
@@ -8467,6 +8536,7 @@ function render() {
       Object.keys(pillData).forEach(k => { txt = txt.split("{" + k + "}").join(String(pillData[k])); });
       el.textContent = txt;
     });
+    try { ktFitPills(); } catch (e) {}
   }
 
   const tabIds = ["tabSpots", "tabRoute", "tabFood", "tabItinerary", "tabSubway", "tabAirSea", "tabFerry", "tabHighway", "tabStay", "tabSpeak", "tabSos", "tabTips", "tabMustApp", "tabFeedback", "tabPi"];
@@ -8659,7 +8729,7 @@ document.querySelectorAll(".tab-btn").forEach(b => {
       try { if (typeof resetPanelFlowForTab === "function") resetPanelFlowForTab("airsea"); } catch (e) {}
     } else {
       activeTab = _tb;
-      if (_tb === "airsea" && activeAirSeaMode === "ferry") {
+      if (_tb === "airsea" && (activeAirSeaMode === "ferry" || activeAirSeaMode === "fishing")) {
         /* 항공·KTX 탭은 기본 공항(air) 또는 마지막에 고른 공항/KTX 모드로 연다 (여객선은 🚢 배편·섬여행 탭이 맡는다) */
         let _side = "air";
         try { _side = sessionStorage.getItem("kt_airsea_side") || "air"; } catch (e) {}
@@ -10974,7 +11044,27 @@ document.getElementById("hdrTalkBtn").onclick = () => {
 };
 document.querySelectorAll("[data-jump]").forEach(btn => {
   btn.onclick = () => {
-    activeTab = btn.dataset.jump;
+    const _j = btn.dataset.jump;
+    if (_j === "ferry" || _j === "fishing") {
+      /* 2027-01-02: 상단 3×2 알약 — 🚢 배편·섬여행(여객선 99항로) · 🎣 바다낚시(8권역)는
+         공항·KTX 패널(panelAirSea)을 그 모드로 바로 연다 */
+      activeTab = "airsea";
+      activeAirSeaMode = (_j === "ferry") ? "ferry" : "fishing";
+      try { sessionStorage.setItem("kt_airsea_mode", activeAirSeaMode); } catch (e) {}
+      try { if (typeof resetPanelFlowForTab === "function") resetPanelFlowForTab("airsea"); } catch (e) {}
+    } else if (_j === "airsea") {
+      /* 🚄 공항·KTX 알약 — 여객선/바다낚시 모드였으면 마지막에 고른 공항/KTX 모드(기본 air)로 */
+      activeTab = "airsea";
+      if (activeAirSeaMode === "ferry" || activeAirSeaMode === "fishing") {
+        let _side = "air";
+        try { _side = sessionStorage.getItem("kt_airsea_side") || "air"; } catch (e) {}
+        if (_side !== "air" && _side !== "ktx") _side = "air";
+        activeAirSeaMode = _side;
+        try { sessionStorage.setItem("kt_airsea_mode", activeAirSeaMode); } catch (e) {}
+      }
+    } else {
+      activeTab = _j;
+    }
     sessionStorage.setItem("kt_tab", activeTab);
     render();
   };
@@ -11336,7 +11426,8 @@ function clearPanelFlowOffset(st) {
 }
 document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
   b.addEventListener("click", () => {
-    resetPanelFlowForTab(b.dataset.tab === "ferry" ? "airsea" : (b.dataset.tab || b.dataset.jump));
+    const _ft = b.dataset.tab || b.dataset.jump;
+    resetPanelFlowForTab((_ft === "ferry" || _ft === "fishing") ? "airsea" : _ft);
   });
 });
 
