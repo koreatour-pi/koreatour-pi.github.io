@@ -2225,6 +2225,7 @@
       <button class="tab-btn" data-tab="itinerary" id="tabItinerary"></button>
       <button class="tab-btn" data-tab="subway" id="tabSubway"></button>
       <button class="tab-btn" data-tab="airsea" id="tabAirSea"></button>
+      <button class="tab-btn" data-tab="ferry" id="tabFerry"></button>
       <button class="tab-btn" data-tab="highway" id="tabHighway"></button>
       <button class="tab-btn" data-tab="stay" id="tabStay"></button>
       <button class="tab-btn" data-tab="speak" id="tabSpeak"></button>
@@ -6336,7 +6337,7 @@ const BGM_MOOD_START = { drive: "drive", market: "market" };
 const BGM_TAB_MOOD = {
   spots: "drive", itinerary: "drive", subway: "drive", stay: "drive",
   sos: "drive", tips: "drive", feedback: "drive", pi: "drive",
-  route: "drive", airsea: "drive", highway: "drive",
+  route: "drive", airsea: "drive", ferry: "drive", highway: "drive",
   food: "market", speak: "market"
 };
 const BGM_I18N = {
@@ -7699,7 +7700,7 @@ const I18N = {
   ko: {
     appTitle: "코리아투어", appTag: "한국 여행 가이드",
     appSub: "한국을 찾는 여행객을 위한 명소 · 교통 · 실전 꿀팁",
-    tabs: ["🗺️ 명소", "🧭 주소안내", "🍽️ 먹거리·알레르기", "🗓️ 추천코스", "🚇 지하철여행", "🚄 항공·KTX·배", "🛣️ 고속·국도·휴게소", "🏨 숙박편의", "🗣️ 대화·통역", "🆘 안전·긴급", "💡 꿀팁", "📲 필수앱·준비", "💬 소통·제보", "π 파이"],
+    tabs: ["🗺️ 명소", "🧭 주소안내", "🍽️ 먹거리·알레르기", "🗓️ 추천코스", "🚇 지하철여행", "🚄 항공·KTX", "🚢 배편·섬여행", "🛣️ 고속·국도·휴게소", "🏨 숙박편의", "🗣️ 대화·통역", "🆘 안전·긴급", "💡 꿀팁", "📲 필수앱·준비", "💬 소통·제보", "π 파이"],
     savedSum: n => `내 여행 코스 찜: ${n}곳`,
     showAll: "전체 보기", savedOnly: "찜한 곳만",
     seasons: ["사계절 전체", "🌸 봄 (벚꽃)", "☀️ 여름 (바다·휴양)", "🍁 가을 (단풍)", "❄️ 겨울 (설경·야경)"],
@@ -7731,7 +7732,7 @@ const I18N = {
   en: {
     appTitle: "KoreaTour", appTag: "Visit Korea Guide",
     appSub: "Essential spots, transit & local tips for travelers in Korea",
-    tabs: ["🗺️ Spots", "🧭 Route", "🍽️ Food", "🗓️ Itinerary", "🚇 Subway", "🛫 Air · Ferry", "🛣️ Roads · Rest", "🏨 Stay", "🗣️ Talk", "🆘 SOS", "💡 Tips", "📲 Must-have", "💬 Feedback", "π Pi"],
+    tabs: ["🗺️ Spots", "🧭 Route", "🍽️ Food", "🗓️ Itinerary", "🚇 Subway", "🛫 Air · KTX", "🚢 Ferries · Islands", "🛣️ Roads · Rest", "🏨 Stay", "🗣️ Talk", "🆘 SOS", "💡 Tips", "📲 Must-have", "💬 Feedback", "π Pi"],
     savedSum: n => `Saved itinerary: ${n} spots`,
     showAll: "Show All", savedOnly: "Saved Only",
     seasons: ["All Seasons", "🌸 Spring", "☀️ Summer", "🍁 Autumn", "❄️ Winter"],
@@ -7763,7 +7764,7 @@ const I18N = {
   ja: {
     appTitle: "KoreaTour", appTag: "韓国旅行ガイド",
     appSub: "韓国の名所・交通・グルメ・実用的ヒント",
-    tabs: ["🗺️ 名所", "🧭 経路案内", "🍽️ グルメ", "🗓️ コース", "🚇 地下鉄旅", "🛫 空港・フェリー", "🛣️ 高速道路", "🏨 宿泊", "🗣️ 会話・通訳", "🆘 安全・緊急", "💡 ヒント", "📲 必須アプリ", "💬 ご意見", "π Pi"],
+    tabs: ["🗺️ 名所", "🧭 経路案内", "🍽️ グルメ", "🗓️ コース", "🚇 地下鉄旅", "🛫 空港・KTX", "🚢 船便・島旅", "🛣️ 高速道路", "🏨 宿泊", "🗣️ 会話・通訳", "🆘 安全・緊急", "💡 ヒント", "📲 必須アプリ", "💬 ご意見", "π Pi"],
     savedSum: n => `お気に入り: ${n}件`,
     showAll: "すべて表示", savedOnly: "お気に入りのみ",
     seasons: ["四季すべて", "🌸 春 (桜)", "☀️ 夏 (海)", "🍁 秋 (紅葉)", "❄️ 冬 (雪景色)"],
@@ -7795,7 +7796,7 @@ const I18N = {
   zh: {
     appTitle: "KoreaTour", appTag: "韩国旅游指南",
     appSub: "韩国热门景点 · 交通路线 · 实用旅行贴士",
-    tabs: ["🗺️ 景点", "🧭 路线导航", "🍽️ 美食·过敏", "🗓️ 推荐行程", "🚇 地铁游", "🛫 机场·轮渡", "🛣️ 高速·服务区", "🏨 住宿", "🗣️ 对话·翻译", "🆘 安全·紧急", "💡 贴士", "📲 必备应用", "💬 反馈·建议", "π Pi"],
+    tabs: ["🗺️ 景点", "🧭 路线导航", "🍽️ 美食·过敏", "🗓️ 推荐行程", "🚇 地铁游", "🛫 机场·KTX", "🚢 渡轮·海岛游", "🛣️ 高速·服务区", "🏨 住宿", "🗣️ 对话·翻译", "🆘 安全·紧急", "💡 贴士", "📲 必备应用", "💬 反馈·建议", "π Pi"],
     savedSum: n => `已收藏行程: ${n}处`,
     showAll: "查看全部", savedOnly: "仅看收藏",
     seasons: ["四季全部", "🌸 春季 (樱花)", "☀️ 夏季 (海滨)", "🍁 秋季 (红叶)", "❄️ 冬季 (雪景)"],
@@ -7827,7 +7828,7 @@ const I18N = {
   zhTW: {
     appTitle: "KoreaTour", appTag: "韓國旅遊指南",
     appSub: "韓國熱門景點 · 交通路線 · 實用旅行貼士",
-    tabs: ["🗺️ 景點", "🧭 路線導航", "🍽️ 美食·過敏", "🗓️ 推薦行程", "🚇 地鐵遊", "🛫 機場·渡輪", "🛣️ 高速·休息站", "🏨 住宿", "🗣️ 對話·翻譯", "🆘 安全·緊急", "💡 貼士", "📲 必備應用", "💬 意見·回報", "π Pi"],
+    tabs: ["🗺️ 景點", "🧭 路線導航", "🍽️ 美食·過敏", "🗓️ 推薦行程", "🚇 地鐵遊", "🛫 機場·KTX", "🚢 渡輪·海島遊", "🛣️ 高速·休息站", "🏨 住宿", "🗣️ 對話·翻譯", "🆘 安全·緊急", "💡 貼士", "📲 必備應用", "💬 意見·回報", "π Pi"],
     savedSum: n => `已收藏行程: ${n}處`,
     showAll: "查看全部", savedOnly: "僅看收藏",
     seasons: ["四季全部", "🌸 春季 (櫻花)", "☀️ 夏季 (海濱)", "🍁 秋季 (楓葉)", "❄️ 冬季 (雪景)"],
@@ -7859,7 +7860,7 @@ const I18N = {
   vi: {
     appTitle: "KoreaTour", appTag: "Cẩm nang du lịch Hàn Quốc",
     appSub: "Điểm tham quan · Giao thông · Mẹo du lịch Hàn Quốc",
-    tabs: ["🗺️ Điểm đến", "🧭 Chỉ đường", "🍽️ Ẩm thực", "🗓️ Lịch trình", "🚇 Tàu điện", "🛫 Bay · Phà", "🛣️ Cao tốc", "🏨 Lưu trú", "🗣️ Giao tiếp", "🆘 Khẩn cấp", "💡 Mẹo hay", "📲 Ứng dụng cần", "💬 Góp ý", "π Pi"],
+    tabs: ["🗺️ Điểm đến", "🧭 Chỉ đường", "🍽️ Ẩm thực", "🗓️ Lịch trình", "🚇 Tàu điện", "🛫 Bay · KTX", "🚢 Phà · Đảo", "🛣️ Cao tốc", "🏨 Lưu trú", "🗣️ Giao tiếp", "🆘 Khẩn cấp", "💡 Mẹo hay", "📲 Ứng dụng cần", "💬 Góp ý", "π Pi"],
     savedSum: n => `Đã lưu: ${n} điểm`,
     showAll: "Xem tất cả", savedOnly: "Chỉ đã lưu",
     seasons: ["Tất cả mùa", "🌸 Mùa xuân", "☀️ Mùa hè", "🍁 Mùa thu", "❄️ Mùa đông"],
@@ -7891,7 +7892,7 @@ const I18N = {
   id: {
     appTitle: "KoreaTour", appTag: "Panduan Wisata Korea",
     appSub: "Destinasi · Transportasi · Tips Praktis di Korea",
-    tabs: ["🗺️ Wisata", "🧭 Rute", "🍽️ Kuliner", "🗓️ Rencana", "🚇 Kereta", "🛫 Bandara · Kapal", "🛣️ Tol · Rest Area", "🏨 Hotel", "🗣️ Bahasa", "🆘 Darurat", "💡 Tips", "📲 Aplikasi wajib", "💬 Feedback", "π Pi"],
+    tabs: ["🗺️ Wisata", "🧭 Rute", "🍽️ Kuliner", "🗓️ Rencana", "🚇 Kereta", "🛫 Bandara · KTX", "🚢 Kapal Feri · Pulau", "🛣️ Tol · Rest Area", "🏨 Hotel", "🗣️ Bahasa", "🆘 Darurat", "💡 Tips", "📲 Aplikasi wajib", "💬 Feedback", "π Pi"],
     savedSum: n => `Tersimpan: ${n} tempat`,
     showAll: "Semua", savedOnly: "Tersimpan",
     seasons: ["Semua Musim", "🌸 Musim Semi", "☀️ Musim Panas", "🍁 Musim Gugur", "❄️ Musim Dingin"],
@@ -7923,7 +7924,7 @@ const I18N = {
   ms: {
     appTitle: "KoreaTour", appTag: "Panduan Pelancongan Korea",
     appSub: "Tempat Menarik · Pengangkutan · Tip Travel di Korea",
-    tabs: ["🗺️ Tempat", "🧭 Arah", "🍽️ Makanan", "🗓️ Jadual", "🚇 Tren", "🛫 Lapangan Terbang · Feri", "🛣️ Lebuhraya", "🏨 Penginapan", "🗣️ Bahasa", "🆘 Kecemasan", "💡 Tip", "📲 Apl wajib", "💬 Maklum Balas", "π Pi"],
+    tabs: ["🗺️ Tempat", "🧭 Arah", "🍽️ Makanan", "🗓️ Jadual", "🚇 Tren", "🛫 Lapangan Terbang · KTX", "🚢 Feri · Pulau", "🛣️ Lebuhraya", "🏨 Penginapan", "🗣️ Bahasa", "🆘 Kecemasan", "💡 Tip", "📲 Apl wajib", "💬 Maklum Balas", "π Pi"],
     savedSum: n => `Disimpan: ${n} tempat`,
     showAll: "Semua", savedOnly: "Disimpan",
     seasons: ["Semua Musim", "🌸 Musim Bunga", "☀️ Musim Panas", "🍁 Musim Luruh", "❄️ Musim Sejuk"],
@@ -7955,7 +7956,7 @@ const I18N = {
   th: {
     appTitle: "KoreaTour", appTag: "คู่มือเที่ยวเกาหลี",
     appSub: "สถานที่ท่องเที่ยว · การเดินทาง · เคล็ดลับเที่ยวเกาหลี",
-    tabs: ["🗺️ ที่เที่ยว", "🧭 เส้นทาง", "🍽️ อาหาร", "🗓️ แพลน", "🚇 รถไฟ", "🛫 สนามบิน · เรือ", "🛣️ ทางด่วน", "🏨 ที่พัก", "🗣️ สื่อสาร", "🆘 ฉุกเฉิน", "💡 เคล็ดลับ", "📲 แอปจำเป็น", "💬 แนะนำ·ติชม", "π Pi"],
+    tabs: ["🗺️ ที่เที่ยว", "🧭 เส้นทาง", "🍽️ อาหาร", "🗓️ แพลน", "🚇 รถไฟ", "🛫 สนามบิน · KTX", "🚢 เรือเฟอร์รี · เกาะ", "🛣️ ทางด่วน", "🏨 ที่พัก", "🗣️ สื่อสาร", "🆘 ฉุกเฉิน", "💡 เคล็ดลับ", "📲 แอปจำเป็น", "💬 แนะนำ·ติชม", "π Pi"],
     savedSum: n => `บันทึกแล้ว: ${n} แห่ง`,
     showAll: "ทั้งหมด", savedOnly: "ที่บันทึก",
     seasons: ["ทุกฤดู", "🌸 ใบไม้ผลิ", "☀️ ฤดูร้อน", "🍁 ใบไม้ร่วง", "❄️ ฤดูหนาว"],
@@ -7987,7 +7988,7 @@ const I18N = {
   hi: {
     appTitle: "KoreaTour", appTag: "कोरिया यात्रा गाइड",
     appSub: "कोरिया के प्रमुख स्थान · परिवहन · यात्रा सुझाव",
-    tabs: ["🗺️ स्थान", "🧭 मार्ग", "🍽️ भोजन", "🗓️ यात्रा", "🚇 मेट्रो", "🛫 हवाई अड्डा · फेरी", "🛣️ एक्सप्रेसवे", "🏨 ठहराव", "🗣️ संवाद", "🆘 आपातकाल", "💡 टिप्स", "📲 ज़रूरी ऐप", "💬 सुझाव", "π Pi"],
+    tabs: ["🗺️ स्थान", "🧭 मार्ग", "🍽️ भोजन", "🗓️ यात्रा", "🚇 मेट्रो", "🛫 हवाई अड्डा · KTX", "🚢 फेरी · द्वीप", "🛣️ एक्सप्रेसवे", "🏨 ठहराव", "🗣️ संवाद", "🆘 आपातकाल", "💡 टिप्स", "📲 ज़रूरी ऐप", "💬 सुझाव", "π Pi"],
     savedSum: n => `सहेजे गए: ${n} स्थान`,
     showAll: "सभी देखें", savedOnly: "सहेजे गए",
     seasons: ["सभी मौसम", "🌸 वसंत", "☀️ ग्रीष्म", "🍁 शरद", "❄️ शीत"],
@@ -8019,7 +8020,7 @@ const I18N = {
   fil: {
     appTitle: "KoreaTour", appTag: "Gabay sa Korea",
     appSub: "Mga Pasyalan · Biyahe · Tips sa Paglalakbay sa Korea",
-    tabs: ["🗺️ Lugar", "🧭 Ruta", "🍽️ Pagkain", "🗓️ Iskedyul", "🚇 Subway", "🛫 Airport · Ferry", "🛣️ Roads · Rest", "🏨 Tuluyan", "🗣️ Salita", "🆘 SOS", "💡 Tips", "📲 Kailangang app", "💬 Feedback", "π Pi"],
+    tabs: ["🗺️ Lugar", "🧭 Ruta", "🍽️ Pagkain", "🗓️ Iskedyul", "🚇 Subway", "🛫 Airport · KTX", "🚢 Ferri · Pulo", "🛣️ Roads · Rest", "🏨 Tuluyan", "🗣️ Salita", "🆘 SOS", "💡 Tips", "📲 Kailangang app", "💬 Feedback", "π Pi"],
     savedSum: n => `Naka-save: ${n} lugar`,
     showAll: "Lahat", savedOnly: "Naka-save",
     seasons: ["Lahat ng Panahon", "🌸 Tagsibol", "☀️ Tag-init", "🍁 Taglagas", "❄️ Taglamig"],
@@ -8051,7 +8052,7 @@ const I18N = {
   es: {
     appTitle: "KoreaTour", appTag: "Guía de viaje de Corea",
     appSub: "Lugares imprescindibles, transporte y consejos prácticos para viajar por Corea",
-    tabs: ["🗺️ Lugares", "🧭 Ruta", "🍽️ Comida", "🗓️ Itinerario", "🚇 Metro", "🛫 Aire · Ferry", "🛣️ Carreteras · Áreas", "🏨 Alojamiento", "🗣️ Hablar", "🆘 SOS", "💡 Consejos", "📲 Imprescindibles", "💬 Feedback", "π Pi"],
+    tabs: ["🗺️ Lugares", "🧭 Ruta", "🍽️ Comida", "🗓️ Itinerario", "🚇 Metro", "🛫 Aire · KTX", "🚢 Ferris · Islas", "🛣️ Carreteras · Áreas", "🏨 Alojamiento", "🗣️ Hablar", "🆘 SOS", "💡 Consejos", "📲 Imprescindibles", "💬 Feedback", "π Pi"],
     savedSum: n => `Itinerario guardado: ${n} lugares`,
     showAll: "Ver todo", savedOnly: "Solo guardados",
     seasons: ["Todas las estaciones", "🌸 Primavera (cerezo)", "☀️ Verano (playa · descanso)", "🍁 Otoño (hojas rojas)", "❄️ Invierno (nieve · luces)"],
@@ -8083,7 +8084,7 @@ const I18N = {
   fr: {
     appTitle: "KoreaTour", appTag: "Guide de voyage en Corée",
     appSub: "Sites incontournables, transports et bons plans pour les voyageurs en Corée",
-    tabs: ["🗺️ Sites", "🧭 Itinéraire", "🍽️ Cuisine", "🗓️ Programme", "🚇 Métro", "🛫 Avion · Ferry", "🛣️ Routes · Aires", "🏨 Hébergement", "🗣️ Parler", "🆘 SOS", "💡 Astuces", "📲 Indispensables", "💬 Retours", "π Pi"],
+    tabs: ["🗺️ Sites", "🧭 Itinéraire", "🍽️ Cuisine", "🗓️ Programme", "🚇 Métro", "🛫 Avion · KTX", "🚢 Ferries · Îles", "🛣️ Routes · Aires", "🏨 Hébergement", "🗣️ Parler", "🆘 SOS", "💡 Astuces", "📲 Indispensables", "💬 Retours", "π Pi"],
     savedSum: n => `Itinéraire enregistré : ${n} lieux`,
     showAll: "Tout afficher", savedOnly: "Favoris seulement",
     seasons: ["Toutes les saisons", "🌸 Printemps (cerisiers)", "☀️ Été (mer · détente)", "🍁 Automne (feuillages)", "❄️ Hiver (neige · lumières)"],
@@ -8115,7 +8116,7 @@ const I18N = {
   de: {
     appTitle: "KoreaTour", appTag: "Reiseführer Korea",
     appSub: "Wichtige Orte, Verkehr und praktische Tipps für Reisende in Korea",
-    tabs: ["🗺️ Orte", "🧭 Route", "🍽️ Essen", "🗓️ Plan", "🚇 U-Bahn", "🛫 Flug · Fähre", "🛣️ Straßen · Rast", "🏨 Unterkunft", "🗣️ Sprechen", "🆘 SOS", "💡 Tipps", "📲 Pflicht-Apps", "💬 Feedback", "π Pi"],
+    tabs: ["🗺️ Orte", "🧭 Route", "🍽️ Essen", "🗓️ Plan", "🚇 U-Bahn", "🛫 Flug · KTX", "🚢 Fähren · Inseln", "🛣️ Straßen · Rast", "🏨 Unterkunft", "🗣️ Sprechen", "🆘 SOS", "💡 Tipps", "📲 Pflicht-Apps", "💬 Feedback", "π Pi"],
     savedSum: n => `Gespeicherte Route: ${n} Orte`,
     showAll: "Alle anzeigen", savedOnly: "Nur Gespeicherte",
     seasons: ["Alle Jahreszeiten", "🌸 Frühling (Kirschblüte)", "☀️ Sommer (Meer · Erholung)", "🍁 Herbst (Laub)", "❄️ Winter (Schnee · Lichter)"],
@@ -8147,7 +8148,7 @@ const I18N = {
   it: {
     appTitle: "KoreaTour", appTag: "Guida turistica della Corea",
     appSub: "Luoghi imperdibili, trasporti e consigli pratici per chi viaggia in Corea",
-    tabs: ["🗺️ Luoghi", "🧭 Percorso", "🍽️ Cibo", "🗓️ Itinerario", "🚇 Metro", "🛫 Aereo · Ferry", "🛣️ Strade · Aree di sosta", "🏨 Alloggio", "🗣️ Parlare", "🆘 SOS", "💡 Consigli", "📲 Indispensabili", "💬 Feedback", "π Pi"],
+    tabs: ["🗺️ Luoghi", "🧭 Percorso", "🍽️ Cibo", "🗓️ Itinerario", "🚇 Metro", "🛫 Aereo · KTX", "🚢 Traghetti · Isole", "🛣️ Strade · Aree di sosta", "🏨 Alloggio", "🗣️ Parlare", "🆘 SOS", "💡 Consigli", "📲 Indispensabili", "💬 Feedback", "π Pi"],
     savedSum: n => `Itinerario salvato: ${n} luoghi`,
     showAll: "Mostra tutto", savedOnly: "Solo salvati",
     seasons: ["Tutte le stagioni", "🌸 Primavera (ciliegi)", "☀️ Estate (mare · vacanza)", "🍁 Autunno (foglie)", "❄️ Inverno (neve · luci)"],
@@ -8179,7 +8180,7 @@ const I18N = {
   pt: {
     appTitle: "KoreaTour", appTag: "Guia de viagem da Coreia",
     appSub: "Lugares imperdíveis, transporte e dicas práticas para quem viaja pela Coreia",
-    tabs: ["🗺️ Lugares", "🧭 Rota", "🍽️ Comida", "🗓️ Roteiro", "🚇 Metrô", "🛫 Aéreo · Balsa", "🛣️ Estradas · Paradas", "🏨 Hospedagem", "🗣️ Falar", "🆘 SOS", "💡 Dicas", "📲 Essenciais", "💬 Feedback", "π Pi"],
+    tabs: ["🗺️ Lugares", "🧭 Rota", "🍽️ Comida", "🗓️ Roteiro", "🚇 Metrô", "🛫 Aéreo · KTX", "🚢 Balsas · Ilhas", "🛣️ Estradas · Paradas", "🏨 Hospedagem", "🗣️ Falar", "🆘 SOS", "💡 Dicas", "📲 Essenciais", "💬 Feedback", "π Pi"],
     savedSum: n => `Roteiro salvo: ${n} lugares`,
     showAll: "Ver tudo", savedOnly: "Só salvos",
     seasons: ["Todas as estações", "🌸 Primavera (cerejeiras)", "☀️ Verão (praia · descanso)", "🍁 Outono (folhagem)", "❄️ Inverno (neve · luzes)"],
@@ -8211,7 +8212,7 @@ const I18N = {
   ru: {
     appTitle: "KoreaTour", appTag: "Путеводитель по Корее",
     appSub: "Главные места, транспорт и практичные советы для путешественников по Корее",
-    tabs: ["🗺️ Места", "🧭 Маршрут", "🍽️ Еда", "🗓️ План", "🚇 Метро", "🛫 Авиа · Паром", "🛣️ Трассы · Отдых", "🏨 Проживание", "🗣️ Разговор", "🆘 SOS", "💡 Советы", "📲 Приложения", "💬 Отзывы", "π Pi"],
+    tabs: ["🗺️ Места", "🧭 Маршрут", "🍽️ Еда", "🗓️ План", "🚇 Метро", "🛫 Авиа · KTX", "🚢 Паромы · Острова", "🛣️ Трассы · Отдых", "🏨 Проживание", "🗣️ Разговор", "🆘 SOS", "💡 Советы", "📲 Приложения", "💬 Отзывы", "π Pi"],
     savedSum: n => `Сохранённый маршрут: ${n} мест`,
     showAll: "Показать все", savedOnly: "Только сохранённые",
     seasons: ["Все сезоны", "🌸 Весна (сакура)", "☀️ Лето (море · отдых)", "🍁 Осень (листья)", "❄️ Зима (снег · огни)"],
@@ -8243,7 +8244,7 @@ const I18N = {
   ar: {
     appTitle: "KoreaTour", appTag: "دليل السفر إلى كوريا",
     appSub: "أبرز الأماكن والمواصلات ونصائح عملية للمسافرين إلى كوريا",
-    tabs: ["🗺️ الأماكن", "🧭 المسار", "🍽️ الطعام", "🗓️ البرنامج", "🚇 المترو", "🛫 طيران · عبّارة", "🛣️ الطرق · الاستراحات", "🏨 الإقامة", "🗣️ المحادثة", "🆘 SOS", "💡 نصائح", "📲 تطبيقات ضرورية", "💬 ملاحظات", "π Pi"],
+    tabs: ["🗺️ الأماكن", "🧭 المسار", "🍽️ الطعام", "🗓️ البرنامج", "🚇 المترو", "🛫 طيران · KTX", "🚢 العبارات · الجزر", "🛣️ الطرق · الاستراحات", "🏨 الإقامة", "🗣️ المحادثة", "🆘 SOS", "💡 نصائح", "📲 تطبيقات ضرورية", "💬 ملاحظات", "π Pi"],
     savedSum: n => `المسار المحفوظ: ${n} مكانًا`,
     showAll: "عرض الكل", savedOnly: "المحفوظة فقط",
     seasons: ["كل الفصول", "🌸 الربيع (أزهار الكرز)", "☀️ الصيف (البحر · الاستجمام)", "🍁 الخريف (أوراق الخريف)", "❄️ الشتاء (الثلج · الأضواء)"],
@@ -8275,7 +8276,7 @@ const I18N = {
   tr: {
     appTitle: "KoreaTour", appTag: "Kore Gezi Rehberi",
     appSub: "Kore'yi gezen yolcular için önemli yerler · ulaşım · pratik ipuçları",
-    tabs: ["🗺️ Yerler", "🧭 Rota", "🍽️ Yemek", "🗓️ Program", "🚇 Metro", "🛫 Uçak · Feribot", "🛣️ Yollar · Dinlenme", "🏨 Konaklama", "🗣️ Konuşma", "🆘 SOS", "💡 İpuçları", "📲 Zorunlu uygulamalar", "💬 Geri bildirim", "π Pi"],
+    tabs: ["🗺️ Yerler", "🧭 Rota", "🍽️ Yemek", "🗓️ Program", "🚇 Metro", "🛫 Uçak · KTX", "🚢 Feribotlar · Adalar", "🛣️ Yollar · Dinlenme", "🏨 Konaklama", "🗣️ Konuşma", "🆘 SOS", "💡 İpuçları", "📲 Zorunlu uygulamalar", "💬 Geri bildirim", "π Pi"],
     savedSum: n => `Kaydedilen rota: ${n} yer`,
     showAll: "Tümünü göster", savedOnly: "Sadece kaydedilenler",
     seasons: ["Tüm mevsimler", "🌸 İlkbahar (kiraz çiçeği)", "☀️ Yaz (deniz · dinlenme)", "🍁 Sonbahar (sonbahar yaprakları)", "❄️ Kış (kar · ışıklar)"],
@@ -8307,7 +8308,7 @@ const I18N = {
   nl: {
     appTitle: "KoreaTour", appTag: "Reizigersgids voor Korea",
     appSub: "Belangrijke plekken, vervoer en praktische tips voor reizigers in Korea",
-    tabs: ["🗺️ Plekken", "🧭 Route", "🍽️ Eten", "🗓️ Reisschema", "🚇 Metro", "🛫 Vlucht · Veerboot", "🛣️ Snelweg · Rust", "🏨 Verblijf", "🗣️ Praten", "🆘 SOS", "💡 Tips", "📲 Onmisbare apps", "💬 Feedback", "π Pi"],
+    tabs: ["🗺️ Plekken", "🧭 Route", "🍽️ Eten", "🗓️ Reisschema", "🚇 Metro", "🛫 Vlucht · KTX", "🚢 Veerboten · Eilanden", "🛣️ Snelweg · Rust", "🏨 Verblijf", "🗣️ Praten", "🆘 SOS", "💡 Tips", "📲 Onmisbare apps", "💬 Feedback", "π Pi"],
     savedSum: n => `Opgeslagen route: ${n} plekken`,
     showAll: "Alles tonen", savedOnly: "Alleen opgeslagen",
     seasons: ["Alle seizoenen", "🌸 Lente (kersenbloesem)", "☀️ Zomer (zee · ontspanning)", "🍁 Herfst (herfstbladeren)", "❄️ Winter (sneeuw · lichtjes)"],
@@ -8396,6 +8397,21 @@ setInterval(() => {
   if (activeTab === "spots" && !modalState && !document.hidden) renderCurio(true);
 }, 7000);
 
+/* 2027-01-02: 가로 탭 활성 표시 — 공항·KTX·여객선 패널(activeTab "airsea") 안에서
+   여객선 모드(ferry)면 바로 옆 🚢 배편·섬여행 탭을, 공항·KTX·바다낚시 모드면 항공·KTX 탭을 강조한다. */
+function ktSyncTabActive() {
+  var inAirSea = activeTab === "airsea";
+  var ferryView = inAirSea && activeAirSeaMode === "ferry";
+  document.querySelectorAll(".tab-btn").forEach(function (b) {
+    var t = b.dataset.tab;
+    var on;
+    if (t === "ferry") on = ferryView;
+    else if (t === "airsea") on = inAirSea && !ferryView;
+    else on = (t === activeTab);
+    b.classList.toggle("active", on);
+  });
+}
+
 function render() {
   const ko = lang === "ko";
   const T = tr();
@@ -8453,16 +8469,14 @@ function render() {
     });
   }
 
-  const tabIds = ["tabSpots", "tabRoute", "tabFood", "tabItinerary", "tabSubway", "tabAirSea", "tabHighway", "tabStay", "tabSpeak", "tabSos", "tabTips", "tabMustApp", "tabFeedback", "tabPi"];
+  const tabIds = ["tabSpots", "tabRoute", "tabFood", "tabItinerary", "tabSubway", "tabAirSea", "tabFerry", "tabHighway", "tabStay", "tabSpeak", "tabSos", "tabTips", "tabMustApp", "tabFeedback", "tabPi"];
   tabIds.forEach((id, i) => { document.getElementById(id).textContent = T.tabs[i]; });
   const hdrTalk = document.getElementById("hdrTalkBtn");
-  if (hdrTalk) hdrTalk.textContent = T.tabs[8];
+  if (hdrTalk) hdrTalk.textContent = T.tabs[tabIds.indexOf("tabSpeak")];
   const sel = document.getElementById("langSelect");
   if (sel) sel.value = lang;
 
-  document.querySelectorAll(".tab-btn").forEach(b => {
-    b.classList.toggle("active", b.dataset.tab === activeTab);
-  });
+  ktSyncTabActive();
   document.getElementById("panelSpots").classList.toggle("hidden", activeTab !== "spots");
   document.getElementById("panelRoute").classList.toggle("hidden", activeTab !== "route");
   document.getElementById("panelFood").classList.toggle("hidden", activeTab !== "food");
@@ -8636,7 +8650,24 @@ document.getElementById("langSelect").onchange = (e) => {
 };
 document.querySelectorAll(".tab-btn").forEach(b => {
   b.onclick = () => {
-    activeTab = b.dataset.tab;
+    const _tb = b.dataset.tab;
+    if (_tb === "ferry") {
+      /* 🚢 배편·섬여행 탭: 공항·KTX 패널을 열고 여객선(99항로·실시간 해상 기상) 화면으로 바로 전환 */
+      activeTab = "airsea";
+      activeAirSeaMode = "ferry";
+      try { sessionStorage.setItem("kt_airsea_mode", "ferry"); } catch (e) {}
+      try { if (typeof resetPanelFlowForTab === "function") resetPanelFlowForTab("airsea"); } catch (e) {}
+    } else {
+      activeTab = _tb;
+      if (_tb === "airsea" && activeAirSeaMode === "ferry") {
+        /* 항공·KTX 탭은 기본 공항(air) 또는 마지막에 고른 공항/KTX 모드로 연다 (여객선은 🚢 배편·섬여행 탭이 맡는다) */
+        let _side = "air";
+        try { _side = sessionStorage.getItem("kt_airsea_side") || "air"; } catch (e) {}
+        if (_side !== "air" && _side !== "ktx") _side = "air";
+        activeAirSeaMode = _side;
+        try { sessionStorage.setItem("kt_airsea_mode", activeAirSeaMode); } catch (e) {}
+      }
+    }
     sessionStorage.setItem("kt_tab", activeTab);
     if (activeTab === "mustapp") markMustSeen();
     render();
@@ -9726,7 +9757,9 @@ function renderAirSea() {
     b.onclick = () => {
       activeAirSeaMode = m.id;
       sessionStorage.setItem("kt_airsea_mode", activeAirSeaMode);
+      if (m.id === "air" || m.id === "ktx") { try { sessionStorage.setItem("kt_airsea_side", m.id); } catch (e) {} }
       renderAirSea();
+      try { ktSyncTabActive(); } catch (e) {}
     };
     modeEl.appendChild(b);
   });
@@ -11303,7 +11336,7 @@ function clearPanelFlowOffset(st) {
 }
 document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
   b.addEventListener("click", () => {
-    resetPanelFlowForTab(b.dataset.tab || b.dataset.jump);
+    resetPanelFlowForTab(b.dataset.tab === "ferry" ? "airsea" : (b.dataset.tab || b.dataset.jump));
   });
 });
 
