@@ -1032,12 +1032,27 @@
 .kt-isle-card-f{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;margin-top:2px;font-size:10.5px;}
 .kt-isle-card-f b{color:var(--jade);font-weight:800;}
 .kt-isle-card-go{color:var(--dancheong);font-weight:800;white-space:nowrap;}
+/* lodging badges (2027-01-02 · 도착 섬별 숙박 유무·유형) */
+.stay-badge{display:block;width:fit-content;max-width:100%;margin:5px 0 0;padding:3px 8px;border-radius:9px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font-size:11.5px;font-weight:800;line-height:1.38;white-space:normal;overflow-wrap:anywhere;word-break:keep-all;}
+.stay-badge.st-available{background:var(--jade-soft);border-color:rgba(22,107,94,.26);color:var(--jade);}
+.stay-badge.st-limited{background:var(--pi-bg);border-color:rgba(154,110,18,.28);color:var(--pi);}
+.stay-badge.st-none{background:var(--dancheong-soft);border-color:rgba(200,75,49,.28);color:var(--dancheong);}
+.stay-badge.st-check{background:rgba(11,110,153,.10);border-color:rgba(11,110,153,.26);color:#0B6E99;}
+.stay-badge.st-land{background:var(--surface-2);border-color:var(--line);color:var(--ink);}
+.stay-note{margin:3px 0 0;font-size:11px;line-height:1.4;font-weight:800;color:var(--dancheong);}
+.stay-none-note{grid-column:1 / -1;margin:0;padding:8px 9px;border-radius:11px;background:var(--dancheong-soft);border:1px solid rgba(200,75,49,.24);color:var(--dancheong);font-size:11.5px;font-weight:800;line-height:1.4;text-align:center;overflow-wrap:anywhere;word-break:keep-all;}
+.kt-isle-card .stay-badge{font-size:10.5px;padding:2px 6px;margin-top:2px;line-height:1.36;}
+.kt-isle-card .stay-note{font-size:10px;margin-top:1px;}
+.kt-isle-card .kt-isle-stay{width:100%;margin-top:5px;font-size:11.5px;padding:8px 6px;border-radius:10px;font-weight:800;line-height:1.3;word-break:keep-all;overflow-wrap:anywhere;}
+.kt-ferry-btns .kt-ferry-stay{grid-column:1 / -1;background:var(--jade-soft);color:var(--jade);border:1.5px solid rgba(22,107,94,.32);font-weight:800;}
 .kt-isle-note{margin:5px 0 0;font-size:10px;line-height:1.45;color:var(--muted);word-break:keep-all;overflow-wrap:anywhere;}
 @media (prefers-color-scheme: dark){
   .kt-isle-card,.kt-isle-chip,.kt-sea-btn{background:var(--surface-2,rgba(255,255,255,.06));}
   .kt-sea-state.calm{color:#bff5df;background:rgba(22,107,94,.45);}
   .kt-sea-state.warn{color:#ffe2a1;background:rgba(138,90,0,.45);}
   .kt-sea-state.rough{color:#ffc9c2;background:rgba(140,29,24,.5);}
+  .stay-badge.st-check{background:rgba(108,196,232,.14);border-color:rgba(108,196,232,.3);color:#7CCBEA;}
+  .kt-ferry-btns .kt-ferry-stay{border-color:rgba(61,181,162,.4);}
 }
 .kt-fish-line{margin:4px 0 0;font-size:12px;line-height:1.45;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere;}
 .kt-fish-line b{color:var(--jade);font-weight:800;}
@@ -9154,7 +9169,15 @@ const KT_FUI = {
   isleSub:   ["권역을 누르면 여객선 탭의 해당 권역으로 바로 갑니다.","Tap a region to open that ferry region right away.","地域をタップするとフェリータブの該当地域へすぐ移動します。","点地区可直接打开客船页的该地区。","點地區可直接開啟客船頁的該地區。","Chạm vùng để mở ngay khu vực đó trong tab phà.","Ketuk wilayah untuk langsung membuka wilayah feri itu.","Ketik wilayah untuk terus membuka wilayah feri itu.","แตะภูมิภาคเพื่อไปยังภูมิภาคนั้นในแท็บเรือทันที","क्षेत्र दबाकर सीधे फ़ेरी टैब के उस क्षेत्र में जाएँ।","I-tap ang rehiyon para buksan agad ang rehiyon ng ferry.","Toca una zona para abrir esa zona de ferris.","Touchez une région pour ouvrir cette zone de ferries.","Tippe auf eine Region, um sie im Fähren-Tab zu öffnen.","Tocca una zona per aprire quella zona dei traghetti.","Toque numa região para abrir essa zona de balsas.","Нажмите район, чтобы открыть его во вкладке паромов.","اضغط منطقة لفتحها فورًا في تبويب العبارات.","Bölgeye dokunun, feribot sekmesinde o bölge açılır.","Tik op een regio om die direct in het veerboot-tabblad te openen."],
   isleRec:   ["추천 섬 여행","Recommended island trips","おすすめ島旅","推荐海岛行程","推薦島嶼行程","Chuyến đảo gợi ý","Rekomendasi pulau","Cadangan pulau","เกาะแนะนำ","सुझाए द्वीप","Inirerekomendang isla","Islas recomendadas","Îles recommandées","Insel-Empfehlungen","Isole consigliate","Ilhas recomendadas","Рекомендуемые острова","جزر مقترحة","Önerilen adalar","Aanbevolen eilanden"],
   isleGo:    ["여객선 보기 ›","See ferries ›","フェリーを見る ›","看客船 ›","看客船 ›","Xem phà ›","Lihat feri ›","Lihat feri ›","ดูเรือ ›","फ़ेरी देखें ›","Tingnan ang ferry ›","Ver ferris ›","Voir les ferries ›","Fähren öffnen ›","Vedi traghetti ›","Ver balsas ›","К паромам ›","عرض العبارات ›","Feribotlara bak ›","Bekijk veerboten ›"],
-  isleNote:  ["기온·파고·바람 Open-Meteo 실시간(10분 갱신) · 실제 출항·통제는 가보고싶은섬·선사 확인","Temp, waves & wind live from Open-Meteo (10-min refresh) · check real sailings with KSA/operators","気温・波高・風はOpen-Meteoリアルタイム（10分更新）・実際の運航はKSA/船社に確認","气温·浪高·风为Open-Meteo实时(10分钟更新)·实际开航请向KSA/船公司确认","氣溫·浪高·風為Open-Meteo即時(10分鐘更新)·實際開航請向KSA/船公司確認","Nhiệt độ, sóng, gió trực tiếp từ Open-Meteo (10 phút) · lịch thực tế xem tại KSA/hãng tàu","Suhu, ombak, angin langsung Open-Meteo (10 mnt) · jadwal nyata di KSA/operator","Suhu, ombak, angin langsung Open-Meteo (10 min) · jadual sebenar di KSA/pengendali","อุณหภูมิ คลื่น ลม สดจาก Open-Meteo (ทุก 10 นาที) · การเดินเรือจริงตรวจที่ KSA/ผู้ให้บริการ","तापमान, लहर, हवा Open-Meteo से लाइव (10 मिनट) · असली परिचालन KSA/ऑपरेटर से पूछें","Live na temperatura, alon at hangin mula Open-Meteo (10 min) · totoong biyahe sa KSA/operator","Temperatura, olas y viento en vivo de Open-Meteo (10 min) · salidas reales con KSA/operadores","Température, vagues et vent en direct via Open-Meteo (10 min) · départs réels auprès de KSA/armateurs","Temperatur, Wellen, Wind live von Open-Meteo (10 Min.) · echte Fahrten bei KSA/Reedereien","Temperatura, onde e vento live da Open-Meteo (10 min) · partenze reali con KSA/armatori","Temperatura, ondas e vento ao vivo do Open-Meteo (10 min) · partidas reais na KSA/operadora","Температура, волны и ветер онлайн с Open-Meteo (10 мин) · реальные рейсы у KSA/перевозчиков","الحرارة والأمواج والريح مباشرة من Open-Meteo (كل 10 دقائق) · الرحلات الفعلية عبر KSA/المشغّل","Sıcaklık, dalga, rüzgâr Open-Meteo'dan canlı (10 dk) · gerçek seferler KSA/işletmede","Temperatuur, golven en wind live via Open-Meteo (10 min) · echte afvaarten bij KSA/rederijen"]
+  isleNote:  ["기온·파고·바람 Open-Meteo 실시간(10분 갱신) · 실제 출항·통제는 가보고싶은섬·선사 확인","Temp, waves & wind live from Open-Meteo (10-min refresh) · check real sailings with KSA/operators","気温・波高・風はOpen-Meteoリアルタイム（10分更新）・実際の運航はKSA/船社に確認","气温·浪高·风为Open-Meteo实时(10分钟更新)·实际开航请向KSA/船公司确认","氣溫·浪高·風為Open-Meteo即時(10分鐘更新)·實際開航請向KSA/船公司確認","Nhiệt độ, sóng, gió trực tiếp từ Open-Meteo (10 phút) · lịch thực tế xem tại KSA/hãng tàu","Suhu, ombak, angin langsung Open-Meteo (10 mnt) · jadwal nyata di KSA/operator","Suhu, ombak, angin langsung Open-Meteo (10 min) · jadual sebenar di KSA/pengendali","อุณหภูมิ คลื่น ลม สดจาก Open-Meteo (ทุก 10 นาที) · การเดินเรือจริงตรวจที่ KSA/ผู้ให้บริการ","तापमान, लहर, हवा Open-Meteo से लाइव (10 मिनट) · असली परिचालन KSA/ऑपरेटर से पूछें","Live na temperatura, alon at hangin mula Open-Meteo (10 min) · totoong biyahe sa KSA/operator","Temperatura, olas y viento en vivo de Open-Meteo (10 min) · salidas reales con KSA/operadores","Température, vagues et vent en direct via Open-Meteo (10 min) · départs réels auprès de KSA/armateurs","Temperatur, Wellen, Wind live von Open-Meteo (10 Min.) · echte Fahrten bei KSA/Reedereien","Temperatura, onde e vento live da Open-Meteo (10 min) · partenze reali con KSA/armatori","Temperatura, ondas e vento ao vivo do Open-Meteo (10 min) · partidas reais na KSA/operadora","Температура, волны и ветер онлайн с Open-Meteo (10 мин) · реальные рейсы у KSA/перевозчиков","الحرارة والأمواج والريح مباشرة من Open-Meteo (كل 10 دقائق) · الرحلات الفعلية عبر KSA/المشغّل","Sıcaklık, dalga, rüzgâr Open-Meteo'dan canlı (10 dk) · gerçek seferler KSA/işletmede","Temperatuur, golven en wind live via Open-Meteo (10 min) · echte afvaarten bij KSA/rederijen"],
+  stayAvailable: ["🏨 호텔·펜션·민박 가능", "🏨 Hotels · pensions · minbak available", "🏨 ホテル・ペンション・民宿あり", "🏨 有酒店·民宿·客栈", "🏨 有飯店·民宿·客棧", "🏨 Có khách sạn · pension · nhà nghỉ (minbak)", "🏨 Ada hotel · pensiun · minbak", "🏨 Ada hotel · pencen · minbak", "🏨 มีโรงแรม · เพนชัน · มินบัค", "🏨 होटल · पेंशन · मिनबाक उपलब्ध", "🏨 May hotel · pension · minbak", "🏨 Hay hoteles · pensiones · minbak", "🏨 Hôtels · pensions · minbak disponibles", "🏨 Hotels · Pensionen · Minbak vorhanden", "🏨 Hotel · pensioni · minbak disponibili", "🏨 Há hotéis · pensões · minbak", "🏨 Есть отели · пансионы · минбак", "🏨 فنادق · بينشن · مينباك متوفرة", "🏨 Otel · pansiyon · minbak mevcut", "🏨 Hotels · pensions · minbak beschikbaar"],
+  stayLimited: ["🛏️ 민박·펜션 소수 · 사전 예약 필수", "🛏️ Few minbak/pensions · book ahead", "🛏️ 民宿・ペンション少数 · 事前予約必須", "🛏️ 民宿·客栈较少 · 需提前预约", "🛏️ 民宿·客棧較少 · 需提前預約", "🛏️ Ít nhà nghỉ · phải đặt trước", "🛏️ Sedikit minbak/pensiun · wajib pesan dulu", "🛏️ Sedikit minbak/pencen · wajib tempah awal", "🛏️ มินบัค/เพนชันมีน้อย · ต้องจองล่วงหน้า", "🛏️ मिनबाक/पेंशन कम · पहले बुक करें", "🛏️ Kakaunti ang minbak/pension · kailangang mag-book", "🛏️ Pocos minbak/pensiones · reservar con antelación", "🛏️ Peu de minbak/pensions · réservation obligatoire", "🛏️ Wenige Minbak/Pensionen · unbedingt vorher buchen", "🛏️ Pochi minbak/pensioni · prenotare in anticipo", "🛏️ Poucos minbak/pensões · reserve com antecedência", "🛏️ Мало минбаков/пансионов · бронируйте заранее", "🛏️ مينباك/بينشن قليلة · الحجز المسبق ضروري", "🛏️ Az sayıda minbak/pansiyon · önceden rezervasyon şart", "🛏️ Weinig minbak/pensions · vooraf boeken verplicht"],
+  stayNone: ["🚫 숙박 불가 · 당일만", "🚫 No lodging · day trip only", "🚫 宿泊不可 · 日帰りのみ", "🚫 不可住宿 · 仅限当日往返", "🚫 不可住宿 · 僅限當日往返", "🚫 Không có chỗ nghỉ · chỉ đi trong ngày", "🚫 Tidak ada penginapan · hanya sehari", "🚫 Tiada penginapan · sehari sahaja", "🚫 ไม่มีที่พัก · ไป-กลับวันเดียว", "🚫 ठहरने की सुविधा नहीं · केवल दिन की यात्रा", "🚫 Walang matutuluyan · day trip lang", "🚫 Sin alojamiento · solo ida y vuelta en el día", "🚫 Pas d'hébergement · excursion à la journée", "🚫 Keine Unterkunft · nur Tagesausflug", "🚫 Nessun alloggio · solo gita in giornata", "🚫 Sem hospedagem · apenas bate-volta", "🚫 Нет жилья · только на один день", "🚫 لا يوجد إقامة · زيارة ليوم واحد فقط", "🚫 Konaklama yok · sadece günübirlik", "🚫 Geen overnachtingsmogelijkheid · alleen dagbezoek"],
+  stayCheck: ["ℹ️ 숙박 유무 사전 확인", "ℹ️ Check lodging beforehand", "ℹ️ 宿泊の有無は事前確認", "ℹ️ 住宿情况请提前确认", "ℹ️ 住宿情況請提前確認", "ℹ️ Hỏi trước về chỗ nghỉ", "ℹ️ Cek ketersediaan penginapan dulu", "ℹ️ Semak penginapan dahulu", "ℹ️ ตรวจสอบที่พักล่วงหน้า", "ℹ️ ठहरने की सुविधा पहले जाँचें", "ℹ️ Itanong muna ang tuluyan", "ℹ️ Confirme el alojamiento con antelación", "ℹ️ Vérifiez l'hébergement à l'avance", "ℹ️ Unterkunft vorher erfragen", "ℹ️ Verificare l'alloggio in anticipo", "ℹ️ Confirme a hospedagem antes", "ℹ️ Уточните наличие жилья заранее", "ℹ️ تأكد من وجود إقامة مسبقاً", "ℹ️ Konaklamayı önceden sorun", "ℹ️ Vraag overnachten vooraf na"],
+  stayLand: ["🏙️ 육지·도시 숙박 풍부", "🏙️ Plenty of lodging on the mainland/city", "🏙️ 本土・都市は宿泊施設豊富", "🏙️ 陆地·城市住宿充足", "🏙️ 陸地·城市住宿充足", "🏙️ Đất liền/thành phố nhiều chỗ nghỉ", "🏙️ Daratan/kota banyak penginapan", "🏙️ Tanah besar/bandar banyak penginapan", "🏙️ แผ่นดินใหญ่/เมืองมีที่พักมาก", "🏙️ मुख्य भूमि/शहर में ठहरने की पर्याप्त सुविधा", "🏙️ Maraming matutuluyan sa mainland/lungsod", "🏙️ Alojamiento abundante en tierra firme/ciudad", "🏙️ Hébergement abondant sur le continent/en ville", "🏙️ Reichlich Unterkünfte auf dem Festland/in der Stadt", "🏙️ Alloggi abbondanti sulla terraferma/in città", "🏙️ Hospedagem farta no continente/cidade", "🏙️ На материке/в городе жилья много", "🏙️ إقامة وفيرة في البر/المدينة", "🏙️ Anakara/şehirde konaklama bol", "🏙️ Ruim overnachten op het vasteland/in de stad"],
+  stayFind: ["🏨 숙박 찾기", "🏨 Find lodging", "🏨 宿泊を探す", "🏨 查找住宿", "🏨 尋找住宿", "🏨 Tìm chỗ nghỉ", "🏨 Cari penginapan", "🏨 Cari penginapan", "🏨 หาที่พัก", "🏨 ठहरने की जगह खोजें", "🏨 Maghanap ng tuluyan", "🏨 Buscar alojamiento", "🏨 Trouver un hébergement", "🏨 Unterkunft finden", "🏨 Trova alloggio", "🏨 Buscar hospedagem", "🏨 Найти жильё", "🏨 ابحث عن إقامة", "🏨 Konaklama bul", "🏨 Overnachting zoeken"],
+  stayNoneNote: ["당일 입도만 가능", "Day visit only", "日帰り入島のみ", "仅限当日往返登岛", "僅限當日往返登島", "Chỉ vào đảo trong ngày", "Hanya kunjungan sehari", "Lawatan sehari sahaja", "เข้าเกาะได้แบบไป-กลับวันเดียว", "केवल दिन में द्वीप भ्रमण", "Day visit lang", "Solo visita de un día", "Visite à la journée uniquement", "Nur Tagesbesuch möglich", "Solo visita in giornata", "Apenas visita de um dia", "Только однодневное посещение", "زيارة يوم واحد فقط", "Sadece günübirlik ziyaret", "Alleen dagbezoek mogelijk"],
+  stayHint: ["숙박 배지는 도착 섬 기준이며 공개 자료로 확인한 유형입니다. 확인되지 않은 작은 섬은 '사전 확인'으로 표시합니다. 실제 운영·예약은 섬·업소에 문의하세요.", "Lodging badges are based on the arrival island and public sources. Small islands not verified are marked 'check beforehand'. Confirm operation and booking with the island or business.", "宿泊バッジは到着する島が基準で、公開情報で確認した区分です。未確認の小さな島は「事前確認」と表示します。実際の営業・予約は島や宿へお問い合わせください。", "住宿标识以到达岛屿为准，依据公开资料确认。未核实的小岛标注“提前确认”。实际营业与预约请向岛上或住宿方确认。", "住宿標示以抵達島嶼為準，依公開資料確認。未核實的小島標註「提前確認」。實際營業與預約請向島上或住宿方確認。", "Nhãn chỗ nghỉ tính theo đảo đến và dựa trên nguồn công khai. Đảo nhỏ chưa xác minh ghi 'hỏi trước'. Hãy xác nhận hoạt động và đặt chỗ với đảo hoặc cơ sở.", "Lencana penginapan berdasarkan pulau tujuan dan sumber publik. Pulau kecil yang belum diverifikasi ditandai 'cek dulu'. Konfirmasi operasional dan pemesanan ke pulau/usahanya.", "Lencana penginapan berdasarkan pulau destinasi dan sumber awam. Pulau kecil yang belum disahkan ditanda 'semak dahulu'. Sahkan operasi dan tempahan dengan pulau/pengusaha.", "ป้ายที่พักอิงเกาะปลายทางและข้อมูลสาธารณะ เกาะเล็กที่ยังไม่ตรวจสอบจะระบุ 'ตรวจสอบล่วงหน้า' กรุณาสอบถามการเปิดและจองกับเกาะหรือที่พัก", "ठहरने के बैज गंतव्य द्वीप पर आधारित और सार्वजनिक स्रोतों से जाँचे गए हैं। असत्यापित छोटे द्वीपों पर 'पहले जाँचें' लिखा है। संचालन व बुकिंग द्वीप/प्रतिष्ठान से पूछें।", "Ang mga badge ng tuluyan ay batay sa destinasyong isla at public sources. Ang maliliit na islang hindi pa nasuri ay may 'itanong muna'. Kumpirmahin ang operasyon at booking sa isla o negosyo.", "Las etiquetas de alojamiento se basan en la isla de destino y fuentes públicas. Las islas pequeñas no verificadas figuran como 'confirmar antes'. Confirme funcionamiento y reserva con la isla o el negocio.", "Les badges d'hébergement se basent sur l'île d'arrivée et des sources publiques. Les petites îles non vérifiées sont marquées « à vérifier ». Confirmez l'ouverture et la réservation auprès de l'île ou de l'établissement.", "Unterkunfts-Badges beziehen sich auf die Zielinsel und öffentliche Quellen. Nicht geprüfte kleine Inseln sind mit „vorher erfragen“ markiert. Betrieb und Buchung bitte bei Insel/Unterkunft bestätigen.", "I badge alloggio si basano sull'isola di arrivo e su fonti pubbliche. Le piccole isole non verificate sono segnate 'verificare prima'. Confermare apertura e prenotazione con l'isola o la struttura.", "Os selos de hospedagem baseiam-se na ilha de destino e em fontes públicas. Ilhas pequenas não verificadas aparecem como 'confirme antes'. Confirme funcionamento e reserva com a ilha ou o estabelecimento.", "Значки жилья указаны по острову прибытия и подтверждены открытыми источниками. Непроверенные малые острова помечены «уточнить заранее». Уточняйте работу и бронь у острова или заведения.", "شارات الإقامة حسب جزيرة الوصول ومصادر عامة. الجزر الصغيرة غير المؤكدة تحمل 'تأكد مسبقاً'. تأكد من العمل والحجز مع الجزيرة أو المنشأة.", "Konaklama rozetleri varış adasına ve açık kaynaklara dayanır. Doğrulanmamış küçük adalar 'önceden sorun' olarak işaretlenir. İşletme ve rezervasyonu adaya/işletmeye sorun.", "Overnachtingsbadges gelden voor het aankomsteiland en zijn gebaseerd op openbare bronnen. Niet-geverifieerde kleine eilanden staan als 'vooraf navragen'. Bevestig opening en boeking bij het eiland of de onderneming."],
 };
 
 
@@ -9426,6 +9449,119 @@ function ktFerryFreqDetail(f, lg) {
   var d = ktFerryDurText(f, lg); if (d) parts.push(d);
   return parts.join(" · ");
 }
+/* ══ 섬별 숙박 유무·유형 배지 (2027-01-02 · 시투어 work/seatour/lodging.py 공개자료 검증 그대로 재사용) ══
+   도착 섬(to) 기준 5단계 — available(호텔·펜션·민박) / limited(민박·소수·사전예약 필수) /
+   none(숙박 불가·당일만) / check(숙박 유무 사전 확인) / land(육지·도시 숙박 풍부)
+   값 = [유형, 카카오맵 검색어] · 특정 업소 홍보 없이 지도 검색으로만 연결 */
+const KT_FLODGING = {
+  "d_baengnyeong": ["available", "백령도"],
+  "d_deokjeok": ["available", "덕적도"],
+  "d_jawol": ["available", "자월도"],
+  "d_gulup": ["limited", "굴업도"],
+  "d_yeonpyeong": ["available", "연평도"],
+  "d_pungdo": ["limited", "풍도"],
+  "d_jangbong": ["available", "장봉도"],
+  "d_jawol_ijak": ["available", "자월도"],
+  "d_jumundo": ["available", "주문도"],
+  "d_bolum": ["available", "볼음도"],
+  "d_mibeop": ["limited", "미법도"],
+  "d_gungpyeong": ["limited", "국화도"],
+  "d_ippa": ["limited", "입파도"],
+  "d_sapsi": ["limited", "삽시도"],
+  "d_hyoja": ["limited", "효자도"],
+  "d_oeyeon": ["limited", "외연도"],
+  "d_wolto": ["check", "보령 월도"],
+  "d_ga_uido": ["limited", "가의도"],
+  "d_ocheon": ["land", "보령 오천항"],
+  "d_geoado": ["limited", "거아도"],
+  "d_jukdo": ["check", "홍성 죽도"],
+  "d_gopado": ["limited", "고파도"],
+  "d_nanjido": ["limited", "대난지도"],
+  "d_jojodo": ["check", "당진 대조도"],
+  "d_eocheong": ["limited", "어청도"],
+  "d_gaeya": ["limited", "개야도"],
+  "d_yeondo": ["limited", "군산 연도"],
+  "d_gwanli": ["limited", "관리도"],
+  "d_wido": ["available", "위도"],
+  "d_jeju": ["available", "제주도"],
+  "d_hongdo": ["available", "홍도"],
+  "d_heuksan": ["available", "흑산도"],
+  "d_gageo": ["limited", "가거도"],
+  "d_bigeum": ["available", "비금도"],
+  "d_sangtae": ["limited", "하의도"],
+  "d_oidal": ["limited", "외달도"],
+  "d_ui": ["limited", "우이도"],
+  "d_songgong_dest": ["available", "흑산도"],
+  "d_jindo_chuja": ["available", "추자도"],
+  "d_jodo": ["limited", "하조도"],
+  "d_gasado": ["limited", "가사도"],
+  "d_sanyang": ["available", "보길도"],
+  "d_cheongsan": ["available", "청산도"],
+  "d_yeoseo": ["limited", "여서도"],
+  "d_dongcheon": ["available", "노화도"],
+  "d_geumil": ["limited", "금일도"],
+  "d_anma": ["limited", "안마도"],
+  "d_nakwol": ["limited", "낙월도"],
+  "d_geomun_via": ["available", "거문도"],
+  "d_geomun_nok": ["available", "거문도"],
+  "d_geumil_gd": ["limited", "금일도"],
+  "d_yeosu_hamgumi": ["available", "금오도"],
+  "d_geumodo": ["available", "금오도"],
+  "d_nangdo": ["limited", "낭도"],
+  "d_baegya_hamgumi": ["available", "금오도"],
+  "d_fukuoka": ["land", "후쿠오카"],
+  "d_shimonoseki": ["land", "시모노세키"],
+  "d_osaka": ["land", "오사카"],
+  "d_hitakatsu": ["available", "대마도"],
+  "d_izuhara": ["available", "대마도"],
+  "d_hansan": ["limited", "한산도"],
+  "d_maemul": ["available", "비진도"],
+  "d_yokji_yeonhwa": ["limited", "욕지도"],
+  "d_yokji_only": ["limited", "욕지도"],
+  "d_yokji_yeonhwa2": ["limited", "욕지도"],
+  "d_saryang": ["available", "사량도"],
+  "d_dara_islands": ["limited", "연대도"],
+  "d_jisimdo": ["limited", "지심도"],
+  "d_jangsado": ["none", ""],
+  "d_jeodo": ["check", "거제 저도"],
+  "d_sinsudo": ["limited", "신수도"],
+  "d_mado": ["check", "삼천포 마도"],
+  "d_namhae_jodo": ["limited", "남해 조도"],
+  "d_nodo": ["check", "남해 노도"],
+  "d_jinhae_islands": ["check", "진해 우도"],
+  "d_jinhae2": ["check", "진해 연도"],
+  "d_ulleung_dodong": ["available", "울릉도"],
+  "d_ulleung_sadong": ["available", "울릉도"],
+  "d_dokdo": ["none", ""],
+  "d_ulleung_jeodong": ["available", "울릉도"],
+  "d_mokpo": ["land", "목포"],
+  "d_wando": ["land", "완도"],
+  "d_nokdong": ["land", "녹동항"],
+  "d_samcheonpo": ["land", "삼천포"],
+  "d_udo": ["available", "우도"],
+  "d_gapa": ["limited", "가파도"],
+  "d_marado": ["limited", "마라도"],
+  "d_biyang": ["limited", "비양도"],
+};
+const KT_FREC_LODGING = {
+  "ulleung": ["available", "울릉도"],
+  "udo": ["available", "우도"],
+  "hongdo": ["available", "홍도"],
+  "cheongsan": ["available", "청산도"],
+  "baengnyeong": ["available", "백령도"],
+  "yokji": ["limited", "욕지도"],
+};
+var KT_FSTAY_KEY = { available: "stayAvailable", limited: "stayLimited", none: "stayNone", check: "stayCheck", land: "stayLand" };
+function ktFStayOf(to) { var L = KT_FLODGING[to]; return L ? { s: L[0], k: L[1] } : null; }
+function ktFRecStay(id) { var L = KT_FREC_LODGING[id]; return L ? { s: L[0], k: L[1] } : null; }
+function ktFStayBadgeHtml(lod, lg) {
+  if (!lod || !KT_FSTAY_KEY[lod.s]) return "";
+  return '<div class="stay-badge st-' + escHtml(lod.s) + '">' + escHtml(ktFTpl(KT_FSTAY_KEY[lod.s], null, lg)) + '</div>';
+}
+function ktFStayUrl(lod) {
+  if (!lod || lod.s === "none") return "";
+  return "https://map.kakao.com/link/search/" + encodeURIComponent(String(lod.k || "") + " 숙박");
+}
 /* 검색 색인 호환 필드(ko/en) 채우기 + 20개국 렌더용 원문 유지 */
 function ktFerryPrep() {
   FERRIES_DATA.forEach(function (f, i) {
@@ -9437,6 +9573,7 @@ function ktFerryPrep() {
     f.ship = f.sh || "";
     f.zf = KT_FPORT_ZONE[f.p] || "incheon";
     f.zt = f.tz || f.zf;
+    f.lod = ktFStayOf(f.to);
   });
 }
 ktFerryPrep();
@@ -9656,12 +9793,16 @@ function ktIsleRender() {
     KT_FREC.forEach(function (r) {
       var idx = ktFRecRouteIdx(r);
       var fqTxt = ktFerryFreqText({ fq: r.fq }, lg);
-      h += '<button type="button" class="kt-isle-card" data-isle-rec="' + r.id + '" data-isle-reg="' + r.reg + '" data-isle-idx="' + (idx == null ? "" : idx) + '">' +
+      var lod = ktFRecStay(r.id);
+      h += '<div class="kt-isle-card" role="button" tabindex="0" data-isle-rec="' + r.id + '" data-isle-reg="' + r.reg + '" data-isle-idx="' + (idx == null ? "" : idx) + '" data-stay="' + escHtml(lod ? lod.s : "") + '">' +
         '<span class="kt-isle-card-n">' + escHtml(ktFRecName(r, lg)) + "</span>" +
         '<span class="kt-isle-card-d">' + escHtml(ktFRecDesc(r, lg)) + "</span>" +
+        ktFStayBadgeHtml(lod, lg) +
+        (r.id === "ulleung" ? '<span class="stay-note">🚫 ' + escHtml(ktFTpl("stayNoneNote", null, lg)) + '</span>' : '') +
         ktFSeaBadgeHtml(r.z, ktFZoneName(r.z, lg), "kt-sea-card") +
         '<span class="kt-isle-card-f"><b>🕒 ' + escHtml(fqTxt) + '</b><span class="kt-isle-card-go">' + escHtml(ktFTpl("isleGo", null, lg)) + "</span></span>" +
-        "</button>";
+        (lod && lod.s !== "none" ? '<a class="route-btn-link kt-isle-stay" href="' + escHtml(ktFStayUrl(lod)) + '" target="_blank" rel="noopener noreferrer">' + escHtml(ktFTpl("stayFind", null, lg)) + '</a>' : '') +
+        "</div>";
     });
     cards.innerHTML = h;
   }
@@ -9670,6 +9811,7 @@ function ktIsleRender() {
     root2.__ktIsleBound = true;
     root2.addEventListener("click", function (e) {
       var t = e.target;
+      if (t && t.closest && t.closest("a")) return; /* 🏨 숙박 찾기 링크는 카드 이동을 막지 않는다 */
       var rec = t && t.closest ? t.closest("[data-isle-rec]") : null;
       if (rec) {
         var idx = rec.getAttribute("data-isle-idx");
@@ -9678,6 +9820,16 @@ function ktIsleRender() {
       }
       var chip = t && t.closest ? t.closest("[data-isle-reg]") : null;
       if (chip) ktFerryJump(chip.getAttribute("data-isle-reg"), null);
+    });
+    root2.addEventListener("keydown", function (e) {
+      if (e.key !== "Enter" && e.key !== " " && e.key !== "Spacebar") return;
+      var t = e.target;
+      if (t && t.closest && t.closest("a")) return;
+      var rec = t && t.closest ? t.closest("[data-isle-rec]") : null;
+      if (!rec) return;
+      e.preventDefault();
+      var idx = rec.getAttribute("data-isle-idx");
+      ktFerryJump(rec.getAttribute("data-isle-reg"), idx === "" ? null : Number(idx));
     });
   }
   ktFSeaUpdateAll();
@@ -9929,6 +10081,7 @@ function renderAirSea() {
         <a class="route-btn-link" href="https://train.moneydog.co.kr/ferry" style="margin-top:0;font-size:12px;background:var(--surface-2);color:var(--ink);border:1.5px solid var(--line);" target="_blank" rel="noopener noreferrer">${escHtml(ktFTpl("btnControl", null, lg))}</a>
       </div>
       <p class="kt-sea-rule">${escHtml(ktFTpl("seaRule", null, lg))}</p>
+      <p class="kt-sea-rule kt-ferry-stayhint">🏨 ${escHtml(ktFTpl("stayHint", null, lg))}</p>
       <p class="kt-ferry-count">🚢 ${escHtml(ktFTpl("countLine", { r: FERRIES_DATA.length, p: (function () { var s = {}; FERRIES_DATA.forEach(function (x) { s[x.p] = 1; }); return Object.keys(s).length; })() }, lg))}</p>
     `;
     grid.appendChild(topCard);
@@ -9947,6 +10100,8 @@ function renderAirSea() {
       const wx = KT_FWX[f.p] ? ktWxBadgeHtml(KT_FWX[f.p]) : "";
       const seaMain = ktFSeaBadgeHtml(f.zt, ktFZoneName(f.zt, lg), "kt-sea-main");
       const seaSub = (f.zf && f.zf !== f.zt) ? ktFSeaBadgeHtml(f.zf, ktFPlaceName(f.p, lg), "kt-sea-sub") : "";
+      const lod = f.lod || null;
+      if (lod) card.setAttribute("data-stay", lod.s);
       card.innerHTML = `
         <div class="card-top">
           <span class="kt-ferry-portline"><span class="badge">${escHtml(ktFPlaceName(f.p, lg))}</span>${wx}</span>
@@ -9954,6 +10109,7 @@ function renderAirSea() {
         </div>
         <h2>${escHtml(routeTxt)}</h2>
         <div class="kt-ferry-sea">${seaMain}${seaSub}</div>
+        ${ktFStayBadgeHtml(lod, lg)}
         <p class="kt-ferry-ship">⛴️ ${escHtml(f.sh || "—")}</p>
         ${detail ? `<p class="kt-ferry-when">🕘 ${escHtml(detail)}</p>` : ""}
         ${stTxt ? `<p class="kt-ferry-st">${escHtml(stTxt)}</p>` : ""}
@@ -9961,6 +10117,8 @@ function renderAirSea() {
         <div class="kt-ferry-btns">
           <a class="route-btn-link" href="https://island.haewoon.co.kr/" target="_blank" rel="noopener noreferrer">${escHtml(ktFTpl("book", null, lg))}</a>
           <a class="route-btn-link kt-ferry-tel" href="tel:${escHtml(f.tel || "1544-0881")}">📞 ${escHtml(f.tel || "1544-0881")}</a>
+          ${lod && lod.s !== "none" ? `<a class="route-btn-link kt-ferry-stay" href="${escHtml(ktFStayUrl(lod))}" target="_blank" rel="noopener noreferrer">${escHtml(ktFTpl("stayFind", null, lg))}</a>` : ""}
+          ${lod && lod.s === "none" ? `<p class="stay-none-note">🚫 ${escHtml(ktFTpl("stayNoneNote", null, lg))}</p>` : ""}
         </div>
       `;
       grid.appendChild(card);
