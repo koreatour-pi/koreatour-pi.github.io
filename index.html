@@ -964,6 +964,76 @@
     .hl-pill { font-size: 11.5px; padding: 9px 4px; }
   }
 </style>
+<style id="kt-ferry-css">
+.kt-sea{display:flex;flex-wrap:wrap;align-items:center;gap:3px 6px;margin:4px 0 0;padding:5px 8px;border-radius:10px;background:rgba(22,107,94,.07);border:1px solid rgba(22,107,94,.20);font-size:11.5px;line-height:1.45;max-width:100%;min-width:0;color:var(--ink);box-sizing:border-box;}
+.kt-sea[hidden]{display:none!important;}
+.kt-sea-name{font-weight:800;color:var(--jade);word-break:keep-all;overflow-wrap:anywhere;}
+.kt-sea-line{font-weight:700;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;}
+.kt-sea-state{font-size:10.5px;font-weight:800;border-radius:999px;padding:1px 7px;white-space:nowrap;}
+.kt-sea-state.calm{color:#0e6b4f;background:#d9f5ea;}
+.kt-sea-state.warn{color:#8a5a00;background:#ffefc7;}
+.kt-sea-state.rough{color:#8c1d18;background:#ffdcd8;}
+.kt-sea-sub{font-size:10.5px;background:var(--surface-2);border-color:var(--line);padding:3px 7px;}
+.kt-ferry-sea{display:flex;flex-direction:column;gap:3px;margin-top:2px;}
+.kt-ferry-portline{display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap;min-width:0;}
+.kt-ferry-fq{font-size:11px;font-weight:800;color:var(--jade);white-space:nowrap;}
+.kt-ferry-card h2{font-size:14.5px;line-height:1.35;word-break:keep-all;overflow-wrap:anywhere;}
+.kt-ferry-ship,.kt-ferry-when,.kt-ferry-st{margin:3px 0 0;font-size:12px;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere;}
+.kt-ferry-ship{color:var(--muted);}
+.kt-ferry-st{color:var(--ink);font-weight:600;}
+.kt-floc{display:flex;flex-direction:column;gap:1px;margin:5px 0 0;padding:5px 7px;border-radius:9px;background:var(--surface-2);font-size:11.5px;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere;}
+.kt-floc-row{display:block;}
+.kt-ferry-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px;}
+.kt-ferry-btns .route-btn-link{margin-top:0;font-size:12px;text-align:center;padding:9px 6px;word-break:keep-all;overflow-wrap:break-word;}
+.kt-ferry-btns .kt-ferry-tel{background:var(--surface-2);color:var(--ink);border:1.5px solid var(--line);}
+.kt-tools{display:flex;align-items:center;gap:6px;}
+.kt-tools-panel{margin-top:6px;}
+.kt-tools-head{margin:2px 0 0 auto;justify-content:flex-end;}
+.kt-sea-ts{font-size:11px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums;}
+.kt-sea-btn{min-width:32px;min-height:32px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface,#fff);color:var(--jade);font-size:15px;font-weight:800;line-height:1;cursor:pointer;padding:0 8px;}
+.kt-sea-btn:active{transform:scale(.96);}
+.kt-sea-rule{margin:6px 0 0;font-size:10.5px;line-height:1.45;color:var(--muted);word-break:keep-all;overflow-wrap:anywhere;}
+.kt-ferry-count{margin:4px 0 0;font-size:11px;font-weight:700;color:var(--jade);}
+.kt-ferry-hit{animation:ktFerryHit 2.2s ease;}
+@keyframes ktFerryHit{0%,60%{box-shadow:0 0 0 2px var(--jade),0 0 18px rgba(22,107,94,.35);}100%{box-shadow:none;}}
+.kt-isle{margin:0 0 10px;padding:10px 10px 9px;border-radius:16px;background:linear-gradient(160deg,rgba(22,107,94,.07),rgba(37,99,235,.05));border:1px solid rgba(22,107,94,.20);}
+.kt-isle-head{display:flex;align-items:center;gap:6px;}
+.kt-isle-title{margin:0;font-size:15px;font-weight:900;color:var(--ink);letter-spacing:-.01em;}
+.kt-isle-head .kt-tools{margin-left:auto;}
+.kt-isle-sub{margin:2px 0 0;font-size:11px;line-height:1.45;color:var(--muted);word-break:keep-all;overflow-wrap:anywhere;}
+.kt-isle-chips{display:flex;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;gap:6px;margin:7px -10px 0;padding:0 10px 3px;scrollbar-width:none;}
+.kt-isle-chips::-webkit-scrollbar{display:none;}
+.kt-isle-chip{flex:0 0 auto;min-height:30px;border-radius:999px;border:1px solid rgba(22,107,94,.28);background:var(--surface,#fff);color:var(--jade);font-size:11.5px;font-weight:800;padding:4px 10px;white-space:nowrap;cursor:pointer;}
+.kt-isle-chip:active{transform:scale(.97);}
+.kt-isle-rechead{display:flex;align-items:baseline;gap:6px;margin:8px 0 0;}
+.kt-isle-rechead h3{margin:0;font-size:12.5px;font-weight:900;color:var(--ink);}
+.kt-isle-cards{display:flex;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;gap:8px;margin:5px -10px 0;padding:0 10px 4px;scrollbar-width:none;}
+.kt-isle-cards::-webkit-scrollbar{display:none;}
+.kt-isle-card{flex:0 0 74%;max-width:250px;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:8px 9px;border-radius:12px;border:1px solid var(--line);background:var(--surface,#fff);box-shadow:0 2px 8px rgba(0,0,0,.05);cursor:pointer;box-sizing:border-box;}
+.kt-isle-card:active{transform:scale(.985);}
+.kt-isle-card-n{font-size:13px;font-weight:900;color:var(--ink);line-height:1.3;word-break:keep-all;overflow-wrap:anywhere;}
+.kt-isle-card-d{font-size:10.5px;line-height:1.4;color:var(--muted);word-break:keep-all;overflow-wrap:anywhere;}
+.kt-isle-card .kt-sea{font-size:10.5px;padding:3px 6px;margin-top:2px;gap:3px 4px;width:100%;}
+.kt-isle-card .kt-sea-name{display:none;}
+.kt-isle-card-f{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;margin-top:2px;font-size:10.5px;}
+.kt-isle-card-f b{color:var(--jade);font-weight:800;}
+.kt-isle-card-go{color:var(--dancheong);font-weight:800;white-space:nowrap;}
+.kt-isle-note{margin:5px 0 0;font-size:10px;line-height:1.45;color:var(--muted);word-break:keep-all;overflow-wrap:anywhere;}
+@media (prefers-color-scheme: dark){
+  .kt-isle-card,.kt-isle-chip,.kt-sea-btn{background:var(--surface-2,rgba(255,255,255,.06));}
+  .kt-sea-state.calm{color:#bff5df;background:rgba(22,107,94,.45);}
+  .kt-sea-state.warn{color:#ffe2a1;background:rgba(138,90,0,.45);}
+  .kt-sea-state.rough{color:#ffc9c2;background:rgba(140,29,24,.5);}
+}
+.kt-fish-line{margin:4px 0 0;font-size:12px;line-height:1.45;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere;}
+.kt-fish-line b{color:var(--jade);font-weight:800;}
+.kt-fish-spots-h{margin:5px 0 0;font-size:11px;font-weight:800;color:var(--muted);}
+.kt-fish-spots{display:flex;flex-direction:column;gap:4px;margin-top:3px;}
+.kt-fish-spot{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:34px;padding:5px 8px;border-radius:9px;background:var(--surface-2);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:11.5px;line-height:1.35;}
+.kt-fish-spot:active{transform:scale(.985);}
+.kt-fish-spot-n{font-weight:800;word-break:keep-all;overflow-wrap:anywhere;min-width:0;}
+.kt-fish-spot-f{color:var(--muted);font-weight:700;white-space:nowrap;flex:0 0 auto;}
+</style>
 <style id="seo-readability">.hdr-bg-art{opacity:.18 !important;filter:saturate(.6) brightness(1.04);}.hdr-sky{opacity:.55;}.hdr-main{z-index:2;}.brand{position:relative;isolation:isolate;}.brand::before{content:"";position:absolute;inset:-6px -10px -4px -8px;z-index:-1;border-radius:14px;background:linear-gradient(100deg,rgba(255,255,255,.90),rgba(255,255,255,.70) 55%,rgba(255,255,255,.34));box-shadow:0 0 0 1px rgba(29,27,24,.05);}.brand h1{text-shadow:0 1px 0 rgba(255,255,255,.75);}.brand .sub{text-shadow:0 1px 0 rgba(255,255,255,.6);}.must-pill .must-spark{margin-right:-1px;}.must-pill .must-ico,.must-pill .bgm-ico{position:relative;z-index:2;margin-left:-1px;}.must-pill .bgm-txt{position:relative;z-index:2;font-weight:900 !important;font-size:12.5px;letter-spacing:.01em;color:#0b2e2e !important;}.must-pill::after{background:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.42) 50%,rgba(255,255,255,0) 100%);}@media (prefers-color-scheme:dark){.brand::before{background:linear-gradient(100deg,rgba(16,15,13,.90),rgba(16,15,13,.72) 55%,rgba(16,15,13,.36));box-shadow:0 0 0 1px rgba(243,239,230,.08);}.brand h1{text-shadow:0 1px 3px rgba(0,0,0,.6);}.brand .sub{text-shadow:0 1px 3px rgba(0,0,0,.55);}.must-pill .bgm-txt{color:#eafff9 !important;}}</style><style id="kt-community-css">
   /* === 방문자 카운트 · 여행자 댓글란 (신설) === */
   .kt-comm-strip {
@@ -2646,6 +2716,18 @@
       </span>
       <span class="curio-arrow">›</span>
     </button>
+    <!-- 🏝️ 섬 여행 · 추천 섬 여행 (2027-01-02 · 슬림 코너 · 실시간 기온·파고·바람) -->
+    <section class="kt-isle" id="ktIslands" aria-labelledby="ktIsleTitle">
+      <div class="kt-isle-head">
+        <h2 class="kt-isle-title" id="ktIsleTitle">🏝️ 섬 여행</h2>
+        <div class="kt-tools" id="ktIsleTools"></div>
+      </div>
+      <p class="kt-isle-sub" id="ktIsleSub"></p>
+      <div class="kt-isle-chips" id="ktIsleChips" role="group"></div>
+      <div class="kt-isle-rechead"><h3 id="ktIsleRecT"></h3></div>
+      <div class="kt-isle-cards" id="ktIsleCards"></div>
+      <p class="kt-isle-note" id="ktIsleNote"></p>
+    </section>
     <div class="chips" id="seasonChips" style="margin-bottom:6px;"></div>
     <div class="chips" id="cityChips"></div>
     <div class="spots-viewport" id="spotsViewport">
@@ -2794,6 +2876,7 @@
       <p id="airSeaSub" style="margin:0 0 10px;font-size:13px;color:var(--muted);"></p>
       <div class="chips" id="airSeaModeChips" style="margin-bottom:4px;"></div>
       <div class="chips" id="ferryPortChips" style="margin-bottom:0;"></div>
+      <div class="kt-tools kt-tools-head" id="ktFerryHeadTools" style="display:none;"></div>
     </div>
     <div class="spots-viewport" id="airseaViewport">
       <div class="grid" id="airSeaGrid"></div>
@@ -8643,26 +8726,862 @@ const AIRPORTS_DATA = [
   { code: "WJU", ko: "원주공항", en: "Wonju Airport", region: "강원 · 원주/횡성", routesKo: "제주 국내선 운항", routesEn: "Jeju Domestic Flights", liveUrl: "https://www.airport.co.kr/wonju/cms/frCon/index.do?MENU_ID=1010", bookUrl: "https://flight.naver.com/" }
 ];
 
-const FERRIES_DATA = [
-  { port: "mokpo", portKo: "목포항", portEn: "Mokpo Port", routeKo: "목포 ↔ 제주", routeEn: "Mokpo ↔ Jeju", freqKo: "하루 평균 5.8편", freqEn: "~5.8 sailings/day", ship: "퀸제누비아 · 퀸제누비아2 · 퀸메리", statusKo: "정기 운항 (일부 편 통제 확인)", statusEn: "Regular (Check weather notice)", tel: "1577-2891" },
-  { port: "mokpo", portKo: "목포항", portEn: "Mokpo Port", routeKo: "목포 ↔ 홍도 · 흑산도", routeEn: "Mokpo ↔ Hongdo / Heuksando", freqKo: "하루 평균 7.8편", freqEn: "~7.8 sailings/day", ship: "뉴돌핀호 · 뉴엔젤호 · 썬라이즈호", statusKo: "동절기·기상 통제 잦음 (출항 전 확인)", statusEn: "Weather-sensitive (Check before departure)", tel: "061-244-9915" },
-  { port: "mokpo", portKo: "목포항", portEn: "Mokpo Port", routeKo: "목포 ↔ 도초 · 비금 · 상태도 · 외달도", routeEn: "Mokpo ↔ Sinan Islands (Docho/Oedal)", freqKo: "도초 10편 · 외달 4편 · 상태 6~8편", freqEn: "4–10 sailings/day", ship: "도초카훼리 · 우도랜드1호 · 엔젤호", statusKo: "정상 운항 위주 (26개 항로 연결)", statusEn: "Mostly operating (26 routes)", tel: "061-240-6000" },
-  { port: "yeosu", portKo: "여수항", portEn: "Yeosu Port", routeKo: "여수 ↔ 거문도", routeEn: "Yeosu ↔ Geomundo", freqKo: "하루 평균 4편", freqEn: "~4 sailings/day", ship: "하멜호", statusKo: "정기 운항 (동절기 기상 확인)", statusEn: "Regular (Check sea weather)", tel: "1666-0910" },
-  { port: "yeosu", portKo: "여수항", portEn: "Yeosu Port", routeKo: "여수 ↔ 연도 · 둔병 · 금오도(신기-여천)", routeEn: "Yeosu ↔ Yeondo / Geumodo", freqKo: "신기-여천 18편 · 여수-둔병 19.3편 · 연도 2편", freqEn: "2–19 sailings/day", ship: "금오고속페리 · 대형카훼리 · 한림페리", statusKo: "정상 운항 위주 (여수 7개 항로)", statusEn: "Mostly operating (7 routes)", tel: "061-663-0117" },
-  { port: "incheon", portKo: "인천항", portEn: "Incheon Port", routeKo: "인천 ↔ 백령도 · 대청 · 소청", routeEn: "Incheon ↔ Baengnyeongdo", freqKo: "하루 평균 2편", freqEn: "~2 sailings/day", ship: "코리아프라이드 · 코리아프린세스 · 코리아프린스", statusKo: "서해 기상·풍랑 통제 수시 확인 필요", statusEn: "Check West Sea weather control", tel: "1577-2891" },
-  { port: "incheon", portKo: "인천항", portEn: "Incheon Port", routeKo: "인천 ↔ 덕적 · 이작 · 자월 · 굴업 · 연평", routeEn: "Incheon ↔ Deokjeok / Ijak / Yeonpyeong", freqKo: "덕적 4편 · 이작 4편 · 연평 2편 · 굴업 1편", freqEn: "1–4 sailings/day", ship: "옹진훼미리 · 코리아스타 · 코리아킹 · 해누리호", statusKo: "일부 편 통제/비운항 확인 후 탑승", statusEn: "Verify daily sailing status", tel: "1599-5985" },
-  { port: "incheon", portKo: "인천·영종", portEn: "Incheon (Sammok)", routeKo: "삼목 ↔ 장봉도 · 신도", routeEn: "Sammok ↔ Jangbongdo", freqKo: "하루 평균 14편", freqEn: "~14 sailings/day", ship: "세종7호 · 세종9호", statusKo: "수시 운항 (단, 안개·저조 시 변동)", statusEn: "Frequent (Fog/tide sensitive)", tel: "032-884-4155" },
-  { port: "gunsan", portKo: "군산항", portEn: "Gunsan Port", routeKo: "군산 ↔ 어청도 · 연도 · 개야도", routeEn: "Gunsan ↔ Eocheongdo / Yeondo / Gaeyado", freqKo: "연도 4편 · 어청 2편 · 개야 2편", freqEn: "2–4 sailings/day", ship: "어청카훼리 · 고군산카훼리 · 개야카훼리", statusKo: "군산-연도 등 동절기 기상 통제 확인", statusEn: "Check winter sea weather", tel: "063-472-2711" },
-  { port: "jeju", portKo: "제주항 (연안·국제터미널)", portEn: "Jeju Port (Coastal & Int'l)", routeKo: "제주 ↔ 목포", routeEn: "Jeju ↔ Mokpo", freqKo: "하루 3왕복 (제주 07:20·13:40·16:45 / 목포 01:00·08:30·14:00)", freqEn: "3/day (Jeju 07:20·13:40·16:45)", ship: "퀸메리 · 퀸제누비아 · 퀸제누비아2 (약 5시간)", statusKo: "16:45편은 국제터미널 · 12월 날짜별 정기휴항 확인", statusEn: "16:45 Int'l Terminal · Check Dec rest days", tel: "1577-2891" },
-  { port: "jeju", portKo: "제주항 (연안·국제터미널)", portEn: "Jeju Port (Coastal & Int'l)", routeKo: "제주 ↔ 완도 (직항 · 추자도 경유)", routeEn: "Jeju ↔ Wando (Direct & via Chuja)", freqKo: "직항 3왕복 (제주 08:40·16:00·19:30 / 완도 02:30·09:20·15:00)", freqEn: "3/day (2h 40m, Jeju 08:40·16:00·19:30)", ship: "실버클라우드 · 골드스텔라 · 송림블루오션(추자)", statusKo: "2시간 40분 최단 육지항로 · 12월 주말 일부 휴항", statusEn: "Fastest mainland route (2h 40m)", tel: "1688-2100" },
-  { port: "jeju", portKo: "제주항", portEn: "Jeju Port", routeKo: "제주 ↔ 고흥 녹동 · 사천 삼천포", routeEn: "Jeju ↔ Nokdong / Samcheonpo", freqKo: "녹동(제주 16:30 / 녹동 09:00) · 삼천포(제주 14:30 / 삼천포 23:30)", freqEn: "Nokdong 16:30 / Samcheonpo 14:30", ship: "아리온제주(3h40m) · 오션비스타제주(6h30m)", statusKo: "삼천포 토요일 휴항 · 녹동 1·3·5주 토/일 휴항", statusEn: "Samcheonpo Sat off · Nokdong 1/3/5 weekend off", tel: "061-842-2700" },
-  { port: "jeju", portKo: "제주항", portEn: "Jeju Port", routeKo: "제주 ↔ 진도 (추자도 경유)", routeEn: "Jeju ↔ Jindo (via Chuja)", freqKo: "제주 13:20~16:20(변동) / 진도 08:00 (1일 1왕복)", freqEn: "1/day (Jeju 13:20–16:20 / Jindo 08:00)", ship: "산타모니카 (쾌속카페리)", statusKo: "12월 31일 운항 중단 예고 (출항 시각 일자별 확인)", statusEn: "Scheduled suspension after Dec 31", tel: "1577-2891" },
-  { port: "jeju", portKo: "성산포항 종합여객터미널", portEn: "Seongsanpo Port", routeKo: "성산포 ↔ 우도 (천진항 · 하우목동항)", routeEn: "Seongsanpo ↔ Udo Island", freqKo: "하루 왕복 약 22회 (첫배 07:30 ~ 30분 간격, 약 15분)", freqEn: "~22/day (from 07:30, ~15 min)", ship: "우도랜드 · 우도사랑 차도선 (차량 선적 가능)", statusKo: "일몰 시각에 따라 막배 변동 · 신분증 필수", statusEn: "Last ferry varies by sunset · ID required", tel: "064-782-5671" },
-  { port: "jeju", portKo: "모슬포 운진항", portEn: "Unjin Port (Moseulpo)", routeKo: "운진항 ↔ 가파도 · 마라도", routeEn: "Unjin Port ↔ Gapado / Marado", freqKo: "가파도 09:00~(왕복 12회) · 마라도 09:40/11:10/13:50", freqEn: "Gapado from 09:00 · Marado 09:40/11:10/13:50", ship: "정기 여객선 (가파도 20분 · 마라도 30분)", statusKo: "당일 왕복 항차 지정제 · 출항 40분 전 발권", statusEn: "Fixed return sailing · Ticket 40 min prior", tel: "064-794-5490" },
-  { port: "jeju", portKo: "송악산항 · 한림항", portEn: "Songaksan / Hallim Port", routeKo: "송악산 ↔ 마라도 · 한림 ↔ 비양도", routeEn: "Songaksan ↔ Marado / Hallim ↔ Biyangdo", freqKo: "송악산 10:00~(일 3~4회) · 한림-비양도 일 3~4회 (15분)", freqEn: "3–4 sailings/day (15–30 min)", ship: "마라도가는여객선 · 비양도천년호", statusKo: "동절기 오전 08:30 기상 확인 후 운항 확정", statusEn: "Confirmed 08:30 daily by sea weather", tel: "064-794-6661" },
-  { port: "gunsan", portKo: "군산·부안", portEn: "Gunsan / Buan", routeKo: "장자도 ↔ 말도 · 격포 ↔ 위도", routeEn: "Jangjado ↔ Maldo / Gyeokpo ↔ Wido", freqKo: "장자-말도 3.2편 · 격포-위도 8.3편", freqEn: "3–8 sailings/day", ship: "고군산카훼리 · 군산카훼리 · 천사아일랜드3", statusKo: "정상 운항 위주", statusEn: "Mostly operating", tel: "063-472-2711" },
-  { port: "sokcho", portKo: "속초항", portEn: "Sokcho Port", routeKo: "속초 ↔ 울릉도 (및 동해·강릉·묵호 권역)", routeEn: "Sokcho ↔ Ulleungdo & East Coast", freqKo: "동절기 휴항·부정기 많음 (강릉·묵호·포항 연계)", freqEn: "Seasonal/Winter suspension common", ship: "씨스타 페리 (강릉·묵호 씨스타1·5호, 포항 뉴씨다오펄호)", statusKo: "12월 동해 풍랑·정비 통제 잦음 — 가보고싶은섬·선사 필수 확인", statusEn: "Frequent winter sea control — check live", tel: "033-639-1234" }
+/* ══════════════════════════════════════════════════════════════════════════════
+   2027-01-02 🚢 코리아투어 여객선 전면 보강 (피클 미니앱 선반영)
+   · 8개 권역 · 전국 주요 항구 + 작은 포구·섬 안쪽 선착장 항로
+   · 20개국 언어(ko,en,ja,zh,zhTW,vi,id,ms,th,hi,fil,es,fr,de,it,pt,ru,ar,tr,nl)
+   · Open-Meteo Marine(wave) + Weather(기온·풍속·풍향·돌풍) 실시간 해상 배지 · 10분 캐시
+   · 모든 시각·편수는 2027-01-02 공개 자료 확인값 기준, 미확인 항목은 "선사 확인"으로 정직 표기
+   ══════════════════════════════════════════════════════════════════════════════ */
+
+/* 해역 좌표: 모두 항구·섬 앞바다(Open-Meteo Marine API 실호출로 wave_height 비-null 검증 완료, 2027-01-02) */
+const KT_FSEA_ZONES = {
+  incheon: [37.42, 126.57], yeongjong: [37.52, 126.36], ganghwa: [37.68, 126.22], gyeonggi_s: [37.18, 126.60],
+  deokjeok: [37.20, 126.12], pungdo: [37.03, 126.12], baengnyeong: [37.92, 124.60], yeonpyeong: [37.60, 125.66],
+  daecheon: [36.30, 126.30], oeyeondo: [36.18, 125.95], taean: [36.68, 126.05], dangjin: [36.98, 126.10],
+  gunsan: [36.00, 126.35], buan: [35.62, 126.22],
+  mokpo: [34.74, 126.30], heuksan: [34.55, 125.35], gageo: [34.02, 125.05], docho: [34.68, 125.82],
+  jindo: [34.40, 125.98], jodo: [34.22, 126.02], haenam: [34.22, 126.42], bogil: [34.12, 126.50],
+  wando: [34.20, 126.65], cheongsan: [34.12, 126.92], yeoseo: [33.93, 126.72], saengil: [34.25, 126.95],
+  yeonggwang: [35.22, 126.20], anma: [35.32, 126.00],
+  yeosu: [34.55, 127.68], geumodo: [34.50, 127.62], geomun: [33.98, 127.28], goheung: [34.48, 127.30],
+  tongyeong: [34.65, 128.35], yokji: [34.55, 128.35], maemuldo: [34.56, 128.58], saryang: [34.78, 128.20],
+  geoje: [34.68, 128.65], sacheon: [34.80, 128.05], namhae: [34.62, 128.08], jinhae: [35.03, 128.72], busan: [35.03, 129.05],
+  tsushima: [34.35, 129.45], fukuoka: [33.70, 130.30], shimonoseki: [33.95, 130.80], osaka: [33.90, 134.90],
+  pohang: [36.02, 129.50], hupo: [36.85, 129.62], ulleung: [37.45, 131.00], dokdo: [37.24, 131.90],
+  mukho: [37.48, 129.25], gangneung: [37.78, 129.05], sokcho: [38.22, 128.68],
+  jeju: [33.56, 126.55], seongsan: [33.50, 127.02], moseulpo: [33.12, 126.22], gapa: [33.15, 126.18],
+  marado: [33.03, 126.25], hallim: [33.43, 126.18], chuja: [33.94, 126.88]
+};
+
+/* 20개국 공통 순서: ko, en, ja, zh, zhTW, vi, id, ms, th, hi, fil, es, fr, de, it, pt, ru, ar, tr, nl */
+const KT_FLANGS = ["ko","en","ja","zh","zhTW","vi","id","ms","th","hi","fil","es","fr","de","it","pt","ru","ar","tr","nl"];
+function ktFLangIdx(lg) { var i = KT_FLANGS.indexOf(lg || lang); return i < 0 ? 0 : i; }
+function ktFArr(a, lg) { var i = ktFLangIdx(lg); return a[i] || a[1] || a[0] || ""; }
+
+/* 8개 권역 칩 (배열 순서 = KT_FLANGS) */
+const KT_FREGIONS = [
+  { id: "capital", emoji: "🏙️", n: ["수도권·인천·경기","Seoul · Incheon · Gyeonggi","首都圏・仁川・京畿","首都圈·仁川·京畿","首都圈·仁川·京畿","Vùng Thủ đô · Incheon · Gyeonggi","Ibu Kota · Incheon · Gyeonggi","Ibu Negara · Incheon · Gyeonggi","เขตเมืองหลวง · อินชอน · คยองกี","राजधानी क्षेत्र · इंचियोन · ग्योंगगी","Rehiyong Kabisera · Incheon · Gyeonggi","Área capital · Incheon · Gyeonggi","Région capitale · Incheon · Gyeonggi","Hauptstadtregion · Incheon · Gyeonggi","Area della capitale · Incheon · Gyeonggi","Região capital · Incheon · Gyeonggi","Столичный регион · Инчхон · Кёнги","منطقة العاصمة · إنتشون · غيونغي","Başkent Bölgesi · Incheon · Gyeonggi","Hoofdstedelijke regio · Incheon · Gyeonggi"] },
+  { id: "chungcheong", emoji: "🦀", n: ["충남 (보령·태안·당진)","Chungnam (Boryeong · Taean · Dangjin)","忠南（保寧・泰安・唐津）","忠南（保宁·泰安·唐津）","忠南（保寧·泰安·唐津）","Chungnam (Boryeong · Taean · Dangjin)","Chungnam (Boryeong · Taean · Dangjin)","Chungnam (Boryeong · Taean · Dangjin)","ชุงนัม (โบรยอง · แทอัน · ดังจิน)","चुंगनाम (बोर्योंग · ताएन · दांगजिन)","Chungnam (Boryeong · Taean · Dangjin)","Chungnam (Boryeong · Taean · Dangjin)","Chungnam (Boryeong · Taean · Dangjin)","Chungnam (Boryeong · Taean · Dangjin)","Chungnam (Boryeong · Taean · Dangjin)","Chungnam (Boryeong · Taean · Dangjin)","Чхуннам (Порён · Тхэан · Танджин)","تشونغنام (بوريونغ · تايان · دانغجين)","Chungnam (Boryeong · Taean · Dangjin)","Chungnam (Boryeong · Taean · Dangjin)"] },
+  { id: "jeonbuk", emoji: "🌾", n: ["전북 (군산·부안)","Jeonbuk (Gunsan · Buan)","全北（群山・扶安）","全北（群山·扶安）","全北（群山·扶安）","Jeonbuk (Gunsan · Buan)","Jeonbuk (Gunsan · Buan)","Jeonbuk (Gunsan · Buan)","ชอนบุก (คุนซัน · บูอัน)","जोनबुक (गुनसान · बुआन)","Jeonbuk (Gunsan · Buan)","Jeonbuk (Gunsan · Buan)","Jeonbuk (Gunsan · Buan)","Jeonbuk (Gunsan · Buan)","Jeonbuk (Gunsan · Buan)","Jeonbuk (Gunsan · Buan)","Чонбук (Кунсан · Пуан)","جونبوك (غونسان · بوان)","Jeonbuk (Gunsan · Buan)","Jeonbuk (Gunsan · Buan)"] },
+  { id: "jeonnamW", emoji: "🏝️", n: ["전남 서부 (목포·신안·진도·완도)","West Jeonnam (Mokpo · Sinan · Jindo · Wando)","全南西部（木浦・新安・珍島・莞島）","全南西部（木浦·新安·珍岛·莞岛）","全南西部（木浦·新安·珍島·莞島）","Tây Jeonnam (Mokpo · Sinan · Jindo · Wando)","Jeonnam Barat (Mokpo · Sinan · Jindo · Wando)","Jeonnam Barat (Mokpo · Sinan · Jindo · Wando)","ชอนนัมตะวันตก (มกโพ · ชินอัน · จินโด · วันโด)","पश्चिम जोननाम (मोकपो · शिनान · जिंदो · वांडो)","Kanlurang Jeonnam (Mokpo · Sinan · Jindo · Wando)","Jeonnam Occidental (Mokpo · Sinan · Jindo · Wando)","Jeonnam occidental (Mokpo · Sinan · Jindo · Wando)","West-Jeonnam (Mokpo · Sinan · Jindo · Wando)","Jeonnam occidentale (Mokpo · Sinan · Jindo · Wando)","Jeonnam Ocidental (Mokpo · Sinan · Jindo · Wando)","Западный Чолланам (Мокпхо · Синан · Чиндо · Вандо)","غرب جيونام (موكبو · سينان · جيندو · واندو)","Batı Jeonnam (Mokpo · Sinan · Jindo · Wando)","West-Jeonnam (Mokpo · Sinan · Jindo · Wando)"] },
+  { id: "jeonnamE", emoji: "🌿", n: ["전남 동부 (여수·고흥)","East Jeonnam (Yeosu · Goheung)","全南東部（麗水・高興）","全南东部（丽水·高兴）","全南東部（麗水·高興）","Đông Jeonnam (Yeosu · Goheung)","Jeonnam Timur (Yeosu · Goheung)","Jeonnam Timur (Yeosu · Goheung)","ชอนนัมตะวันออก (ยอซู · โกฮึง)","पूर्व जोननाम (योसु · गोहंग)","Silangang Jeonnam (Yeosu · Goheung)","Jeonnam Oriental (Yeosu · Goheung)","Jeonnam oriental (Yeosu · Goheung)","Ost-Jeonnam (Yeosu · Goheung)","Jeonnam orientale (Yeosu · Goheung)","Jeonnam Oriental (Yeosu · Goheung)","Восточный Чолланам (Йосу · Кохын)","شرق جيونام (يوسو · غوهيونغ)","Doğu Jeonnam (Yeosu · Goheung)","Oost-Jeonnam (Yeosu · Goheung)"] },
+  { id: "gyeongnam", emoji: "⚓", n: ["경남·부산 (통영·거제·남해·부산)","Gyeongnam · Busan (Tongyeong · Geoje · Namhae · Busan)","慶南・釜山（統営・巨済・南海・釜山）","庆南·釜山（统营·巨济·南海·釜山）","慶南·釜山（統營·巨濟·南海·釜山）","Gyeongnam · Busan (Tongyeong · Geoje · Namhae · Busan)","Gyeongnam · Busan (Tongyeong · Geoje · Namhae · Busan)","Gyeongnam · Busan (Tongyeong · Geoje · Namhae · Busan)","คยองนัม · ปูซาน (통영 · คอเจ · นัมแฮ · ปูซาน)","ग्योंगनाम · बुसान (टोंगयोंग · कोजे · नामहे · बुसान)","Gyeongnam · Busan (Tongyeong · Geoje · Namhae · Busan)","Gyeongnam · Busan (Tongyeong · Geoje · Namhae · Busan)","Gyeongnam · Busan (Tongyeong · Geoje · Namhae · Busan)","Gyeongnam · Busan (Tongyeong · Geoje · Namhae · Busan)","Gyeongnam · Busan (Tongyeong · Geoje · Namhae · Busan)","Gyeongnam · Busan (Tongyeong · Geoje · Namhae · Busan)","Кённам · Пусан (Тхонъён · Кодже · Намхэ · Пусан)","غيونغنام · بوسان (تونغيونغ · غوجيه · نامهاي · بوسان)","Gyeongnam · Busan (Tongyeong · Geoje · Namhae · Busan)","Gyeongnam · Busan (Tongyeong · Geoje · Namhae · Busan)"] },
+  { id: "gyeongbuk", emoji: "🌊", n: ["경북·강원 (포항·동해·속초)","Gyeongbuk · Gangwon (Pohang · Donghae · Sokcho)","慶北・江原（浦項・東海・束草）","庆北·江原（浦项·东海·束草）","慶北·江原（浦項·東海·束草）","Gyeongbuk · Gangwon (Pohang · Donghae · Sokcho)","Gyeongbuk · Gangwon (Pohang · Donghae · Sokcho)","Gyeongbuk · Gangwon (Pohang · Donghae · Sokcho)","คยองบุก · คังวอน (โพฮัง · ทงแฮ · ซกโช)","ग्योंगबुक · गांगवोन (पोहांग · डोंघे · सोकचो)","Gyeongbuk · Gangwon (Pohang · Donghae · Sokcho)","Gyeongbuk · Gangwon (Pohang · Donghae · Sokcho)","Gyeongbuk · Gangwon (Pohang · Donghae · Sokcho)","Gyeongbuk · Gangwon (Pohang · Donghae · Sokcho)","Gyeongbuk · Gangwon (Pohang · Donghae · Sokcho)","Gyeongbuk · Gangwon (Pohang · Donghae · Sokcho)","Кёнбук · Канвон (Пхохан · Тонхэ · Сокчхо)","غيونغبوك · غانغوون (بوهانغ · دونغهاي · سوكشو)","Gyeongbuk · Gangwon (Pohang · Donghae · Sokcho)","Gyeongbuk · Gangwon (Pohang · Donghae · Sokcho)"] },
+  { id: "jeju", emoji: "🍊", n: ["제주 (제주·성산·모슬포·우도·추자)","Jeju (Jeju · Seongsan · Moseulpo · Udo · Chuja)","済州（済州・城山・摹瑟浦・牛島・楸子）","济州（济州·城山·摹瑟浦·牛岛·楸子）","濟州（濟州·城山·摹瑟浦·牛島·楸子）","Jeju (Jeju · Seongsan · Moseulpo · Udo · Chuja)","Jeju (Jeju · Seongsan · Moseulpo · Udo · Chuja)","Jeju (Jeju · Seongsan · Moseulpo · Udo · Chuja)","เชจู (เชจู · ซองซาน · โมซึลโพ · อูโด · ชูจา)","जेजू (जेजू · सोंगसान · मोसुलपो · उडो · चूजा)","Jeju (Jeju · Seongsan · Moseulpo · Udo · Chuja)","Jeju (Jeju · Seongsan · Moseulpo · Udo · Chuja)","Jeju (Jeju · Seongsan · Moseulpo · Udo · Chuja)","Jeju (Jeju · Seongsan · Moseulpo · Udo · Chuja)","Jeju (Jeju · Seongsan · Moseulpo · Udo · Chuja)","Jeju (Jeju · Seongsan · Moseulpo · Udo · Chuja)","Чеджу (Чеджу · Сонсан · Мосыльпхо · Удо · Чхуджа)","جيجو (جيجو · سونغسان · موسيولبو · أودو · تشوجا)","Jeju (Jeju · Seongsan · Moseulpo · Udo · Chuja)","Jeju (Jeju · Seongsan · Moseulpo · Udo · Chuja)"] }
 ];
+
+/* 항구·섬·선착장 이름: [ko, en, ja, zh, zhTW] — 그 외 15개 언어는 로마자(en)로 자연 표기 */
+const KT_FPLACES = {
+  /* 출발 항구 */
+  incheon: ["인천 연안부두","Incheon Yeonan Pier","仁川沿岸埠頭","仁川沿岸码头","仁川沿岸碼頭"],
+  sammok: ["삼목선착장(영종도)","Sammok Pier (Yeongjongdo)","三木桟橋(永宗島)","三木码头(永宗岛)","三木碼頭(永宗島)"],
+  seonsu: ["강화 선수선착장","Ganghwa Seonsu Pier","江華船首桟橋","江华船首码头","江華船首碼頭"],
+  hari: ["석모도 하리선착장","Seongmodo Hari Pier","席毛島下里桟橋","席毛岛下里码头","席毛島下里碼頭"],
+  banga: ["대부도 방아머리","Daebudo Bangameori Pier","大阜島バンアモリ桟橋","大阜岛方鹅里码头","大阜島方鵝里碼頭"],
+  gungpyeong: ["화성 궁평항","Hwaseong Gungpyeong Port","華城宮坪港","华城宫坪港","華城宮坪港"],
+  jeongok: ["화성 전곡항","Hwaseong Jeongok Port","華城全谷港","华城全谷港","華城全谷港"],
+  daecheon: ["보령 대천항","Boryeong Daecheon Port","保寧大川港","保宁大川港","保寧大川港"],
+  ocheon: ["보령 오천항","Boryeong Ocheon Port","保寧五川港","保宁五川港","保寧五川港"],
+  anheung: ["태안 안흥항","Taean Anheung Port","泰安安興港","泰安安兴港","泰安安興港"],
+  sinjin: ["태안 신진항","Taean Sinjin Port","泰安新津港","泰安新津港","泰安新津港"],
+  yeongmok: ["태안 영목항","Taean Yeongmok Port","泰安ヨンモク港","泰安Yeongmok港","泰安Yeongmok港"],
+  samgilpo: ["서산 삼길포항","Seosan Samgilpo Port","瑞山三吉浦港","瑞山三吉浦港","瑞山三吉浦港"],
+  gudo: ["서산 구도항","Seosan Gudo Port","瑞山クド港","瑞山Gudo港","瑞山Gudo港"],
+  namdang: ["홍성 남당항","Hongseong Namdang Port","洪城南塘港","洪城南塘港","洪城南塘港"],
+  dobido: ["당진 도비도","Dangjin Dobido","唐津ドビド","唐津Dobido","唐津Dobido"],
+  gunsan: ["군산 연안여객터미널","Gunsan Coastal Terminal","群山沿岸旅客ターミナル","群山沿岸客运码头","群山沿岸旅客碼頭"],
+  jangjado: ["군산 장자도 선착장","Gunsan Jangjado Pier","群山長子島桟橋","群山长子岛码头","群山長子島碼頭"],
+  gyeokpo: ["부안 격포항","Buan Gyeokpo Port","扶安格浦港","扶安格浦港","扶安格浦港"],
+  mokpo: ["목포 연안여객터미널","Mokpo Coastal Terminal","木浦沿岸旅客ターミナル","木浦沿岸客运码头","木浦沿岸旅客碼頭"],
+  songgong: ["신안 압해 송공항","Sinan Amtae Songgong Port","新安押海松孔港","新安押海松孔港","新安押海松孔港"],
+  jindo: ["진도항(팽목항)","Jindo Port (Paengmok)","珍島港(彭木港)","珍岛港(彭木港)","珍島港(彭木港)"],
+  jindosw: ["진도 서망·쉬미항","Jindo Seomang · Swimi Pier","珍島西望・シミ桟橋","珍岛西望·Swimi码头","珍島西望·Swimi碼頭"],
+  haenam: ["해남 땅끝항","Haenam Ttangkkeut Port","海南土末港","海南土末港","海南土末港"],
+  wando: ["완도항","Wando Port","莞島港","莞岛港","莞島港"],
+  hwaheungpo: ["완도 화흥포항","Wando Hwaheungpo Port","莞島花興浦港","莞岛花兴浦港","莞島花興浦港"],
+  dangmok: ["완도 약산 당목항","Wando Dangmok Port","莞島薬山唐木港","莞岛药山唐木港","莞島藥山唐木港"],
+  gemaport: ["영광 계마항","Yeonggwang Gema Port","霊光ケマ港","灵光Gema港","靈光Gema港"],
+  hyanghwado: ["영광 향화도항","Yeonggwang Hyanghwado Port","霊光香花島港","灵光香花岛港","靈光香花島港"],
+  nokdong: ["고흥 녹동항","Goheung Nokdong Port","高興鹿洞港","高兴鹿洞港","高興鹿洞港"],
+  yeosu: ["여수 연안여객터미널","Yeosu Coastal Terminal","麗水沿岸旅客ターミナル","丽水沿岸客运码头","麗水沿岸旅客碼頭"],
+  baegya: ["여수 백야도","Yeosu Baegyado","麗水白夜島","丽水白夜岛","麗水白夜島"],
+  tongyeong: ["통영항","Tongyeong Port","統営港","统营港","統營港"],
+  samdeok: ["통영 삼덕(당포)항","Tongyeong Samdeok (Dangpo) Port","統営三徳(唐浦)港","统营三德(唐浦)港","統營三德(唐浦)港"],
+  junghwa: ["통영 중화항","Tongyeong Junghwa Port","統営中和港","统营中和港","統營中和港"],
+  gaochi: ["통영 가오치항","Tongyeong Gao-chi Port","統営カオチ港","统营Gao-chi港","統營Gao-chi港"],
+  dara: ["통영 달아항","Tongyeong Dara Port","統営達牙港","统营达牙港","統營達牙港"],
+  jeogu: ["거제 저구항","Geoje Jeogu Port","巨済猪仇港","巨济猪仇港","巨濟猪仇港"],
+  jangseungpo: ["거제 장승포(지심도터미널)","Geoje Jangseungpo (Jisimdo Terminal)","巨済長承浦(知心島ターミナル)","巨济长承浦(知心岛码头)","巨濟長承浦(知心島碼頭)"],
+  gabae: ["거제 가배항","Geoje Gabae Port","巨済カベ港","巨济Gabae港","巨濟Gabae港"],
+  gungnong: ["거제 궁농항","Geoje Gungnong Port","巨済クンノン港","巨济Gungnong港","巨濟Gungnong港"],
+  sacheon: ["사천 삼천포신항","Sacheon Samcheonpo New Port","泗川三千浦新港","泗川三千浦新港","泗川三千浦新港"],
+  sacheonseo: ["사천 삼천포 서동 도선장","Samcheonpo Seodong Ferry Pier","三千浦西洞渡船場","三千浦西洞渡船场","三千浦西洞渡船場"],
+  mijo: ["남해 미조항","Namhae Mijo Port","南海弥助港","南海弥助港","南海彌助港"],
+  byeoknyeon: ["남해 벽련항","Namhae Byeoknyeon Port","南海碧蓮港","南海碧莲港","南海碧蓮港"],
+  jinhae: ["창원 진해항","Changwon Jinhae Port","昌原鎮海港","昌原镇海港","昌原鎮海港"],
+  busan: ["부산항 국제여객터미널","Busan Int'l Passenger Terminal","釜山港国際旅客ターミナル","釜山港国际客运码头","釜山港國際旅客碼頭"],
+  pohang: ["포항여객선터미널(구항)","Pohang Ferry Terminal (Guhang)","浦項旅客船ターミナル(旧港)","浦项客运码头(旧港)","浦項旅客船碼頭(舊港)"],
+  yeongilman: ["포항 영일만신항","Pohang Yeongilman New Port","浦項迎日湾新港","浦项迎日湾新港","浦項迎日灣新港"],
+  hupo: ["울진 후포항","Uljin Hupo Port","蔚珍厚浦港","蔚珍厚浦港","蔚珍厚浦港"],
+  mukho: ["동해 묵호항","Donghae Mukho Port","東海墨湖港","东海墨湖港","東海墨湖港"],
+  gangneung: ["강릉항","Gangneung Port","江陵港","江陵港","江陵港"],
+  sokcho: ["속초항","Sokcho Port","束草港","束草港","束草港"],
+  jeju: ["제주항(연안·국제터미널)","Jeju Port (Coastal · Int'l Terminal)","済州港(沿岸・国際ターミナル)","济州港(沿岸·国际客运码头)","濟州港(沿岸·國際旅客碼頭)"],
+  seongsan: ["성산포항 종합여객터미널","Seongsanpo Ferry Terminal","城山浦総合旅客ターミナル","城山浦综合客运码头","城山浦綜合旅客碼頭"],
+  moseulpo: ["모슬포 운진항","Moseulpo Unjin Port","摹瑟浦雲津港","摹瑟浦云津港","摹瑟浦雲津港"],
+  songaksan: ["송악산항(산이수동)","Songaksan Port (Sani Sudong)","松岳山港(山伊水洞)","松岳山港(Sani Sudong)","松岳山港(Sani Sudong)"],
+  hallim: ["한림항","Hallim Port","翰林港","翰林港","翰林港"],
+  chuja_port: ["추자도(상추자·하추자 신양항)","Chuja Islands (Sangchuja · Sinyang)","楸子島(上楸子・下楸子新陽港)","楸子岛(上楸子·下楸子新阳港)","楸子島(上楸子·下楸子新陽港)"],
+
+  /* 도착 섬·항로 (섬 안쪽 선착장 이름 포함) */
+  d_baengnyeong: ["백령도(용기포항)","Baengnyeongdo (Yonggipo Port)","白翎島(龍基浦港)","白翎岛(龙基浦港)","白翎島(龍基浦港)"],
+  d_daecheong: ["대청도(선진포항)·소청도(답동항)","Daecheongdo (Seonjinpo) · Socheongdo (Dapdong)","大青島(先進浦港)・小青島(沓洞港)","大青岛(先进浦港)·小青岛(沓洞港)","大青島(先進浦港)·小青島(沓洞港)"],
+  d_deokjeok: ["덕적도(진리항)","Deokjeokdo (Jinri Port)","徳積島(津里港)","德积岛(津里港)","德積島(津里港)"],
+  d_jawol: ["자월도(자월항)·승봉도·대이작·소이작","Jawoldo (Jawol Port) · Seungbongdo · Daeijak · Soijak","紫月島(紫月港)・昇鳳島・大伊作・小伊作","紫月岛(紫月港)·升凤岛·大伊作·小伊作","紫月島(紫月港)·昇鳳島·大伊作·小伊作"],
+  d_gulup: ["문갑도·지도(옹진)·울도·백아도·굴업도","Mungapdo · Jido · Uldo · Baegado · Gureopdo","文甲島・芝島(甕津)・蔚島・白牙島・屈業島","文甲岛·芝岛(瓮津)·蔚岛·白牙岛·屈业岛","文甲島·芝島(甕津)·蔚島·白牙島·屈業島"],
+  d_yeonpyeong: ["연평도(당섬항)·소연평도","Yeonpyeongdo (Dangseom Port) · Soyeonpyeongdo","延坪島(堂島港)・小延坪島","延坪岛(堂岛港)·小延坪岛","延坪島(堂島港)·小延坪島"],
+  d_pungdo: ["풍도·육도(대부도 경유)","Pungdo · Yukdo (via Daebudo)","豊島・六島(大阜島経由)","丰岛·六岛(经大阜岛)","豐島·六島(經大阜島)"],
+  d_jangbong: ["신도·장봉도","Sindo · Jangbongdo","信島・長峰島","信岛·长峰岛","信島·長峰島"],
+  d_jawol_ijak: ["자월·승봉·이작(대·소이작)·덕적","Jawol · Seungbong · Ijak · Deokjeok","紫月・昇鳳・伊作・徳積","紫月·升凤·伊作·德积","紫月·昇鳳·伊作·德積"],
+  d_jumundo: ["주문도(살곶이항)","Jumundo (Salgoji Port)","注文島(サルゴジ港)","注文岛(萨尔戈吉港)","注文島(薩爾戈吉港)"],
+  d_bolum: ["볼음도·아차도·주문도(느리항)","Boleumdo · Achado · Jumundo (Neuri Port)","乶音島・阿次島・注文島(ヌリ港)","乶音岛·阿次岛·注文岛(Neuri港)","乶音島·阿次島·注文島(Neuri港)"],
+  d_mibeop: ["미법도·서검도","Mibeopdo · Seogeomdo","彌法島・西檢島","弥法岛·西检岛","彌法島·西檢島"],
+  d_gukhwa: ["국화도·입파도","Gukhwado · Ippado","菊花島・笠波島","菊花岛·笠波岛","菊花島·笠波島"],
+  d_gungpyeong: ["국화도·입파도(궁평항)","Gukhwado · Ippado (from Gungpyeong)","菊花島・笠波島(宮坪港発)","菊花岛·笠波岛(宫坪港)","菊花島·笠波島(宮坪港)"],
+  d_ippa: ["입파도(전곡항)","Ippado (from Jeongok)","笠波島(全谷港発)","笠波岛(全谷港)","笠波島(全谷港)"],
+  d_sapsi: ["삽시도·장고도·고대도(고파도 경유)","Sapsido · Jang-godo · Godaedo","插矢島・長古島・古代島","插矢岛·长古岛·古代岛","插矢島·長古島·古代島"],
+  d_hyoja: ["효자도·선촌(원산도)","Hyojado · Seonchon (Wonsando)","孝子島・仙村(元山島)","孝子岛·仙村(元山岛)","孝子島·仙村(元山島)"],
+  d_oeyeon: ["호도·녹도·외연도","Hodo · Nokdo · Oeyeondo","虎島・鹿島・外煙島","虎岛·鹿岛·外烟岛","虎島·鹿島·外煙島"],
+  d_wolto: ["월도·육도·허육도·추도·소도·영목·선촌","Woldo · Yukdo · Heoyukdo · Chudo · Sodo","月島・六島・許六島・楸島・小島","月岛·六岛·许六岛·楸岛·小岛","月島·六島·許六島·楸島·小島"],
+  d_ga_uido: ["가의도","Ga-uido","賈誼島","加衣岛","加衣島"],
+  d_geoado: ["거아도·지치도","Geo-ado · Jichido","巨阿島・芝峙島","巨阿岛·芝峙岛","巨阿島·芝峙島"],
+  d_gopado: ["고파도","Gopado","高波島","高波岛","高波島"],
+  d_jukdo: ["죽도(홍성)","Jukdo (Hongseong)","竹島(洪城)","竹岛(洪城)","竹島(洪城)"],
+  d_nanjido: ["소난지도·대난지도","Sonanjido · Daenanjido","小蘭芝島・大蘭芝島","小兰芝岛·大兰芝岛","小蘭芝島·大蘭芝島"],
+  d_jojodo: ["대조도·소조도","Daejodo · Sojodo","大鳥島・小鳥島","大鸟岛·小鸟岛","大鳥島·小鳥島"],
+  d_eocheong: ["어청도","Eocheongdo","於青島","于青岛","於青島"],
+  d_gaeya: ["개야도·명도·암도(순환)","Gaeyado · Myeongdo · Amdo (loop)","開也島・明島・岩島(循環)","开也岛·明岛·岩岛(循环)","開也島·明島·岩島(循環)"],
+  d_yeondo: ["연도","Yeondo","煙島","烟岛","煙島"],
+  d_gwanli: ["관리도·방축도·명도·말도","Gwanlido · Bangchukdo · Myeongdo · Maldo","管理島・防築島・明島・末島","管理岛·防筑岛·明岛·末岛","管理島·防築島·明島·末島"],
+  d_wido: ["위도·식도·상왕등도·하왕등도","Wido · Sikdo · Sangwangdeungdo · Hawangdeungdo","蝟島・食島・上王登島・下王登島","蝟岛·食岛·上王登岛·下王登岛","蝟島·食島·上王登島·下王登島"],
+  d_ui: ["우이도","Uido","牛耳島","牛耳岛","牛耳島"],
+  d_songgong_dest: ["병풍도·지도(점암)·흑산도","Byeongpungdo · Jido · Heuksando","屛風島・芝島・黑山島","屏风岛·芝岛·黑山岛","屛風島·芝島·黑山島"],
+  d_hongdo: ["홍도(1구항·비금·도초·흑산 경유)","Hongdo (via Bigeum · Docho · Heuksan)","紅島(1区港・飛禽・都草・黑山経由)","红岛(1区港·飞禽·都草·黑山经由)","紅島(1區港·飛禽·都草·黑山經由)"],
+  d_heuksan: ["흑산도(예리항·비금·도초 경유)","Heuksando (Yeri Port, via Bigeum · Docho)","黑山島(曳里港・飛禽・都草経由)","黑山岛(曳里港·飞禽·都草经由)","黑山島(曳里港·飛禽·都草經由)"],
+  d_gageo: ["가거도(대리항·만재도·하태도 경유)","Gageodo (Daeri Port, via Manjae · Hatae)","可居島(大利港・晩才島・下台島経由)","可居岛(大利港·晚才岛·下台岛经由)","可居島(大利港·晩才島·下台島經由)"],
+  d_bigeum: ["비금도·도초도","Bigeumdo · Dochodo","飛禽島・都草島","飞禽岛·都草岛","飛禽島·都草島"],
+  d_sangtae: ["상태도·하의도(웅곡·동리)","Sangtaedo · Hauido (Unggok · Dongri)","上台島・荷衣島(雄谷・洞里)","上台岛·荷衣岛(雄谷·洞里)","上台島·荷衣島(雄谷·洞里)"],
+  d_oidal: ["외달도·달리도·장좌도·율도(눌도)","Oedaldo · Dallido · Jangjwado · Yuldo","外達島・達里島・長佐島・栗島","外达岛·达里岛·长佐岛·栗岛","外達島·達里島·長佐島·栗島"],
+  d_sanyang: ["노화도 산양항·동천항(보길대교 경유)","Nohwado Sanyang · Dongcheon (via Bogil Bridge)","蘆花島山陽港・東泉港(甫吉大橋経由)","芦花岛山阳港·东泉港(经甫吉大桥)","蘆花島山陽港·東泉港(經甫吉大橋)"],
+  d_dongcheon: ["노화도 동천항·소안도(보길도 경유)","Nohwado Dongcheon · Soando (via Bogildo)","蘆花島東泉港・所安島(甫吉島経由)","芦花岛东泉港·所安岛(经甫吉岛)","蘆花島東泉港·所安島(經甫吉島)"],
+  d_cheongsan: ["청산도(도청항)","Cheongsando (Docheong Port)","青山島(道清港)","青山岛(道清港)","青山島(道清港)"],
+  d_yeoseo: ["여서도","Yeoseodo","麗瑞島","丽瑞岛","麗瑞島"],
+  d_geumil: ["금일도(일정항)·생일도(서성항)","Geumildo (Iljeong) · Saengildo (Seoseong)","金日島(日井港)・生日島(西成港)","金日岛(日井港)·生日岛(西成港)","金日島(日井港)·生日島(西成港)"],
+  d_geumil_gd: ["우두·금당도·신도·충도·금일도(동송항)","Udu · Geumdangdo · Sindo · Chungdo · Geumil (Dongsong)","牛頭・金塘島・薪島・忠島・金日島(東松港)","牛头·金塘岛·薪岛·忠岛·金日岛(东松港)","牛頭·金塘島·薪島·忠島·金日島(東松港)"],
+  d_jodo: ["조도(하조도 창유항)·관매도·거차도","Jodo (Hajodo Changyu) · Gwanmaedo · Geochado","鳥島(下鳥島倉柳港)・觀梅島・巨次島","鸟岛(下鸟岛仓柳港)·观梅岛·巨次岛","鳥島(下鳥島倉柳港)·觀梅島·巨次島"],
+  d_gasado: ["가사도·거차도","Gasado · Geochado","駕沙島・巨次島","驾沙岛·巨次岛","駕沙島·巨次島"],
+  d_anma: ["안마도","Anmado","鞍馬島","鞍马岛","鞍馬島"],
+  d_nakwol: ["낙월도·송이도","Nakwoldo · Songido","落月島・松耳島","落月岛·松耳岛","落月島·松耳島"],
+  d_geomun: ["거문도(고도항·동도·서도)","Geomundo (Godo Port · Dongdo · Seodo)","巨文島(古島港・東島・西島)","巨文岛(古岛港·东岛·西岛)","巨文島(古島港·東島·西島)"],
+  d_geomun_via: ["거문도(나로도·손죽도·초도 경유)","Geomundo (via Narodo · Sonjukdo · Chodo)","巨文島(羅老島・巽竹島・草島経由)","巨文岛(罗老岛·巽竹岛·草岛经由)","巨文島(羅老島·巽竹島·草島經由)"],
+  d_geomun_nok: ["거문도(우두 경유)","Geomundo (via Udu)","巨文島(牛頭経由)","巨文岛(经牛头)","巨文島(經牛頭)"],
+  d_geumodo: ["금오도(함구미항)·연도(역포항)","Geumodo (Hamgumi) · Yeondo (Yeokpo)","金鰲島(咸龜尾港)・煙島(亦浦港)","金鳌岛(咸龟尾港)·烟岛(亦浦港)","金鰲島(咸龜尾港)·煙島(亦浦港)"],
+  d_nangdo: ["낭도·사도·하화도·상화도·개도","Nangdo · Sado · Hahwado · Sanghwado · Gaedo","狼島・沙島・下花島・上花島・介島","狼岛·沙岛·下花岛·上花岛·介岛","狼島·沙島·下花島·上花島·介島"],
+  d_baegya_hamgumi: ["개도(화산항)·금오도(함구미항)","Gaedo (Hwasan) · Geumodo (Hamgumi)","介島(花山港)・金鰲島(咸龜尾港)","介岛(花山港)·金鳌岛(咸龟尾港)","介島(花山港)·金鰲島(咸龜尾港)"],
+  d_yeosu_hamgumi: ["제도·개도·자봉도·송고도·금오도(함구미항)","Jedo · Gaedo · Jabongdo · Songgodo · Geumodo (Hamgumi)","諸島・介島・自奉島・松高島・金鰲島","诸岛·介岛·自奉岛·松高岛·金鳌岛","諸島·介島·自奉島·松高島·金鰲島"],
+  d_sonjuk: ["손죽도·소거문도·평도·광도","Sonjukdo · Sogeomundo · Pyeongdo · Gwangdo","巽竹島・小巨文島・平島・光島","巽竹岛·小巨文岛·平岛·光岛","巽竹島·小巨文島·平島·光島"],
+  d_fukuoka: ["후쿠오카(하카타항)","Fukuoka (Hakata Port)","福岡(博多港)","福冈(博多港)","福岡(博多港)"],
+  d_shimonoseki: ["시모노세키항","Shimonoseki Port","下関港","下关港","下關港"],
+  d_osaka: ["오사카항","Osaka Port","大阪港","大阪港","大阪港"],
+  d_hitakatsu: ["대마도 히타카츠항","Tsushima Hitakatsu Port","対馬比田勝港","对马比田胜港","對馬比田勝港"],
+  d_izuhara: ["대마도 이즈하라항","Tsushima Izuhara Port","対馬厳原港","对马严原港","對馬嚴原港"],
+  d_hansan: ["한산도(제승당·관암·의항)","Hansando (Jeseungdang · Gwanam · Uihang)","閑山島(制勝堂・冠岩・義項)","闲山岛(制胜堂·冠岩·义项)","閑山島(制勝堂·冠岩·義項)"],
+  d_maemul: ["비진도·소매물도(소매물도항)·대매물도","Bijindo · Somaemuldo (Somaemuldo Port) · Daemaemuldo","比珍島・小每勿島・大每勿島","比珍岛·小每勿岛·大每勿岛","比珍島·小每勿島·大每勿島"],
+  d_yokji_yeonhwa: ["연화도·우도·욕지도(욕지항)","Yeonhwado · Udo · Yokjido (Yokji Port)","蓮花島・牛島・欲知島(欲知港)","莲花岛·牛岛·欲知岛(欲知港)","蓮花島·牛島·欲知島(欲知港)"],
+  d_yokji_only: ["욕지도(욕지항)","Yokjido (Yokji Port)","欲知島(欲知港)","欲知岛(欲知港)","欲知島(欲知港)"],
+  d_yokji_yeonhwa2: ["욕지도·연화도","Yokjido · Yeonhwado","欲知島・蓮花島","欲知岛·莲花岛","欲知島·蓮花島"],
+  d_saryang: ["사량도(금평항·내지항)","Saryangdo (Geumpyeong · Naeji Port)","沙梁島(金坪港・內池港)","沙梁岛(金坪港·内池港)","沙梁島(金坪港·內池港)"],
+  d_dara_islands: ["학림도·송도·저도·연대도·만지도","Hangnimdo · Songdo · Jeodo · Yeondaedo · Manjido","鶴林島・松島・猪島・煙台島・晚地島","鹤林岛·松岛·猪岛·烟台岛·晚地岛","鶴林島·松島·豬島·煙台島·晚地島"],
+  d_jisimdo: ["지심도(지심도항)","Jisimdo (Jisimdo Port)","知心島(知心島港)","知心岛(知心岛港)","知心島(知心島港)"],
+  d_naedo: ["내도","Naedo","內島","内岛","內島"],
+  d_jangsado: ["장사도","Jangsado","長蛇島","长蛇岛","長蛇島"],
+  d_jeodo: ["저도","Jeodo","猪島","猪岛","豬島"],
+  d_isudo: ["이수도","Isudo","利水島","利水岛","利水島"],
+  d_sinsudo: ["신수도","Sinsudo","新水島","新水岛","新水島"],
+  d_mado: ["신도·저도·마도","Sindo · Jeodo · Mado","薪島・猪島・馬島","薪岛·猪岛·马岛","薪島·豬島·馬島"],
+  d_namhae_jodo: ["조도·호도","Jodo · Hodo (Namhae)","鳥島・虎島","鸟岛·虎岛","鳥島·虎島"],
+  d_nodo: ["노도(문학의 섬)","Nodo (Island of Literature)","努島(文学の島)","努岛(文学之岛)","努島(文學之島)"],
+  d_jinhae_islands: ["우도·소쿠리섬","Udo · Sokuriseom","牛島・ソクリ島","牛岛·Sokuri岛","牛島·Sokuri島"],
+  d_jinhae2: ["연도·송도·양도·실리도","Yeondo · Songdo · Yangdo · Silrido","鳶島・松島・羊島・實里島","鸢岛·松岛·羊岛·实里岛","鳶島·松島·羊島·實里島"],
+  d_ulleung_dodong: ["울릉도(도동항)","Ulleungdo (Dodong Port)","鬱陵島(道洞港)","郁陵岛(道洞港)","鬱陵島(道洞港)"],
+  d_ulleung_sadong: ["울릉도(사동항)","Ulleungdo (Sadong Port)","鬱陵島(沙洞港)","郁陵岛(沙洞港)","鬱陵島(沙洞港)"],
+  d_ulleung_jeodong: ["울릉도(저동항)","Ulleungdo (Jeodong Port)","鬱陵島(苧洞港)","郁陵岛(苧洞港)","鬱陵島(苧洞港)"],
+  d_dokdo: ["독도(동도 접안부두)","Dokdo (Dongdo Landing Pier)","獨島(東島接岸埠頭)","独岛(东岛靠泊码头)","獨島(東島接岸埠頭)"],
+  d_gapa: ["가파도(상동항)","Gapado (Sangdong Port)","加波島(上洞港)","加波岛(上洞港)","加波島(上洞港)"],
+  d_marado: ["마라도(살레덕항·자리덕항)","Marado (Salledeok · Jarideok Port)","馬羅島(サルレドク港)","马罗岛(萨勒德港)","馬羅島(薩勒德港)"],
+  d_biyang: ["비양도","Biyangdo","飛揚島","飞扬岛","飛揚島"],
+  d_udo: ["우도(천진항·하우목동항)","Udo (Cheonjin · Haumokdong Port)","牛島(天津港・下牛目洞港)","牛岛(天津港·下牛目洞港)","牛島(天津港·下牛目洞港)"],
+  d_chuja: ["추자도(상추자항·하추자 신양항)","Chuja Islands (Sangchuja · Sinyang Port)","楸子島(上楸子・下楸子新陽港)","楸子岛(上楸子·下楸子新阳港)","楸子島(上楸子·下楸子新陽港)"],
+  d_jeju: ["제주항","Jeju Port","済州港","济州港","濟州港"],
+  d_mokpo: ["목포항","Mokpo Port","木浦港","木浦港","木浦港"],
+  d_wando: ["완도항","Wando Port","莞島港","莞岛港","莞島港"],
+  d_nokdong: ["고흥 녹동항","Goheung Nokdong Port","高興鹿洞港","高兴鹿洞港","高興鹿洞港"],
+  d_samcheonpo: ["삼천포신항","Samcheonpo New Port","三千浦新港","三千浦新港","三千浦新港"],
+  d_jindo_chuja: ["진도항·추자도·제주항","Jindo · Chuja · Jeju Port","珍島港・楸子島・済州港","珍岛港·楸子岛·济州港","珍島港·楸子島·濟州港"]
+};
+
+/* 해역(앞바다) 이름 — 20개국 */
+const KT_FZONE_NAMES = {
+  incheon: ["인천 앞바다","Incheon waters","仁川沖","仁川近海","仁川近海"],
+  yeongjong: ["영종·삼목 앞바다","Yeongjong · Sammok waters","永宗・三木沖","永宗·三木近海","永宗·三木近海"],
+  ganghwa: ["강화 서도 앞바다","Ganghwa west waters","江華西海沖","江华西海近海","江華西海近海"],
+  gyeonggi_s: ["경기 남부 서해","Southern Gyeonggi waters","京畿南部西海","京畿南部西海","京畿南部西海"],
+  deokjeok: ["덕적·자월 앞바다","Deokjeok · Jawol waters","徳積・紫月沖","德积·紫月近海","德積·紫月近海"],
+  pungdo: ["풍도·육도 앞바다","Pungdo · Yukdo waters","豊島・六島沖","丰岛·六岛近海","豐島·六島近海"],
+  baengnyeong: ["백령도 앞바다","Baengnyeongdo waters","白翎島沖","白翎岛近海","白翎島近海"],
+  yeonpyeong: ["연평도 앞바다","Yeonpyeongdo waters","延坪島沖","延坪岛近海","延坪島近海"],
+  daecheon: ["대천 앞바다","Daecheon waters","大川沖","大川近海","大川近海"],
+  oeyeondo: ["외연도 앞바다","Oeyeondo waters","外煙島沖","外烟岛近海","外煙島近海"],
+  taean: ["태안 앞바다","Taean waters","泰安沖","泰安近海","泰安近海"],
+  dangjin: ["당진 앞바다","Dangjin waters","唐津沖","唐津近海","唐津近海"],
+  gunsan: ["군산 앞바다","Gunsan waters","群山沖","群山近海","群山近海"],
+  buan: ["부안 위도 앞바다","Buan · Wido waters","扶安蝟島沖","扶安蝟岛近海","扶安蝟島近海"],
+  mokpo: ["목포 앞바다","Mokpo waters","木浦沖","木浦近海","木浦近海"],
+  heuksan: ["흑산도·홍도 앞바다","Heuksando · Hongdo waters","黑山島・紅島沖","黑山岛·红岛近海","黑山島·紅島近海"],
+  gageo: ["가거도 앞바다","Gageodo waters","可居島沖","可居岛近海","可居島近海"],
+  docho: ["비금·도초 앞바다","Bigeum · Docho waters","飛禽・都草沖","飞禽·都草近海","飛禽·都草近海"],
+  jindo: ["진도 앞바다","Jindo waters","珍島沖","珍岛近海","珍島近海"],
+  jodo: ["조도·관매도 앞바다","Jodo · Gwanmaedo waters","鳥島・觀梅島沖","鸟岛·观梅岛近海","鳥島·觀梅島近海"],
+  haenam: ["땅끝 앞바다","Ttangkkeut waters","土末沖","土末近海","土末近海"],
+  bogil: ["보길도·노화도 앞바다","Bogildo · Nohwado waters","甫吉島・蘆花島沖","甫吉岛·芦花岛近海","甫吉島·蘆花島近海"],
+  wando: ["완도 앞바다","Wando waters","莞島沖","莞岛近海","莞島近海"],
+  cheongsan: ["청산도 앞바다","Cheongsando waters","青山島沖","青山岛近海","青山島近海"],
+  yeoseo: ["여서도 앞바다","Yeoseodo waters","麗瑞島沖","丽瑞岛近海","麗瑞島近海"],
+  saengil: ["금일·생일도 앞바다","Geumil · Saengil waters","金日・生日島沖","金日·生日岛近海","金日·生日島近海"],
+  yeonggwang: ["영광 앞바다","Yeonggwang waters","霊光沖","灵光近海","靈光近海"],
+  anma: ["안마도·낙월도 앞바다","Anmado · Nakwoldo waters","鞍馬島・落月島沖","鞍马岛·落月岛近海","鞍馬島·落月島近海"],
+  yeosu: ["여수 앞바다","Yeosu waters","麗水沖","丽水近海","麗水近海"],
+  geumodo: ["금오도·개도 앞바다","Geumodo · Gaedo waters","金鰲島・介島沖","金鳌岛·介岛近海","金鰲島·介島近海"],
+  geomun: ["거문도 앞바다","Geomundo waters","巨文島沖","巨文岛近海","巨文島近海"],
+  goheung: ["고흥 녹동 앞바다","Goheung Nokdong waters","高興鹿洞沖","高兴鹿洞近海","高興鹿洞近海"],
+  tongyeong: ["통영 앞바다","Tongyeong waters","統営沖","统营近海","統營近海"],
+  yokji: ["욕지도 앞바다","Yokjido waters","欲知島沖","欲知岛近海","欲知島近海"],
+  maemuldo: ["소매물도 앞바다","Somaemuldo waters","小每勿島沖","小每勿岛近海","小每勿島近海"],
+  saryang: ["사량도 앞바다","Saryangdo waters","沙梁島沖","沙梁岛近海","沙梁島近海"],
+  geoje: ["거제 남부 앞바다","Southern Geoje waters","巨済南部沖","巨济南部近海","巨濟南部近海"],
+  sacheon: ["삼천포 앞바다","Samcheonpo waters","三千浦沖","三千浦近海","三千浦近海"],
+  namhae: ["남해 미조·노도 앞바다","Namhae Mijo · Nodo waters","南海弥助・努島沖","南海弥助·努岛近海","南海彌助·努島近海"],
+  jinhae: ["진해 앞바다","Jinhae waters","鎮海沖","镇海近海","鎮海近海"],
+  busan: ["부산 앞바다","Busan waters","釜山沖","釜山近海","釜山近海"],
+  tsushima: ["대마도 앞바다","Tsushima waters","対馬沖","对马近海","對馬近海"],
+  fukuoka: ["후쿠오카 앞바다","Fukuoka waters","福岡沖","福冈近海","福岡近海"],
+  shimonoseki: ["시모노세키 앞바다","Shimonoseki waters","下関沖","下关近海","下關近海"],
+  osaka: ["오사카 앞바다","Osaka waters","大阪沖","大阪近海","大阪近海"],
+  pohang: ["포항 앞바다","Pohang waters","浦項沖","浦项近海","浦項近海"],
+  hupo: ["후포 앞바다","Hupo waters","厚浦沖","厚浦近海","厚浦近海"],
+  ulleung: ["울릉도 앞바다","Ulleungdo waters","鬱陵島沖","郁陵岛近海","鬱陵島近海"],
+  dokdo: ["독도 앞바다","Dokdo waters","獨島沖","独岛近海","獨島近海"],
+  mukho: ["묵호 앞바다","Mukho waters","墨湖沖","墨湖近海","墨湖近海"],
+  gangneung: ["강릉 앞바다","Gangneung waters","江陵沖","江陵近海","江陵近海"],
+  sokcho: ["속초 앞바다","Sokcho waters","束草沖","束草近海","束草近海"],
+  jeju: ["제주항 앞바다","Jeju Port waters","済州港沖","济州港近海","濟州港近海"],
+  seongsan: ["성산포·우도 앞바다","Seongsanpo · Udo waters","城山浦・牛島沖","城山浦·牛岛近海","城山浦·牛島近海"],
+  moseulpo: ["모슬포 앞바다","Moseulpo waters","摹瑟浦沖","摹瑟浦近海","摹瑟浦近海"],
+  gapa: ["가파도 앞바다","Gapado waters","加波島沖","加波岛近海","加波島近海"],
+  marado: ["마라도 앞바다","Marado waters","馬羅島沖","马罗岛近海","馬羅島近海"],
+  hallim: ["한림·비양도 앞바다","Hallim · Biyangdo waters","翰林・飛揚島沖","翰林·飞扬岛近海","翰林·飛揚島近海"],
+  chuja: ["추자도 앞바다","Chuja waters","楸子島沖","楸子岛近海","楸子島近海"]
+};
+
+
+/* 운항 상태 꼬리표 (20개국) */
+const KT_FSTATUS = {
+  reg:    ["정기 운항","Regular service","定期運航","定期运营","定期營運","Chạy thường lệ","Operasi rutin","Perkhidmatan tetap","เดินเรือตามกำหนด","नियमित सेवा","Regular na biyahe","Servicio regular","Service régulier","Regelbetrieb","Servizio regolare","Serviço regular","Регулярный рейс","خدمة منتظمة","Düzenli sefer","Reguliere vaart"],
+  wx:     ["기상 따라 통제·결항","Weather cancellations possible","天候により欠航あり","天气原因可能停航","天氣因素可能停航","Có thể hủy do thời tiết","Bisa batal karena cuaca","Boleh batal kerana cuaca","อาจยกเลิกตามอากาศ","मौसम से रद्द हो सकता है","Puwedeng kanselahin sa panahon","Puede cancelarse por clima","Annulations possibles selon météo","Wetterbedingt Ausfall möglich","Possibili cancellazioni per meteo","Pode cancelar por clima","Возможна отмена из-за погоды","قد يُلغى حسب الطقس","Havaya göre iptal olabilir","Kan uitvallen bij weer"],
+  winter: ["동절기 기상·정비로 결항 잦음","Frequent winter weather/maintenance cancellations","冬季は天候・整備で欠航多め","冬季天气·检修停航较多","冬季天氣·檢修停航較多","Mùa đông hay hủy do thời tiết/bảo trì","Sering batal saat musim dingin","Kerap batal pada musim sejuk","หน้าหนาวยกเลิกบ่อย","सर्दियों में अक्सर रद्द","Madalas kanselahin sa taglamig","Cancelaciones frecuentes en invierno","Annulations fréquentes en hiver","Häufige Winterausfälle","Frequenti cancellazioni invernali","Cancelamentos frequentes no inverno","Частые отмены зимой","إلغاءات متكررة شتاءً","Kışın sık iptal","Vaak geschrapt in de winter"],
+  season: ["동절기 휴항·부정기","Winter suspension / limited sailings","冬季運休・不定期","冬季停航·不定期","冬季停航·不定期","Nghỉ mùa đông / chạy không định kỳ","Libur musim dingin / tidak teratur","Tutup musim sejuk / tidak tetap","หยุดหน้าหนาว / เที่ยวไม่ประจำ","सर्दियों में बंद / अनियमित","Walang biyahe sa taglamig / hindi regular","Suspensión invernal / irregular","Suspension hivernale / irrégulier","Winterpause / unregelmäßig","Sospensione invernale / irregolare","Suspensão no inverno / irregular","Зимнее закрытие / нерегулярно","توقف شتوي / رحلات غير منتظمة","Kış molası / düzensiz","Winterstop / onregelmatig"],
+  stop:   ["운항 중단(2026.12.31 마지막 운항)","Service ended (last sailing Dec 31, 2026)","運航終了(2026.12.31最終)","运营结束(2026.12.31最后班次)","營運結束(2026.12.31最後班次)","Ngừng chạy (chuyến cuối 31/12/2026)","Berhenti beroperasi (terakhir 31/12/2026)","Tamat perkhidmatan (terakhir 31/12/2026)","หยุดให้บริการ (เที่ยวสุดท้าย 31/12/2026)","सेवा समाप्त (अंतिम 31 दिस॰ 2026)","Natigil na (huling biyahe 31 Dis 2026)","Servicio finalizado (último 31/12/2026)","Service terminé (dernier 31/12/2026)","Eingestellt (letzte Fahrt 31.12.2026)","Servizio terminato (ultima 31/12/2026)","Serviço encerrado (último 31/12/2026)","Рейсы прекращены (последний 31.12.2026)","توقفت الخدمة (آخر رحلة 31/12/2026)","Sefer sona erdi (son 31.12.2026)","Dienst gestopt (laatste 31-12-2026)"],
+  halt:   ["현재 운항 중단 · 재개 미정","Currently suspended · restart TBA","現在運休中・再開未定","目前停运·复航未定","目前停航·復航未定","Tạm dừng · chưa rõ ngày chạy lại","Ditangguhkan · jadwal belum pasti","Ditangguh · tarikh belum pasti","หยุดชั่วคราว · ยังไม่กำหนดกลับมา","वर्तमान में बंद · पुनः आरंभ अनिश्चित","Pansamantalang itinigil · hindi pa tiyak","Suspendido · reanudación por confirmar","Suspendu · reprise non fixée","Derzeit eingestellt · Neustart offen","Sospeso · ripresa da confermare","Suspenso · retomada indefinida","Приостановлено · дата возобновления неизвестна","متوقفة حاليًا · الاستئناف غير محدد","Askıda · yeniden başlama belirsiz","Momenteel gestopt · hervatting onbekend"],
+  chk:    ["가보고싶은섬·선사 확인","Confirm with KSA / operator","KSA・船社に確認","请在KSA·船公司确认","請在KSA·船公司確認","Xác nhận với KSA/hãng tàu","Konfirmasi ke KSA/operator","Sahkan dengan KSA/pengendali","ตรวจสอบกับ KSA/ผู้ให้บริการ","KSA/ऑपरेटर से पुष्टि करें","Kumpirmahin sa KSA/operator","Confirmar con KSA/operador","Vérifier auprès de KSA/armateur","Bei KSA/Reederei prüfen","Confermare con KSA/armatore","Confirmar com KSA/operadora","Уточняйте в KSA/у перевозчика","تأكد عبر KSA/المشغّل","KSA/işletmeden teyit edin","Bevestig bij KSA/rederij"],
+  intl:   ["일부 편 국제터미널 출항","Some sailings from Int'l Terminal","一部便は国際ターミナル発","部分班次在国际码头","部分班次在國際碼頭","Một số chuyến từ bến quốc tế","Sebagian dari Terminal Internasional","Sebahagian dari Terminal Antarabangsa","บางเที่ยวออกจากอาคารระหว่างประเทศ","कुछ ट्रिप अंतरराष्ट्रीय टर्मिनल से","Ilang biyahe mula sa Int'l Terminal","Algunas salidas desde Terminal Internacional","Certains départs du terminal international","Einige ab internationalem Terminal","Alcune partenze dal terminal internazionale","Algumas partidas do terminal internacional","Часть рейсов из межд. терминала","بعض الرحلات من الصالة الدولية","Bazı seferler uluslararası terminalden","Sommige afvaarten internationaal terminal"],
+  wknd:   ["주말 일부 휴항","Some weekend sailings canceled","週末一部運休","周末部分停航","週末部分停航","Cuối tuần nghỉ một số chuyến","Akhir pekan sebagian libur","Hujung minggu sebahagian tutup","วันหยุดสุดสัปดาห์งดบางเที่ยว","सप्ताहांत कुछ ट्रिप बंद","Ilang biyahe sa weekend walang takbo","Algunos fines de semana sin servicio","Certains week-ends sans service","Manche Wochenendfahrten entfallen","Alcune corse weekend sospese","Alguns fins de semana suspensos","По выходным часть рейсов отменена","بعض رحلات عطلة الأسبوع ملغاة","Bazı hafta sonu seferleri yok","Sommige weekendafvaarten vervallen"],
+  id:     ["신분증(여권) 필수","ID (passport) required","身分証(パスポート)必須","须带身份证件(护照)","須帶身分證件(護照)","Cần giấy tờ tùy thân/hộ chiếu","Wajib KTP/paspor","Perlu ID/pasport","ต้องมีบัตรประชาชน/พาสปอร์ต","पहचान पत्र/पासपोर्ट ज़रूरी","Kailangan ng ID/pasaporte","Se requiere identificación/pasaporte","Pièce d'identité/passeport requis","Ausweis/Reisepass nötig","Serve documento/passaporto","É preciso documento/passaporte","Нужен паспорт/удостоверение","يلزم إثبات الهوية/الجواز","Kimlik/pasaport gerekli","ID/paspoort verplicht"],
+  pre:    ["출항 40분 전 발권","Ticket 40 min before departure","出航40分前までに発券","开船前40分钟取票","開船前40分鐘取票","Lấy vé trước 40 phút","Tiket 40 menit sebelum berangkat","Tiket 40 minit sebelum bertolak","ออกตั๋วก่อนออกเรือ 40 นาที","रवाना होने से 40 मिनट पहले टिकट","Kumuha ng ticket 40 min bago umalis","Ticket 40 min antes de zarpar","Billet 40 min avant le départ","Ticket 40 Min. vor Abfahrt","Biglietto 40 min prima","Bilhete 40 min antes","Билет за 40 мин до выхода","التذكرة قبل 40 دقيقة","Kalkıştan 40 dk önce bilet","Ticket 40 min voor vertrek"],
+  day:    ["당일 오전 기상 확인 후 확정","Confirmed after morning weather check","当日朝の天候確認後に確定","当天上午看天气后确定","當天上午看天氣後確定","Xác nhận sau khi kiểm tra thời tiết buổi sáng","Dipastikan setelah cek cuaca pagi","Disahkan selepas semakan cuaca pagi","ยืนยันหลังตรวจอากาศเช้าวันนั้น","उसी सुबह मौसम देखकर तय","Kukumpirmahin pagkatapos ng umagang weather check","Se confirma tras revisión matutina del clima","Confirmé après contrôle météo du matin","Wird nach Morgen-Wetterprüfung bestätigt","Confermato dopo il controllo meteo del mattino","Confirmado após checagem do tempo pela manhã","Подтверждают после утренней сводки","يُؤكد بعد فحص الطقس صباحًا","Sabah hava kontrolünden sonra kesinleşir","Bevestigd na ochtendweercheck"],
+  car:    ["차량 선적 가능","Vehicles allowed on board","車両積載可","可运车","可載車","Có thể chở xe","Bisa membawa kendaraan","Kenderaan dibenarkan","นำรถขึ้นเรือได้","वाहन साथ ले जा सकते हैं","Puwedeng isakay ang sasakyan","Se permite vehículo","Véhicule accepté","Fahrzeugmitnahme möglich","Veicoli ammessi","Aceita veículo","Можно с автомобилем","يمكن نقل السيارة","Araç alınabilir","Voertuig mee mogelijk"],
+  night:  ["야간 출항(배에서 숙박)","Overnight sailing (sleep on board)","夜行便(船内泊)","夜航(船内过夜)","夜航(船內過夜)","Chạy đêm (ngủ trên tàu)","Berangkat malam (tidur di kapal)","Berlepas malam (tidur di feri)","ออกกลางคืน (นอนบนเรือ)","रात्रि यात्रा (जहाज़ पर सोना)","Panggabing biyahe (tulog sa barko)","Salida nocturna (dormir a bordo)","Départ de nuit (nuit à bord)","Nachtfahrt (an Bord schlafen)","Partenza notturna (si dorme a bordo)","Viagem noturna (dormir a bordo)","Ночной рейс (ночёвка на борту)","رحلة ليلية (النوم على متن السفينة)","Gece seferi (gemide uyku)","Nachtvaart (slapen aan boord)"],
+  newop:  ["2027년 1월부터 운영 주체 변경","New operator from Jan 2027","2027年1月から運営主体変更","2027年1月起运营方变更","2027年1月起營運方變更","Đổi đơn vị vận hành từ 1/2027","Operator baru mulai Jan 2027","Pengendali baharu mulai Jan 2027","เปลี่ยนผู้ให้บริการตั้งแต่ ม.ค. 2027","जन॰ 2027 से नया ऑपरेटर","Bagong operator mula Ene 2027","Nuevo operador desde ene 2027","Nouvel armateur dès janv. 2027","Neuer Betreiber ab Jan. 2027","Nuovo gestore da gen 2027","Nova operadora desde jan 2027","Новый перевозчик с января 2027","مشغّل جديد من يناير 2027","Ocak 2027'den yeni işletmeci","Nieuwe rederij vanaf jan 2027"],
+  resid:  ["예약제·섬 주민 우선","Reservation / islanders first","予約制・島民優先","预约制·岛民优先","預約制·島民優先","Đặt trước · ưu tiên dân đảo","Reservasi / warga pulau didahulukan","Tempahan / penduduk pulau diutamakan","ต้องจอง · ชาวเกาะก่อน","आरक्षण / द्वीपवासी पहले","Reserbasyon / unahin ang taga-isla","Reserva / vecinos primero","Réservation / insulaires prioritaires","Reservierung / Inselbewohner zuerst","Prenotazione / isolani prima","Reserva / moradores primeiro","По записи / сначала островитяне","بالحجز / أولوية لسكان الجزيرة","Rezervasyon / adalılar önce","Reserveren / eilandbewoners eerst"],
+  offday: ["정기 휴항일 있음","Regular off-days apply","定休日あり","有定期休航日","有定期休航日","Có ngày nghỉ định kỳ","Ada hari libur rutin","Ada hari tutup tetap","มีวันหยุดประจำ","नियमित अवकाश दिन हैं","May regular na araw na walang biyahe","Hay días de descanso habituales","Jours de repos réguliers","Feste Ruhetage","Giorni di riposo fissi","Há dias fixos sem viagem","Есть постоянные дни без рейсов","توجد أيام توقف منتظمة","Düzenli sefer yok günleri var","Vaste rustdagen van toepassing"],
+  last:   ["출항 전 선사·터미널 확인","Check operator/terminal before departure","出航前に船社・ターミナル確認","出发前请向船公司/码头确认","出發前請向船公司/碼頭確認","Kiểm tra hãng tàu/bến trước khi đi","Cek operator/terminal sebelum berangkat","Semak pengendali/terminal sebelum bertolak","ตรวจสอบผู้ให้บริการ/ท่าเรือก่อนออกเดินทาง","रवाना होने से पहले ऑपरेटर/टर्मिनल जाँचें","Itanong sa operator/terminal bago umalis","Confirmar con operador/terminal antes de salir","Vérifier armateur/terminal avant de partir","Vor Abfahrt Reederei/Terminal prüfen","Verificare armatore/terminal prima","Confirmar operadora/terminal antes","Уточните у перевозчика/терминала","تحقق من المشغّل/المحطة قبل المغادرة","Kalkıştan önce işletme/terminali arayın","Check rederij/terminal voor vertrek"]
+};
+
+/* 화면 문구 (20개국) */
+const KT_FUI = {
+  all:       ["전체 8개 권역","All 8 regions","全8地域","全部8个地区","全部8個地區","Tất cả 8 vùng","Semua 8 wilayah","Semua 8 wilayah","ทั้ง 8 ภูมิภาค","सभी 8 क्षेत्र","Lahat ng 8 rehiyon","Las 8 zonas","Les 8 régions","Alle 8 Regionen","Tutte le 8 zone","Todas as 8 regiões","Все 8 районов","جميع المناطق الثماني","8 bölgenin tümü","Alle 8 regio's"],
+  tabBadge:  ["실시간 항공 · KTX · 여객선","Live flights · KTX · ferries","リアルタイム航空・KTX・フェリー","实时航班·KTX·客船","即時航班·KTX·客船","Hàng không · KTX · phà trực tiếp","Penerbangan · KTX · feri langsung","Penerbangan · KTX · feri langsung","เที่ยวบิน · KTX · เฟอร์รี่ สด","लाइव उड़ान · KTX · फ़ेरी","Live flights · KTX · ferry","Vuelos · KTX · ferris en vivo","Vols · KTX · ferries en direct","Live-Flüge · KTX · Fähren","Voli · KTX · traghetti live","Voos · KTX · balsas ao vivo","Рейсы · KTX · паромы онлайн","رحلات · KTX · عبارات مباشرة","Canlı uçuş · KTX · feribot","Live vluchten · KTX · veerboten"],
+  tabTitle:  ["전국 공항 · KTX/SRT · 전국 여객선","Airports · KTX/SRT · Ferries nationwide","全国空港・KTX/SRT・全国フェリー","全国机场·KTX/SRT·全国客船","全國機場·KTX/SRT·全國客船","Sân bay · KTX/SRT · phà toàn quốc","Bandara · KTX/SRT · feri nasional","Lapangan terbang · KTX/SRT · feri seluruh negara","สนามบิน · KTX/SRT · เฟอร์รี่ทั่วประเทศ","हवाई अड्डे · KTX/SRT · राष्ट्रीय फ़ेरी","Paliparan · KTX/SRT · pambansang ferry","Aeropuertos · KTX/SRT · ferris nacionales","Aéroports · KTX/SRT · ferries nationaux","Flughäfen · KTX/SRT · Fähren landesweit","Aeroporti · KTX/SRT · traghetti nazionali","Aeroportos · KTX/SRT · balsas nacionais","Аэропорты · KTX/SRT · паромы Кореи","المطارات · KTX/SRT · العبارات الوطنية","Havalimanları · KTX/SRT · ülke feribotları","Luchthavens · KTX/SRT · veerboten landelijk"],
+  tabSub:    ["전국 공항·KTX/SRT와 8개 권역 여객선 항로를 한곳에서. 기온·파고·바람은 Open-Meteo 실시간입니다.","Airports, KTX/SRT and ferry routes across 8 regions — live temperature, waves and wind from Open-Meteo.","全国の空港・KTX/SRTと8地域のフェリー航路を一か所に。気温・波高・風はOpen-Meteoのリアルタイムです。","全国机场·KTX/SRT与8大地区客船航线一览。气温·浪高·风为Open-Meteo实时数据。","全國機場·KTX/SRT與8大地區客船航線一覽。氣溫·浪高·風為Open-Meteo即時資料。","Sân bay, KTX/SRT và tuyến phà 8 vùng — nhiệt độ, sóng, gió trực tiếp từ Open-Meteo.","Bandara, KTX/SRT, dan rute feri 8 wilayah — suhu, ombak, angin langsung dari Open-Meteo.","Lapangan terbang, KTX/SRT dan laluan feri 8 wilayah — suhu, ombak, angin langsung Open-Meteo.","สนามบิน · KTX/SRT และเส้นทางเรือ 8 ภูมิภาค — อุณหภูมิ คลื่น ลม สดจาก Open-Meteo","हवाई अड्डे · KTX/SRT और 8 क्षेत्रों की फ़ेरी — तापमान, लहर, हवा Open-Meteo से लाइव","Paliparan · KTX/SRT at ruta ng ferry sa 8 rehiyon — live na temperatura, alon at hangin mula sa Open-Meteo","Aeropuertos · KTX/SRT y rutas de ferry de 8 zonas — temperatura, olas y viento en vivo de Open-Meteo","Aéroports · KTX/SRT et lignes de ferry de 8 régions — température, vagues et vent en direct via Open-Meteo","Flughäfen · KTX/SRT und Fähren in 8 Regionen — Temperatur, Wellen und Wind live von Open-Meteo","Aeroporti · KTX/SRT e rotte traghetti di 8 zone — temperatura, onde e vento live da Open-Meteo","Aeroportos · KTX/SRT e rotas de balsa de 8 regiões — temperatura, ondas e vento ao vivo do Open-Meteo","Аэропорты · KTX/SRT и паромы 8 регионов — температура, волны и ветер онлайн с Open-Meteo","المطارات · KTX/SRT وطرق العبارات في 8 مناطق — الحرارة والأمواج والريح مباشرة من Open-Meteo","Havalimanları · KTX/SRT ve 8 bölge feribot hattı — sıcaklık, dalga, rüzgâr Open-Meteo'dan canlı","Luchthavens · KTX/SRT en veerboten in 8 regio's — temperatuur, golven en wind live via Open-Meteo"],
+  modeAir:   ["✈️ 전국 15개 공항","✈️ 15 Airports","✈️ 全国15空港","✈️ 全国15座机场","✈️ 全國15座機場","✈️ 15 sân bay","✈️ 15 bandara","✈️ 15 lapangan terbang","✈️ 15 สนามบิน","✈️ 15 हवाई अड्डे","✈️ 15 paliparan","✈️ 15 aeropuertos","✈️ 15 aéroports","✈️ 15 Flughäfen","✈️ 15 aeroporti","✈️ 15 aeroportos","✈️ 15 аэропортов","✈️ 15 مطارًا","✈️ 15 havalimanı","✈️ 15 luchthavens"],
+  modeKtx:   ["🚄 KTX · SRT 주요역","🚄 KTX · SRT Stations","🚄 KTX・SRT主要駅","🚄 KTX·SRT主要车站","🚄 KTX·SRT主要車站","🚄 Ga KTX · SRT","🚄 Stasiun KTX · SRT","🚄 Stesen KTX · SRT","🚄 สถานี KTX · SRT","🚄 KTX · SRT प्रमुख स्टेशन","🚄 Mga istasyon ng KTX · SRT","🚄 Estaciones KTX · SRT","🚄 Gares KTX · SRT","🚄 KTX- · SRT-Bahnhöfe","🚄 Stazioni KTX · SRT","🚄 Estações KTX · SRT","🚄 Станции KTX · SRT","🚄 محطات KTX · SRT","🚄 KTX · SRT istasyonları","🚄 KTX · SRT-stations"],
+  modeFerry: ["⛴️ 전국 여객선 · 섬 항로","⛴️ Ferries & island routes","⛴️ 全国フェリー・島航路","⛴️ 全国客船·岛屿航线","⛴️ 全國客船·島嶼航線","⛴️ Phà & tuyến đảo toàn quốc","⛴️ Feri & rute pulau","⛴️ Feri & laluan pulau","⛴️ เฟอร์รี่และเส้นทางเกาะทั่วประเทศ","⛴️ राष्ट्रीय फ़ेरी और द्वीप मार्ग","⛴️ Pambansang ferry at rutang isla","⛴️ Ferris y rutas de islas","⛴️ Ferries et lignes d'îles","⛴️ Fähren & Inselrouten","⛴️ Traghetti e rotte delle isole","⛴️ Balsas e rotas de ilhas","⛴️ Паромы и островные маршруты","⛴️ العبارات وطرق الجزر","⛴️ Ülke feribotları ve ada rotaları","⛴️ Veerboten & eilandroutes"],
+  topBadge:  ["실시간 여객선 예매 · 통제 확인","Live ferry booking & weather control","リアルタイム予約・欠航確認","实时客船预订·管制确认","即時客船預訂·管制確認","Đặt vé phà & kiểm tra lệnh cấm trực tiếp","Pemesanan feri & cek pembatalan langsung","Tempahan feri & semakan pembatalan langsung","จองเรือและตรวจสอบการหยุดเดินเรือสด","लाइव फ़ेरी बुकिंग व नियंत्रण जाँच","Live na booking at kontrol ng ferry","Reserva y control de ferris en vivo","Réservation et contrôle des ferries en direct","Live-Buchung & Fahrtkontrolle","Prenotazione e controlli traghetti live","Reserva e controle de balsas ao vivo","Бронирование и статус паромов онлайн","حجز العبارات ومراقبة الرحلات مباشرة","Canlı feribot rezervasyonu ve kontrol","Live boeken & vaarcontrole"],
+  topBody:   ["여객선은 해상 기상(풍랑주의보·안개)에 따라 당일 결항·통제가 잦습니다. 기온·파고·바람은 실시간 수치이며, 실제 출항·통제·결항은 아래 공식 사이트에서 확인하세요.","Ferry sailings change daily with sea weather (wind advisories, fog). Temperature, waves and wind are live readings — check real departures and cancellations on the official sites below.","フェリーは海上気象（風浪注意報・霧）で当日欠航が多くなります。気温・波高・風はリアルタイム値、実際の運航は下の公式サイトで確認してください。","客船受海上天气（风浪预警、大雾）影响常当日停航。气温·浪高·风为实时读数，实际开航与停航请以下方官方网站为准。","客船受海上天氣（風浪預警、大霧）影響常當日停航。氣溫·浪高·風為即時讀數，實際開航與停航請以下方官方網站為準。","Phà hay hủy trong ngày do thời tiết biển (cảnh báo sóng, sương mù). Nhiệt độ, sóng, gió là số liệu trực tiếp — hãy xem lịch chạy thực tế ở các trang chính thức bên dưới.","Kapal feri sering batal saat cuaca laut buruk. Suhu, ombak, angin adalah data langsung — cek jadwal nyata di situs resmi di bawah.","Feri kerap batal pada cuaca laut buruk. Suhu, ombak, angin data langsung — semak jadual sebenar di laman rasmi di bawah.","เรือเฟอร์รี่อาจยกเลิกตามอากาศทะเล (คลื่นลมแรง หมอก) อุณหภูมิ คลื่น ลม เป็นค่าสด ตรวจสอบการเดินเรือจริงที่เว็บทางการด้านล่าง","समुद्री मौसम के कारण फ़ेरी उसी दिन रद्द होती है। तापमान, लहर, हवा लाइव हैं — वास्तविक परिचालन नीचे आधिकारिक साइट पर देखें।","Madalas kanselahin ang feri tuwing masama ang panahon sa dagat. Live ang temperatura, alon at hangin — tingnan ang totoong biyahe sa opisyales na sitio sa ibaba.","Las balsas se cancelan a menudo por el tiempo marino. Temperatura, olas y viento son datos en vivo: comprueba salidas reales en las webs oficiales de abajo.","Les ferries sont souvent annulés selon la météo marine. Température, vagues et vent sont des mesures en direct : vérifiez les départs réels sur les sites officiels ci-dessous.","Fähren fallen bei Seewetter (Sturmwarnung, Nebel) oft am selben Tag aus. Temperatur, Wellen und Wind sind Live-Werte — echte Abfahrten auf den offiziellen Seiten unten prüfen.","I traghetti vengono spesso cancellati per il meteo marino. Temperatura, onde e vento sono dati live: controlla le partenze reali sui siti ufficiali qui sotto.","As balsas são canceladas com frequência pelo tempo no mar. Temperatura, ondas e vento são dados ao vivo — confira partidas reais nos sites oficiais abaixo.","Паромы часто отменяют в день рейса из-за морской погоды. Температура, волны и ветер — онлайн-данные; реальные рейсы смотрите на официальных сайтах ниже.","تُلغى رحلات العبارات غالبًا بسبب طقس البحر. الحرارة والأمواج والريح قراءات مباشرة — تحقق من الرحلات الفعلية في المواقع الرسمية أدناه.","Feribotlar deniz havası nedeniyle aynı gün iptal olabilir. Sıcaklık, dalga, rüzgâr canlı veridir — gerçek seferleri aşağıdaki resmi sitelerden kontrol edin.","Veerboten vallen vaak dezelfde dag uit door weer op zee. Temperatuur, golven en wind zijn live metingen — check echte afvaarten op de officiële sites hieronder."],
+  btnBook:   ["🚢 가보고싶은섬 예매·운항","🚢 KSA Ferry booking & status","🚢 KSA予約・運航状況","🚢 KSA预订·运航","🚢 KSA預訂·運航","🚢 Đặt vé & lịch chạy KSA","🚢 Pesan & status feri KSA","🚢 Tempahan & status feri KSA","🚢 จองตั๋วและสถานะเรือ KSA","🚢 KSA फ़ेरी बुकिंग व स्थिति","🚢 Booking at status ng KSA","🚢 Reserva y estado KSA","🚢 Réservation et statut KSA","🚢 KSA-Buchung & Status","🚢 Prenotazione e stato KSA","🚢 Reserva e status KSA","🚢 Бронирование и статус KSA","🚢 حجز وحالة KSA","🚢 KSA bilet ve sefer durumu","🚢 KSA-boeking & status"],
+  btnControl:["🌊 전국 항로 통제현황","🌊 Daily control status nationwide","🌊 全国航路の運航状況","🌊 全国航线管制现况","🌊 全國航線管制現況","🌊 Tình trạng kiểm soát toàn quốc","🌊 Status penghentian nasional","🌊 Status kawalan seluruh negara","🌊 สถานะการหยุดเดินเรือทั่วประเทศ","🌊 राष्ट्रीय मार्ग नियंत्रण स्थिति","🌊 Pambansang status ng kontrol","🌊 Estado de controles nacional","🌊 État des restrictions national","🌊 Landesweiter Sperrstatus","🌊 Stato dei divieti nazionale","🌊 Status de interdições nacional","🌊 Статус ограничений по стране","🌊 حالة القيود على مستوى البلاد","🌊 Ülke geneli sefer durumu","🌊 Landelijke vaarstatus"],
+  seaRule:   ["참고 기준: 파고 2.0m↑ 또는 바람 10m/s↑ 주의 · 3.0m↑ 또는 14m/s↑ 강함 — 공식 기상특보·출항통제를 대신하지 않습니다.","Guide only: waves ≥2.0 m or wind ≥10 m/s = caution; ≥3.0 m or ≥14 m/s = rough — not a substitute for official warnings or sailing bans.","目安：波高2.0m以上または風速10m/s以上で注意、3.0m以上または14m/s以上で強風浪 — 公式の気象警報・欠航判断の代わりではありません。","参考标准：浪高2.0m↑或风速10m/s↑注意，3.0m↑或14m/s↑强 — 不替代官方气象预警与停航管制。","參考標準：浪高2.0m↑或風速10m/s↑注意，3.0m↑或14m/s↑強 — 不替代官方氣象預警與停航管制。","Tham khảo: sóng ≥2,0m hoặc gió ≥10m/s là chú ý; ≥3,0m hoặc ≥14m/s là mạnh — không thay thế cảnh báo chính thức.","Acuan: ombak ≥2,0m atau angin ≥10m/s = waspada; ≥3,0m atau ≥14m/s = kuat — bukan pengganti peringatan resmi.","Panduan: ombak ≥2.0m atau angin ≥10m/s = hati-hati; ≥3.0m atau ≥14m/s = kuat — bukan pengganti amaran rasmi.","เกณฑ์อ้างอิง: คลื่น ≥2.0 ม. หรือลม ≥10 ม./วิ = ระวัง; ≥3.0 ม. หรือ ≥14 ม./วิ = แรง — ไม่ทดแทนประกาศทางการ","मार्गदर्शन: लहर ≥2.0m या हवा ≥10m/s = सावधानी; ≥3.0m या ≥14m/s = तेज़ — आधिकारिक चेतावनी का विकल्प नहीं","Gabay lamang: alon ≥2.0m o hangin ≥10m/s = mag-ingat; ≥3.0m o ≥14m/s = malakas — hindi kapalit ng opisyal na babala.","Guía: olas ≥2,0 m o viento ≥10 m/s = precaución; ≥3,0 m o ≥14 m/s = fuerte — no sustituye avisos oficiales.","Repère : vagues ≥2,0 m ou vent ≥10 m/s = prudence ; ≥3,0 m ou ≥14 m/s = fort — ne remplace pas les avis officiels.","Orientierung: Wellen ≥2,0 m oder Wind ≥10 m/s = Vorsicht; ≥3,0 m oder ≥14 m/s = stark — ersetzt keine amtlichen Warnungen.","Riferimento: onde ≥2,0 m o vento ≥10 m/s = cautela; ≥3,0 m o ≥14 m/s = forte — non sostituisce gli avvisi ufficiali.","Referência: ondas ≥2,0 m ou vento ≥10 m/s = atenção; ≥3,0 m ou ≥14 m/s = forte — não substitui avisos oficiais.","Ориентир: волны ≥2,0 м или ветер ≥10 м/с — осторожно; ≥3,0 м или ≥14 м/с — сильно; не заменяет официальные предупреждения.","للإرشاد: أمواج ≥2.0م أو ريح ≥10م/ث = حذر؛ ≥3.0م أو ≥14م/ث = شديد — لا يغني عن التحذيرات الرسمية.","Bilgi: dalga ≥2,0 m veya rüzgâr ≥10 m/s = dikkat; ≥3,0 m veya ≥14 m/s = sert — resmî uyarıların yerine geçmez.","Richtlijn: golven ≥2,0 m of wind ≥10 m/s = let op; ≥3,0 m of ≥14 m/s = ruw — geen vervanging voor officiële waarschuwingen."],
+  at:        ["{t} 기준","As of {t}","{t} 時点","{t} 更新","{t} 更新","Cập nhật {t}","Per {t}","Setakat {t}","ข้อมูล {t}","{t} तक","{t} ngayon","Datos {t}","Màj {t}","Stand {t}","Dati {t}","Até {t}","На {t}","حتى {t}","{t} itibarıyla","Stand {t}"],
+  refresh:   ["실시간 해상·기온 새로고침","Refresh live sea & temperature","海況・気温を今すぐ更新","立即刷新海况·气温","立即重新整理海況·氣溫","Tải lại số liệu biển & nhiệt độ","Muat ulang data laut & suhu","Muat semula data laut & suhu","รีเฟรชสภาพทะเลและอุณหภูมิ","समुद्र व तापमान ताज़ा करें","I-refresh ang dagat at temperatura","Actualizar mar y temperatura","Actualiser mer et température","Meer & Temperatur aktualisieren","Aggiorna mare e temperatura","Atualizar mar e temperatura","Обновить море и температуру","تحديث بيانات البحر والحرارة","Deniz ve sıcaklığı yenile","Zee & temperatuur verversen"],
+  refreshing:["↻ 갱신 중…","↻ Updating…","↻ 更新中…","↻ 更新中…","↻ 更新中…","↻ Đang cập nhật…","↻ Memperbarui…","↻ Mengemas kini…","↻ กำลังอัปเดต…","↻ अपडेट हो रहा है…","↻ Ina-update…","↻ Actualizando…","↻ Actualisation…","↻ Aktualisiere…","↻ Aggiornamento…","↻ Atualizando…","↻ Обновление…","↻ جارٍ التحديث…","↻ Güncelleniyor…","↻ Bijwerken…"],
+  calm:      ["잔잔","Calm","穏やか","平静","平靜","Êm ả","Tenang","Tenang","สงบ","शांत","Kalmado","Tranquilo","Calme","Ruhig","Calmo","Calmo","Спокойно","هادئ","Sakin","Rustig"],
+  warn:      ["주의","Caution","注意","注意","注意","Chú ý","Waspada","Hati-hati","ระวัง","सावधानी","Mag-ingat","Precaución","Prudence","Vorsicht","Cautela","Atenção","Осторожно","حذر","Dikkat","Let op"],
+  rough:     ["강함","Rough","強風浪","强","強","Mạnh","Kuat","Kuat","แรง","तेज़","Malakas","Fuerte","Fort","Stark","Forte","Forte","Сильно","شديد","Sert","Ruw"],
+  loading:   ["실시간 해상·기온 불러오는 중…","Loading live sea & temperature…","海況・気温を読み込み中…","正在获取海况·气温…","正在取得海況·氣溫…","Đang tải dữ liệu biển & nhiệt độ…","Memuat data laut & suhu…","Memuatkan data laut & suhu…","กำลังโหลดข้อมูลทะเลและอุณหภูมิ…","समुद्र व तापमान लोड हो रहा है…","Kinukuha ang dagat at temperatura…","Cargando mar y temperatura…","Chargement mer et température…","Meer & Temperatur werden geladen…","Caricamento mare e temperatura…","Carregando mar e temperatura…","Загрузка данных моря…","جارٍ تحميل بيانات البحر والحرارة…","Deniz ve sıcaklık yükleniyor…","Zee & temperatuur laden…"],
+  dep:       ["출발 {t}","Departs {t}","発 {t}","开 {t}","開 {t}","Đi {t}","Berangkat {t}","Bertolak {t}","ออก {t}","प्रस्थान {t}","Aalis {t}","Sale {t}","Départ {t}","Abfahrt {t}","Partenze {t}","Saída {t}","Отправление {t}","الإقلاع {t}","Kalkış {t}","Vertrek {t}"],
+  rtn:       ["하루 {n}왕복","{n} round trips/day","1日{n}往復","每天{n}个往返","每天{n}個往返","{n} chuyến khứ hồi/ngày","{n} kali pulang-pergi/hari","{n} kali pergi-balik/hari","วันละ {n} เที่ยวไป-กลับ","दिन में {n} आना-जाना","{n} balikan/araw","{n} viajes de ida y vuelta/día","{n} allers-retours/jour","{n} Rundfahrten/Tag","{n} andate e ritorno/giorno","{n} idas e voltas/dia","{n} рейсов туда-обратно/день","{n} رحلة ذهابًا وإيابًا يوميًا","Günde {n} gidiş-dönüş","{n} retourtjes per dag"],
+  rt1:       ["하루 1왕복","1 round trip/day","1日1往復","每天1个往返","每天1個往返","1 chuyến khứ hồi/ngày","1 kali pulang-pergi/hari","1 kali pergi-balik/hari","วันละ 1 เที่ยวไป-กลับ","दिन में 1 आना-जाना","1 balikan/araw","1 viaje de ida y vuelta/día","1 aller-retour/jour","1 Rundfahrt/Tag","1 andata e ritorno/giorno","1 ida e volta/dia","1 рейс туда-обратно/день","رحلة ذهاب وإياب واحدة يوميًا","Günde 1 gidiş-dönüş","1 retourtje per dag"],
+  own:       ["하루 {n}편","{n} sailings/day","1日{n}便","每天{n}班","每天{n}班","{n} chuyến/ngày","{n} keberangkatan/hari","{n} perjalanan/hari","วันละ {n} เที่ยว","दिन में {n} ट्रिप","{n} biyahe/araw","{n} salidas/día","{n} départs/jour","{n} Abfahrten/Tag","{n} partenze/giorno","{n} partidas/dia","{n} рейсов/день","{n} رحلة يوميًا","Günde {n} sefer","{n} afvaarten per dag"],
+  ow1:       ["하루 1편","1 sailing/day","1日1便","每天1班","每天1班","1 chuyến/ngày","1 keberangkatan/hari","1 perjalanan/hari","วันละ 1 เที่ยว","दिन में 1 ट्रिप","1 biyahe/araw","1 salida/día","1 départ/jour","1 Abfahrt/Tag","1 partenza/giorno","1 partida/dia","1 рейс/день","رحلة واحدة يوميًا","Günde 1 sefer","1 afvaart per dag"],
+  varF:      ["계절·기상 변동","Seasonal / weather-dependent","季節・天候で変動","随季节·天气变动","隨季節·天氣變動","Đổi theo mùa/thời tiết","Berubah menurut musim/cuaca","Berubah ikut musim/cuaca","เปลี่ยนตามฤดู/อากาศ","मौसम-मौसम के अनुसार","Nagbabago sa panahon/panahon","Varía según temporada/clima","Variable selon saison/météo","Saisonal / wetterabhängig","Varia con stagione/meteo","Varia por estação/clima","Зависит от сезона/погоды","يتغير حسب الموسم والطقس","Mevsime/havaya göre değişir","Wisselt per seizoen/weer"],
+  durH:      ["{h}시간 {m}분","{h}h {m}m","{h}時間{m}分","{h}小时{m}分","{h}小時{m}分","{h} giờ {m} phút","{h} jam {m} mnt","{h} jam {m} min","{h} ชม. {m} น.","{h} घं॰ {m} मि॰","{h} oras {m} min","{h} h {m} min","{h} h {m} min","{h} Std. {m} Min.","{h} h {m} min","{h} h {m} min","{h} ч {m} мин","{h} س {m} د","{h} sa {m} dk","{h} u {m} min"],
+  durH0:     ["{h}시간","{h} h","{h}時間","{h}小时","{h}小時","{h} giờ","{h} jam","{h} jam","{h} ชม.","{h} घं॰","{h} oras","{h} h","{h} h","{h} Std.","{h} h","{h} h","{h} ч","{h} س","{h} sa","{h} u"],
+  durM:      ["{n}분","{n} min","{n}分","{n}分钟","{n}分鐘","{n} phút","{n} mnt","{n} min","{n} นาที","{n} मि॰","{n} min","{n} min","{n} min","{n} Min.","{n} min","{n} min","{n} мин","{n} د","{n} dk","{n} min"],
+  book:      ["🎫 시간표·예매","🎫 Times & booking","🎫 時刻表・予約","🎫 时刻表·预订","🎫 時刻表·預訂","🎫 Giờ tàu & đặt vé","🎫 Jadwal & pesan","🎫 Jadual & tempah","🎫 ตารางเวลาและจอง","🎫 समय व बुकिंग","🎫 Oras at booking","🎫 Horarios y reserva","🎫 Horaires et réservation","🎫 Fahrplan & buchen","🎫 Orari e prenotazione","🎫 Horários e reserva","🎫 Расписание и билеты","🎫 الجدول والحجز","🎫 Sefer ve bilet","🎫 Tijden & boeken"],
+  approx:    ["약 {d}","approx. {d}","約{d}","约{d}","約{d}","khoảng {d}","±{d}","±{d}","ประมาณ {d}","लगभग {d}","mga {d}","aprox. {d}","env. {d}","ca. {d}","circa {d}","cerca de {d}","ок. {d}","نحو {d}","yakl. {d}","ca. {d}"],
+  isleTitle: ["🏝️ 섬 여행","🏝️ Island Travel","🏝️ 島めぐり","🏝️ 海岛旅行","🏝️ 島嶼旅行","🏝️ Du lịch đảo","🏝️ Jelajah pulau","🏝️ Pulau-pulau","🏝️ เที่ยวเกาะ","🏝️ द्वीप यात्रा","🏝️ Islang biyahe","🏝️ Viaje a islas","🏝️ Voyage insulaire","🏝️ Inseltrips","🏝️ Viaggio nelle isole","🏝️ Viagem às ilhas","🏝️ Островные поездки","🏝️ رحلات الجزر","🏝️ Ada turu","🏝️ Eilandtrips"],
+  isleSub:   ["권역을 누르면 여객선 탭의 해당 권역으로 바로 갑니다.","Tap a region to open that ferry region right away.","地域をタップするとフェリータブの該当地域へすぐ移動します。","点地区可直接打开客船页的该地区。","點地區可直接開啟客船頁的該地區。","Chạm vùng để mở ngay khu vực đó trong tab phà.","Ketuk wilayah untuk langsung membuka wilayah feri itu.","Ketik wilayah untuk terus membuka wilayah feri itu.","แตะภูมิภาคเพื่อไปยังภูมิภาคนั้นในแท็บเรือทันที","क्षेत्र दबाकर सीधे फ़ेरी टैब के उस क्षेत्र में जाएँ।","I-tap ang rehiyon para buksan agad ang rehiyon ng ferry.","Toca una zona para abrir esa zona de ferris.","Touchez une région pour ouvrir cette zone de ferries.","Tippe auf eine Region, um sie im Fähren-Tab zu öffnen.","Tocca una zona per aprire quella zona dei traghetti.","Toque numa região para abrir essa zona de balsas.","Нажмите район, чтобы открыть его во вкладке паромов.","اضغط منطقة لفتحها فورًا في تبويب العبارات.","Bölgeye dokunun, feribot sekmesinde o bölge açılır.","Tik op een regio om die direct in het veerboot-tabblad te openen."],
+  isleRec:   ["추천 섬 여행","Recommended island trips","おすすめ島旅","推荐海岛行程","推薦島嶼行程","Chuyến đảo gợi ý","Rekomendasi pulau","Cadangan pulau","เกาะแนะนำ","सुझाए द्वीप","Inirerekomendang isla","Islas recomendadas","Îles recommandées","Insel-Empfehlungen","Isole consigliate","Ilhas recomendadas","Рекомендуемые острова","جزر مقترحة","Önerilen adalar","Aanbevolen eilanden"],
+  isleGo:    ["여객선 보기 ›","See ferries ›","フェリーを見る ›","看客船 ›","看客船 ›","Xem phà ›","Lihat feri ›","Lihat feri ›","ดูเรือ ›","फ़ेरी देखें ›","Tingnan ang ferry ›","Ver ferris ›","Voir les ferries ›","Fähren öffnen ›","Vedi traghetti ›","Ver balsas ›","К паромам ›","عرض العبارات ›","Feribotlara bak ›","Bekijk veerboten ›"],
+  isleNote:  ["기온·파고·바람 Open-Meteo 실시간(10분 갱신) · 실제 출항·통제는 가보고싶은섬·선사 확인","Temp, waves & wind live from Open-Meteo (10-min refresh) · check real sailings with KSA/operators","気温・波高・風はOpen-Meteoリアルタイム（10分更新）・実際の運航はKSA/船社に確認","气温·浪高·风为Open-Meteo实时(10分钟更新)·实际开航请向KSA/船公司确认","氣溫·浪高·風為Open-Meteo即時(10分鐘更新)·實際開航請向KSA/船公司確認","Nhiệt độ, sóng, gió trực tiếp từ Open-Meteo (10 phút) · lịch thực tế xem tại KSA/hãng tàu","Suhu, ombak, angin langsung Open-Meteo (10 mnt) · jadwal nyata di KSA/operator","Suhu, ombak, angin langsung Open-Meteo (10 min) · jadual sebenar di KSA/pengendali","อุณหภูมิ คลื่น ลม สดจาก Open-Meteo (ทุก 10 นาที) · การเดินเรือจริงตรวจที่ KSA/ผู้ให้บริการ","तापमान, लहर, हवा Open-Meteo से लाइव (10 मिनट) · असली परिचालन KSA/ऑपरेटर से पूछें","Live na temperatura, alon at hangin mula Open-Meteo (10 min) · totoong biyahe sa KSA/operator","Temperatura, olas y viento en vivo de Open-Meteo (10 min) · salidas reales con KSA/operadores","Température, vagues et vent en direct via Open-Meteo (10 min) · départs réels auprès de KSA/armateurs","Temperatur, Wellen, Wind live von Open-Meteo (10 Min.) · echte Fahrten bei KSA/Reedereien","Temperatura, onde e vento live da Open-Meteo (10 min) · partenze reali con KSA/armatori","Temperatura, ondas e vento ao vivo do Open-Meteo (10 min) · partidas reais na KSA/operadora","Температура, волны и ветер онлайн с Open-Meteo (10 мин) · реальные рейсы у KSA/перевозчиков","الحرارة والأمواج والريح مباشرة من Open-Meteo (كل 10 دقائق) · الرحلات الفعلية عبر KSA/المشغّل","Sıcaklık, dalga, rüzgâr Open-Meteo'dan canlı (10 dk) · gerçek seferler KSA/işletmede","Temperatuur, golven en wind live via Open-Meteo (10 min) · echte afvaarten bij KSA/rederijen"]
+};
+
+
+/* 항구·섬별 특산물 · 대표 관광지 · 향토음식 (검증된 지역 특산·공식 명소·대표 향토음식 위주, 민간 상호명 없음)
+   각 항목 [ko, en, ja, zh, zhTW] */
+const KT_FLOCAL = {
+  baengnyeong: { s:["까나리액젓·다시마","Sand lance fish sauce · kelp","カナリエキス・昆布","玉筋鱼酱·海带","玉筋魚醬·海帶"], a:["두무진·사곶해변·심청각","Dumujin cliffs · Sagot beach · Simcheong Pavilion","頭武津・沙串海辺・沈清閣","头武津·沙串海边·沈清阁","頭武津·沙串海邊·沈清閣"], f:["메밀냉면·짠지떡·까나리회무침","Buckwheat cold noodles · jjanji rice cake · sand lance salad","メミル冷麺・チャンジ餅・カナリ和え","荞麦冷面·腌菜糕·玉筋鱼凉拌","蕎麥冷麵·醃菜糕·玉筋魚涼拌"] },
+  daecheong: { s:["낙지·김","Octopus · laver","タコ・海苔","章鱼·紫菜","章魚·紫菜"], a:["대청도 옥죽동·농여백사장","Okjukdong valley · Nongyeo white sand beach","大青島玉竹洞・農余白砂場","大青岛玉竹洞·农余白沙场","大青島玉竹洞·農余白沙場"], f:["낙지젓·해물칼국수","Salted octopus · seafood noodle soup","タコ塩辛・海鮮カルグクス","章鱼酱·海鲜刀削面","章魚醬·海鮮刀削麵"] },
+  yeonpyeong: { s:["꽃게·새우젓","Blue crab · salted shrimp","ワタリガニ・アミエビ塩辛","梭子蟹·虾酱","梭子蟹·蝦醬"], a:["연평도 평화공원·등대","Yeonpyeong Peace Park · lighthouse","延坪島平和公園・灯台","延坪岛和平公园·灯塔","延坪島和平公園·燈塔"], f:["꽃게탕·게장백반","Crab stew · crab set meal","カニ鍋・カニ定食","蟹汤·酱蟹套餐","蟹湯·醬蟹套餐"] },
+  deokjeok: { s:["포도·바지락","Grapes · clams","ブドウ・アサリ","葡萄·蛤蜊","葡萄·蛤蜊"], a:["비조봉·서포리해변","Bijobong peak · Seopori beach","飛鳥峰・西浦里海辺","飞鸟峰·西浦里海边","飛鳥峰·西浦里海邊"], f:["바지락칼국수·조개구이","Clam noodle soup · grilled shellfish","アサリカルグクス・貝焼き","蛤蜊刀削面·烤贝","蛤蜊刀削麵·烤貝"] },
+  jawol: { s:["낙지·새우","Octopus · shrimp","タコ・エビ","章鱼·虾","章魚·蝦"], a:["자월도 해변·승봉도·이작도","Jawoldo beach · Seungbongdo · Ijakdo","紫月島海辺・昇鳳島・伊作島","紫月岛海边·升凤岛·伊作岛","紫月島海邊·昇鳳島·伊作島"], f:["조개구이·낙지볶음","Grilled shellfish · spicy octopus","貝焼き・タコ炒め","烤贝·辣炒章鱼","烤貝·辣炒章魚"] },
+  gulup: { s:["멸치·굴","Anchovy · oysters","カタクチイワシ・カキ","鳀鱼·牡蛎","鯷魚·牡蠣"], a:["굴업도 개머리언덕·백아도","Gureopdo Gaemeori hill · Baegado","屈業島ケモリ丘・白牙島","屈业岛开头丘·白牙岛","屈業島開頭丘·白牙島"], f:["멸치회무침·바지락죽","Anchovy salad · clam porridge","イワシ和え・アサリ粥","鳀鱼凉拌·蛤蜊粥","鯷魚涼拌·蛤蜊粥"] },
+  pungdo: { s:["멸치·젓갈","Anchovy · salted seafood","イワシ・塩辛","鳀鱼·鱼酱","鯷魚·魚醬"], a:["풍도 해안절경","Pungdo coastal scenery","豊島の海岸美","丰岛海岸绝景","豐島海岸絕景"], f:["멸치쌈밥·젓갈백반","Anchovy wrap rice · jeotgal set","イワシ包み飯・塩辛定食","鳀鱼包饭·鱼酱套餐","鯷魚包飯·魚醬套餐"] },
+  jangbong: { s:["포도·젓갈","Grapes · salted seafood","ブドウ・塩辛","葡萄·鱼酱","葡萄·魚醬"], a:["옹암해변·장봉도 둘레길","Ongam beach · Jangbongdo trail","甕岩海辺・長峰島散策路","瓮岩海边·长峰岛步道","甕岩海邊·長峰島步道"], f:["바지락칼국수·해물파전","Clam noodle soup · seafood pancake","アサリカルグクス・海鮮チヂミ","蛤蜊刀削面·海鲜葱饼","蛤蜊刀削麵·海鮮蔥餅"] },
+  seodo: { s:["강화 순무·새우젓","Ganghwa turnip · salted shrimp","江華カブ・アミエビ塩辛","江华芜菁·虾酱","江華蕪菁·蝦醬"], a:["주문도 둘레길·볼음도 은행나무","Jumundo trail · Boleumdo ginkgo","注文島散策路・乶音島銀杏","注文岛步道·乶音岛银杏","注文島步道·乶音島銀杏"], f:["새우젓국밥·순무김치","Salted shrimp soup · turnip kimchi","アミエビクッパ・カブキムチ","虾酱汤饭·芜菁泡菜","蝦醬湯飯·蕪菁泡菜"] },
+  gyeonggi: { s:["포도·어리굴젓","Grapes · oyster jeotgal","ブドウ・カキ塩辛","葡萄·牡蛎酱","葡萄·牡蠣醬"], a:["국화도 등대·입파도","Gukhwado lighthouse · Ippado","菊花島灯台・笠波島","菊花岛灯塔·笠波岛","菊花島燈塔·笠波島"], f:["조개구이·바지락칼국수","Grilled shellfish · clam noodle soup","貝焼き・アサリカルグクス","烤贝·蛤蜊刀削面","烤貝·蛤蜊刀削麵"] },
+  daecheon: { s:["보령 머드·대하·새우젓","Boryeong mud · prawn · salted shrimp","保寧マッド・大エビ・アミ塩辛","保宁泥浆·大虾·虾酱","保寧泥漿·大蝦·蝦醬"], a:["대천해수욕장·무창포해수욕장","Daecheon beach · Muchangpo beach","大川海水浴場・武昌浦海水浴場","大川海水浴场·武昌浦海水浴场","大川海水浴場·武昌浦海水浴場"], f:["대하소금구이·꽃게탕","Salt-grilled prawn · crab stew","大エビ塩焼き・カニ鍋","盐烤大虾·蟹汤","鹽烤大蝦·蟹湯"] },
+  oeyeondo: { s:["새우젓·밴댕이","Salted shrimp · sardine","アミ塩辛・サッパ","虾酱·远东拟沙丁鱼","蝦醬·遠東擬沙丁魚"], a:["외연도 해안산책로·등대","Oeyeondo coastal trail · lighthouse","外煙島海岸路・灯台","外烟岛海岸步道·灯塔","外煙島海岸步道·燈塔"], f:["새우젓국·밴댕이회무침","Salted shrimp soup · sardine salad","アミスープ・サッパ和え","虾酱汤·沙丁鱼凉拌","蝦醬湯·沙丁魚涼拌"] },
+  ocheon: { s:["대하·조개","Prawn · clams","大エビ・貝","大虾·贝类","大蝦·貝類"], a:["오천항·월도·육도","Ocheon Port · Woldo · Yukdo","五川港・月島・六島","五川港·月岛·六岛","五川港·月島·六島"], f:["조개구이·해물탕","Grilled shellfish · seafood stew","貝焼き・海鮮鍋","烤贝·海鲜汤","烤貝·海鮮湯"] },
+  taean: { s:["태안 마늘·천일염·새우젓","Taean garlic · sea salt · salted shrimp","泰安ニンニク・天日塩・アミ塩辛","泰安大蒜·天日盐·虾酱","泰安大蒜·天日鹽·蝦醬"], a:["안흥성·신진도·가의도","Anheung fortress · Sinjindo · Ga-uido","安興城・新津島・賈誼島","安兴城·新津岛·加衣岛","安興城·新津島·加衣島"], f:["꽃게탕·어리굴젓·게장","Crab stew · oyster jeotgal · crab set","カニ鍋・カキ塩辛・カニ定食","蟹汤·牡蛎酱·酱蟹","蟹湯·牡蠣醬·醬蟹"] },
+  samgilpo: { s:["어리굴젓·마늘","Oyster jeotgal · garlic","カキ塩辛・ニンニク","牡蛎酱·大蒜","牡蠣醬·大蒜"], a:["삼길포항·고파도","Samgilpo Port · Gopado","三吉浦港・高波島","三吉浦港·高波岛","三吉浦港·高波島"], f:["어리굴젓·굴국밥","Oyster jeotgal · oyster soup rice","カキ塩辛・カキクッパ","牡蛎酱·牡蛎汤饭","牡蠣醬·牡蠣湯飯"] },
+  dangjin: { s:["새우젓·쌀","Salted shrimp · rice","アミ塩辛・米","虾酱·大米","蝦醬·大米"], a:["난지도 해변·왜목마을","Nanjido beach · Waemok village","蘭芝島海辺・倭木村","兰芝岛海边·倭木村","蘭芝島海邊·倭木村"], f:["새우젓국밥·조개구이","Salted shrimp soup rice · grilled shellfish","アミクッパ・貝焼き","虾酱汤饭·烤贝","蝦醬湯飯·烤貝"] },
+  gunsan: { s:["새우젓·조개","Salted shrimp · clams","アミ塩辛・貝","虾酱·贝类","蝦醬·貝類"], a:["고군산군도·선유도","Gogunsan Islands · Seonyudo","古群山群島・仙遊島","古群山群岛·仙游岛","古群山群島·仙遊島"], f:["군산 짬뽕·새우젓국밥","Gunsan jjamppong · salted shrimp soup rice","群山チャンポン・アミクッパ","群山海鲜面·虾酱汤饭","群山海鮮麵·蝦醬湯飯"] },
+  eocheong: { s:["새우젓·홍어","Salted shrimp · skate","アミ塩辛・ガンギエイ","虾酱·𫚉鱼","蝦醬·魟魚"], a:["어청도 등대·해안길","Eocheongdo lighthouse · coastal path","於青島灯台・海岸路","于青岛灯塔·海岸路","於青島燈塔·海岸路"], f:["홍어회·새우젓국","Skate sashimi · salted shrimp soup","ガンギエイ刺身・アミスープ","𫚉鱼生鱼片·虾酱汤","魟魚生魚片·蝦醬湯"] },
+  gwanli: { s:["멸치·새우젓","Anchovy · salted shrimp","イワシ・アミ塩辛","鳀鱼·虾酱","鯷魚·蝦醬"], a:["고군산군도·말도 둘레길","Gogunsan Islands · Maldo trail","古群山群島・末島散策路","古群山群岛·末岛步道","古群山群島·末島步道"], f:["멸치회무침·조개탕","Anchovy salad · clam soup","イワシ和え・貝スープ","鳀鱼凉拌·蛤蜊汤","鯷魚涼拌·蛤蜊湯"] },
+  buan: { s:["부안 오디·천일염","Buan mulberry · sea salt","扶安マルベリー・天日塩","扶安桑葚·天日盐","扶安桑葚·天日鹽"], a:["위도 해변·변산 채석강","Wido beach · Byeonsan Chaeseokgang","蝟島海辺・辺山採石江","蝟岛海边·边山采石江","蝟島海邊·邊山採石江"], f:["풍천장어구이·오디주","Grilled eel · mulberry wine","プンチョンウナギ焼き・マルベリー酒","丰川鳗鱼·桑葚酒","豐川鰻魚·桑葚酒"] },
+  mokpo: { s:["세발낙지·홍어·김","Small octopus · skate · laver","セバルタコ・ガンギエイ・海苔","细爪章鱼·𫚉鱼·紫菜","細爪章魚·魟魚·紫菜"], a:["유달산·목포근대역사관","Yudalsan mountain · Mokpo Modern History Museum","儒達山・木浦近代歴史館","儒达山·木浦近代历史馆","儒達山·木浦近代歷史館"], f:["세발낙지탕탕이·홍어삼합","Octopus tartare · skate three-combo","タコの踊り食い・ガンギエイ三合","章鱼生拌·𫚉鱼三合","章魚生拌·魟魚三合"] },
+  heuksan: { s:["흑산도 홍어·전복","Heuksan skate · abalone","黒山島ガンギエイ・アワビ","黑山岛𫚉鱼·鲍鱼","黑山島魟魚·鮑魚"], a:["홍도 기암절벽·흑산도 일주도로","Hongdo cliffs · Heuksando coastal road","紅島奇岩絶壁・黒山島一周道路","红岛奇岩绝壁·黑山岛环岛路","紅島奇岩絕壁·黑山島環島路"], f:["홍어삼합·전복죽","Skate three-combo · abalone porridge","ガンギエイ三合・アワビ粥","𫚉鱼三合·鲍鱼粥","魟魚三合·鮑魚粥"] },
+  gageo: { s:["멸치·홍어","Anchovy · skate","イワシ・ガンギエイ","鳀鱼·𫚉鱼","鯷魚·魟魚"], a:["가거도 등대·바닷가 절경","Gageodo lighthouse · coastal views","可居島灯台・海辺の絶景","可居岛灯塔·海滨绝景","可居島燈塔·海濱絕景"], f:["멸치회무침·홍어찜","Anchovy salad · braised skate","イワシ和え・ガンギエイ蒸し","鳀鱼凉拌·蒸𫚉鱼","鯷魚涼拌·蒸魟魚"] },
+  docho: { s:["신안 섬초(시금치)·대하","Sinan spinach · prawn","新安ホウレンソウ・大エビ","新安菠菜·大虾","新安菠菜·大蝦"], a:["비금도 원평해변·도초도 서남문대교","Bigeumdo beach · Dochodo bridge","飛禽島海辺・都草島大橋","飞禽岛海边·都草岛大桥","飛禽島海邊·都草島大橋"], f:["대하구이·낙지연포탕","Grilled prawn · octopus soup","大エビ焼き・タコのスープ","烤大虾·章鱼清汤","烤大蝦·章魚清湯"] },
+  sangtae: { s:["대하·천일염","Prawn · sea salt","大エビ・天日塩","大虾·天日盐","大蝦·天日鹽"], a:["우전해변·하의도","Ujeon beach · Hauido","羽田海辺・荷衣島","羽田海边·荷衣岛","羽田海邊·荷衣島"], f:["새우젓구이·낙지덮밥","Grilled salted shrimp · octopus rice bowl","アミ塩辛焼き・タコ丼","烤虾酱·章鱼盖饭","烤蝦醬·章魚蓋飯"] },
+  oidal: { s:["낙지·바지락","Octopus · clams","タコ・アサリ","章鱼·蛤蜊","章魚·蛤蜊"], a:["외달도 해변·달리도","Oedaldo beach · Dallido","外達島海辺・達里島","外达岛海边·达里岛","外達島海邊·達里島"], f:["낙지볶음·바지락칼국수","Spicy octopus · clam noodle soup","タコ炒め・アサリカルグクス","辣炒章鱼·蛤蜊刀削面","辣炒章魚·蛤蜊刀削麵"] },
+  jindo: { s:["진도 울금·대파·미역","Jindo turmeric · green onion · seaweed","珍島ウコン・ネギ・ワカメ","珍岛姜黄·大葱·海带","珍島薑黃·大蔥·海帶"], a:["진도대교·운림산방·팽목항","Jindo Bridge · Unrimsanbang · Paengmok Port","珍島大橋・雲林山房・彭木港","珍岛大桥·云林山房·彭木港","珍島大橋·雲林山房·彭木港"], f:["전복죽·미역국·울금밥","Abalone porridge · seaweed soup · turmeric rice","アワビ粥・ワカメスープ・ウコン飯","鲍鱼粥·海带汤·姜黄饭","鮑魚粥·海帶湯·薑黃飯"] },
+  jodo: { s:["미역·전복","Seaweed · abalone","ワカメ・アワビ","海带·鲍鱼","海帶·鮑魚"], a:["조도·관매도 해변","Jodo · Gwanmaedo beaches","鳥島・觀梅島海辺","鸟岛·观梅岛海边","鳥島·觀梅島海邊"], f:["전복죽·미역국","Abalone porridge · seaweed soup","アワビ粥・ワカメスープ","鲍鱼粥·海带汤","鮑魚粥·海帶湯"] },
+  haenam: { s:["해남 고구마·땅끝 미역","Haenam sweet potato · seaweed","海南サツマイモ・ワカメ","海南红薯·海带","海南地瓜·海帶"], a:["땅끝전망대·보길도 세연정","Ttangkkeut observatory · Bogildo Seyeonjeong","土末展望台・甫吉島洗然亭","土末展望台·甫吉岛洗然亭","土末展望台·甫吉島洗然亭"], f:["해물탕·전복죽","Seafood stew · abalone porridge","海鮮鍋・アワビ粥","海鲜汤·鲍鱼粥","海鮮湯·鮑魚粥"] },
+  wando: { s:["완도 전복·김","Wando abalone · laver","莞島アワビ・海苔","莞岛鲍鱼·紫菜","莞島鮑魚·紫菜"], a:["청산도 슬로길·완도수목원","Cheongsando Slow Road · Wando Arboretum","青山島スロー路・莞島樹木園","青山岛慢步路·莞岛树木园","青山島慢步路·莞島樹木園"], f:["전복물회·전복솥밥","Abalone cold soup · abalone pot rice","アワビ冷麺・アワビ釜飯","鲍鱼冷汤·鲍鱼釜饭","鮑魚冷湯·鮑魚釜飯"] },
+  yeoseo: { s:["김·멸치","Laver · anchovy","海苔・イワシ","紫菜·鳀鱼","紫菜·鯷魚"], a:["여서도 해변","Yeoseodo beach","麗瑞島海辺","丽瑞岛海边","麗瑞島海邊"], f:["멸치회무침·전복죽","Anchovy salad · abalone porridge","イワシ和え・アワビ粥","鳀鱼凉拌·鲍鱼粥","鯷魚涼拌·鮑魚粥"] },
+  saengil: { s:["김·키조개","Laver · pen shell","海苔・タイラギ","紫菜·江珧贝","紫菜·江瑤貝"], a:["금일도·생일도 해변","Geumildo · Saengildo beaches","金日島・生日島海辺","金日岛·生日岛海边","金日島·生日島海邊"], f:["키조개구이·전복죽","Grilled pen shell · abalone porridge","タイラギ焼き・アワビ粥","烤江珧贝·鲍鱼粥","烤江瑤貝·鮑魚粥"] },
+  yeonggwang: { s:["영광 굴비·천일염","Yeonggwang dried croaker · sea salt","霊光干しイシモチ・天日塩","灵光黄花鱼干·天日盐","靈光黃花魚乾·天日鹽"], a:["법성포·백제불교최초도래지","Beopseongpo · Baekje Buddhism site","法聖浦・百済仏教最初渡来地","法圣浦·百济佛教最初渡来地","法聖浦·百濟佛教最初渡來地"], f:["굴비정식·보리굴비","Dried croaker set · barley-aged croaker","イシモチ定食・麦熟成イシモチ","黄花鱼定食·大麦熟成黄花鱼","黃花魚定食·大麥熟成黃花魚"] },
+  anma: { s:["굴비·김","Dried croaker · laver","イシモチ・海苔","黄花鱼干·紫菜","黃花魚乾·紫菜"], a:["안마도 해변·낙월도","Anmado beach · Nakwoldo","鞍馬島海辺・落月島","鞍马岛海边·落月岛","鞍馬島海邊·落月島"], f:["굴비구이·멸치회","Grilled croaker · anchovy sashimi","イシモチ焼き・イワシ刺身","烤黄花鱼·鳀鱼生","烤黃花魚·鯷魚生"] },
+  yeosu: { s:["돌산 갓김치·게장","Dolsan mustard kimchi · marinated crab","突山カキダイキムチ・カニ漬け","突山芥菜泡菜·酱蟹","突山芥菜泡菜·醬蟹"], a:["오동도·여수 해상케이블카·향일암","Odongdo · Yeosu cable car · Hyangilam","梧桐島・麗水海上ケーブルカー・向日庵","梧桐岛·丽水海上缆车·向日庵","梧桐島·麗水海上纜車·向日庵"], f:["게장백반·해물삼합","Crab set meal · seafood combo","カニ定食・海鮮三合","酱蟹套餐·海鲜三合","醬蟹套餐·海鮮三合"] },
+  geumodo: { s:["돌미역·바지락","Rock seaweed · clams","岩ワカメ・アサリ","岩海带·蛤蜊","岩海帶·蛤蜊"], a:["금오도 비렁길·함구미","Geumodo Bireonggil trail · Hamgumi","金鰲島ビロンギル・咸亀尾","金鳌岛海边崖路·咸龟尾","金鰲島海邊崖路·咸龜尾"], f:["돌미역국·바지락칼국수","Rock seaweed soup · clam noodle soup","岩ワカメスープ・アサリカルグクス","岩海带汤·蛤蜊刀削面","岩海帶湯·蛤蜊刀削麵"] },
+  nangdo: { s:["낙지·해삼","Octopus · sea cucumber","タコ・ナマコ","章鱼·海参","章魚·海參"], a:["낭도·사도 해변","Nangdo · Sado beaches","狼島・沙島海辺","狼岛·沙岛海边","狼島·沙島海邊"], f:["낙지볶음·해삼물회","Spicy octopus · sea cucumber salad","タコ炒め・ナマコ和え","辣炒章鱼·海参凉拌","辣炒章魚·海參涼拌"] },
+  geomun: { s:["거문도 녹차·유자","Geomundo green tea · citron","巨文島緑茶・ユズ","巨文岛绿茶·柚子","巨文島綠茶·柚子"], a:["거문도 등대·고도 해안","Geomundo lighthouse · Godo coast","巨文島灯台・古島海岸","巨文岛灯塔·古岛海岸","巨文島燈塔·古島海岸"], f:["갈치조림·유자차","Braised hairtail · citron tea","太刀魚煮付け・ユズ茶","炖带鱼·柚子茶","燉帶魚·柚子茶"] },
+  sonjuk: { s:["멸치·게","Anchovy · crab","イワシ・カニ","鳀鱼·蟹","鯷魚·蟹"], a:["손죽도 해변","Sonjukdo beach","巽竹島海辺","巽竹岛海边","巽竹島海邊"], f:["멸치회무침·꽃게탕","Anchovy salad · crab stew","イワシ和え・カニ鍋","鳀鱼凉拌·蟹汤","鯷魚涼拌·蟹湯"] },
+  goheung: { s:["고흥 유자·석류","Goheung citron · pomegranate","高興ユズ・ザクロ","高兴柚子·石榴","高興柚子·石榴"], a:["나로우주센터·소록도","Naro Space Center · Sorokdo","羅老宇宙センター・小鹿島","罗老宇宙中心·小鹿岛","羅老宇宙中心·小鹿島"], f:["유자청·바다장어구이","Citron preserve · grilled sea eel","ユズ茶・ウナギ焼き","柚子蜜·烤海鳗","柚子蜜·烤海鰻"] },
+  busan: { s:["어묵·젓갈","Fish cake · salted seafood","練り物・塩辛","鱼糕·鱼酱","魚糕·魚醬"], a:["해운대·자갈치시장·광안리","Haeundae · Jagalchi Market · Gwangalli","海雲台・チャガルチ市場・広安里","海云台·札嘎其市场·广安里","海雲台·札嘎其市場·廣安里"], f:["돼지국밥·밀면·씨앗호떡","Pork soup · wheat noodles · seed hotteok","豚クッパ・小麦冷麺・種ホットク","猪肉汤饭·小麦冷面·坚果糖饼","豬肉湯飯·小麥冷麵·堅果糖餅"] },
+  tsushima: { s:["유자·가다랑어","Citron · bonito","ユズ・カツオ","柚子·鲣鱼","柚子·鰹魚"], a:["이즈하라·히타카츠","Izuhara · Hitakatsu","厳原・比田勝","严原·比田胜","嚴原·比田勝"], f:["회덮밥·유자주","Sashimi rice bowl · citron liqueur","丼・ユズ酒","生鱼饭·柚子酒","生魚飯·柚子酒"] },
+  fukuoka: { s:["명란젓·라멘","Mentaiko · ramen","明太子・ラーメン","明太子·拉面","明太子·拉麵"], a:["하카타·텐진","Hakata · Tenjin","博多・天神","博多·天神","博多·天神"], f:["하카타 라멘·모츠나베","Hakata ramen · motsunabe","博多ラーメン・もつ鍋","博多拉面·牛杂锅","博多拉麵·牛雜鍋"] },
+  shimonoseki: { s:["복어","Fugu pufferfish","フグ","河豚","河豚"], a:["가라토시장·간몬교","Karato Market · Kanmon Bridge","唐戸市場・関門橋","唐户市场·关门桥","唐戶市場·關門橋"], f:["복어회·복어조림","Fugu sashimi · fugu hot pot","フグ刺身・フグ鍋","河豚生鱼片·河豚锅","河豚生魚片·河豚鍋"] },
+  osaka: { s:["다코야키·오코노미야키","Takoyaki · okonomiyaki","たこ焼き・お好み焼き","章鱼烧·大阪烧","章魚燒·大阪燒"], a:["도톤보리·오사카성","Dotonbori · Osaka Castle","道頓堀・大阪城","道顿堀·大阪城","道頓堀·大阪城"], f:["다코야키·오코노미야키","Takoyaki · okonomiyaki","たこ焼き・お好み焼き","章鱼烧·大阪烧","章魚燒·大阪燒"] },
+  tongyeong: { s:["굴·멸치·키조개","Oysters · anchovy · pen shell","カキ・イワシ・タイラギ","牡蛎·鳀鱼·江珧贝","牡蠣·鯷魚·江瑤貝"], a:["동피랑벽화마을·통영케이블카","Dongpirang mural village · Tongyeong cable car","東皮郎壁画村・統営ケーブルカー","东皮郎壁画村·统营缆车","東皮郎壁畫村·統營纜車"], f:["충무김밥·굴·멸치쌈밥","Chungmu gimbap · oysters · anchovy wrap rice","忠武キンパ・カキ・イワシ包み飯","忠武紫菜包饭·牡蛎·鳀鱼包饭","忠武紫菜包飯·牡蠣·鯷魚包飯"] },
+  hansan: { s:["미역·굴","Seaweed · oysters","ワカメ・カキ","海带·牡蛎","海帶·牡蠣"], a:["한산도 제승당·한산대첩","Hansando Jeseungdang · naval battle site","閑山島制勝堂・閑山島大捷","闲山岛制胜堂·闲山岛大捷","閑山島制勝堂·閑山島大捷"], f:["미역국·굴구이","Seaweed soup · grilled oysters","ワカメスープ・カキ焼き","海带汤·烤牡蛎","海帶湯·烤牡蠣"] },
+  maemul: { s:["멸치·전복","Anchovy · abalone","イワシ・アワビ","鳀鱼·鲍鱼","鯷魚·鮑魚"], a:["소매물도 등대섬·대매물도","Somaemuldo lighthouse islet · Daemaemuldo","小每勿島灯台島・大每勿島","小每勿岛灯塔岛·大每勿岛","小每勿島燈塔島·大每勿島"], f:["멸치회무침·전복죽","Anchovy salad · abalone porridge","イワシ和え・アワビ粥","鳀鱼凉拌·鲍鱼粥","鯷魚涼拌·鮑魚粥"] },
+  yokji: { s:["멸치·전복","Anchovy · abalone","イワシ・アワビ","鳀鱼·鲍鱼","鯷魚·鮑魚"], a:["욕지도 해변·등대","Yokjido beach · lighthouse","欲知島海辺・灯台","欲知岛海边·灯塔","欲知島海邊·燈塔"], f:["해물칼국수·전복죽","Seafood noodle soup · abalone porridge","海鮮カルグクス・アワビ粥","海鲜刀削面·鲍鱼粥","海鮮刀削麵·鮑魚粥"] },
+  saryang: { s:["멸치·굴","Anchovy · oysters","イワシ・カキ","鳀鱼·牡蛎","鯷魚·牡蠣"], a:["지리망산·금평해변","Jirimangsan peak · Geumpyeong beach","地理望山・金坪海辺","地理望山·金坪海边","地理望山·金坪海邊"], f:["멸치쌈밥·굴국밥","Anchovy wrap rice · oyster soup rice","イワシ包み飯・カキクッパ","鳀鱼包饭·牡蛎汤饭","鯷魚包飯·牡蠣湯飯"] },
+  dara: { s:["멸치·바지락","Anchovy · clams","イワシ・アサリ","鳀鱼·蛤蜊","鯷魚·蛤蜊"], a:["연대도 해안·만지도","Yeondaedo coast · Manjido","煙台島海岸・晚地島","烟台岛海岸·晚地岛","煙台島海岸·晚地島"], f:["바지락칼국수·해물파전","Clam noodle soup · seafood pancake","アサリカルグクス・海鮮チヂミ","蛤蜊刀削面·海鲜葱饼","蛤蜊刀削麵·海鮮蔥餅"] },
+  geoje: { s:["대구·유자","Cod · citron","スケトウダラ・ユズ","鳕鱼·柚子","鱈魚·柚子"], a:["바람의 언덕·외도 보타니아·해금강","Windy Hill · Oedo Botania · Haegeumgang","風の丘・外島ボタニア・海金剛","风之丘·外岛Botania·海金刚","風之丘·外島Botania·海金剛"], f:["대구탕·멍게비빔밥","Cod soup · sea squirt bibimbap","スケトウダラ鍋・ホヤビビンバ","鳕鱼汤·海鞘拌饭","鱈魚湯·海鞘拌飯"] },
+  jisimdo: { s:["동백·멸치","Camellia · anchovy","ツバキ・イワシ","山茶·鳀鱼","山茶·鯷魚"], a:["지심도 동백숲","Jisimdo camellia forest","知心島ツバキ林","知心岛山茶林","知心島山茶林"], f:["해물칼국수·멸치회","Seafood noodle soup · anchovy sashimi","海鮮カルグクス・イワシ刺身","海鲜刀削面·鳀鱼生","海鮮刀削麵·鯷魚生"] },
+  jangsado: { s:["동백·유자","Camellia · citron","ツバキ・ユズ","山茶·柚子","山茶·柚子"], a:["장사도 해상공원","Jangsado Sea Park","長蛇島海上公園","长蛇岛海上公园","長蛇島海上公園"], f:["유자차·멍게비빔밥","Citron tea · sea squirt bibimbap","ユズ茶・ホヤビビンバ","柚子茶·海鞘拌饭","柚子茶·海鞘拌飯"] },
+  sacheon: { s:["대구·장어","Cod · eel","スケトウダラ・ウナギ","鳕鱼·鳗鱼","鱈魚·鰻魚"], a:["삼천포대교·와룡산","Samcheonpo Bridge · Waryongsan","三千浦大橋・臥龍山","三千浦大桥·卧龙山","三千浦大橋·臥龍山"], f:["장어구이·대구탕","Grilled eel · cod soup","ウナギ焼き・スケトウダラ鍋","烤鳗鱼·鳕鱼汤","烤鰻魚·鱈魚湯"] },
+  namhae: { s:["남해 마늘·멸치","Namhae garlic · anchovy","南海ニンニク・イワシ","南海大蒜·鳀鱼","南海大蒜·鯷魚"], a:["노도 문학의 섬·미조항·다랭이마을","Nodo literary island · Mijo Port · terraced village","努島文学の島・弥助港・段々畑村","努岛文学之岛·弥助港·梯田村","努島文學之島·彌助港·梯田村"], f:["멸치쌈밥·멸치회무침","Anchovy wrap rice · anchovy salad","イワシ包み飯・イワシ和え","鳀鱼包饭·鳀鱼凉拌","鯷魚包飯·鯷魚涼拌"] },
+  jinhae: { s:["해산물·젓갈","Seafood · salted seafood","海産物・塩辛","海产·鱼酱","海產·魚醬"], a:["여좌천 벚꽃길·제황산","Yeojwacheon cherry road · Jehwangsan","余佐川桜並木・帝皇山","余佐川樱花路·帝皇山","余佐川櫻花路·帝皇山"], f:["조개구이·생선회","Grilled shellfish · raw fish","貝焼き・刺身","烤贝·生鱼片","烤貝·生魚片"] },
+  pohang: { s:["오징어·대게·물회","Squid · snow crab · cold raw fish soup","イカ・ズワイガニ・ムルフェ","鱿鱼·雪蟹·水脍","魷魚·雪蟹·水膾"], a:["호미곶·죽도시장·구룡포","Homigot · Jukdo Market · Guryongpo","虎尾串・竹島市場・九龍浦","虎尾岬·竹岛市场·九龙浦","虎尾串·竹島市場·九龍浦"], f:["물회·과메기·대게찜","Cold raw fish soup · gwamegi · steamed crab","ムルフェ・クァメギ・カニ蒸し","水脍·风干秋刀鱼·蒸蟹","水膾·風乾秋刀魚·蒸蟹"] },
+  ulleung: { s:["호박엿·명이(산마늘)·오징어","Pumpkin taffy · wild garlic · squid","カボチャ飴・ミョンイ・イカ","南瓜糖·山蒜·鱿鱼","南瓜糖·山蒜·魷魚"], a:["독도전망대·행남해안산책로·나리분지","Dokdo observatory · Haengnam coastal trail · Nari Basin","独島展望台・杏南海岸散策路・羅里盆地","独岛展望台·杏南海岸步道·罗里盆地","獨島展望台·杏南海岸步道·羅里盆地"], f:["따개비칼국수·홍합밥·약소불고기","Barnacle noodle soup · mussel rice · sweet beef","フジツボカルグクス・ムール貝飯・甘辛牛肉","藤壶刀削面·贻贝饭·甜牛肉","藤壺刀削麵·貽貝飯·甜牛肉"] },
+  dokdo: { s:["해조류(천연기념물 보호구역)","Marine algae (protected zone)","海藻(保護区)","海藻(保护区域)","海藻(保護區域)"], a:["독도 동도·서도 접안 전망","Dokdo Dongdo · Seodo landing views","独島東島・西島の展望","独岛东岛·西岛登岛展望","獨島東島·西島登島展望"], f:["울릉도 향토음식(도동·저동)","Ulleungdo local food (Dodong · Jeodong)","鬱陵島の郷土料理","郁陵岛乡土料理","鬱陵島鄉土料理"] },
+  mukho: { s:["오징어·황태","Squid · dried pollack","イカ・干しスケトウダラ","鱿鱼·黄太鱼","魷魚·黃太魚"], a:["묵호항·도째비골·논골담길","Mukho Port · Dojjaebigol · Nongol alley","墨湖港・トッチェビ谷・ノンゴル路","墨湖港·Dojjaebigol·Nongol巷","墨湖港·Dojjaebigol·Nongol巷"], f:["오징어물회·양념골뱅이","Squid cold soup · spicy whelk","イカのムルフェ・味付けつぶ貝","鱿鱼水脍·辣拌海螺","魷魚水膾·辣拌海螺"] },
+  gangneung: { s:["강릉 커피·초당순두부","Gangneung coffee · Chodang tofu","江陵コーヒー・草堂スンドゥブ","江陵咖啡·草堂嫩豆腐","江陵咖啡·草堂嫩豆腐"], a:["경포해변·안목커피거리·오죽헌","Gyeongpo beach · Anmok coffee street · Ojukheon","鏡浦海辺・安木コーヒー通り・烏竹軒","镜浦海边·安木咖啡街·乌竹轩","鏡浦海邊·安木咖啡街·烏竹軒"], f:["초당순두부·장칼국수","Chodang soft tofu · soybean paste noodles","草堂スンドゥブ・ジャンカルグクス","草堂嫩豆腐·大酱刀削面","草堂嫩豆腐·大醬刀削麵"] },
+  sokcho: { s:["오징어·명태","Squid · pollack","イカ・スケトウダラ","鱿鱼·明太鱼","魷魚·明太魚"], a:["청초호·영금정·아바이마을","Cheongchoho lake · Yeonggeumjeong · Abai village","青草湖・霊琴亭・アバイ村","青草湖·灵琴亭·阿爸村","青草湖·靈琴亭·阿爸村"], f:["오징어순대·아바이순대","Squid sundae · Abai sundae","イカスンデ・アバイスンデ","鱿鱼米肠·阿爸米肠","魷魚米腸·阿爸米腸"] },
+  hupo: { s:["대게·오징어","Snow crab · squid","ズワイガニ・イカ","雪蟹·鱿鱼","雪蟹·魷魚"], a:["후포항·등기산스카이워크","Hupo Port · Deunggisan skywalk","厚浦港・登基山スカイウォーク","厚浦港·登基山天空步道","厚浦港·登基山天空步道"], f:["대게찜·물회","Steamed snow crab · cold raw fish soup","カニ蒸し・ムルフェ","蒸雪蟹·水脍","蒸雪蟹·水膾"] },
+  jeju: { s:["감귤·흑돼지","Tangerine · black pork","みかん・黒豚","柑橘·黑猪","柑橘·黑豬"], a:["성산일출봉·한라산·만장굴","Seongsan Ilchulbong · Hallasan · Manjanggul","城山日出峰・漢拏山・万丈窟","城山日出峰·汉拿山·万丈窟","城山日出峰·漢拏山·萬丈窟"], f:["흑돼지구이·해물뚝배기·고기국수","Grilled black pork · seafood pot · pork noodles","黒豚焼き・海鮮土鍋・肉ククス","烤黑猪·海鲜砂锅·肉面","烤黑豬·海鮮砂鍋·肉麵"] },
+  udo: { s:["우도 땅콩","Udo peanuts","牛島ピーナッツ","牛岛花生","牛島花生"], a:["서빈백사·우도봉·성산일출봉","Seobinbaeksa beach · Udobong · Seongsan Ilchulbong","西浜白沙・牛島峰・城山日出峰","西滨白沙·牛岛峰·城山日出峰","西濱白沙·牛島峰·城山日出峰"], f:["땅콩아이스크림·해물짬뽕·보말칼국수","Peanut ice cream · seafood jjamppong · sea snail noodles","ピーナッツアイス・海鮮チャンポン・ボマルカルグクス","花生冰淇淋·海鲜面·海螺刀削面","花生冰淇淋·海鮮麵·海螺刀削麵"] },
+  marado: { s:["가파도 청보리·감귤","Gapado barley · tangerine","加波島青麦・みかん","加波岛青麦·柑橘","加波島青麥·柑橘"], a:["가파도 청보리밭·마라도 남단기념비·등대","Gapado barley fields · Marado southern monument · lighthouse","加波島青麦畑・馬羅島最南端碑・灯台","加波岛青麦田·马罗岛最南端碑·灯塔","加波島青麥田·馬羅島最南端碑·燈塔"], f:["보리빵·옥돔구이·전복죽","Barley bread · grilled tilefish · abalone porridge","麦パン・アマダイ焼き・アワビ粥","大麦面包·烤方头鱼·鲍鱼粥","大麥麵包·烤方頭魚·鮑魚粥"] },
+  songaksan: { s:["감귤","Tangerine","みかん","柑橘","柑橘"], a:["송악산 분화구·산방산","Songaksan crater · Sanbangsan","松岳山火口・山房山","松岳山火山口·山房山","松岳山火山口·山房山"], f:["해물뚝배기·옥돔구이","Seafood pot · grilled tilefish","海鮮土鍋・アマダイ焼き","海鲜砂锅·烤方头鱼","海鮮砂鍋·烤方頭魚"] },
+  hallim: { s:["감귤·땅콩","Tangerine · peanuts","みかん・ピーナッツ","柑橘·花生","柑橘·花生"], a:["협재해변·한림공원·비양도","Hyeopjae beach · Hallim Park · Biyangdo","挟才海辺・翰林公園・飛揚島","挟才海边·翰林公园·飞扬岛","挾才海邊·翰林公園·飛揚島"], f:["땅콩아이스크림·해물라면","Peanut ice cream · seafood ramen","ピーナッツアイス・海鮮ラーメン","花生冰淇淋·海鲜拉面","花生冰淇淋·海鮮拉麵"] },
+  chuja: { s:["멸치·전복","Anchovy · abalone","イワシ・アワビ","鳀鱼·鲍鱼","鯷魚·鮑魚"], a:["추자도 해안길·신양항","Chuja coastal path · Sinyang Port","楸子島海岸路・新陽港","楸子岛海岸路·新阳港","楸子島海岸路·新陽港"], f:["멸치회무침·옥돔구이","Anchovy salad · grilled tilefish","イワシ和え・アマダイ焼き","鳀鱼凉拌·烤方头鱼","鯷魚涼拌·烤方頭魚"] }
+};
+
+/* 출발 항구 → 기본 해역(앞바다) 좌표 키 */
+const KT_FPORT_ZONE = {
+  incheon:"incheon", sammok:"yeongjong", seonsu:"ganghwa", hari:"ganghwa", banga:"deokjeok", gungpyeong:"gyeonggi_s", jeongok:"gyeonggi_s",
+  daecheon:"daecheon", ocheon:"daecheon", anheung:"taean", sinjin:"taean", yeongmok:"taean", samgilpo:"taean", gudo:"taean", namdang:"taean", dobido:"dangjin",
+  gunsan:"gunsan", jangjado:"gunsan", gyeokpo:"buan",
+  mokpo:"mokpo", songgong:"docho", jindo:"jindo", jindosw:"jodo", haenam:"haenam", wando:"wando", hwaheungpo:"wando", dangmok:"saengil",
+  gemaport:"yeonggwang", hyanghwado:"yeonggwang", nokdong:"goheung", yeosu:"yeosu", baegya:"geumodo",
+  tongyeong:"tongyeong", samdeok:"yokji", junghwa:"yokji", gaochi:"saryang", dara:"tongyeong", jeogu:"maemuldo", jangseungpo:"geoje", gabae:"geoje", gungnong:"geoje",
+  sacheon:"sacheon", sacheonseo:"sacheon", mijo:"namhae", byeoknyeon:"namhae", jinhae:"jinhae", busan:"busan",
+  pohang:"pohang", yeongilman:"pohang", hupo:"hupo", mukho:"mukho", gangneung:"gangneung", sokcho:"sokcho",
+  jeju:"jeju", seongsan:"seongsan", moseulpo:"moseulpo", songaksan:"moseulpo", hallim:"hallim", chuja_port:"chuja"
+};
+
+
+/* 추가 항구·도착지 (5개국 + 로마자) */
+KT_FPLACES.ulleung_sadong = ["울릉도 사동항(독도 출항)","Ulleungdo Sadong Port (Dokdo departure)","鬱陵島沙洞港(独島出航)","郁陵岛沙洞港(独岛出发)","鬱陵島沙洞港(獨島出發)"];
+KT_FPLACES.d_ocheon = ["보령 오천항","Boryeong Ocheon Port","保寧五川港","保宁五川港","保寧五川港"];
+KT_FPORT_ZONE.ulleung_sadong = "ulleung";
+
+/* ══ 여객선 항로 데이터 (2027-01-02 공개 자료 확인 기준) ══
+   r=권역, p=출발항구, to=도착지(섬 안쪽 선착장 포함), tz=도착 해역(실시간 배지), lc=특산·관광·음식 키
+   fq=[편수, 방식 1=왕복/2=편도/0=변동], tm=출발 시각(숫자만), du=소요(분), sh=선박, st=상태 코드, tel=문의, kw=검색 보조어 */
+const FERRIES_DATA = [
+  /* ── 수도권·인천·경기 ── */
+  { r:"capital", p:"incheon", to:"d_baengnyeong", tz:"baengnyeong", lc:"baengnyeong", fq:[2,2], tm:"08:30·12:30", du:230, sh:"코리아프라이드 · 코리아프린스 · 코리아프린세스", st:["reg","wx","winter","chk"], tel:"1577-2891", kw:"백령도 용기포항 대청도 선진포 소청도 답동항" },
+  { r:"capital", p:"incheon", to:"d_deokjeok", tz:"deokjeok", lc:"deokjeok", fq:[3,2], tm:"08:00·08:30·14:30", du:70, sh:"옹진훼미리호 · 코리아익스프레스카훼리 · 대부고속페리9호", st:["reg","wx"], tel:"1577-2891", kw:"덕적도 진리항" },
+  { r:"capital", p:"incheon", to:"d_jawol", tz:"deokjeok", lc:"jawol", fq:[2,2], tm:"07:50·08:30", du:100, sh:"대부고속페리호 · 코리아스타 · 코리아피스", st:["reg","wx"], tel:"032-887-6669", kw:"자월도 자월항 승봉도 대이작 소이작 이작도" },
+  { r:"capital", p:"incheon", to:"d_gulup", tz:"deokjeok", lc:"gulup", fq:[1,2], tm:"09:00", du:230, sh:"해누리호 · 나래호", st:["reg","wx","chk"], tel:"1577-2891", kw:"문갑도 지도 울도 백아도 굴업도" },
+  { r:"capital", p:"incheon", to:"d_yeonpyeong", tz:"yeonpyeong", lc:"yeonpyeong", fq:[2,2], tm:"08:00·13:00", du:120, sh:"코리아킹 · 코리아프린세스", st:["reg","wx","chk"], tel:"1577-2891", kw:"연평도 당섬항 소연평도" },
+  { r:"capital", p:"incheon", to:"d_pungdo", tz:"pungdo", lc:"pungdo", fq:[1,2], tm:"09:30", du:180, sh:"서해누리호", st:["reg","wx","wknd"], tel:"032-887-6669", kw:"풍도 육도 대부도 방아머리" },
+  { r:"capital", p:"sammok", to:"d_jangbong", tz:"yeongjong", lc:"jangbong", fq:[13,1], tm:"07:10~20:10", du:40, sh:"세종7호 · 세종9호", st:["reg","wx"], tel:"032-884-4155", kw:"신도 장봉도 삼목 영종도" },
+  { r:"capital", p:"banga", to:"d_jawol_ijak", tz:"deokjeok", lc:"jawol", fq:[1,2], tm:"08:30", du:140, sh:"대부아일랜드호", st:["reg","wx","chk"], tel:"032-886-7813", kw:"방아머리 대부도 자월 승봉 이작 덕적" },
+  { r:"capital", p:"seonsu", to:"d_jumundo", tz:"ganghwa", lc:"seodo", fq:[3,2], tm:"07:30·13:00·16:30", du:35, sh:"삼보6호", st:["reg","wx","chk"], tel:"032-932-6007", kw:"주문도 살곶이 강화 선수" },
+  { r:"capital", p:"seonsu", to:"d_bolum", tz:"ganghwa", lc:"seodo", fq:[3,2], tm:"08:50·12:50·16:20", du:80, sh:"삼보12호", st:["reg","wx","chk"], tel:"032-932-6007", kw:"볼음도 아차도 주문도 느리 강화" },
+  { r:"capital", p:"hari", to:"d_mibeop", tz:"ganghwa", lc:"seodo", fq:[3,2], tm:"08:00·13:00·17:10", du:30, sh:"강화페리호", st:["reg","wx"], tel:"032-932-6007", kw:"석모도 하리 미법도 서검도" },
+  { r:"capital", p:"gungpyeong", to:"d_gungpyeong", tz:"gyeonggi_s", lc:"gyeonggi", fq:[3,2], tm:"09:00·11:00·15:00", du:40, sh:"서해도선1호", st:["reg","wx","offday"], tel:"031-8274-4050", kw:"국화도 입파도 궁평항 화성" },
+  { r:"capital", p:"jeongok", to:"d_ippa", tz:"gyeonggi_s", lc:"gyeonggi", fq:[3,2], tm:"09:00·13:00·16:00", du:60, sh:"경기도선호", st:["reg","wx"], tel:"031-357-4556", kw:"입파도 전곡항 화성" },
+
+  /* ── 충남 (보령·태안·서산·당진·홍성) ── */
+  { r:"chungcheong", p:"daecheon", to:"d_sapsi", tz:"daecheon", lc:"daecheon", fq:[2,2], tm:"07:20·15:00", du:145, sh:"가자섬으로호", st:["reg","wx","winter"], tel:"041-934-8772", kw:"삽시도 장고도 고대도 원산도 선촌" },
+  { r:"chungcheong", p:"daecheon", to:"d_hyoja", tz:"daecheon", lc:"daecheon", fq:[2,2], tm:"07:40·16:00", du:60, sh:"신한고속훼리호", st:["reg","wx","winter"], tel:"041-934-8772", kw:"효자도 선촌 원산도 저두" },
+  { r:"chungcheong", p:"daecheon", to:"d_oeyeon", tz:"oeyeondo", lc:"oeyeondo", fq:[1,2], tm:"08:00", du:230, sh:"해랑1호", st:["reg","wx","winter"], tel:"041-934-8772", kw:"호도 녹도 외연도" },
+  { r:"chungcheong", p:"ocheon", to:"d_wolto", tz:"daecheon", lc:"ocheon", fq:[2,2], tm:"07:45·16:10", du:140, sh:"해랑3호", st:["reg","wx"], tel:"041-933-8774", kw:"월도 육도 허육도 추도 소도 영목 선촌" },
+  { r:"chungcheong", p:"anheung", to:"d_ga_uido", tz:"taean", lc:"taean", fq:[3,2], tm:"08:30·13:30·16:30", du:60, sh:"백화산호 · 해랑5호", st:["reg","wx","season"], tel:"041-672-8774", kw:"안흥 가의도 태안" },
+  { r:"chungcheong", p:"yeongmok", to:"d_ocheon", tz:"daecheon", lc:"ocheon", fq:[2,2], tm:"07:45·16:10", du:80, sh:"오천카훼리호", st:["reg","wx"], tel:"041-933-8774", kw:"영목 오천 안면도" },
+  { r:"chungcheong", p:"sinjin", to:"d_ga_uido", tz:"taean", lc:"taean", fq:[2,2], tm:"08:30·13:30", du:60, sh:"해랑5호", st:["reg","wx","chk"], tel:"041-674-8380", kw:"신진 가의도 태안" },
+  { r:"chungcheong", p:"sinjin", to:"d_geoado", tz:"taean", lc:"taean", fq:[0,0], sh:"뉴월드호", st:["reg","wx","chk"], tel:"041-674-8380", kw:"거아도 지치도 신진" },
+  { r:"chungcheong", p:"namdang", to:"d_jukdo", tz:"taean", lc:"taean", fq:[0,0], du:15, sh:"홍주호", st:["reg","wx","chk"], tel:"1544-0881", kw:"죽도 남당항 홍성" },
+  { r:"chungcheong", p:"samgilpo", to:"d_gopado", tz:"taean", lc:"samgilpo", fq:[3,2], tm:"07:30·13:00·16:00", du:50, sh:"해랑2호", st:["reg","wx"], tel:"041-681-8774", kw:"구도 고파도 삼길포 서산" },
+  { r:"chungcheong", p:"dobido", to:"d_nanjido", tz:"dangjin", lc:"dangjin", fq:[4,2], tm:"08:00·11:00·13:00·16:00", du:20, sh:"대형카훼리2호 · 해랑5호", st:["reg","wx","season"], tel:"1544-0881", kw:"소난지도 대난지도 도비도 당진" },
+  { r:"chungcheong", p:"dobido", to:"d_jojodo", tz:"dangjin", lc:"dangjin", fq:[0,0], sh:"대조도·소조도 정기선", st:["reg","wx","chk"], tel:"1544-0881", kw:"대조도 소조도 도비도" },
+
+  /* ── 전북 (군산·부안) ── */
+  { r:"jeonbuk", p:"gunsan", to:"d_eocheong", tz:"gunsan", lc:"eocheong", fq:[1,2], tm:"09:00", du:120, sh:"어청카훼리", st:["reg","wx","winter","newop"], tel:"1644-8774", kw:"어청도" },
+  { r:"jeonbuk", p:"gunsan", to:"d_gaeya", tz:"gunsan", lc:"gunsan", fq:[2,2], tm:"08:00·15:00", du:55, sh:"개야카훼리 · 군산카훼리", st:["reg","wx","newop"], tel:"1644-8774", kw:"개야도 명도 암도" },
+  { r:"jeonbuk", p:"gunsan", to:"d_yeondo", tz:"gunsan", lc:"gunsan", fq:[2,2], tm:"09:00·13:30", du:75, sh:"섬사랑6 · 연도카훼리", st:["reg","wx","winter","newop"], tel:"1644-8774", kw:"연도" },
+  { r:"jeonbuk", p:"jangjado", to:"d_gwanli", tz:"gunsan", lc:"gwanli", fq:[2,2], tm:"08:00·14:00", du:45, sh:"고군산카훼리", st:["reg","wx","newop"], tel:"063-467-4522", kw:"관리도 방축도 명도 말도 장자도" },
+  { r:"jeonbuk", p:"gyeokpo", to:"d_wido", tz:"buan", lc:"buan", fq:[3,1], du:50, sh:"파장금카페리 · 천사아일랜드3호", st:["reg","wx"], tel:"063-581-0023", kw:"위도 식도 상왕등도 하왕등도 격포 부안" },
+
+  /* ── 전남 서부 (목포·신안·진도·해남·완도·영광) ── */
+  { r:"jeonnamW", p:"mokpo", to:"d_jeju", tz:"jeju", lc:"jeju", fq:[3,2], tm:"01:00·08:30·14:00", du:290, sh:"퀸제누비아 · 퀸제누비아2 · 퀸메리", st:["reg","wx","intl"], tel:"1577-3567", kw:"제주 제주도" },
+  { r:"jeonnamW", p:"mokpo", to:"d_hongdo", tz:"heuksan", lc:"heuksan", fq:[3,2], tm:"07:00·07:50·12:30", du:150, sh:"뉴돌핀호 · 뉴엔젤호 · 썬라이즈호", st:["reg","wx"], tel:"061-244-9915", kw:"홍도 1구항 흑산 비금 도초" },
+  { r:"jeonnamW", p:"mokpo", to:"d_heuksan", tz:"heuksan", lc:"heuksan", fq:[1,2], tm:"15:30", du:120, sh:"뉴엔젤호 · 썬라이즈호 · 뉴돌핀호", st:["reg","wx"], tel:"061-244-9915", kw:"흑산도 예리항" },
+  { r:"jeonnamW", p:"mokpo", to:"d_gageo", tz:"gageo", lc:"gageo", fq:[1,2], tm:"14:00", du:220, sh:"뉴퀸호", st:["reg","wx","chk"], tel:"061-244-9915", kw:"가거도 대리항 만재도 하태도" },
+  { r:"jeonnamW", p:"mokpo", to:"d_bigeum", tz:"docho", lc:"docho", fq:[1,2], tm:"11:50", du:240, sh:"섬사랑6호 · 섬사랑10호", st:["reg","wx"], tel:"061-283-9915", kw:"비금도 도초도" },
+  { r:"jeonnamW", p:"mokpo", to:"d_sangtae", tz:"docho", lc:"sangtae", fq:[3,2], tm:"05:30·12:00·17:30", du:140, sh:"천사1호 · 천사3호 · 엔젤호", st:["reg","wx"], tel:"061-242-0888", kw:"상태도 하의도 웅곡 동리" },
+  { r:"jeonnamW", p:"mokpo", to:"d_oidal", tz:"mokpo", lc:"oidal", fq:[4,2], tm:"07:00·10:30·13:30·16:00", du:60, sh:"우도랜드1호 · 슬로아일랜드호", st:["reg","wx"], tel:"061-244-0522", kw:"외달도 달리도 장좌도 율도 눌도" },
+  { r:"jeonnamW", p:"mokpo", to:"d_ui", tz:"docho", lc:"docho", fq:[0,0], du:180, sh:"해광운수 정기선", st:["reg","wx","chk"], tel:"061-283-9915", kw:"우이도" },
+  { r:"jeonnamW", p:"songgong", to:"d_songgong_dest", tz:"heuksan", lc:"heuksan", fq:[0,0], tm:"06:30·06:50", sh:"송공 정기선", st:["reg","wx","chk"], tel:"1544-0881", kw:"송공 압해 병풍도 지도 점암 흑산도" },
+  { r:"jeonnamW", p:"jindo", to:"d_jindo_chuja", tz:"chuja", lc:"jindo", fq:[0,0], sh:"산타모니카호(운항 종료)", st:["stop","chk"], tel:"070-8892-2982", kw:"진도 추자도 제주 산타모니카 팽목" },
+  { r:"jeonnamW", p:"jindo", to:"d_jodo", tz:"jodo", lc:"jodo", fq:[9,2], tm:"07:30·09:00·11:00·14:00·16:00", du:50, sh:"조도·관매도 정기선", st:["reg","wx","chk"], tel:"1544-0881", kw:"조도 하조도 창유항 관매도 거차도 팽목" },
+  { r:"jeonnamW", p:"jindosw", to:"d_gasado", tz:"jodo", lc:"jodo", fq:[3,2], tm:"07:00·11:00·15:00", du:50, sh:"가사도 정기선", st:["reg","wx","chk"], tel:"1544-0881", kw:"가사도 거차도 서망 쉬미" },
+  { r:"jeonnamW", p:"haenam", to:"d_sanyang", tz:"bogil", lc:"haenam", fq:[10,2], tm:"07:00~18:00", du:30, sh:"땅끝–산양 정기선", st:["reg","wx","chk"], tel:"1544-0881", kw:"땅끝 산양 노화도 보길도 갈두" },
+  { r:"jeonnamW", p:"wando", to:"d_cheongsan", tz:"cheongsan", lc:"wando", fq:[5,2], tm:"07:00·08:30·11:00·14:30·17:00", du:50, sh:"청산아일랜드호 · 슬로시티청산도호", st:["reg","wx"], tel:"1544-0881", kw:"청산도 도청항" },
+  { r:"jeonnamW", p:"wando", to:"d_yeoseo", tz:"yeoseo", lc:"yeoseo", fq:[1,1], du:250, sh:"섬사랑7호", st:["reg","wx","chk"], tel:"1544-0881", kw:"여서도" },
+  { r:"jeonnamW", p:"hwaheungpo", to:"d_dongcheon", tz:"bogil", lc:"wando", fq:[11,2], tm:"06:45~17:15", du:55, sh:"대한호 · 민국호 · 만세호", st:["reg","wx"], tel:"1544-0881", kw:"노화도 동천항 소안도 보길도 화흥포" },
+  { r:"jeonnamW", p:"dangmok", to:"d_geumil", tz:"saengil", lc:"saengil", fq:[10,2], tm:"06:30~19:20", du:30, sh:"당목–금일 정기선", st:["reg","wx","chk"], tel:"1544-0881", kw:"당목 금일도 일정항 생일도 서성항 약산" },
+  { r:"jeonnamW", p:"gemaport", to:"d_anma", tz:"anma", lc:"anma", fq:[1,2], tm:"11:00·13:30", du:60, sh:"계마–안마 정기선", st:["reg","wx","chk"], tel:"1544-0881", kw:"안마도 계마" },
+  { r:"jeonnamW", p:"hyanghwado", to:"d_nakwol", tz:"anma", lc:"anma", fq:[3,2], tm:"07:30·11:00·14:30", du:40, sh:"향화도–낙월 정기선", st:["reg","wx","chk"], tel:"1544-0881", kw:"낙월도 송이도 향화도" },
+
+  /* ── 전남 동부 (여수·고흥) ── */
+  { r:"jeonnamE", p:"yeosu", to:"d_geomun_via", tz:"geomun", lc:"geomun", fq:[2,1], tm:"07:30·13:10", du:125, sh:"하멜호", st:["reg","wx"], tel:"061-810-3331", kw:"거문도 고도항 나로도 손죽도 초도" },
+  { r:"jeonnamE", p:"nokdong", to:"d_geomun_nok", tz:"geomun", lc:"geomun", fq:[1,2], tm:"07:00", du:108, sh:"평화페리11", st:["reg","wx"], tel:"061-843-2300", kw:"녹동 거문도 우두" },
+  { r:"jeonnamE", p:"nokdong", to:"d_geumil_gd", tz:"saengil", lc:"saengil", fq:[3,2], tm:"06:00·09:15·13:00·16:00", du:75, sh:"녹동–금일 정기선", st:["reg","wx","chk"], tel:"1544-0881", kw:"녹동 우두 금당도 신도 충도 금일도 동송" },
+  { r:"jeonnamE", p:"nokdong", to:"d_jeju", tz:"jeju", lc:"jeju", fq:[1,2], tm:"09:00", du:220, sh:"아리온제주", st:["reg","wx"], tel:"061-842-2700", kw:"녹동 제주" },
+  { r:"jeonnamE", p:"yeosu", to:"d_yeosu_hamgumi", tz:"geumodo", lc:"geumodo", fq:[2,2], tm:"06:10·14:20", du:95, sh:"한려페리9호", st:["reg","wx"], tel:"061-665-0011", kw:"제도 개도 자봉도 송고도 금오도 함구미" },
+  { r:"jeonnamE", p:"yeosu", to:"d_geumodo", tz:"geumodo", lc:"geumodo", fq:[2,2], tm:"06:20·14:00", du:100, sh:"금오고속페리호", st:["reg","wx"], tel:"061-666-8092", kw:"금오도 연도 역포 안도 서고지 우학 유송" },
+  { r:"jeonnamE", p:"yeosu", to:"d_nangdo", tz:"geumodo", lc:"nangdo", fq:[1,2], tm:"14:00", du:113, sh:"태평양1호", st:["reg","wx","offday"], tel:"061-662-5454", kw:"낭도 사도 하화도 상화도 개도 백야도" },
+  { r:"jeonnamE", p:"baegya", to:"d_baegya_hamgumi", tz:"geumodo", lc:"geumodo", fq:[4,1], tm:"07:30·10:00·13:20·15:50", du:35, sh:"한려페리7호", st:["reg","wx"], tel:"061-665-6565", kw:"백야도 개도 화산 금오도 함구미" },
+
+  /* ── 경남·부산 (통영·거제·사천·남해·창원·부산) ── */
+  { r:"gyeongnam", p:"busan", to:"d_fukuoka", tz:"fukuoka", lc:"fukuoka", fq:[1,2], tm:"22:30", du:540, sh:"뉴카멜리아", st:["reg","wx","night","chk"], tel:"1688-7447", kw:"후쿠오카 하카타 뉴카멜리아" },
+  { r:"gyeongnam", p:"busan", to:"d_shimonoseki", tz:"shimonoseki", lc:"shimonoseki", fq:[1,2], tm:"21:00", du:645, sh:"성희 · 하마유(부관훼리)", st:["reg","wx","night"], tel:"051-463-3161", kw:"시모노세키 부관훼리" },
+  { r:"gyeongnam", p:"busan", to:"d_osaka", tz:"osaka", lc:"osaka", fq:[3,2], tm:"16:00", du:1050, sh:"팬스타 미라클", st:["reg","wx","night","chk"], tel:"1577-9996", kw:"오사카 팬스타" },
+  { r:"gyeongnam", p:"busan", to:"d_hitakatsu", tz:"tsushima", lc:"tsushima", fq:[3,2], tm:"08:40·09:00·09:40", du:80, sh:"노바 · 씨플라워 · 팬스타 쓰시마링크", st:["reg","wx","chk"], tel:"1599-0255", kw:"대마도 히타카츠" },
+  { r:"gyeongnam", p:"busan", to:"d_izuhara", tz:"tsushima", lc:"tsushima", fq:[2,2], tm:"08:40·09:20", du:130, sh:"씨플라워 · 쓰시마링크", st:["reg","wx","chk"], tel:"1661-9604", kw:"대마도 이즈하라" },
+  { r:"gyeongnam", p:"tongyeong", to:"d_hansan", tz:"tongyeong", lc:"hansan", fq:[6,2], tm:"07:00·09:00·11:00·13:30·15:00·16:30", du:28, sh:"한산농협카페리", st:["reg","wx"], tel:"055-641-5366", kw:"한산도 제승당 관암 의항" },
+  { r:"gyeongnam", p:"tongyeong", to:"d_maemul", tz:"maemuldo", lc:"maemul", fq:[3,2], tm:"06:50·10:50·14:30", du:93, sh:"한솔2호 · 한솔3호", st:["reg","wx"], tel:"055-645-3717", kw:"비진도 소매물도 대매물도" },
+  { r:"gyeongnam", p:"tongyeong", to:"d_yokji_yeonhwa", tz:"yokji", lc:"yokji", fq:[3,2], tm:"06:55·11:00·15:00", du:95, sh:"아일랜드호 · 가자바다로호", st:["reg","wx"], tel:"055-641-6181", kw:"연화도 우도 욕지도" },
+  { r:"gyeongnam", p:"samdeok", to:"d_yokji_only", tz:"yokji", lc:"yokji", fq:[7,2], tm:"06:45~15:30", du:55, sh:"욕지영동크리스탈호 · 욕지영동골드고속호", st:["reg","wx"], tel:"055-643-8973", kw:"욕지도 삼덕 당포" },
+  { r:"gyeongnam", p:"junghwa", to:"d_yokji_yeonhwa2", tz:"yokji", lc:"yokji", fq:[4,2], tm:"06:10·09:20·12:20·15:10", du:55, sh:"대성골드호", st:["reg","wx","season"], tel:"055-649-2046", kw:"욕지도 연화도 중화" },
+  { r:"gyeongnam", p:"gaochi", to:"d_saryang", tz:"saryang", lc:"saryang", fq:[6,2], tm:"07:00·09:00·11:00·13:00·15:00·16:50", du:38, sh:"그랜드페리 · 사량호", st:["reg","wx"], tel:"055-640-3831", kw:"사량도 금평 내지 가오치" },
+  { r:"gyeongnam", p:"dara", to:"d_dara_islands", tz:"tongyeong", lc:"dara", fq:[0,0], du:30, sh:"달아 도선(저림연곡)", st:["reg","wx","chk"], tel:"055-643-3363", kw:"학림도 송도 저도 연대도 만지도 달아" },
+  { r:"gyeongnam", p:"jeogu", to:"d_maemul", tz:"maemuldo", lc:"maemul", fq:[4,2], tm:"08:30·11:00·13:30·15:30", du:40, sh:"매물도해운 정기선", st:["reg","wx"], tel:"055-633-0051", kw:"저구 소매물도 대매물도 당금 대항" },
+  { r:"gyeongnam", p:"jangseungpo", to:"d_jisimdo", tz:"geoje", lc:"jisimdo", fq:[5,2], du:20, sh:"지심도 도선", st:["reg","wx","chk"], tel:"1544-0881", kw:"지심도 장승포 지세포" },
+  { r:"gyeongnam", p:"gabae", to:"d_jangsado", tz:"geoje", lc:"jangsado", fq:[3,2], tm:"08:00·11:00·14:00", du:25, sh:"장사도가배유람선", st:["reg","wx","resid","chk"], tel:"1544-0881", kw:"장사도 가배" },
+  { r:"gyeongnam", p:"gungnong", to:"d_jeodo", tz:"geoje", lc:"geoje", fq:[2,2], tm:"10:10·14:00", du:30, sh:"저도유람선", st:["reg","wx","resid","chk"], tel:"1544-0881", kw:"저도 궁농" },
+  { r:"gyeongnam", p:"sacheon", to:"d_jeju", tz:"jeju", lc:"jeju", fq:[1,1], tm:"23:30", du:390, sh:"오션비스타제주", st:["season","wx","night","chk"], tel:"055-832-3001", kw:"삼천포 제주 오션비스타" },
+  { r:"gyeongnam", p:"sacheonseo", to:"d_sinsudo", tz:"sacheon", lc:"sacheon", fq:[6,2], tm:"08:20·10:30·12:00·14:30·16:00·17:40", du:10, sh:"새신수도호", st:["reg","wx","id"], tel:"010-3869-4224", kw:"신수도 삼천포 서동" },
+  { r:"gyeongnam", p:"sacheonseo", to:"d_mado", tz:"sacheon", lc:"sacheon", fq:[4,2], tm:"08:20·12:00·16:00·17:40", du:20, sh:"새마도호", st:["reg","wx","offday","id"], tel:"010-3556-7009", kw:"신도 저도 마도 삼천포" },
+  { r:"gyeongnam", p:"mijo", to:"d_namhae_jodo", tz:"namhae", lc:"namhae", fq:[6,2], tm:"07:30·08:30·11:10·13:30·15:30·17:10", du:15, sh:"조도호", st:["reg","wx","chk"], tel:"010-9908-7587", kw:"남해 미조항 조도 호도" },
+  { r:"gyeongnam", p:"byeoknyeon", to:"d_nodo", tz:"namhae", lc:"namhae", fq:[6,2], tm:"08:30·10:30·12:30·14:30·16:00·17:30", du:10, sh:"노도호", st:["reg","wx","offday"], tel:"010-2294-9692", kw:"남해 벽련항 노도 문학의 섬" },
+  { r:"gyeongnam", p:"jinhae", to:"d_jinhae_islands", tz:"jinhae", lc:"jinhae", fq:[14,2], tm:"06:15~17:15", du:20, sh:"진해 도선", st:["reg","wx","chk"], tel:"055-545-9778", kw:"진해 우도 소쿠리섬 속천" },
+  { r:"gyeongnam", p:"jinhae", to:"d_jinhae2", tz:"jinhae", lc:"jinhae", fq:[0,0], du:30, sh:"진해 도선(연도·송도·양도·실리도)", st:["reg","wx","chk"], tel:"055-545-9712", kw:"진해 연도 송도 양도 실리도" },
+
+  /* ── 경북·강원 (포항·후포·동해·강릉·속초·울릉·독도) ── */
+  { r:"gyeongbuk", p:"pohang", to:"d_ulleung_dodong", tz:"ulleung", lc:"ulleung", fq:[1,2], tm:"13:30", du:170, sh:"엘도라도익스프레스호", st:["reg","wx","season","chk"], tel:"1899-8114", kw:"포항 구항 울릉도 도동항" },
+  { r:"gyeongbuk", p:"yeongilman", to:"d_ulleung_sadong", tz:"ulleung", lc:"ulleung", fq:[1,2], tm:"23:00", du:420, sh:"뉴씨다오펄호", st:["reg","wx","night"], tel:"1533-3370", kw:"영일만신항 울릉도 사동항" },
+  { r:"gyeongbuk", p:"pohang", to:"d_ulleung_sadong", tz:"ulleung", lc:"ulleung", fq:[0,0], tm:"08:30", du:160, sh:"독도드림", st:["reg","wx","chk"], tel:"1533-3370", kw:"포항 울릉도 사동항 독도드림" },
+  { r:"gyeongbuk", p:"ulleung_sadong", to:"d_dokdo", tz:"dokdo", lc:"dokdo", fq:[1,2], tm:"08:00", du:240, sh:"독도드림 · 독도크루즈", st:["reg","wx","day"], tel:"1533-3370", kw:"울릉 사동항 독도 동도" },
+  { r:"gyeongbuk", p:"mukho", to:"d_ulleung_dodong", tz:"ulleung", lc:"ulleung", fq:[0,0], tm:"08:20", du:160, sh:"씨스타1호", st:["season","wx","winter","chk"], tel:"1577-8665", kw:"묵호 동해 울릉도 도동항" },
+  { r:"gyeongbuk", p:"gangneung", to:"d_ulleung_jeodong", tz:"ulleung", lc:"ulleung", fq:[0,0], tm:"08:00", du:180, sh:"씨스타5호", st:["halt","chk"], tel:"1577-8665", kw:"강릉항 울릉도 저동항" },
+  { r:"gyeongbuk", p:"hupo", to:"d_ulleung_sadong", tz:"ulleung", lc:"ulleung", fq:[0,0], sh:"울릉썬플라워크루즈호(운항 중단)", st:["halt","chk"], tel:"1544-0881", kw:"후포 울진 울릉도 사동항" },
+  { r:"gyeongbuk", p:"sokcho", to:"d_ulleung_dodong", tz:"ulleung", lc:"ulleung", fq:[0,0], sh:"정기 여객선 확인 필요", st:["chk","wx"], tel:"1544-0881", kw:"속초항 울릉도 도동항" },
+
+  /* ── 제주 (제주·성산·모슬포·송악산·한림·우도·추자) ── */
+  { r:"jeju", p:"jeju", to:"d_mokpo", tz:"mokpo", lc:"mokpo", fq:[3,2], tm:"07:20·13:40·16:45", du:290, sh:"퀸메리 · 퀸제누비아 · 퀸제누비아2", st:["reg","wx","intl"], tel:"1577-3567", kw:"제주 목포" },
+  { r:"jeju", p:"jeju", to:"d_wando", tz:"wando", lc:"wando", fq:[3,2], tm:"08:00·08:40·16:00", du:160, sh:"송림블루오션 · 실버클라우드 · 한일골드스텔라", st:["reg","wx"], tel:"1688-2100", kw:"제주 완도" },
+  { r:"jeju", p:"jeju", to:"d_nokdong", tz:"goheung", lc:"jeju", fq:[1,2], tm:"16:30", du:220, sh:"아리온제주", st:["reg","wx"], tel:"061-842-2700", kw:"제주 녹동" },
+  { r:"jeju", p:"jeju", to:"d_samcheonpo", tz:"sacheon", lc:"jeju", fq:[1,2], tm:"14:30", du:390, sh:"오션비스타제주", st:["season","wx","chk"], tel:"055-832-3001", kw:"제주 삼천포" },
+  { r:"jeju", p:"jeju", to:"d_jindo_chuja", tz:"chuja", lc:"jindo", fq:[0,0], sh:"산타모니카호(운항 종료)", st:["stop","chk"], tel:"070-8892-2982", kw:"제주 진도 추자 산타모니카" },
+  { r:"jeju", p:"seongsan", to:"d_udo", tz:"seongsan", lc:"udo", fq:[22,1], tm:"07:30~17:20", du:15, sh:"우도랜드 · 우도사랑 차도선", st:["reg","wx","id"], tel:"064-782-5671", kw:"우도 천진항 하우목동항 성산포" },
+  { r:"jeju", p:"moseulpo", to:"d_gapa", tz:"gapa", lc:"marado", fq:[6,2], tm:"09:00·10:00·11:00·12:00·14:00·15:50", du:10, sh:"블루레이1호", st:["reg","wx","day"], tel:"064-794-5490", kw:"가파도 상동항 모슬포 운진" },
+  { r:"jeju", p:"moseulpo", to:"d_marado", tz:"marado", lc:"marado", fq:[4,2], tm:"09:40·11:10·13:50·15:10", du:30, sh:"블루레이2호", st:["reg","wx","pre","id"], tel:"064-794-5490", kw:"마라도 살레덕항 운진" },
+  { r:"jeju", p:"songaksan", to:"d_marado", tz:"marado", lc:"marado", fq:[3,1], tm:"09:20~10:00", du:30, sh:"송악페리", st:["reg","wx","pre"], tel:"064-794-6661", kw:"마라도 송악산 산이수동" },
+  { r:"jeju", p:"hallim", to:"d_biyang", tz:"hallim", lc:"hallim", fq:[4,2], tm:"09:00·12:00·14:00·16:00", du:15, sh:"천년호 · 비양도호", st:["reg","wx"], tel:"064-796-7522", kw:"비양도 한림" },
+  { r:"jeju", p:"chuja_port", to:"d_jeju", tz:"jeju", lc:"chuja", fq:[1,2], du:100, sh:"송림블루오션", st:["reg","wx","chk"], tel:"1688-2100", kw:"추자도 상추자 하추자 신양항 제주 완도" }
+];
+
+/* ══ 항로 표기 도우미 (20개국) ══ */
+function ktFPlaceName(id, lg) {
+  var p = KT_FPLACES[id];
+  if (!p) return String(id || "");
+  var i = ktFLangIdx(lg);
+  if (i <= 4) return p[i] || p[1] || p[0];
+  return p[1] || p[0];
+}
+function ktFZoneName(id, lg) {
+  var p = KT_FZONE_NAMES[id];
+  if (!p) return String(id || "");
+  var i = ktFLangIdx(lg);
+  if (i <= 4) return p[i] || p[1] || p[0];
+  return p[1] || p[0];
+}
+function ktFLocal(id, lg) {
+  var l = KT_FLOCAL[id];
+  if (!l) return null;
+  var i = ktFLangIdx(lg);
+  function pick(a) { return (i <= 4 ? a[i] : "") || a[1] || a[0]; }
+  return { s: pick(l.s), a: pick(l.a), f: pick(l.f) };
+}
+function ktFTpl(key, vars, lg) {
+  var a = KT_FUI[key]; if (!a) return "";
+  var s = ktFArr(a, lg);
+  if (vars) for (var k in vars) s = s.split("{" + k + "}").join(String(vars[k]));
+  return s;
+}
+function ktFerryRouteText(f, lg) {
+  return ktFPlaceName(f.p, lg) + " ↔ " + ktFPlaceName(f.to, lg);
+}
+function ktFerryFreqText(f, lg) {
+  var q = f.fq || [0, 0], n = q[0], m = q[1];
+  if (!m) return ktFTpl("varF", null, lg);
+  if (m === 1) return ktFTpl(n === 1 ? "rt1" : "rtn", { n: n }, lg);
+  return ktFTpl(n === 1 ? "ow1" : "own", { n: n }, lg);
+}
+function ktFerryDurText(f, lg) {
+  var d = f.du; if (!d) return "";
+  var h = Math.floor(d / 60), m = d % 60;
+  var core = h <= 0 ? ktFTpl("durM", { n: m }, lg) : (m === 0 ? ktFTpl("durH0", { h: h }, lg) : ktFTpl("durH", { h: h, m: m }, lg));
+  return ktFTpl("approx", { d: core }, lg);
+}
+function ktFerryStatusText(f, lg) {
+  var out = [];
+  (f.st || []).forEach(function (c) { var a = KT_FSTATUS[c]; if (a) out.push(ktFArr(a, lg)); });
+  return out.join(" · ");
+}
+function ktFerryFreqDetail(f, lg) {
+  var parts = [];
+  if (f.tm) parts.push(ktFTpl("dep", { t: f.tm }, lg));
+  var d = ktFerryDurText(f, lg); if (d) parts.push(d);
+  return parts.join(" · ");
+}
+/* 검색 색인 호환 필드(ko/en) 채우기 + 20개국 렌더용 원문 유지 */
+function ktFerryPrep() {
+  FERRIES_DATA.forEach(function (f, i) {
+    f.i = i;
+    f.routeKo = ktFerryRouteText(f, "ko"); f.routeEn = ktFerryRouteText(f, "en");
+    f.portKo = ktFPlaceName(f.p, "ko"); f.portEn = ktFPlaceName(f.p, "en");
+    f.freqKo = ktFerryFreqText(f, "ko"); f.freqEn = ktFerryFreqText(f, "en");
+    f.statusKo = ktFerryStatusText(f, "ko"); f.statusEn = ktFerryStatusText(f, "en");
+    f.ship = f.sh || "";
+    f.zf = KT_FPORT_ZONE[f.p] || "incheon";
+    f.zt = f.tz || f.zf;
+  });
+}
+ktFerryPrep();
+
+
+KT_FUI.countLine = ["{r}개 항로 · {p}개 항구·선착장 · 8개 권역","{r} routes · {p} ports & piers · 8 regions","{r}航路・{p}港・桟橋・8地域","{r}条航线·{p}个港口码头·8大地区","{r}條航線·{p}個港口碼頭·8大地區","{r} tuyến · {p} cảng/bến · 8 vùng","{r} rute · {p} pelabuhan/dermaga · 8 wilayah","{r} laluan · {p} pelabuhan/jeti · 8 wilayah","{r} เส้นทาง · {p} ท่าเรือ · 8 ภูมิภาค","{r} मार्ग · {p} बंदरगाह/घाट · 8 क्षेत्र","{r} ruta · {p} daungan/pier · 8 rehiyon","{r} rutas · {p} puertos/muelles · 8 zonas","{r} lignes · {p} ports/embarcadères · 8 régions","{r} Routen · {p} Häfen/Anleger · 8 Regionen","{r} rotte · {p} porti/molti · 8 zone","{r} rotas · {p} portos/cais · 8 regiões","{r} маршрутов · {p} портов/причалов · 8 районов","{r} خطًا · {p} ميناء/رصيف · 8 مناطق","{r} rota · {p} liman/iskele · 8 bölge","{r} routes · {p} havens/steigers · 8 regio's"];
+/* ══ 실시간 해상·기온 배지 (Open-Meteo Marine + Weather · 추가 API 키 0원 · 개인정보 0) ══
+   · 해역 좌표(KT_FSEA_ZONES)를 한 번의 배치 요청으로 받는다 (Marine 1회 + Weather 1회)
+   · Weather 응답에서 temperature_2m · weather_code · wind_speed_10m · wind_direction_10m · wind_gusts_10m(m/s) 사용
+   · localStorage 10분 캐시(kt_fsea_v1) · 보이는 동안 10분마다 자동 갱신 · 숨김 탭은 건너뜀
+   · 실패 시 이전 캐시 유지, 캐시도 없으면 배지를 조용히 숨김 (깨짐 없음) */
+var KT_FSEA_TTL_MS = 600000;
+var KT_FSEA_LS_KEY = "kt_fsea_v1";
+var KT_FSEA_STATE = { ts: 0, data: {} };
+var KT_FSEA_FETCHING = false;
+var KT_FSEA_ICON = { "0":"☀️","1":"⛅","2":"⛅","3":"☁️","45":"🌫️","48":"🌫️","51":"🌦️","53":"🌧️","55":"🌧️","61":"🌧️","63":"🌧️","65":"⛈️","71":"❄️","73":"❄️","75":"❄️","77":"❄️","80":"🌧️","81":"🌧️","82":"⛈️","85":"❄️","86":"❄️","95":"⛈️","96":"⛈️","99":"⛈️" };
+var KT_FWX = {
+  incheon:"incheon", sammok:"incheon", seonsu:"gimpo", hari:"gimpo", banga:"siheung", gungpyeong:"siheung", jeongok:"siheung",
+  daecheon:"seosan", ocheon:"seosan", anheung:"seosan", sinjin:"seosan", yeongmok:"seosan", samgilpo:"seosan", gudo:"seosan", namdang:"seosan", dobido:"seosan",
+  gunsan:"jeongeup", jangjado:"jeongeup", gyeokpo:"jeongeup",
+  mokpo:"mokpo", songgong:"mokpo", jindo:"mokpo", jindosw:"mokpo", haenam:"mokpo", wando:"mokpo", hwaheungpo:"mokpo", dangmok:"mokpo",
+  gemaport:"jeongeup", hyanghwado:"jeongeup", nokdong:"gwangyang", yeosu:"gwangyang", baegya:"gwangyang",
+  tongyeong:"changwon", samdeok:"changwon", junghwa:"changwon", gaochi:"changwon", dara:"changwon", jeogu:"changwon", jangseungpo:"changwon", gabae:"changwon", gungnong:"changwon",
+  sacheon:"changwon", sacheonseo:"changwon", mijo:"changwon", byeoknyeon:"changwon", jinhae:"changwon", busan:"busan",
+  pohang:"pohang", yeongilman:"pohang", hupo:"gangwon", mukho:"gangwon", gangneung:"gangwon", sokcho:"sokcho",
+  jeju:"jeju", seongsan:"jeju", moseulpo:"jeju", songaksan:"jeju", hallim:"jeju", chuja_port:"jeju"
+};
+function ktFSeaState(wh, ws) {
+  if (wh >= 3.0 || ws >= 14) return "rough";
+  if (wh >= 2.0 || ws >= 10) return "warn";
+  return "calm";
+}
+function ktFSeaCompass(deg) {
+  var d = Number(deg); if (!isFinite(d)) return "";
+  var names = ["N","NE","E","SE","S","SW","W","NW"];
+  return names[Math.round(((d % 360) + 360) % 360 / 45) % 8];
+}
+function ktFSeaTsText(ts, lg) {
+  if (!ts) return "";
+  var k = new Date(Number(ts) + 9 * 3600 * 1000);
+  var hh = ("0" + k.getUTCHours()).slice(-2), mm = ("0" + k.getUTCMinutes()).slice(-2);
+  return ktFTpl("at", { t: hh + ":" + mm }, lg || lang);
+}
+function ktFSeaOneHtml(zone, name, lg) {
+  var w = KT_FSEA_STATE.data[zone];
+  if (!w || w.t == null || w.wh == null || w.ws == null) return "";
+  var st = ktFSeaState(w.wh, w.ws);
+  var lbl = ktFTpl(st === "rough" ? "rough" : st === "warn" ? "warn" : "calm", null, lg);
+  var ic = KT_FSEA_ICON[String(w.code)] || "🌤️";
+  var txt = ic + " 🌡️ " + Number(w.t).toFixed(1) + "°C · 🌊 " + Number(w.wh).toFixed(1) + "m · 💨 " + Number(w.ws).toFixed(1) + "m/s " + ktFSeaCompass(w.wd);
+  return '<span class="kt-sea-name">' + escHtml(name) + '</span><span class="kt-sea-line">' + escHtml(txt) + '</span><span class="kt-sea-state ' + st + '">' + escHtml(lbl) + '</span>';
+}
+function ktFSeaBadgeHtml(zone, name, cls) {
+  if (!zone) return "";
+  var inner = ktFSeaOneHtml(zone, name, lang);
+  return '<div class="kt-sea ' + (cls || "") + '" data-sea-zone="' + escHtml(zone) + '" data-sea-name="' + escHtml(name) + '"' + (inner ? "" : " hidden") + '>' + inner + "</div>";
+}
+function ktFSeaUpdateAll() {
+  var els = document.querySelectorAll("[data-sea-zone]");
+  for (var i = 0; i < els.length; i++) {
+    var el = els[i], z = el.getAttribute("data-sea-zone"), nm = el.getAttribute("data-sea-name") || "";
+    var inner = ktFSeaOneHtml(z, nm, lang);
+    if (inner) { if (el.innerHTML !== inner) el.innerHTML = inner; if (el.hidden) el.hidden = false; el.setAttribute("title", nm + " · " + ktFTpl("seaRule", null, lang)); }
+    else { el.hidden = true; el.innerHTML = ""; }
+  }
+  var tsEls = document.querySelectorAll("[data-sea-ts]");
+  for (var j = 0; j < tsEls.length; j++) tsEls[j].textContent = KT_FSEA_STATE.ts ? ktFSeaTsText(KT_FSEA_STATE.ts, lang) : ktFTpl("loading", null, lang);
+  var btns = document.querySelectorAll("[data-sea-refresh]");
+  for (var b = 0; b < btns.length; b++) {
+    btns[b].setAttribute("aria-label", ktFTpl("refresh", null, lang));
+    btns[b].setAttribute("title", ktFTpl("refresh", null, lang));
+    if (!KT_FSEA_FETCHING && btns[b].getAttribute("data-busy") === "1") { btns[b].removeAttribute("data-busy"); btns[b].textContent = "↻"; }
+  }
+}
+function ktFSeaLsLoad() {
+  try {
+    var raw = localStorage.getItem(KT_FSEA_LS_KEY);
+    if (!raw) return;
+    var o = JSON.parse(raw);
+    if (o && o.data && typeof o.ts === "number" && (Date.now() - o.ts) < 86400000) KT_FSEA_STATE = { ts: o.ts, data: o.data };
+  } catch (e) {}
+}
+function ktFSeaRefresh(force) {
+  if (KT_FSEA_FETCHING) return Promise.resolve(false);
+  if (!force && KT_FSEA_STATE.ts && (Date.now() - KT_FSEA_STATE.ts) < KT_FSEA_TTL_MS) return Promise.resolve(false);
+  KT_FSEA_FETCHING = true;
+  var btns = document.querySelectorAll("[data-sea-refresh]");
+  for (var b = 0; b < btns.length; b++) { btns[b].setAttribute("data-busy", "1"); btns[b].textContent = "…"; }
+  var ids = Object.keys(KT_FSEA_ZONES);
+  var lat = ids.map(function (k) { return KT_FSEA_ZONES[k][0]; }).join(",");
+  var lng = ids.map(function (k) { return KT_FSEA_ZONES[k][1]; }).join(",");
+  var mUrl = "https://marine-api.open-meteo.com/v1/marine?latitude=" + lat + "&longitude=" + lng + "&current=wave_height,wave_period,wave_direction&timezone=Asia%2FSeoul";
+  var wUrl = "https://api.open-meteo.com/v1/forecast?latitude=" + lat + "&longitude=" + lng + "&current=temperature_2m,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m&wind_speed_unit=ms&timezone=Asia%2FSeoul";
+  var ctl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+  var to = ctl ? setTimeout(function () { try { ctl.abort(); } catch (e) {} }, 10000) : null;
+  var opt = ctl ? { signal: ctl.signal } : undefined;
+  function jget(u) { return fetch(u, opt).then(function (r) { if (!r.ok) throw new Error("sea_http_" + r.status); return r.json(); }); }
+  return Promise.all([jget(mUrl), jget(wUrl)]).then(function (arr) {
+    if (to) clearTimeout(to);
+    var ml = Array.isArray(arr[0]) ? arr[0] : [arr[0]];
+    var wl = Array.isArray(arr[1]) ? arr[1] : [arr[1]];
+    var data = {};
+    for (var i = 0; i < ids.length; i++) {
+      var mc = (ml[i] && ml[i].current) || {}, wc = (wl[i] && wl[i].current) || {};
+      if (mc.wave_height == null || wc.temperature_2m == null || wc.wind_speed_10m == null) continue;
+      data[ids[i]] = { wh: Number(mc.wave_height), wp: mc.wave_period == null ? null : Number(mc.wave_period), wav: mc.wave_direction == null ? null : Number(mc.wave_direction),
+        t: Number(wc.temperature_2m), code: Number(wc.weather_code || 0), ws: Number(wc.wind_speed_10m), wd: Number(wc.wind_direction_10m || 0), wg: wc.wind_gusts_10m == null ? null : Number(wc.wind_gusts_10m) };
+    }
+    if (!Object.keys(data).length) throw new Error("sea_empty");
+    KT_FSEA_STATE = { ts: Date.now(), data: data };
+    try { localStorage.setItem(KT_FSEA_LS_KEY, JSON.stringify(KT_FSEA_STATE)); } catch (e) {}
+    KT_FSEA_FETCHING = false;
+    ktFSeaUpdateAll();
+    return true;
+  }).catch(function () {
+    if (to) clearTimeout(to);
+    KT_FSEA_FETCHING = false;
+    ktFSeaUpdateAll();
+    return false;
+  });
+}
+document.addEventListener("click", function (e) {
+  var t = e.target;
+  var btn = t && t.closest ? t.closest("[data-sea-refresh]") : null;
+  if (!btn) return;
+  e.preventDefault();
+  ktFSeaRefresh(true);
+});
+ktFSeaLsLoad();
+ktFSeaRefresh(false);
+setInterval(function () {
+  if (document.hidden) return;
+  if ((Date.now() - KT_FSEA_STATE.ts) >= (KT_FSEA_TTL_MS - 2000)) ktFSeaRefresh(true);
+}, KT_FSEA_TTL_MS);
+document.addEventListener("visibilitychange", function () {
+  if (!document.hidden && (Date.now() - KT_FSEA_STATE.ts) >= KT_FSEA_TTL_MS) ktFSeaRefresh(true);
+});
+function ktFSeaToolsHtml() {
+  return '<span class="kt-sea-ts" data-sea-ts>' + escHtml(KT_FSEA_STATE.ts ? ktFSeaTsText(KT_FSEA_STATE.ts, lang) : ktFTpl("loading", null, lang)) + '</span>' +
+    '<button type="button" class="kt-sea-btn" data-sea-refresh aria-label="' + escHtml(ktFTpl("refresh", null, lang)) + '" title="' + escHtml(ktFTpl("refresh", null, lang)) + '">↻</button>';
+}
+
+/* ══ 대문 「🏝️ 섬 여행 · 추천 섬 여행」 (컴팩트) ══ */
+const KT_FREC = [
+  { id:"ulleung", z:"ulleung", reg:"gyeongbuk", to:"d_ulleung_dodong", fq:["1~3",2],
+    n:["울릉도·독도","Ulleungdo · Dokdo","鬱陵島・独島","郁陵岛·独岛","鬱陵島·獨島","Ulleungdo · Dokdo","Ulleungdo · Dokdo","Ulleungdo · Dokdo","อุลลึงโด · โดกโด","उल्लेउंगदो · डोकदो","Ulleungdo · Dokdo","Ulleungdo · Dokdo","Ulleungdo · Dokdo","Ulleungdo · Dokdo","Ulleungdo · Dokdo","Ulleungdo · Dokdo","Уллындо · Токдо","أوليونغدو · دوكدو","Ulleungdo · Dokdo","Ulleungdo · Dokdo"],
+    d:["동해의 신비 — 나리분지와 독도 전망대","East Sea wonders — Nari Basin & Dokdo observatory","東海の神秘 — 羅里盆地と独島展望台","东海秘境—罗里盆地与独岛展望台","東海秘境—羅里盆地與獨島展望台","Kỳ quan Biển Đông — thung lũng Nari & đài quan sát Dokdo","Pesona Laut Timur — Nari Basin & observatory Dokdo","Keajaiban Laut Timur — Nari Basin & menara pandang Dokdo","มหัศจรรย์ทะเลตะวันออก — นารีบุนจีและจุดชมวิวโดกโด","पूर्व सागर का रहस्य — नारी बेसिन व डोकदो दृश्यबिंदु","Himala ng East Sea — Nari Basin at Dokdo observatory","Maravilla del mar del Este — Nari Basin y mirador de Dokdo","Merveilles de la mer de l'Est — Nari Basin et belvédère de Dokdo","Wunder des Ostmeers — Nari-Becken & Dokdo-Aussicht","Meraviglie del Mare Orientale — Nari Basin e belvedere di Dokdo","Maravilhas do mar do Leste — Nari Basin e mirante de Dokdo","Чудеса Восточного моря — Нари и смотровая на Токдо","عجائب بحر الشرق — حوض ناري ومطل دوكدو","Doğu Denizi harikaları — Nari Havzası ve Dokdo seyir terası","Wonderen van de Oostzee — Nari Basin & uitkijkpunt Dokdo"] },
+  { id:"udo", z:"seongsan", reg:"jeju", to:"d_udo", fq:["약 22",1],
+    n:["우도 (제주)","Udo Island (Jeju)","牛島(済州)","牛岛(济州)","牛島(濟州)","Đảo Udo (Jeju)","Pulau Udo (Jeju)","Pulau Udo (Jeju)","เกาะอูโด (เชจู)","उडो द्वीप (जेजू)","Pulo ng Udo (Jeju)","Isla Udo (Jeju)","Île d'Udo (Jeju)","Insel Udo (Jeju)","Isola di Udo (Jeju)","Ilha Udo (Jeju)","Остров Удо (Чеджу)","جزيرة أودو (جيجو)","Udo Adası (Jeju)","Eiland Udo (Jeju)"],
+    d:["땅콩 향 가득한 제주의 작은 섬, 서빈백사와 우도봉","Jeju's peanut-scented islet — Seobinbaeksa beach & Udobong","ピーナッツの香る済州の小島、西浜白沙と牛島峰","花生飘香的济州小岛——西滨白沙与牛岛峰","花生飄香的濟州小島——西濱白沙與牛島峰","Đảo nhỏ thơm mùi lạc của Jeju — bãi Seobinbaeksa & đỉnh Udobong","Pulau kecil beraroma kacang di Jeju — Seobinbaeksa & Udobong","Pulau kecil berbau kacang di Jeju — Seobinbaeksa & Udobong","เกาะเล็กกลิ่นถั่วของเชจู — หาดซอบินแพ็กซาและยอดอูโดบง","जेजू का मूँगफली-सुगंधित द्वीप — सोबिनबैक्सा व उडोबोंग","Maliit na pulo ng Jeju na may bango ng mani — Seobinbaeksa at Udobong","Pequeña isla de Jeju con aroma a cacahuete — Seobinbaeksa y Udobong","Petite île de Jeju au parfum d'arachide — Seobinbaeksa et Udobong","Kleine Insel vor Jeju mit Erdnussduft — Seobinbaeksa & Udobong","Piccola isola di Jeju profumata di arachidi — Seobinbaeksa e Udobong","Pequena ilha de Jeju com aroma de amendoim — Seobinbaeksa e Udobong","Маленький остров Чеджу с ароматом арахиса — Собинбэксá и Удобон","جزيرة جيجو الصغيرة بعبق الفول السوداني — سوبينبيكسا وأودوبونغ","Fıstık kokulu küçük Jeju adası — Seobinbaeksa ve Udobong","Klein Jeju-eiland met pindageur — Seobinbaeksa & Udobong"] },
+  { id:"hongdo", z:"heuksan", reg:"jeonnamW", to:"d_hongdo", fq:[3,2],
+    n:["홍도·흑산도","Hongdo · Heuksando","紅島・黒山島","红岛·黑山岛","紅島·黑山島","Hongdo · Heuksando","Hongdo · Heuksando","Hongdo · Heuksando","ฮงโด · ฮึกซันโด","होंगदो · ह्युकसानदो","Hongdo · Heuksando","Hongdo · Heuksando","Hongdo · Heuksando","Hongdo · Heuksando","Hongdo · Heuksando","Hongdo · Heuksando","Хондо · Хыксандо","هونغدو · هوكسانغدو","Hongdo · Heuksando","Hongdo · Heuksando"],
+    d:["서해 끝 섬 — 홍도 기암절벽과 흑산도 홍어·전복","Western Sea's edge — Hongdo cliffs & Heuksan skate, abalone","西海の果て — 紅島の奇岩絶壁と黒山島のガンギエイ・アワビ","西海尽头——红岛奇岩绝壁与黑山岛𫚉鱼·鲍鱼","西海盡頭——紅島奇岩絕壁與黑山島魟魚·鮑魚","Tận cùng Tây Hải — vách đá Hongdo & cá đuối, bào ngư Heuksan","Ujung Laut Barat — tebing Hongdo & ikan pari, abalon Heuksan","Hujung Laut Barat — cenuram Hongdo & ikan pari, abalon Heuksan","สุดทะเลตะวันตก — หน้าผาฮงโดและปลากระเบนป่าหอยเป๋าฮื้อฮึกซัน","पश्चिम सागर का छोर — होंगदो की चट्टानें व ह्युकसानदो की स्केट-एबालोन","Dulong ng Kanlurang Dagat — mga bangin ng Hongdo at skate, abalone ng Heuksan","Confín del mar del Oeste — acantilados de Hongdo y raya, abulón de Heuksan","Bout du monde occidental — falaises de Hongdo et raie, ormeau de Heuksan","Ende des Westmeers — Hongdo-Klippen & Rochen, Abalone von Heuksan","Confine del Mare Occidentale — falesie di Hongdo e razza, abalone di Heuksan","Fim do mar do Oeste — falésias de Hongdo e arraia, abalone de Heuksan","Край Западного моря — скалы Хондо и скат, гребешки Хыксандо","أقصى البحر الغربي — جروف هونغدو وسمك الراي والمحار في هوكسانغدو","Batı Denizi'nin ucu — Hongdo kayalıkları ve Heuksan vatozu, deniz kulağı","Uiterste van de Westzee — kliffen van Hongdo & skate, abalone van Heuksan"] },
+  { id:"cheongsan", z:"cheongsan", reg:"jeonnamW", to:"d_cheongsan", fq:[5,2],
+    n:["청산도·보길도","Cheongsando · Bogildo","青山島・甫吉島","青山岛·甫吉岛","青山島·甫吉島","Cheongsando · Bogildo","Cheongsando · Bogildo","Cheongsando · Bogildo","ชองซันโด · โบกิลโด","चोंगसानदो · बोगिलदो","Cheongsando · Bogildo","Cheongsando · Bogildo","Cheongsando · Bogildo","Cheongsando · Bogildo","Cheongsando · Bogildo","Cheongsando · Bogildo","Чхонсандо · Погильдо","تشونغساندو · بوغيلدو","Cheongsando · Bogildo","Cheongsando · Bogildo"],
+    d:["슬로시티 청산도 슬로길, 보길도 세연정 한 바퀴","Slow-city Cheongsan Slow Road & Bogil's Seyeonjeong pavilion","スローシティ青山島スロー路、甫吉島洗然亭をひと巡り","慢城青山岛慢步路·甫吉岛洗然亭一圈","慢城青山島慢步路·甫吉島洗然亭一圈","Phố chậm Cheongsan Slow Road & đình Seyeonjeong ở Bogil","Slow city Cheongsan Slow Road & paviliun Seyeonjeong Bogil","Bandar perlahan Cheongsan Slow Road & pavilion Seyeonjeong Bogil","เมืองช้าชองซันสโลว์โรดและศาลาเซยอนจองในโบกิล","स्लो-सिटी चोंगसान स्लो रोड व बोगिल का सेयोनजोंग मंडप","Slow-city na Cheongsan Slow Road at pavilion na Seyeonjeong ng Bogil","Ciudad lenta de Cheongsan, Slow Road y el pabellón Seyeonjeong de Bogil","Slow-city de Cheongsan, Slow Road et pavillon Seyeonjeong de Bogil","Slow-City Cheongsan Slow Road & Seyeonjeong-Pavillon auf Bogil","Slow city Cheongsan Slow Road e padiglione Seyeonjeong di Bogil","Slow city Cheongsan Slow Road e pavilhão Seyeonjeong de Bogil","Медленный город Чхонсандо, тропа Слоу-роуд и павильон Сеёнджон","مدينة تشونغسان البطيئة وطريقها البطيء وجناح سييونجونغ في بوغيلدو","Yavaş şehir Cheongsan Slow Road ve Bogil Seyeonjeong köşkü","Slow-city Cheongsan Slow Road & Seyeonjeong-paviljoen op Bogil"] },
+  { id:"baengnyeong", z:"baengnyeong", reg:"capital", to:"d_baengnyeong", fq:[2,2],
+    n:["백령도·대청도","Baengnyeongdo · Daecheongdo","白翎島・大青島","白翎岛·大青岛","白翎島·大青島","Baengnyeongdo · Daecheongdo","Baengnyeongdo · Daecheongdo","Baengnyeongdo · Daecheongdo","แพงนยองโด · แดชองโด","बैंगन्योंगदो · डेचोंगदो","Baengnyeongdo · Daecheongdo","Baengnyeongdo · Daecheongdo","Baengnyeongdo · Daecheongdo","Baengnyeongdo · Daecheongdo","Baengnyeongdo · Daecheongdo","Baengnyeongdo · Daecheongdo","Пэннёндо · Тэчхондо","باينغنيونغدو · دايتشونغدو","Baengnyeongdo · Daecheongdo","Baengnyeongdo · Daecheongdo"],
+    d:["서해 최북단 — 백령도 두무진과 대청도 백사장","Northernmost West Sea — Baengnyeong's Dumujin cliffs & Daecheong's white beach","西海最北端 — 白翎島頭武津と大青島の白砂浜","西海最北端——白翎岛头武津与大青岛白沙滩","西海最北端——白翎島頭武津與大青島白沙灘","Cực bắc Tây Hải — vách Dumujin của Baengnyeong & bãi trắng Daecheong","Paling utara Laut Barat — tebing Dumujin Baengnyeong & pantai putih Daecheong","Paling utara Laut Barat — cenuram Dumujin Baengnyeong & pantai putih Daecheong","เหนือสุดทะเลตะวันตก — ผาห์ดูมูจินและหาดทรายขาวแดชอง","पश्चिम सागर का सर्वोत्तरी छोर — बैंगन्योंग की दुमुजिन चट्टानें व डेचोंग का सफ़ेद तट","Pinakahilagang Kanlurang Dagat — Dumujin cliffs ng Baengnyeong at puting beach ng Daecheong","Extremo norte del mar del Oeste — acantilados Dumujin y playa blanca de Daecheong","Extrême nord de la mer de l'Ouest — falaises de Dumujin et plage blanche de Daecheong","Nördlichstes Westmeer — Dumujin-Klippen auf Baengnyeong & weißer Strand auf Daecheong","Estremo nord del Mare Occidentale — falesie Dumujin e spiaggia bianca di Daecheong","Norte extremo do mar do Oeste — falésias Dumujin e praia branca de Daecheong","Самый север Западного моря — скалы Думуджин и белый пляж Тэчхондо","أقصى شمال البحر الغربي — جروف دوموجين وشاطئ دايتشونغ الأبيض","Batı Denizi'nin en kuzeyi — Dumujin kayalıkları ve Daecheong'un beyaz plajı","Noordelijkste Westzee — kliffen van Dumujin & wit strand van Daecheong"] },
+  { id:"yokji", z:"yokji", reg:"gyeongnam", to:"d_yokji_only", fq:[7,2],
+    n:["욕지도·소매물도","Yokjido · Somaemuldo","欲知島・小每勿島","欲知岛·小每勿岛","欲知島·小每勿島","Yokjido · Somaemuldo","Yokjido · Somaemuldo","Yokjido · Somaemuldo","ยอกจีโด · โซแมมุลโด","योकजीदो · सोमेमुलदो","Yokjido · Somaemuldo","Yokjido · Somaemuldo","Yokjido · Somaemuldo","Yokjido · Somaemuldo","Yokjido · Somaemuldo","Yokjido · Somaemuldo","Йокчидо · Сомэмульдо","يوكجيدو · سومايمولدو","Yokjido · Somaemuldo","Yokjido · Somaemuldo"],
+    d:["통영 앞바다 — 욕지도 해변과 소매물도 등대섬","Off Tongyeong — Yokjido beaches & Somaemuldo lighthouse islet","統営沖 — 欲知島の海辺と小每勿島の灯台島","统营近海——欲知岛海边与小每勿岛灯塔岛","統營近海——欲知島海邊與小每勿島燈塔島","Ngoài khơi Tongyeong — bãi Yokjido & đảo hải đăng Somaemuldo","Lepas Tongyeong — pantai Yokjido & pulau mercusuar Somaemuldo","Lepas Tongyeong — pantai Yokjido & pulau rumah api Somaemuldo","นอกฝั่งทงยอง — หาดยอกจีโดและเกาะประภาคารโซแมมุลโด","टोंगयोंग के पास — योकजीदो के तट व सोमेमुलदो प्रकाशस्तंभ द्वीप","Sa labas ng Tongyeong — mga dalampasigan ng Yokjido at lighthouse islet ng Somaemuldo","Frente a Tongyeong — playas de Yokjido e islote faro de Somaemuldo","Au large de Tongyeong — plages de Yokjido et îlot phare de Somaemuldo","Vor Tongyeong — Strände von Yokjido & Leuchtturm-Insel Somaemuldo","Al largo di Tongyeong — spiagge di Yokjido e isolotto faro di Somaemuldo","Ao largo de Tongyeong — praias de Yokjido e ilhote farol de Somaemuldo","У Тхонъёна — пляжи Йокчидо и остров-маяк Сомэмульдо","قبالة تونغيونغ — شواطئ يوكجيدو وجزيرة المنارة سومايمولدو","Tongyeong açıkları — Yokjido plajları ve Somaemuldo fener adası","Voor Tongyeong — stranden van Yokjido & vuurtoreneiland Somaemuldo"] }
+];
+function ktFRecName(r, lg) { return ktFArr(r.n, lg); }
+function ktFRecDesc(r, lg) { return ktFArr(r.d, lg); }
+function ktFRecRouteIdx(r) {
+  for (var i = 0; i < FERRIES_DATA.length; i++) if (FERRIES_DATA[i].to === r.to && FERRIES_DATA[i].r === r.reg) return i;
+  return null;
+}
+function ktFerryJump(region, routeIdx) {
+  try {
+    activeAirSeaMode = "ferry";
+    activeFerryPort = region || "all";
+    sessionStorage.setItem("kt_airsea_mode", "ferry");
+    sessionStorage.setItem("kt_ferry_port", activeFerryPort);
+    activeTab = "airsea";
+    sessionStorage.setItem("kt_tab", "airsea");
+    try { if (typeof resetPanelFlowForTab === "function") resetPanelFlowForTab("airsea"); } catch (e) {}
+    try { if (typeof panelFlowStates !== "undefined" && panelFlowStates) panelFlowStates.forEach(function (st) { if (st.tab === "airsea") { st.pausedUntil = Date.now() + 20000; st.ty = 0; if (st.grid) st.grid.style.transform = ""; } }); } catch (e) {}
+    render();
+  } catch (e) {}
+  setTimeout(function () {
+    var target = null;
+    if (routeIdx != null) target = document.querySelector('#airSeaGrid .card[data-fid="' + routeIdx + '"]');
+    if (!target) target = document.getElementById("panelAirSea");
+    if (!target) return;
+    try {
+      var sn = document.getElementById("stickyNav");
+      var off = (sn ? sn.getBoundingClientRect().height : 0) + 10;
+      var y = window.pageYOffset + target.getBoundingClientRect().top - off;
+      window.scrollTo(0, Math.max(0, Math.round(y)));
+      if (routeIdx != null) { target.classList.add("kt-ferry-hit"); setTimeout(function () { target.classList.remove("kt-ferry-hit"); }, 2400); }
+    } catch (e) {}
+  }, 70);
+}
+function ktIsleRender() {
+  var root = document.getElementById("ktIslands");
+  if (!root) return;
+  var lg = lang;
+  var tEl = document.getElementById("ktIsleTitle"); if (tEl) tEl.textContent = ktFTpl("isleTitle", null, lg);
+  var sEl = document.getElementById("ktIsleSub"); if (sEl) sEl.textContent = ktFTpl("isleSub", null, lg);
+  var rEl = document.getElementById("ktIsleRecT"); if (rEl) rEl.textContent = ktFTpl("isleRec", null, lg);
+  var nEl = document.getElementById("ktIsleNote"); if (nEl) nEl.textContent = ktFTpl("isleNote", null, lg);
+  var tl = document.getElementById("ktIsleTools");
+  if (tl) tl.innerHTML = ktFSeaToolsHtml();
+  var chips = document.getElementById("ktIsleChips");
+  if (chips) {
+    var ch = "";
+    KT_FREGIONS.forEach(function (r) {
+      ch += '<button type="button" class="kt-isle-chip" data-isle-reg="' + r.id + '"><span aria-hidden="true">' + r.emoji + '</span> ' + escHtml(ktFArr(r.n, lg)) + "</button>";
+    });
+    chips.innerHTML = ch;
+  }
+  var cards = document.getElementById("ktIsleCards");
+  if (cards) {
+    var h = "";
+    KT_FREC.forEach(function (r) {
+      var idx = ktFRecRouteIdx(r);
+      var fqTxt = ktFerryFreqText({ fq: r.fq }, lg);
+      h += '<button type="button" class="kt-isle-card" data-isle-rec="' + r.id + '" data-isle-reg="' + r.reg + '" data-isle-idx="' + (idx == null ? "" : idx) + '">' +
+        '<span class="kt-isle-card-n">' + escHtml(ktFRecName(r, lg)) + "</span>" +
+        '<span class="kt-isle-card-d">' + escHtml(ktFRecDesc(r, lg)) + "</span>" +
+        ktFSeaBadgeHtml(r.z, ktFZoneName(r.z, lg), "kt-sea-card") +
+        '<span class="kt-isle-card-f"><b>🕒 ' + escHtml(fqTxt) + '</b><span class="kt-isle-card-go">' + escHtml(ktFTpl("isleGo", null, lg)) + "</span></span>" +
+        "</button>";
+    });
+    cards.innerHTML = h;
+  }
+  var root2 = root;
+  if (!root2.__ktIsleBound) {
+    root2.__ktIsleBound = true;
+    root2.addEventListener("click", function (e) {
+      var t = e.target;
+      var rec = t && t.closest ? t.closest("[data-isle-rec]") : null;
+      if (rec) {
+        var idx = rec.getAttribute("data-isle-idx");
+        ktFerryJump(rec.getAttribute("data-isle-reg"), idx === "" ? null : Number(idx));
+        return;
+      }
+      var chip = t && t.closest ? t.closest("[data-isle-reg]") : null;
+      if (chip) ktFerryJump(chip.getAttribute("data-isle-reg"), null);
+    });
+  }
+  ktFSeaUpdateAll();
+}
+
 
 const KTX_STATIONS_DATA = [
   { code: "서울역", ko: "서울역 (KTX · 공항철도)", en: "Seoul Station (KTX · AREX)", line: "경부 · 호남 · 전라 · 강릉 · 중앙선", descKo: "전국 KTX 최대 시종착역 · 지하철 1·4호선 · 공항철도(인천/김포공항 직결) · GTX-A 환승", descEn: "Main KTX hub · Subway 1/4 · AREX to Incheon/Gimpo Airport · GTX-A", bookUrl: "https://www.letskorail.com/" },
@@ -8683,20 +9602,122 @@ const KTX_STATIONS_DATA = [
   { code: "강릉역", ko: "강릉역 (강릉선 KTX 종착)", en: "Gangneung Station", line: "강릉선 KTX-이음", descKo: "서울역·청량리에서 약 1시간 50분 · 경포해변·안목커피거리·주문진 연결", descEn: "1h 50m from Seoul · Gateway to Gyeongpo Beach & Jumunjin", bookUrl: "https://www.letskorail.com/" }
 ];
 
+
+/* ══ 🎣 바다낚시 (2027-01-02 · 교통 → 공항·여객선 탭 내부 · 권역별 대표 출조지 · 20개국) ══
+   민간 낚시배 상호·전화는 넣지 않고, 확인된 항구·공공 안내·카카오맵 검색으로만 연결 */
+KT_FUI.modeFish = ["🎣 바다낚시","🎣 Sea Fishing","🎣 海釣り","🎣 海钓","🎣 海釣","🎣 Câu cá biển","🎣 Memancing laut","🎣 Memancing laut","🎣 ตกปลาทะเล","🎣 समुद्री मछली पकड़ना","🎣 Pangingisda sa dagat","🎣 Pesca en el mar","🎣 Pêche en mer","🎣 Meeresangeln","🎣 Pesca in mare","🎣 Pesca no mar","🎣 Морская рыбалка","🎣 صيد البحر","🎣 Deniz balıkçılığı","🎣 Zeevissen"];
+KT_FUI.fishTop = ["권역별 대표 바다낚시 출조지 — 어종·출조 형태와 실시간 기온·파고·바람을 함께 확인하세요.","Representative sea-fishing spots by region — target fish, fishing style and live temperature, waves and wind.","地域別の代表海釣りポイント — 魚種・釣り方とリアルタイムの気温・波高・風を確認。","各地区代表海钓点——鱼种、钓法及实时气温·浪高·风。","各地區代表海釣點——魚種、釣法及即時氣溫·浪高·風。","Điểm câu cá biển tiêu biểu theo vùng — loài cá, hình thức câu và nhiệt độ, sóng, gió trực tiếp.","Titik mancing laut unggulan per wilayah — jenis ikan, gaya memancing, suhu, ombak, angin langsung.","Titik memancing laut wakil setiap wilayah — ikan sasaran, gaya memancing, suhu, ombak, angin langsung.","จุดตกปลาทะเลตัวแทนแต่ละภูมิภาค — ชนิดปลา วิธีตกปลา และอุณหภูมิ คลื่น ลม สด","प्रत्येक क्षेत्र के प्रमुख समुद्री मछली पकड़ने के स्थान — लक्ष्य मछलियाँ, तरीका और लाइव तापमान, लहर, हवा","Mga representatibong lugar ng pangingisda sa dagat bawat rehiyon — isda, paraan, at live na temperatura, alon at hangin","Lugares representativos de pesca marina por zona — especies, modalidad y temperatura, olas y viento en vivo","Spots de pêche en mer représentatifs par région — espèces, technique et température, vagues et vent en direct","Repräsentative Meeresangelplätze je Region — Zielfische, Angelart und Live-Temperatur, Wellen, Wind","Spot di pesca in mare rappresentativi per zona — specie, tecnica e temperatura, onde, vento live","Pontos de pesca no mar por região — espécies, estilo e temperatura, ondas e vento ao vivo","Показательные места морской рыбалки по регионам — рыба, способ ловли и живые температура, волны, ветер","أماكن صيد بحري نموذجية لكل منطقة — الأسماك وطريقة الصيد والحرارة والأمواج والريح مباشرة","Bölgelere göre öne çıkan deniz balıkçılığı noktaları — hedef balıklar, yöntem ve canlı sıcaklık, dalga, rüzgâr","Representatieve zeevisplekken per regio — doelvis, vistechniek en live temperatuur, golven en wind"];
+KT_FUI.fishSafety = ["안전 안내: 출조 전 물때·기상특보를 확인하고 구명조끼를 착용하세요. 선상·유람선은 선사에 운항 여부를 확인하고, 민간 낚시배 예약·요금은 각 선착장·선사에 문의하세요.","Safety: check tides and weather warnings before you go and wear a life jacket. Confirm sailings with operators, and ask each pier/operator for private charter bookings and fares.","安全案内：出船前に潮回り・気象警報を確認し、ライフジャケットを着用してください。船は運航状況を船社に確認し、貸切船の予約・料金は各桟橋・船社へ。","安全提示：出钓前查看潮汐与气象预警，穿好救生衣。乘船请先向船公司确认是否开航，包船预约与费用请咨询各码头/船公司。","安全提示：出釣前查看潮汐與氣象預警，穿好救生衣。乘船請先向船公司確認是否開航，包船預約與費用請洽各碼頭/船公司。","An toàn: kiểm tra thủy triều và cảnh báo thời tiết trước khi đi, mặc áo phao. Hỏi hãng tàu về lịch chạy; đặt thuyền câu riêng vui lòng hỏi bến/hãng.","Keselamatan: cek pasang-surut dan peringatan cuaca, pakai pelampung. Konfirmasi jadwal ke operator; pemesanan kapal pribadi tanyakan ke dermaga/operator.","Keselamatan: semak air pasang dan amaran cuaca, pakai jaket keselamatan. Sahkan jadual dengan pengendali; tempahan bot persendirian tanya jeti/pengendali.","ความปลอดภัย: ตรวจน้ำขึ้นน้ำลงและประกาศอากาศก่อนออก ใส่เสื้อชูชีพ ตรวจสอบการเดินเรือกับผู้ให้บริการ และสอบถามท่าเรือ/ผู้ให้บริการเรื่องเรือเช่า","सुरक्षा: जाने से पहले ज्वार और मौसम चेतावनी देखें, लाइफ जैकेट पहनें। नौका संचालक से स्थिति पूछें; निजी नाव बुकिंग व शुल्क घाट/ऑपरेटर से पूछें।","Kaligtasan: tingnan ang tides at weather warnings bago umalis at magsuot ng life jacket. Itanong sa operator ang biyahe; para sa private boat, magtanong sa pier/operator.","Seguridad: consulta mareas y avisos meteorológicos y usa chaleco salvavidas. Confirma salidas con el operador; reservas de barco privado, en el muelle/operador.","Sécurité : vérifiez marées et alertes météo et portez un gilet de sauvetage. Confirmez les rotations auprès de l'armateur ; bateaux privés via le ponton/l'armateur.","Sicherheit: Gezeiten und Wetterwarnungen prüfen und Rettungsweste tragen. Fahrten beim Betreiber bestätigen; private Boote am Steg/Betreiber erfragen.","Sicurezza: controlla maree e allerta meteo e indossa il giubbotto salvagente. Conferma le uscite con l'operatore; barche private al molo/operatore.","Segurança: verifique marés e avisos de tempo e use colete salva-vidas. Confirme saídas com a operadora; barcos privados no cais/operadora.","Безопасность: проверьте приливы и штормовые предупреждения, наденьте спасжилет. Уточняйте рейсы у перевозчика; аренду лодки — на причале.","السلامة: تحقق من المد والجزر وتحذيرات الطقس وارتدِ سترة النجاة. تأكد من الرحلات مع المشغّل، واحجز القوارب الخاصة عبر الرصيف/المشغّل.","Güvenlik: çıkmadan önce gelgit ve hava uyarılarını kontrol edin, can yeleği giyin. Seferleri işletmeden teyit edin; özel tekne için iskele/işletmeye sorun.","Veiligheid: check getij en weerwaarschuwingen en draag een reddingsvest. Bevestig vaarten bij de reder; privéboot via steiger/reder."];
+KT_FUI.winterPoint = ["❄️ 1월 겨울철 포인트","❄️ January winter season","❄️ 1月冬のポイント","❄️ 1月冬季时令","❄️ 1月冬季時令","❄️ Điểm tháng 1 mùa đông","❄️ Musim dingin Januari","❄️ Musim sejuk Januari","❄️ จุดตกปลาเดือนมกราคม","❄️ जनवरी सर्दी का मौसम","❄️ Enero, panahon ng taglamig","❄️ Enero, temporada de invierno","❄️ Janvier, saison hivernale","❄️ Januar, Wintersaison","❄️ Gennaio, stagione invernale","❄️ Janeiro, temporada de inverno","❄️ Январь, зимний сезон","❄️ يناير، موسم الشتاء","❄️ Ocak kış sezonu","❄️ Januari, winterseizoen"];
+KT_FUI.fBoat = ["선상","Boat","船","船钓","船釣","Thuyền","Kapal","Bot","เรือ","नाव","Bangka","Barco","Bateau","Boot","Barca","Barco","С лодки","قارب","Tekne","Boot"];
+KT_FUI.fRock = ["갯바위","Rock","磯","矶钓","磯釣","Đá","Batu karang","Batu","โขดหิน","चट्टान","Bato","Roca","Rocher","Klippe","Scoglio","Rocha","Скалы","صخور","Kayalık","Rots"];
+KT_FUI.fPier = ["방파제","Pier","防波堤","防波堤","防波堤","Đê chắn sóng","Dermaga","Jeti","เขื่อนกันคลื่น","बंदरगाह","Pantalan","Dique","Jetée","Mole","Molo","Molhe","Пирс/мол","رصيف","İskele","Havenhoofd"];
+KT_FUI.fSpots = ["대표 출조항·포인트","Top ports & spots","代表的な出船港・ポイント","代表出钓码头·钓点","代表出釣碼頭·釣點","Bến & điểm câu tiêu biểu","Pelabuhan & titik utama","Pelabuhan & titik utama","ท่าเรือและจุดตกปลาเด่น","प्रमुख बंदरगाह व स्थान","Pangunahing daungan at lugar","Puertos y puntos destacados","Ports et spots phares","Top-Häfen & Spots","Porti e spot principali","Portos e pontos principais","Главные порты и точки","أهم الموانئ والمواقع","Öne çıkan liman ve noktalar","Top-havens & plekken"];
+KT_FUI.fishWord = ["낚시","Fishing","釣り","钓鱼","釣魚","Câu cá","Memancing","Memancing","ตกปลา","मछली पकड़ना","Pangingisda","Pesca","Pêche","Angeln","Pesca","Pesca","Рыбалка","صيد","Balıkçılık","Vissen"];
+KT_FUI.fishSpeciesLbl = ["🎣 1월 추천 어종","🎣 January target fish","🎣 1月のおすすめ魚種","🎣 1月推荐鱼种","🎣 1月推薦魚種","🎣 Loài cá tháng 1","🎣 Ikan sasaran Januari","🎣 Ikan sasaran Januari","🎣 ปลาเป้าหมายเดือนมกราคม","🎣 जनवरी की लक्ष्य मछलियाँ","🎣 Target na isda sa Enero","🎣 Especies de enero","🎣 Espèces de janvier","🎣 Zielfische im Januar","🎣 Specie di gennaio","🎣 Espécies de janeiro","🎣 Целевая рыба января","🎣 أسماك يناير","🎣 Ocak hedef balıkları","🎣 Doelvis in januari"];
+KT_FUI.fishStyleLbl = ["🚤 출조 형태","🚤 Fishing style","🚤 釣り方","🚤 钓法","🚤 釣法","🚤 Hình thức câu","🚤 Gaya memancing","🚤 Gaya memancing","🚤 วิธีตกปลา","🚤 पकड़ने का तरीका","🚤 Paraan ng pangingisda","🚤 Modalidad","🚤 Technique","🚤 Angelart","🚤 Tecnica","🚤 Estilo","🚤 Способ ловли","🚤 طريقة الصيد","🚤 Yöntem","🚤 Vistechniek"];
+
+/* 어종 (5개국 + 로마자) */
+const KT_FFISH = {
+  jukkumi: ["주꾸미","Webfoot octopus","イイダコ","短蛸","短蛸"],
+  uruk: ["우럭(조피볼락)","Korean rockfish","クロソイ","许氏平鲉","許氏平鮋"],
+  gwanguh: ["광어(넙치)","Olive flounder","ヒラメ","牙鲆","牙鮃"],
+  gamseong: ["감성돔","Black seabream","クロダイ","黑鲷","黑鯛"],
+  doldom: ["돌돔","Striped beakfish","イシダイ","条石鲷","條石鯛"],
+  galchi: ["갈치","Largehead hairtail","タチウオ","带鱼","帶魚"],
+  squid: ["무늬오징어","Bigfin reef squid","アオリイカ","莱氏拟乌贼","萊氏擬烏賊"],
+  munuh: ["문어","Octopus","マダコ","章鱼","章魚"],
+  chamdom: ["참돔","Red seabream","マダイ","真鲷","真鯛"],
+  bolrak: ["볼락","Dark-banded rockfish","メバル","平鲉","平鮋"],
+  bangeo: ["방어","Yellowtail","ブリ","鰤鱼","鰤魚"],
+  busiri: ["부시리","Japanese amberjack","ヒラマサ","黄条鰤","黃條鰤"],
+  godeung: ["고등어","Mackerel","サバ","鲭鱼","鯖魚"],
+  gajami: ["가자미","Flounder","カレイ","鲽鱼","鰈魚"],
+  daegu: ["대구","Pacific cod","マダラ","鳕鱼","鱈魚"],
+  benge: ["벵에돔","Largescale blackfish","メジナ","斑魢","斑魢"],
+  gapo: ["갑오징어","Golden cuttlefish","コウイカ","金乌贼","金烏賊"],
+  myeoneo: ["민어","Croaker","ニベ","鮸鱼","鮸魚"]
+};
+function ktFFishName(k, lg) { var a = KT_FFISH[k]; if (!a) return ""; var i = ktFLangIdx(lg); return (i <= 4 ? a[i] : "") || a[1] || a[0]; }
+
+/* 권역별 대표 출조지 (항구는 KT_FPLACES 재사용, 추가 포인트만 이름 5개국 인라인) */
+const KT_FISH = [
+  { r:"capital", z:"incheon", sp:["jukkumi","uruk","gwanguh"], forms:["boat","rock","pier"],
+    spots:[ {p:"incheon", f:["boat"]}, {n:["영흥도","Yeongheungdo","霊興島","灵兴岛","靈興島"], q:"영흥도", f:["rock","boat"]}, {p:"banga", f:["rock","pier"]}, {p:"seonsu", f:["rock"]} ] },
+  { r:"chungcheong", z:"taean", sp:["jukkumi","gapo","chamdom"], forms:["boat","rock","pier"],
+    spots:[ {p:"ocheon", f:["boat"]}, {p:"daecheon", f:["rock","pier"]}, {p:"anheung", f:["rock","boat"]}, {p:"samgilpo", f:["pier"]} ] },
+  { r:"jeonbuk", z:"gunsan", sp:["uruk","myeoneo","gwanguh"], forms:["boat","rock"],
+    spots:[ {p:"gunsan", f:["boat"]}, {p:"gyeokpo", f:["rock","boat"]}, {p:"jangjado", f:["rock"]} ] },
+  { r:"jeonnamW", z:"mokpo", sp:["gamseong","doldom","galchi","squid"], forms:["boat","rock"],
+    spots:[ {p:"mokpo", f:["boat"]}, {p:"songgong", f:["boat","rock"]}, {p:"jindo", f:["rock","boat"]}, {p:"wando", f:["boat","rock"]} ] },
+  { r:"jeonnamE", z:"yeosu", sp:["galchi","gamseong","munuh"], forms:["boat","rock"],
+    spots:[ {p:"yeosu", f:["boat","rock"]}, {p:"nokdong", f:["boat"]}, {p:"baegya", f:["rock"]} ] },
+  { r:"gyeongnam", z:"tongyeong", sp:["gamseong","chamdom","bolrak","squid"], forms:["boat","rock"],
+    spots:[ {p:"tongyeong", f:["boat"]}, {p:"jeogu", f:["rock","boat"]}, {p:"mijo", f:["rock"]}, {p:"sacheon", f:["boat"]}, {p:"busan", f:["boat"]} ] },
+  { r:"gyeongbuk", z:"pohang", sp:["bangeo","busiri","godeung","galchi","gajami","daegu"], forms:["boat","rock"],
+    spots:[ {p:"pohang", f:["rock","boat"]}, {n:["울산","Ulsan","蔚山","蔚山","蔚山"], q:"울산", f:["boat"]}, {p:"mukho", f:["rock","boat"]}, {p:"gangneung", f:["rock"]}, {p:"sokcho", f:["rock","boat"]} ] },
+  { r:"jeju", z:"jeju", sp:["bangeo","busiri","benge","squid"], forms:["boat","rock"],
+    spots:[ {p:"jeju", f:["boat","rock"]}, {p:"chuja_port", f:["boat","rock"]}, {p:"seongsan", f:["rock","boat"]}, {p:"moseulpo", f:["rock"]} ] }
+];
+function ktFishFormsTxt(a, lg) { return (a || []).map(function (k) { return ktFTpl(k === "boat" ? "fBoat" : k === "rock" ? "fRock" : "fPier", null, lg); }).join(" · "); }
+function ktFishSpotName(s, lg) { return s.p ? ktFPlaceName(s.p, lg) : ktFArr(s.n, lg); }
+function ktFishSpotKo(s) { return s.p ? ktFPlaceName(s.p, "ko") : s.n[0]; }
+function ktFishSpotSearch(s) { return "https://map.kakao.com/link/search/" + encodeURIComponent(ktFishSpotKo(s) + " " + (lang === "ko" ? "낚시" : "fishing")); }
+function ktFishRender(grid) {
+  const lg = lang;
+  const top = document.createElement("article");
+  top.className = "card";
+  top.style.cursor = "default";
+  top.style.gridColumn = "1 / -1";
+  top.innerHTML = `
+    <div class="card-top"><span class="badge" style="color:var(--jade);background:var(--jade-soft);">${escHtml(ktFTpl("modeFish", null, lg))}</span></div>
+    <p style="margin:0;font-size:12.5px;line-height:1.55;">${escHtml(ktFTpl("fishTop", null, lg))}</p>
+    <p class="kt-sea-rule">${escHtml(ktFTpl("fishSafety", null, lg))}</p>
+  `;
+  grid.appendChild(top);
+  KT_FISH.filter(function (x) { return activeFerryPort === "all" || x.r === activeFerryPort; }).forEach(function (x) {
+    const reg = KT_FREGIONS.filter(function (r) { return r.id === x.r; })[0];
+    const card = document.createElement("article");
+    card.className = "card kt-fish-card";
+    card.style.cursor = "default";
+    card.setAttribute("data-fish-region", x.r);
+    const species = x.sp.map(function (k) { return ktFFishName(k, lg); }).join(" · ");
+    let spHtml = "";
+    x.spots.forEach(function (s) {
+      spHtml += '<a class="kt-fish-spot" href="' + escHtml(ktFishSpotSearch(s)) + '" target="_blank" rel="noopener noreferrer">' +
+        '<span class="kt-fish-spot-n">📍 ' + escHtml(ktFishSpotName(s, lg)) + '</span>' +
+        '<span class="kt-fish-spot-f">' + escHtml(ktFishFormsTxt(s.f, lg)) + ' · 🗺️</span></a>';
+    });
+    card.innerHTML = `
+      <div class="card-top"><span class="badge">${reg ? reg.emoji : "🎣"} ${escHtml(reg ? ktFArr(reg.n, lg) : x.r)}</span></div>
+      <h2>🎣 ${escHtml(reg ? ktFArr(reg.n, lg) : x.r)} ${escHtml(ktFTpl("fishWord", null, lg))}</h2>
+      ${ktFSeaBadgeHtml(x.z, ktFZoneName(x.z, lg), "kt-sea-main")}
+      <p class="kt-fish-line"><b>${escHtml(ktFTpl("fishSpeciesLbl", null, lg))}:</b> ${escHtml(species)}</p>
+      <p class="kt-fish-line"><b>${escHtml(ktFTpl("winterPoint", null, lg))}</b></p>
+      <p class="kt-fish-line"><b>${escHtml(ktFTpl("fishStyleLbl", null, lg))}:</b> ${escHtml(ktFishFormsTxt(x.forms, lg))}</p>
+      <div class="kt-fish-spots-h">${escHtml(ktFTpl("fSpots", null, lg))}</div>
+      <div class="kt-fish-spots">${spHtml}</div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
 function renderAirSea() {
+  const lg = lang;
   const ko = lang === "ko";
-  document.getElementById("airSeaBadge").textContent = ko ? "실시간 항공 · KTX · 여객선" : "Live Flights · KTX · Ferries";
-  document.getElementById("airSeaTitle").textContent = ko ? "전국 공항 · KTX/SRT · 5대 항구 여객선" : "Airports · KTX/SRT · Major Ferry Ports";
-  document.getElementById("airSeaSub").textContent = ko
-    ? "전국 15개 공항 출도착·예매, 서울·광명·송도·DMC 등 주요 KTX·SRT역 시간표·예매, 5대 항구 여객선 현황을 한곳에서 확인하세요."
-    : "Schedules & booking for 15 Korean airports, major KTX/SRT stations, and 5 major ferry ports.";
+  const validPorts = ["all"].concat(KT_FREGIONS.map(function (r) { return r.id; }));
+  if (validPorts.indexOf(activeFerryPort) < 0) activeFerryPort = "all";
+  document.getElementById("airSeaBadge").textContent = ktFTpl("tabBadge", null, lg);
+  document.getElementById("airSeaTitle").textContent = ktFTpl("tabTitle", null, lg);
+  document.getElementById("airSeaSub").textContent = ktFTpl("tabSub", null, lg);
 
   const modeEl = document.getElementById("airSeaModeChips");
   modeEl.innerHTML = "";
   [
-    { id: "air", label: ko ? "✈️ 전국 15개 공항" : "✈️ 15 Airports" },
-    { id: "ktx", label: ko ? "🚄 KTX · SRT 주요역" : "🚄 KTX · SRT Stations" },
-    { id: "ferry", label: ko ? "⛴️ 목포·여수·인천·군산·속초 여객선" : "⛴️ 5 Major Ferry Ports" }
+    { id: "air", label: ktFTpl("modeAir", null, lg) },
+    { id: "ktx", label: ktFTpl("modeKtx", null, lg) },
+    { id: "ferry", label: ktFTpl("modeFerry", null, lg) },
+    { id: "fishing", label: ktFTpl("modeFish", null, lg) }
   ].forEach(m => {
     const b = document.createElement("button");
     b.type = "button";
@@ -8712,28 +9733,28 @@ function renderAirSea() {
 
   const portEl = document.getElementById("ferryPortChips");
   portEl.innerHTML = "";
-  portEl.style.display = activeAirSeaMode === "ferry" ? "flex" : "none";
-  if (activeAirSeaMode === "ferry") {
-    [
-      { id: "all", label: ko ? "전체 6개 지역" : "All 6 Regions" },
-      { id: "jeju", label: ko ? "🍊 제주(전 항구)" : "🍊 Jeju Ports" },
-      { id: "mokpo", label: ko ? "목포" : "Mokpo" },
-      { id: "yeosu", label: ko ? "여수" : "Yeosu" },
-      { id: "incheon", label: ko ? "인천" : "Incheon" },
-      { id: "gunsan", label: ko ? "군산" : "Gunsan" },
-      { id: "sokcho", label: ko ? "속초" : "Sokcho" }
-    ].forEach(p => {
+  portEl.style.display = (activeAirSeaMode === "ferry" || activeAirSeaMode === "fishing") ? "flex" : "none";
+  if (activeAirSeaMode === "ferry" || activeAirSeaMode === "fishing") {
+    const mkChip = (id, label) => {
       const b = document.createElement("button");
       b.type = "button";
-      b.className = "chip" + (activeFerryPort === p.id ? " active" : "");
-      b.textContent = p.label;
+      b.className = "chip" + (activeFerryPort === id ? " active" : "");
+      b.textContent = label;
       b.onclick = () => {
-        activeFerryPort = p.id;
+        activeFerryPort = id;
         sessionStorage.setItem("kt_ferry_port", activeFerryPort);
         renderAirSea();
       };
       portEl.appendChild(b);
-    });
+    };
+    mkChip("all", ktFTpl("all", null, lg));
+    KT_FREGIONS.forEach(function (r) { mkChip(r.id, r.emoji + " " + ktFArr(r.n, lg)); });
+  }
+
+  const ht = document.getElementById("ktFerryHeadTools");
+  if (ht) {
+    ht.style.display = (activeAirSeaMode === "ferry" || activeAirSeaMode === "fishing") ? "flex" : "none";
+    ht.innerHTML = (activeAirSeaMode === "ferry" || activeAirSeaMode === "fishing") ? ktFSeaToolsHtml() : "";
   }
 
   const grid = document.getElementById("airSeaGrid");
@@ -8789,44 +9810,60 @@ function renderAirSea() {
       `;
       grid.appendChild(card);
     });
+  } else if (activeAirSeaMode === "fishing") {
+    ktFishRender(grid);
   } else {
     const topCard = document.createElement("article");
-    topCard.className = "card";
+    topCard.className = "card kt-ferry-top";
     topCard.style.cursor = "default";
     topCard.style.gridColumn = "1 / -1";
     topCard.innerHTML = `
-      <div class="card-top"><span class="badge" style="color:var(--dancheong);background:var(--dancheong-soft);">${ko ? "실시간 여객선 예매 · 통제 확인" : "Live Ferry Booking & Weather Control"}</span></div>
-      <p style="margin:0;font-size:13px;">${ko ? "여객선은 해상 기상(풍랑주의보·안개)에 따라 당일 결항·통제가 잦습니다. 출항 전 아래 공식 사이트에서 실시간 운항 여부와 잔여 좌석을 꼭 확인하세요." : "Ferry sailings change daily with sea weather. Check official live status & seats below before heading to the terminal."}</p>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px;">
-        <a class="route-btn-link" href="https://island.haewoon.co.kr/" style="margin-top:0;font-size:12.5px;" target="_blank" rel="noopener noreferrer">🚢 ${ko ? "가보고싶은섬 예매·운항" : "Island Ferry Booking"}</a>
-        <a class="route-btn-link" href="https://train.moneydog.co.kr/ferry" style="margin-top:0;font-size:12.5px;background:var(--surface-2);color:var(--ink);border:1.5px solid var(--line);" target="_blank" rel="noopener noreferrer">🌊 ${ko ? "전국 항로 통제현황" : "Daily Control Status"}</a>
+      <div class="card-top"><span class="badge" style="color:var(--dancheong);background:var(--dancheong-soft);">${escHtml(ktFTpl("topBadge", null, lg))}</span></div>
+      <p style="margin:0;font-size:12.5px;line-height:1.55;">${escHtml(ktFTpl("topBody", null, lg))}</p>
+      <div class="kt-tools kt-tools-panel">${ktFSeaToolsHtml()}</div>
+      <div class="kt-ferry-btns">
+        <a class="route-btn-link" href="https://island.haewoon.co.kr/" style="margin-top:0;font-size:12px;" target="_blank" rel="noopener noreferrer">${escHtml(ktFTpl("btnBook", null, lg))}</a>
+        <a class="route-btn-link" href="https://train.moneydog.co.kr/ferry" style="margin-top:0;font-size:12px;background:var(--surface-2);color:var(--ink);border:1.5px solid var(--line);" target="_blank" rel="noopener noreferrer">${escHtml(ktFTpl("btnControl", null, lg))}</a>
       </div>
+      <p class="kt-sea-rule">${escHtml(ktFTpl("seaRule", null, lg))}</p>
+      <p class="kt-ferry-count">🚢 ${escHtml(ktFTpl("countLine", { r: FERRIES_DATA.length, p: (function () { var s = {}; FERRIES_DATA.forEach(function (x) { s[x.p] = 1; }); return Object.keys(s).length; })() }, lg))}</p>
     `;
     grid.appendChild(topCard);
 
-    FERRIES_DATA.filter(f => activeFerryPort === "all" || f.port === activeFerryPort).forEach(f => {
+    FERRIES_DATA.filter(f => activeFerryPort === "all" || f.r === activeFerryPort).forEach(f => {
       const card = document.createElement("article");
-      card.className = "card";
+      card.className = "card kt-ferry-card";
       card.style.cursor = "default";
+      card.setAttribute("data-fid", String(f.i));
+      card.setAttribute("data-region", f.r);
+      const fqTxt = ktFerryFreqText(f, lg);
+      const routeTxt = ktFerryRouteText(f, lg);
+      const detail = ktFerryFreqDetail(f, lg);
+      const stTxt = ktFerryStatusText(f, lg);
+      const loc = f.lc ? ktFLocal(f.lc, lg) : null;
+      const wx = KT_FWX[f.p] ? ktWxBadgeHtml(KT_FWX[f.p]) : "";
+      const seaMain = ktFSeaBadgeHtml(f.zt, ktFZoneName(f.zt, lg), "kt-sea-main");
+      const seaSub = (f.zf && f.zf !== f.zt) ? ktFSeaBadgeHtml(f.zf, ktFPlaceName(f.p, lg), "kt-sea-sub") : "";
       card.innerHTML = `
         <div class="card-top">
-          <span style="display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap;min-width:0;">
-            <span class="badge">${ko ? f.portKo : f.portEn}</span>
-            ${ktWxBadgeHtml(KT_WX_FERRY_CITY[f.port])}
-          </span>
-          <span style="font-size:11.5px;font-weight:700;color:var(--jade);">${ko ? f.freqKo : f.freqEn}</span>
+          <span class="kt-ferry-portline"><span class="badge">${escHtml(ktFPlaceName(f.p, lg))}</span>${wx}</span>
+          <span class="kt-ferry-fq">🕒 ${escHtml(fqTxt)}</span>
         </div>
-        <h2>${ko ? f.routeKo : f.routeEn}</h2>
-        <p style="margin:0;font-size:12.5px;color:var(--muted);">⛴️ ${escHtml(f.ship)}</p>
-        <p style="margin:2px 0 0;font-size:12.5px;">${ko ? f.statusKo : f.statusEn}</p>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px;">
-          <a class="route-btn-link" href="https://island.haewoon.co.kr/" style="margin-top:0;font-size:12px;" target="_blank" rel="noopener noreferrer">🎫 ${ko ? "시간표·예매" : "Book / Times"}</a>
-          <a class="route-btn-link" href="tel:${f.tel}" style="margin-top:0;font-size:12px;background:var(--surface-2);color:var(--ink);border:1.5px solid var(--line);">📞 ${f.tel}</a>
+        <h2>${escHtml(routeTxt)}</h2>
+        <div class="kt-ferry-sea">${seaMain}${seaSub}</div>
+        <p class="kt-ferry-ship">⛴️ ${escHtml(f.sh || "—")}</p>
+        ${detail ? `<p class="kt-ferry-when">🕘 ${escHtml(detail)}</p>` : ""}
+        ${stTxt ? `<p class="kt-ferry-st">${escHtml(stTxt)}</p>` : ""}
+        ${loc ? `<div class="kt-floc"><span class="kt-floc-row">🎁 ${escHtml(loc.s)}</span><span class="kt-floc-row">📸 ${escHtml(loc.a)}</span><span class="kt-floc-row">🍜 ${escHtml(loc.f)}</span></div>` : ""}
+        <div class="kt-ferry-btns">
+          <a class="route-btn-link" href="https://island.haewoon.co.kr/" target="_blank" rel="noopener noreferrer">${escHtml(ktFTpl("book", null, lg))}</a>
+          <a class="route-btn-link kt-ferry-tel" href="tel:${escHtml(f.tel || "1544-0881")}">📞 ${escHtml(f.tel || "1544-0881")}</a>
         </div>
       `;
       grid.appendChild(card);
     });
   }
+  try { if (typeof ktIsleRender === "function") ktIsleRender(); } catch (e) {}
 }
 
 // === ACCOMMODATION / STAY CONVENIENCE ===
@@ -14927,15 +15964,17 @@ document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
   "use strict";
   var LGS = ["ko", "en", "ja", "zh", "zhTW", "vi", "id", "ms", "th", "hi", "fil", "es", "fr", "de", "it", "pt", "ru", "ar", "tr", "nl"];
   var D = {"quick": ["찾기", "Search", "検索", "搜索", "搜尋", "Tìm", "Cari", "Cari", "ค้นหา", "खोजें", "Hanapin", "Buscar", "Rechercher", "Suchen", "Cerca", "Buscar", "Поиск", "بحث", "Ara", "Zoeken"], "quickPh": ["통합 검색", "Search all", "一括検索", "综合搜索", "綜合搜尋", "Tìm tất cả", "Cari semua", "Cari semua", "ค้นหาทั้งหมด", "सभी खोजें", "Hanapin lahat", "Buscar todo", "Tout rechercher", "Alles suchen", "Cerca tutto", "Buscar tudo", "Искать везде", "بحث شامل", "Tümünde ara", "Alles zoeken"], "ariaQuick": ["찾기 · 도시·명소·맛집·교통 통합 검색", "Search cities, spots, food and transit", "都市・名所・グルメ・交通をまとめて検索", "综合搜索城市、景点、美食、交通", "綜合搜尋城市、景點、美食、交通", "Tìm thành phố, điểm đến, ẩm thực, giao thông", "Cari kota, wisata, kuliner, transportasi", "Cari bandar, tarikan, makanan, pengangkutan", "ค้นหาเมือง แหล่งเที่ยว อาหาร ขนส่ง", "शहर, दर्शनीय, खाना, परिवहन खोजें", "Hanapin ang lungsod, atraksyon, pagkain at transportasyon", "Buscar ciudades, sitios, comida y transporte", "Rechercher villes, sites, restos et transports", "Städte, Sehenswertes, Essen und Verkehr suchen", "Cerca città, attrazioni, cibo e trasporti", "Buscar cidades, atrações, comida e transporte", "Искать города, места, еду и транспорт", "ابحث عن المدن والمعالم والمطاعم والمواصلات", "Şehir, gezi, yemek ve ulaşım ara", "Zoek steden, bezienswaardigheden, eten en vervoer"], "name": ["명칭", "Name", "名称", "名称", "名稱", "Tên", "Nama", "Nama", "ชื่อ", "नाम", "Pangalan", "Nombre", "Nom", "Name", "Nome", "Nome", "Название", "الاسم", "Ad", "Naam"], "namePh": ["예: 광한루", "e.g. Gwanghallu", "例: 広寒楼", "例：广寒楼", "例：廣寒樓", "VD: Gwanghallu", "cth: Gwanghallu", "cth: Gwanghallu", "เช่น Gwanghallu", "उदा. Gwanghallu", "hal. Gwanghallu", "ej. Gwanghallu", "ex. Gwanghallu", "z.B. Gwanghallu", "es. Gwanghallu", "ex. Gwanghallu", "напр. Gwanghallu", "مثال: Gwanghallu", "örn. Gwanghallu", "bijv. Gwanghallu"], "addr": ["주소", "Address", "住所", "地址", "地址", "Địa chỉ", "Alamat", "Alamat", "ที่อยู่", "पता", "Address", "Dirección", "Adresse", "Adresse", "Indirizzo", "Endereço", "Адрес", "العنوان", "Adres", "Adres"], "addrPh": ["예: 전북 남원시..", "e.g. Namwon-si", "例: 南原市..", "例：南原市..", "例：南原市..", "VD: Namwon-si", "cth: Namwon", "cth: Namwon", "เช่น Namwon", "उदा. Namwon", "hal. Namwon", "ej. Namwon", "ex. Namwon", "z.B. Namwon", "es. Namwon", "ex. Namwon", "напр. Намвон", "مثال: Namwon", "örn. Namwon", "bijv. Namwon"], "ariaName": ["명칭으로 찾기", "Search by name", "名称で検索", "按名称搜索", "按名稱搜尋", "Tìm theo tên", "Cari dengan nama", "Cari ikut nama", "ค้นหาตามชื่อ", "नाम से खोजें", "Hanapin sa pangalan", "Buscar por nombre", "Rechercher par nom", "Nach Namen suchen", "Cerca per nome", "Buscar por nome", "Искать по названию", "ابحث بالاسم", "Ada göre ara", "Zoek op naam"], "ariaAddr": ["주소로 찾기", "Search by address", "住所で検索", "按地址搜索", "按地址搜尋", "Tìm theo địa chỉ", "Cari dengan alamat", "Cari ikut alamat", "ค้นหาตามที่อยู่", "पते से खोजें", "Hanapin sa address", "Buscar por dirección", "Rechercher par adresse", "Nach Adresse suchen", "Cerca per indirizzo", "Buscar por endereço", "Искать по адресу", "ابحث بالعنوان", "Adrese göre ara", "Zoek op adres"], "clear": ["지우기", "Clear", "消去", "清除", "清除", "Xóa", "Hapus", "Padam", "ล้าง", "साफ़ करें", "Burahin", "Borrar", "Effacer", "Löschen", "Cancella", "Limpar", "Очистить", "مسح", "Temizle", "Wissen"], "close": ["닫기", "Close", "閉じる", "关闭", "關閉", "Đóng", "Tutup", "Tutup", "ปิด", "बंद करें", "Isara", "Cerrar", "Fermer", "Schließen", "Chiudi", "Fechar", "Закрыть", "إغلاق", "Kapat", "Sluiten"], "count": ["검색 결과 {n}건", "{n} results", "検索結果 {n}件", "搜索结果 {n}条", "搜尋結果 {n}筆", "{n} kết quả", "{n} hasil", "{n} hasil", "ผลการค้นหา {n} รายการ", "{n} परिणाम", "{n} resulta", "{n} resultados", "{n} résultats", "{n} Treffer", "{n} risultati", "{n} resultados", "Найдено: {n}", "{n} نتيجة", "{n} sonuç", "{n} resultaten"], "empty": ["앱 내 목록에 없어요", "Not in this app's list", "アプリ内のリストにありません", "应用内列表中没有", "應用程式內清單中沒有", "Không có trong danh sách ứng dụng", "Tidak ada di daftar aplikasi", "Tiada dalam senarai aplikasi", "ไม่มีในรายการของแอป", "ऐप की सूची में नहीं है", "Wala sa listahan ng app", "No está en la lista de la app", "Absent de la liste de l'app", "Nicht in der App-Liste", "Non è nella lista dell'app", "Não está na lista do app", "Нет в списке приложения", "غير موجود في قائمة التطبيق", "Uygulama listesinde yok", "Niet in de lijst van de app"], "emptySub": ["「{q}」에 맞는 곳을 찾지 못했어요. 아래 카카오맵에서 바로 찾아보세요.", "No match for “{q}”. Try KakaoMap below.", "「{q}」に一致する場所が見つかりません。下の KakaoMap で探してください。", "未找到与「{q}」匹配的地点。请在下方 KakaoMap 中查找。", "找不到與「{q}」相符的地點。請在下方 KakaoMap 中尋找。", "Không tìm thấy “{q}”. Hãy thử KakaoMap bên dưới.", "Tidak ada yang cocok dengan “{q}”. Coba KakaoMap di bawah.", "Tiada padanan untuk “{q}”. Cuba KakaoMap di bawah.", "ไม่พบ “{q}” ในแอป ลองใช้ KakaoMap ด้านล่าง", "“{q}” से मेल नहीं मिला। नीचे KakaoMap आज़माएँ।", "Walang katugma ang “{q}”. Subukan ang KakaoMap sa ibaba.", "No hay resultados para «{q}». Prueba KakaoMap abajo.", "Aucun résultat pour « {q} ». Essayez KakaoMap ci-dessous.", "Kein Treffer für „{q}“. Versuche es unten mit KakaoMap.", "Nessun risultato per «{q}». Prova KakaoMap qui sotto.", "Nada encontrado para “{q}”. Tente o KakaoMap abaixo.", "По запросу «{q}» ничего нет. Попробуйте KakaoMap ниже.", "لا نتائج لـ «{q}». جرّب KakaoMap أدناه.", "“{q}” için sonuç yok. Aşağıda KakaoMap'i deneyin.", "Geen resultaat voor “{q}”. Probeer hieronder KakaoMap."], "kakao": ["카카오맵에서 「{q}」 검색·길찾기", "Search & directions for “{q}” on KakaoMap", "KakaoMap で「{q}」を検索・ルート案内", "在 KakaoMap 搜索「{q}」并查看路线", "在 KakaoMap 搜尋「{q}」並查看路線", "Tìm và chỉ đường “{q}” trên KakaoMap", "Cari & rute “{q}” di KakaoMap", "Cari & arah “{q}” di KakaoMap", "ค้นหาและนำทาง “{q}” ใน KakaoMap", "KakaoMap पर “{q}” खोजें और रास्ता देखें", "Hanapin at ruta ang “{q}” sa KakaoMap", "Buscar y cómo llegar a «{q}» en KakaoMap", "Rechercher et itinéraire « {q} » sur KakaoMap", "„{q}“ auf KakaoMap suchen & Route", "Cerca e indicazioni per «{q}» su KakaoMap", "Buscar e rota para “{q}” no KakaoMap", "Поиск и маршрут «{q}» в KakaoMap", "ابحث واعرض الاتجاهات لـ «{q}» على KakaoMap", "KakaoMap'te “{q}” ara ve yol tarifi al", "“{q}” zoeken & route op KakaoMap"], "hint": ["찾을 이름이나 주소를 입력해 주세요.", "Type a name or address to search.", "名前か住所を入力してください。", "请输入名称或地址。", "請輸入名稱或地址。", "Nhập tên hoặc địa chỉ để tìm.", "Ketik nama atau alamat untuk mencari.", "Taip nama atau alamat untuk mencari.", "พิมพ์ชื่อหรือที่อยู่เพื่อค้นหา", "खोजने के लिए नाम या पता लिखें।", "Maglagay ng pangalan o address.", "Escribe un nombre o dirección.", "Saisissez un nom ou une adresse.", "Namen oder Adresse eingeben.", "Inserisci un nome o indirizzo.", "Digite um nome ou endereço.", "Введите название или адрес.", "اكتب اسمًا أو عنوانًا للبحث.", "Aramak için ad veya adres yazın.", "Typ een naam of adres om te zoeken."], "openAria": ["상세·길찾기 열기", "Open details & directions", "詳細・ルートを開く", "打开详情·路线", "開啟詳情·路線", "Mở chi tiết và chỉ đường", "Buka detail & rute", "Buka butiran & arah", "เปิดรายละเอียดและเส้นทาง", "विवरण और रास्ता खोलें", "Buksan ang detalye at ruta", "Ver detalles y cómo llegar", "Voir détails et itinéraire", "Details & Route öffnen", "Apri dettagli e indicazioni", "Ver detalhes e rota", "Подробнее и маршрут", "عرض التفاصيل والاتجاهات", "Ayrıntı ve yol tarifi", "Details & route openen"], "share": ["공유링크", "Share Links", "共有リンク", "分享链接", "分享連結", "Chia sẻ", "Bagikan", "Kongsi", "แชร์ลิงก์", "शेयर लिंक", "I-share", "Compartir", "Partager", "Teilen", "Condividi", "Partilhar", "Поделиться", "مشاركة", "Paylaş", "Delen"], "foodAddr": ["📌 주소", "📌 Address", "📌 住所", "📌 地址", "📌 地址", "📌 Địa chỉ", "📌 Alamat", "📌 Alamat", "📌 ที่อยู่", "📌 पता", "📌 Address", "📌 Dirección", "📌 Adresse", "📌 Adresse", "📌 Indirizzo", "📌 Endereço", "📌 Адрес", "📌 العنوان", "📌 Adres", "📌 Adres"], "foodGo": ["카카오맵에서 검색·길찾기", "Search & directions on KakaoMap", "KakaoMap で検索・ルート案内", "在 KakaoMap 搜索·路线", "在 KakaoMap 搜尋·路線", "Tìm & chỉ đường trên KakaoMap", "Cari & rute di KakaoMap", "Cari & arah di KakaoMap", "ค้นหาและนำทางใน KakaoMap", "KakaoMap पर खोजें व रास्ता", "Hanapin at ruta sa KakaoMap", "Buscar y cómo llegar en KakaoMap", "Rechercher et itinéraire sur KakaoMap", "Auf KakaoMap suchen & Route", "Cerca e indicazioni su KakaoMap", "Buscar e rota no KakaoMap", "Поиск и маршрут в KakaoMap", "ابحث واتجاهات على KakaoMap", "KakaoMap'te ara ve yol tarifi", "Zoeken & route op KakaoMap"], "foodMenu": ["대표 메뉴 · 누르면 주문 음성 재생", "Signature dishes · tap to hear the order", "看板メニュー · タップで注文音声", "招牌菜 · 点击播放点餐语音", "招牌菜 · 點擊播放點餐語音", "Món đặc trưng · chạm để nghe gọi món", "Menu andalan · ketuk untuk suara pesanan", "Menu utama · ketik untuk suara pesanan", "เมนูเด็ด · แตะเพื่อฟังเสียงสั่งอาหาร", "खास मेनू · टैप पर ऑर्डर आवाज़", "Signature · i-tap para marinig ang order", "Platos estrella · toca para oír el pedido", "Plats phares · touchez pour la commande audio", "Spezialitäten · tippen für Bestellung", "Piatti tipici · tocca per l'ordine audio", "Pratos típicos · toque para ouvir o pedido", "Фирменные блюда · нажмите для озвучки заказа", "أطباق مميزة · اضغط لسماع الطلب", "Öne çıkan yemekler · dokun, sipariş sesi", "Specialiteiten · tik voor bestelstem"], "kSpot": ["명소", "Spot", "名所", "景点", "景點", "Điểm đến", "Wisata", "Tarikan", "แหล่งเที่ยว", "दर्शनीय", "Atraksyon", "Sitio", "Site", "Sehenswert", "Attrazione", "Atração", "Место", "معلم", "Gezi", "Bezienswaardigheid"], "kFood": ["맛집", "Food", "グルメ", "美食", "美食", "Quán ăn", "Kuliner", "Makanan", "ร้านอาหาร", "भोजन", "Pagkain", "Comida", "Resto", "Essen", "Cibo", "Comida", "Еда", "مطعم", "Yemek", "Eten"], "kMenu": ["메뉴", "Dish", "メニュー", "菜品", "菜色", "Món ăn", "Menu", "Menu", "เมนู", "मेनू", "Menu", "Platillo", "Plat", "Gericht", "Piatto", "Prato", "Блюдо", "طبق", "Yemek", "Gerecht"], "kSub": ["지하철", "Subway", "地下鉄", "地铁", "捷運", "Tàu điện", "MRT", "MRT", "รถไฟใต้ดิน", "मेट्रो", "Subway", "Metro", "Métro", "U-Bahn", "Metro", "Metrô", "Метро", "مترو", "Metro", "Metro"], "kCourse": ["코스", "Course", "コース", "路线", "路線", "Lộ trình", "Rute", "Laluan", "เส้นทาง", "कोर्स", "Ruta", "Ruta", "Parcours", "Route", "Itinerario", "Roteiro", "Маршрут", "مسار", "Rota", "Route"], "kTip": ["꿀팁", "Tip", "ヒント", "贴士", "撇步", "Mẹo", "Tips", "Tip", "เคล็ดลับ", "सुझाव", "Tip", "Consejo", "Astuce", "Tipp", "Consiglio", "Dica", "Совет", "نصيحة", "İpucu", "Tip"], "kSpeak": ["회화", "Phrase", "会話", "会话", "會話", "Câu nói", "Frasa", "Frasa", "ประโยค", "वाक्य", "Parirala", "Frase", "Phrase", "Satz", "Frase", "Frase", "Фраза", "عبارة", "Cümle", "Zin"], "kAir": ["공항", "Airport", "空港", "机场", "機場", "Sân bay", "Bandara", "Lapangan terbang", "สนามบิน", "हवाई अड्डा", "Paliparan", "Aeropuerto", "Aéroport", "Flughafen", "Aeroporto", "Aeroporto", "Аэропорт", "مطار", "Havalimanı", "Luchthaven"], "kKtx": ["KTX·SRT", "KTX·SRT", "KTX・SRT", "KTX·SRT", "KTX·SRT", "KTX·SRT", "KTX·SRT", "KTX·SRT", "KTX·SRT", "KTX·SRT", "KTX·SRT", "KTX·SRT", "KTX·SRT", "KTX·SRT", "KTX·SRT", "KTX·SRT", "KTX·SRT", "KTX·SRT", "KTX·SRT", "KTX·SRT"], "kFerry": ["여객선", "Ferry", "フェリー", "客船", "客船", "Phà", "Kapal feri", "Feri", "เรือเฟอร์รี่", "फ़ेरी", "Ferry", "Ferry", "Ferry", "Fähre", "Traghetto", "Balsa", "Паром", "عبارة", "Feribot", "Veerboot"], "kHw": ["고속도로", "Expressway", "高速道路", "高速公路", "高速公路", "Cao tốc", "Tol", "Lebuh raya", "ทางด่วน", "एक्सप्रेसवे", "Expressway", "Autopista", "Autoroute", "Autobahn", "Autostrada", "Rodovia", "Автострада", "طريق سريع", "Otoyol", "Snelweg"], "kRest": ["휴게소", "Rest area", "休憩所", "服务区", "休息站", "Trạm nghỉ", "Rest area", "Kawasan rehat", "จุดพักรถ", "विश्राम क्षेत्र", "Rest area", "Área de descanso", "Aire de repos", "Raststätte", "Area di sosta", "Parada", "Зона отдыха", "استراحة", "Dinlenme tesisi", "Parkeerplaats"], "kH2": ["수소충전", "H2 station", "水素充填", "加氢站", "加氫站", "Trạm H2", "Stasiun H2", "Stesen H2", "ปั๊มไฮโดรเจน", "H2 स्टेशन", "H2 station", "Hidrogenera", "Borne H2", "H2-Tankstelle", "Stazione H2", "Posto H2", "Водород", "محطة هيدروجين", "H2 istasyonu", "H2-station"], "kNat": ["국도", "Nat'l road", "国道", "国道", "國道", "Quốc lộ", "Jalan nasional", "Jalan persekutuan", "ทางหลวง", "राष्ट्रीय मार्ग", "Pambansang kalsada", "Carretera", "Route nationale", "Bundesstraße", "Strada statale", "Rodovia federal", "Нац. трасса", "طريق وطني", "Devlet yolu", "Rijksweg"], "kRoadFood": ["국도 맛집", "Roadside food", "国道グルメ", "国道美食", "國道美食", "Quán ven đường", "Kuliner jalan", "Makanan jalan", "ร้าน roadside", "सड़क किनारे भोजन", "Pagkain sa daan", "Comida en ruta", "Resto de route", "Raststätten-Essen", "Cibo di strada", "Comida de estrada", "Придорожная еда", "مطعم على الطريق", "Yol kenarı yemek", "Wegrestaurant"], "kMust": ["필수앱", "Must-have app", "必須アプリ", "必备应用", "必備應用", "Ứng dụng cần thiết", "Aplikasi wajib", "Apl wajib", "แอปจำเป็น", "ज़रूरी ऐप", "Kailangang app", "App imprescindible", "Appli indispensable", "Pflicht-App", "App indispensabile", "App essencial", "Нужное приложение", "تطبيق ضروري", "Zorunlu uygulama", "Onmisbare app"], "kCity": ["도시", "City", "都市", "城市", "城市", "Thành phố", "Kota", "Bandar", "เมือง", "शहर", "Lungsod", "Ciudad", "Ville", "Stadt", "Città", "Cidade", "Город", "مدينة", "Şehir", "Stad"], "kFest": ["축제", "Festival", "祭り", "节庆", "節慶", "Lễ hội", "Festival", "Festival", "เทศกาล", "उत्सव", "Pista", "Festival", "Festival", "Festival", "Festival", "Festival", "Фестиваль", "مهرجان", "Festival", "Festival"]};
+  D.kFish = ["바다낚시","Sea fishing","海釣り","海钓","海釣","Câu cá biển","Memancing laut","Memancing laut","ตกปลาทะเล","समुद्री मछली पकड़ना","Pangingisda sa dagat","Pesca marina","Pêche en mer","Meeresangeln","Pesca in mare","Pesca no mar","Морская рыбалка","صيد البحر","Deniz balıkçılığı","Zeevissen"];
   var KIND = {
     spot: { ic: "🏛️", key: "kSpot" }, food: { ic: "🍜", key: "kFood" }, menu: { ic: "🍽️", key: "kMenu" },
     subway: { ic: "🚇", key: "kSub" }, course: { ic: "🗓️", key: "kCourse" }, tip: { ic: "💡", key: "kTip" },
     speak: { ic: "🗣️", key: "kSpeak" }, airport: { ic: "✈️", key: "kAir" }, ktx: { ic: "🚄", key: "kKtx" },
     ferry: { ic: "⛴️", key: "kFerry" }, highway: { ic: "🛣️", key: "kHw" }, rest: { ic: "☕", key: "kRest" },
     h2: { ic: "⛽", key: "kH2" }, natroad: { ic: "🛤️", key: "kNat" }, roadfood: { ic: "🍲", key: "kRoadFood" },
+    fish: { ic: "🎣", key: "kFish" },
     must: { ic: "📲", key: "kMust" }, city: { ic: "🏙️", key: "kCity" }, fest: { ic: "🎆", key: "kFest" }
   };
-  var BONUS = { spot: 6, food: 5, menu: 4, fest: 4, city: 3, subway: 3, course: 3, tip: 2, speak: 2, must: 2,
+  var BONUS = { spot: 6, food: 5, menu: 4, fest: 4, city: 3, subway: 3, course: 3, tip: 2, speak: 2, must: 2, fish: 3,
     airport: 2, ktx: 2, ferry: 2, highway: 2, rest: 2, h2: 2, natroad: 2, roadfood: 2 };
   var STATE = { open: false, mode: "all", q: "", total: 0, rows: [] };
   var IDX = null;
@@ -15015,9 +16054,24 @@ document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
         nm: [st.ko, st.en, st.code], ad: [st.line, st.code], ds: [st.descKo, st.descEn] });
     });
     FERRIES_DATA.forEach(function (f, i) {
+      var extra = String(f.kw || "").split(/\s+/).filter(Boolean);
       push(I, { k: "ferry", id: i, nk: f.routeKo, ne: f.routeEn, sk: f.portKo + " · " + f.freqKo, se: f.portEn + " · " + f.freqEn,
-        nm: [f.routeKo, f.routeEn, f.portKo, f.portEn], ad: [f.portKo, f.portEn], ds: [f.ship, f.statusKo, f.statusEn] });
+        nm: [f.routeKo, f.routeEn, f.portKo, f.portEn].concat(extra), ad: [f.portKo, f.portEn].concat(extra),
+        ds: [f.ship, f.statusKo, f.statusEn, f.freqKo, f.freqEn, f.kw || ""] });
     });
+    try {
+      KT_FISH.forEach(function (x, i) {
+        var rl = KT_FREGIONS.filter(function (r) { return r.id === x.r; })[0];
+        var rk = rl ? rl.n[0] : x.r, re = rl ? rl.n[1] : x.r;
+        var fishKo = x.sp.map(function (k) { return ktFFishName(k, "ko"); }).join(" ");
+        var fishEn = x.sp.map(function (k) { return ktFFishName(k, "en"); }).join(" ");
+        var spotsKo = x.spots.map(function (s) { return ktFishSpotKo(s); }).join(" ");
+        var spotsEn = x.spots.map(function (s) { return ktFishSpotName(s, "en"); }).join(" ");
+        push(I, { k: "fish", id: i, nk: rk + " 바다낚시", ne: re + " sea fishing", sk: fishKo + " · " + spotsKo, se: fishEn + " · " + spotsEn,
+          nm: [rk + " 바다낚시", re + " sea fishing", "바다낚시", "낚시", "sea fishing", fishKo, fishEn, spotsKo, spotsEn],
+          ad: [rk, re, spotsKo, spotsEn, "낚시", "낚시터", "출조"], ds: [fishKo, fishEn, spotsKo, spotsEn, x.sp.join(" "), "낚시 fishing"] });
+      });
+    } catch (e) {}
     HIGHWAYS_DATA.forEach(function (h) {
       push(I, { k: "highway", id: h.id, nk: h.ko, ne: h.en, sk: h.routeKo, se: h.routeEn,
         nm: [h.ko, h.en, h.mapSearch || ""], ad: [h.routeKo, h.routeEn], ds: [h.bottleneckKo, h.bottleneckEn] });
@@ -15253,9 +16307,16 @@ document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
       } else if (k === "airport" || k === "ktx" || k === "ferry") {
         activeAirSeaMode = k === "airport" ? "air" : (k === "ktx" ? "ktx" : "ferry");
         try { sessionStorage.setItem("kt_airsea_mode", activeAirSeaMode); } catch (x) {}
-        if (k === "ferry") { activeFerryPort = "all"; try { sessionStorage.setItem("kt_ferry_port", "all"); } catch (x) {} }
+        var fRoute = null;
+        if (k === "ferry") { fRoute = FERRIES_DATA[e.id] || null; activeFerryPort = fRoute && fRoute.r ? fRoute.r : "all"; try { sessionStorage.setItem("kt_ferry_port", activeFerryPort); } catch (x) {} }
         setTab("airsea");
-        setTimeout(function () { var el = findCard("airSeaGrid", e) || id("airSeaGrid"); scrollElBelowSticky(el); pulse(el); }, 60);
+        setTimeout(function () {
+          var el = null;
+          if (k === "ferry") { el = document.querySelector('#airSeaGrid .card[data-fid="' + e.id + '"]'); pauseFlow("airsea"); }
+          if (!el) el = findCard("airSeaGrid", e) || id("airSeaGrid");
+          if (k === "ferry" && el && el.parentNode && el.parentNode.id === "airSeaGrid") { try { var vp = id("airseaViewport"); if (vp) vp.scrollTop = Math.max(0, vp.scrollTop + el.getBoundingClientRect().top - vp.getBoundingClientRect().top); } catch (x) {} }
+          scrollElBelowSticky(el); pulse(el);
+        }, 60);
       } else if (k === "highway" || k === "rest" || k === "h2" || k === "natroad" || k === "roadfood") {
         activeHighwayMode = k === "highway" ? "roads" : k === "rest" ? "rest" : k === "h2" ? "h2" : k === "natroad" ? "national" : "nfood";
         activeHighwayLine = "all";
@@ -15265,6 +16326,18 @@ document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
       } else if (k === "must") {
         setTab("mustapp");
         setTimeout(function () { var el = findCard("mustGrid", e) || id("mustGrid"); scrollElBelowSticky(el); pulse(el); }, 60);
+      } else if (k === "fish") {
+        activeAirSeaMode = "fishing";
+        var fx = (typeof KT_FISH !== "undefined" && KT_FISH[e.id]) ? KT_FISH[e.id] : null;
+        activeFerryPort = fx ? fx.r : "all";
+        try { sessionStorage.setItem("kt_airsea_mode", "fishing"); sessionStorage.setItem("kt_ferry_port", activeFerryPort); } catch (x2) {}
+        setTab("airsea");
+        setTimeout(function () {
+          pauseFlow("airsea");
+          var el = fx ? document.querySelector('#airSeaGrid .kt-fish-card[data-fish-region="' + fx.r + '"]') : null;
+          if (!el) el = id("airSeaGrid");
+          scrollElBelowSticky(el); pulse(el);
+        }, 60);
       } else if (k === "city") {
         resetSpotFilter(); activeCity = e.id;
         try { sessionStorage.setItem("kt_city", activeCity); } catch (x) {}
