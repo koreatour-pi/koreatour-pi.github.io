@@ -8737,7 +8737,7 @@ document.querySelectorAll(".tab-btn").forEach(b => {
   b.onclick = () => {
     const _tb = b.dataset.tab;
     if (_tb === "ferry") {
-      /* 🚢 배편·섬여행 탭: 공항·KTX 패널을 열고 여객선(99항로·실시간 해상 기상) 화면으로 바로 전환 */
+      /* 🚢 배편·섬여행 탭: 공항·KTX 패널을 열고 여객선(118항로·실시간 해상 기상) 화면으로 바로 전환 */
       activeTab = "airsea";
       activeAirSeaMode = "ferry";
       try { sessionStorage.setItem("kt_airsea_mode", "ferry"); } catch (e) {}
@@ -8867,7 +8867,12 @@ const KT_FSEA_ZONES = {
   pohang: [36.02, 129.50], hupo: [36.85, 129.62], ulleung: [37.45, 131.00], dokdo: [37.24, 131.90],
   mukho: [37.48, 129.25], gangneung: [37.78, 129.05], sokcho: [38.22, 128.68],
   jeju: [33.56, 126.55], seongsan: [33.50, 127.02], moseulpo: [33.12, 126.22], gapa: [33.15, 126.18],
-  marado: [33.03, 126.25], hallim: [33.43, 126.18], chuja: [33.94, 126.88]
+  marado: [33.03, 126.25], hallim: [33.43, 126.18], chuja: [33.94, 126.88],
+  gujwa: [33.5, 126.95],
+  hangyeong: [33.32, 126.13],
+  seogwipo: [33.21, 126.62],
+  hwasun: [33.21, 126.32],
+  geoje_n: [34.95, 128.68]
 };
 
 /* 20개국 공통 순서: ko, en, ja, zh, zhTW, vi, id, ms, th, hi, fil, es, fr, de, it, pt, ru, ar, tr, nl */
@@ -9044,7 +9049,34 @@ const KT_FPLACES = {
   d_wando: ["완도항","Wando Port","莞島港","莞岛港","莞島港"],
   d_nokdong: ["고흥 녹동항","Goheung Nokdong Port","高興鹿洞港","高兴鹿洞港","高興鹿洞港"],
   d_samcheonpo: ["삼천포신항","Samcheonpo New Port","三千浦新港","三千浦新港","三千浦新港"],
-  d_jindo_chuja: ["진도항·추자도·제주항","Jindo · Chuja · Jeju Port","珍島港・楸子島・済州港","珍岛港·楸子岛·济州港","珍島港·楸子島·濟州港"]
+  d_jindo_chuja: ["진도항·추자도·제주항","Jindo · Chuja · Jeju Port","珍島港・楸子島・済州港","珍岛港·楸子岛·济州港","珍島港·楸子島·濟州港"],
+  jongdal: ["종달항(우도 하우목동항)","Jongdal Pier (Udo Haumokdong)","終達港(牛島下牛目洞)","终达港(牛岛下牛目洞)","終達港(牛島下牛目洞)"],
+  jagu: ["자구내포구(차귀도 출항)","Jagunae Port (Chagwido)","自求內浦口(遮歸島)","自求内浦口(遮归岛)","自求內浦口(遮歸島)"],
+  seogwipo: ["서귀포항 유람선 선착장","Seogwipo Port cruise pier","西帰浦港遊覧船桟橋","西归浦港游船码头","西歸浦港遊覽船碼頭"],
+  hwasun: ["화순항(산방산 유람선)","Hwasun Port (Sanbangsan cruise)","和順港(山房山遊覧船)","和顺港(山房山游船)","和順港(山房山遊覽船)"],
+  yeonmyeong: ["연명항(만지도 직항)","Yeonmyeong Port (Manjido)","Yeonmyeong港(晩地島)","Yeonmyeong港(晚地岛)","Yeonmyeong港(晚地島)"],
+  sibang: ["시방선착장(이수도)","Sibang Pier (Isudo)","Sibang桟橋(梨水島)","Sibang码头(梨水岛)","Sibang碼頭(梨水島)"],
+  hogok: ["호곡항(화도 도선)","Hogok Port (Hwado)","Hogok港(花島)","Hogok港(花岛)","Hogok港(花島)"],
+  gujora: ["구조라항(내도 도선)","Gujora Port (Naedo)","構造羅港(內島)","构造罗港(内岛)","構造羅港(內島)"],
+  jiseppo: ["지세포항(지심도 도선)","Jiseppo Port (Jisimdo)","知世浦港(知心島)","知世浦港(知心岛)","知世浦港(知心島)"],
+  gamji: ["감지해변 선착장(태종대)","Gamji Beach Pier (Taejongdae)","Gamji海辺桟橋(太宗台)","Gamji海边码头(太宗台)","Gamji海邊碼頭(太宗台)"],
+  yonghoman: ["용호만 유람선터미널","Yonghoman Cruise Terminal","龍湖湾遊覧船ターミナル","龙湖湾游船码头","龍湖灣遊覽船碼頭"],
+  jagalchi: ["자갈치 선착장(자갈치크루즈)","Jagalchi Pier (Jagalchi Cruise)","チャガルチ桟橋(チャガルチクルーズ)","札嘎其码头(札嘎其游船)","札嘎其碼頭(札嘎其遊覽船)"],
+  jangseungpo_oedo: ["거제 장승포 유람선터미널(외도)","Geoje Jangseungpo Cruise Terminal (Oedo)","巨済長承浦遊覧船ターミナル(外島)","巨济长承浦游船码头(外岛)","巨濟長承浦遊覽船碼頭(外島)"],
+  d_chagwido: ["차귀도(무인도·유람 상륙)","Chagwido (uninhabited · cruise landing)","遮歸島(無人島・遊覧上陸)","遮归岛(无人岛·游船上陆)","遮歸島(無人島·遊覽上陸)"],
+  d_seogwipo_ise: ["문섬·범섬·새섬(서귀포 앞바다 유람)","Munseom · Beomseom · Saeseom (Seogwipo cruise)","文島・虎島・鳥島(西帰浦沖遊覧)","文岛·虎岛·鸟岛(西归浦近海游船)","文島·虎島·鳥島(西歸浦近海遊覽)"],
+  d_sanbangsan: ["산방산·용머리해안·형제섬(화순항 유람)","Sanbangsan · Yongmeori · Hyeongjeseom (Hwasun cruise)","山房山・龍頭海岸・兄弟島(和順港遊覧)","山房山·龙头海岸·兄弟岛(和顺港游船)","山房山·龍頭海岸·兄弟島(和順港遊覽)"],
+  d_chuja_sinyang: ["추자도(하추자 신양항)","Chujado (Hachuja Sinyang Port)","楸子島(下楸子新陽港)","楸子岛(下楸子新阳港)","楸子島(下楸子新陽港)"],
+  d_yongchodo: ["용초도·호두·죽도(통영)","Yongchodo · Hodu · Jukdo (Tongyeong)","龍草島・虎頭・竹島(統営)","龙草岛·虎头·竹岛(统营)","龍草島·虎頭·竹島(統營)"],
+  d_chudo: ["추도(통영)","Chudo (Tongyeong)","楸島(統営)","楸岛(统营)","楸島(統營)"],
+  d_dumido: ["두미도","Dumido","斗美島","斗美岛","斗美島"],
+  d_manjido: ["만지도(연대도 출렁다리)","Manjido (Yeondaedo suspension bridge)","晩地島(煙台島つり橋)","晚地岛(烟台岛吊桥)","晚地島(煙台島吊橋)"],
+  d_suudo: ["수우도(해골바위)","Suudo (Haegolbawi rock)","Suudo(ヘゴル岩)","Suudo(骸骨岩)","Suudo(骸骨岩)"],
+  d_hwado: ["화도","Hwado","花島","花岛","花島"],
+  d_oedo: ["외도 보타니아(해금강)","Oedo Botania (Haegeumgang)","外島ボタニア(海金剛)","外岛Botania(海金刚)","外島Botania(海金剛)"],
+  d_taejongdae_sea: ["태종대·오륙도 앞바다(해상 유람)","Taejongdae · Oryukdo waters (cruise)","太宗台・五六島沖(海上遊覧)","太宗台·五六岛近海(海上游船)","太宗台·五六島近海(海上遊覽)"],
+  d_yonghoman_sea: ["오륙도·광안대교·동백섬·해운대(해상 유람)","Oryukdo · Gwangan Bridge · Dongbaekseom · Haeundae (cruise)","五六島・広安大橋・冬柏島・海雲台(海上遊覧)","五六岛·广安大桥·冬柏岛·海云台(海上游船)","五六島·廣安大橋·冬柏島·海雲臺(海上遊覽)"],
+  d_jagalchi_sea: ["송도·태종대 앞바다(해상 유람)","Songdo · Taejongdae waters (cruise)","松島・太宗台沖(海上遊覧)","松岛·太宗台近海(海上游船)","松島·太宗台近海(海上遊覽)"]
 };
 
 /* 해역(앞바다) 이름 — 20개국 */
@@ -9107,7 +9139,12 @@ const KT_FZONE_NAMES = {
   gapa: ["가파도 앞바다","Gapado waters","加波島沖","加波岛近海","加波島近海"],
   marado: ["마라도 앞바다","Marado waters","馬羅島沖","马罗岛近海","馬羅島近海"],
   hallim: ["한림·비양도 앞바다","Hallim · Biyangdo waters","翰林・飛揚島沖","翰林·飞扬岛近海","翰林·飛揚島近海"],
-  chuja: ["추자도 앞바다","Chuja waters","楸子島沖","楸子岛近海","楸子島近海"]
+  chuja: ["추자도 앞바다","Chuja waters","楸子島沖","楸子岛近海","楸子島近海"],
+  gujwa: ["구좌·종달 앞바다","Gujwa · Jongdal waters","旧左・終達沖","旧左·终达近海","舊左·終達近海"],
+  hangyeong: ["한경·차귀도 앞바다","Hangyeong · Chagwido waters","翰京・遮歸島沖","翰京·遮归岛近海","翰京·遮歸島近海"],
+  seogwipo: ["서귀포 앞바다","Seogwipo waters","西帰浦沖","西归浦近海","西歸浦近海"],
+  hwasun: ["화순·산방산 앞바다","Hwasun · Sanbangsan waters","和順・山房山沖","和顺·山房山近海","和順·山房山近海"],
+  geoje_n: ["거제 장목·이수도 앞바다","Geoje Jangmok · Isudo waters","巨済長木・梨水島沖","巨济长木·梨水岛近海","巨濟長木·梨水島近海"]
 };
 
 
@@ -9130,7 +9167,8 @@ const KT_FSTATUS = {
   newop:  ["2027년 1월부터 운영 주체 변경","New operator from Jan 2027","2027年1月から運営主体変更","2027年1月起运营方变更","2027年1月起營運方變更","Đổi đơn vị vận hành từ 1/2027","Operator baru mulai Jan 2027","Pengendali baharu mulai Jan 2027","เปลี่ยนผู้ให้บริการตั้งแต่ ม.ค. 2027","जन॰ 2027 से नया ऑपरेटर","Bagong operator mula Ene 2027","Nuevo operador desde ene 2027","Nouvel armateur dès janv. 2027","Neuer Betreiber ab Jan. 2027","Nuovo gestore da gen 2027","Nova operadora desde jan 2027","Новый перевозчик с января 2027","مشغّل جديد من يناير 2027","Ocak 2027'den yeni işletmeci","Nieuwe rederij vanaf jan 2027"],
   resid:  ["예약제·섬 주민 우선","Reservation / islanders first","予約制・島民優先","预约制·岛民优先","預約制·島民優先","Đặt trước · ưu tiên dân đảo","Reservasi / warga pulau didahulukan","Tempahan / penduduk pulau diutamakan","ต้องจอง · ชาวเกาะก่อน","आरक्षण / द्वीपवासी पहले","Reserbasyon / unahin ang taga-isla","Reserva / vecinos primero","Réservation / insulaires prioritaires","Reservierung / Inselbewohner zuerst","Prenotazione / isolani prima","Reserva / moradores primeiro","По записи / сначала островитяне","بالحجز / أولوية لسكان الجزيرة","Rezervasyon / adalılar önce","Reserveren / eilandbewoners eerst"],
   offday: ["정기 휴항일 있음","Regular off-days apply","定休日あり","有定期休航日","有定期休航日","Có ngày nghỉ định kỳ","Ada hari libur rutin","Ada hari tutup tetap","มีวันหยุดประจำ","नियमित अवकाश दिन हैं","May regular na araw na walang biyahe","Hay días de descanso habituales","Jours de repos réguliers","Feste Ruhetage","Giorni di riposo fissi","Há dias fixos sem viagem","Есть постоянные дни без рейсов","توجد أيام توقف منتظمة","Düzenli sefer yok günleri var","Vaste rustdagen van toepassing"],
-  last:   ["출항 전 선사·터미널 확인","Check operator/terminal before departure","出航前に船社・ターミナル確認","出发前请向船公司/码头确认","出發前請向船公司/碼頭確認","Kiểm tra hãng tàu/bến trước khi đi","Cek operator/terminal sebelum berangkat","Semak pengendali/terminal sebelum bertolak","ตรวจสอบผู้ให้บริการ/ท่าเรือก่อนออกเดินทาง","रवाना होने से पहले ऑपरेटर/टर्मिनल जाँचें","Itanong sa operator/terminal bago umalis","Confirmar con operador/terminal antes de salir","Vérifier armateur/terminal avant de partir","Vor Abfahrt Reederei/Terminal prüfen","Verificare armatore/terminal prima","Confirmar operadora/terminal antes","Уточните у перевозчика/терминала","تحقق من المشغّل/المحطة قبل المغادرة","Kalkıştan önce işletme/terminali arayın","Check rederij/terminal voor vertrek"]
+  last:   ["출항 전 선사·터미널 확인","Check operator/terminal before departure","出航前に船社・ターミナル確認","出发前请向船公司/码头确认","出發前請向船公司/碼頭確認","Kiểm tra hãng tàu/bến trước khi đi","Cek operator/terminal sebelum berangkat","Semak pengendali/terminal sebelum bertolak","ตรวจสอบผู้ให้บริการ/ท่าเรือก่อนออกเดินทาง","रवाना होने से पहले ऑपरेटर/टर्मिनल जाँचें","Itanong sa operator/terminal bago umalis","Confirmar con operador/terminal antes de salir","Vérifier armateur/terminal avant de partir","Vor Abfahrt Reederei/Terminal prüfen","Verificare armatore/terminal prima","Confirmar operadora/terminal antes","Уточните у перевозчика/терминала","تحقق من المشغّل/المحطة قبل المغادرة","Kalkıştan önce işletme/terminali arayın","Check rederij/terminal voor vertrek"],
+  tour:   ["관광 유람선 · 정기 여객선 아님","Sightseeing cruise · not a scheduled ferry","観光遊覧船・定期フェリーではありません","观光游船 · 非定期客船","觀光遊覽船 · 非定期客船","Tàu tham quan · không phải phà định kỳ","Kapal wisata · bukan feri terjadwal","Bot pelancongan · bukan feri berjadual","เรือนำเที่ยว · ไม่ใช่เรือเฟอร์รี่ประจำทาง","दर्शनीय क्रूज़ · नियमित फ़ेरी नहीं","Sightseeing cruise · hindi regular na ferry","Crucero turístico · no es un ferri regular","Bateau touristique · hors ligne régulière","Ausflugsschiff · keine Linienfähre","Battello turistico · non è un traghetto di linea","Barco turístico · não é balsa regular","Прогулочный катер · не регулярный паром","قارب سياحي · ليس عبّارة منتظمة","Tur teknesi · tarifeli feribot değil","Rondvaartboot · geen veerdienst"]
 };
 
 /* 화면 문구 (20개국) */
@@ -9253,7 +9291,19 @@ const KT_FLOCAL = {
   marado: { s:["가파도 청보리·감귤","Gapado barley · tangerine","加波島青麦・みかん","加波岛青麦·柑橘","加波島青麥·柑橘"], a:["가파도 청보리밭·마라도 남단기념비·등대","Gapado barley fields · Marado southern monument · lighthouse","加波島青麦畑・馬羅島最南端碑・灯台","加波岛青麦田·马罗岛最南端碑·灯塔","加波島青麥田·馬羅島最南端碑·燈塔"], f:["보리빵·옥돔구이·전복죽","Barley bread · grilled tilefish · abalone porridge","麦パン・アマダイ焼き・アワビ粥","大麦面包·烤方头鱼·鲍鱼粥","大麥麵包·烤方頭魚·鮑魚粥"] },
   songaksan: { s:["감귤","Tangerine","みかん","柑橘","柑橘"], a:["송악산 분화구·산방산","Songaksan crater · Sanbangsan","松岳山火口・山房山","松岳山火山口·山房山","松岳山火山口·山房山"], f:["해물뚝배기·옥돔구이","Seafood pot · grilled tilefish","海鮮土鍋・アマダイ焼き","海鲜砂锅·烤方头鱼","海鮮砂鍋·烤方頭魚"] },
   hallim: { s:["감귤·땅콩","Tangerine · peanuts","みかん・ピーナッツ","柑橘·花生","柑橘·花生"], a:["협재해변·한림공원·비양도","Hyeopjae beach · Hallim Park · Biyangdo","挟才海辺・翰林公園・飛揚島","挟才海边·翰林公园·飞扬岛","挾才海邊·翰林公園·飛揚島"], f:["땅콩아이스크림·해물라면","Peanut ice cream · seafood ramen","ピーナッツアイス・海鮮ラーメン","花生冰淇淋·海鲜拉面","花生冰淇淋·海鮮拉麵"] },
-  chuja: { s:["멸치·전복","Anchovy · abalone","イワシ・アワビ","鳀鱼·鲍鱼","鯷魚·鮑魚"], a:["추자도 해안길·신양항","Chuja coastal path · Sinyang Port","楸子島海岸路・新陽港","楸子岛海岸路·新阳港","楸子島海岸路·新陽港"], f:["멸치회무침·옥돔구이","Anchovy salad · grilled tilefish","イワシ和え・アマダイ焼き","鳀鱼凉拌·烤方头鱼","鯷魚涼拌·烤方頭魚"] }
+  chuja: { s:["멸치·전복","Anchovy · abalone","イワシ・アワビ","鳀鱼·鲍鱼","鯷魚·鮑魚"], a:["추자도 해안길·신양항","Chuja coastal path · Sinyang Port","楸子島海岸路・新陽港","楸子岛海岸路·新阳港","楸子島海岸路·新陽港"], f:["멸치회무침·옥돔구이","Anchovy salad · grilled tilefish","イワシ和え・アマダイ焼き","鳀鱼凉拌·烤方头鱼","鯷魚涼拌·烤方頭魚"] },
+  chagwido: { s:["보리·감귤","Barley · citrus","麦・柑橘","大麦·柑橘","大麥·柑橘"], a:["수월봉·차귀도 해안절경","Suwolbong peak · Chagwido coastal cliffs","水月峰・遮歸島の海岸絶景","水月峰·遮归岛海岸绝景","水月峰·遮歸島海岸絕景"], f:["보말칼국수·성게미역국","Sea-snail noodle soup · sea urchin seaweed soup","ボマルカルグクス・ウニワカメスープ","海螺刀削面·海胆海带汤","海螺刀削麵·海膽海帶湯"] },
+  seogwipo: { s:["감귤·한라봉","Tangerine · hallabong","柑橘・ハルラボン","柑橘·汉拿峰","柑橘·漢拿峰"], a:["새연교·천지연폭포·정방폭포·문섬","Saeyeongyo bridge · Cheonjiyeon & Jeongbang falls · Munseom","セヨン橋・天地淵滝・正房滝・文島","新缘桥·天地渊瀑布·正房瀑布·文岛","新緣橋·天地淵瀑布·正房瀑布·文島"], f:["고기국수·보말죽·자리물회","Pork noodle soup · sea-snail porridge · damselfish ceviche","コギククス・ボマル粥・スズメダイの刺身和え","猪肉汤面·海螺粥·雀鲷生鱼片","豬肉湯麵·海螺粥·雀鯛生魚片"] },
+  hwasun: { s:["감귤·한라봉","Tangerine · hallabong","柑橘・ハルラボン","柑橘·汉拿峰","柑橘·漢拿峰"], a:["산방산·용머리해안·형제섬·송악산","Sanbangsan · Yongmeori coast · Hyeongjeseom · Songaksan","山房山・龍頭海岸・兄弟島・松岳山","山房山·龙头海岸·兄弟岛·松岳山","山房山·龍頭海岸·兄弟島·松嶽山"], f:["전복죽·보말칼국수","Abalone porridge · sea-snail noodle soup","アワビ粥・ボマルカルグクス","鲍鱼粥·海螺刀削面","鮑魚粥·海螺刀削麵"] },
+  yongchodo: { s:["멸치·굴","Anchovy · oysters","イワシ・カキ","鳀鱼·牡蛎","鯷魚·牡蠣"], a:["용초도 해안·호두마을·죽도","Yongchodo coast · Hodu village · Jukdo","龍草島海岸・虎頭村・竹島","龙草岛海岸·虎头村·竹岛","龍草島海岸·虎頭村·竹島"], f:["멸치쌈밥·굴국밥","Anchovy wrap rice · oyster soup rice","イワシ包み飯・カキクッパ","鳀鱼包饭·牡蛎汤饭","鯷魚包飯·牡蠣湯飯"] },
+  chudo: { s:["멸치·전복","Anchovy · abalone","イワシ・アワビ","鳀鱼·鲍鱼","鯷魚·鮑魚"], a:["추도 해안·한목마을·대항마을","Chudo coast · Hanmok & Daehang villages","楸島海岸・漢木村・大項村","楸岛海岸·汉木村·大项村","楸島海岸·漢木村·大項村"], f:["멸치회무침·해물칼국수","Anchovy salad · seafood noodle soup","イワシ和え・海鮮カルグクス","鳀鱼凉拌·海鲜刀削面","鯷魚涼拌·海鮮刀削麵"] },
+  dumido: { s:["멸치·전복·미역","Anchovy · abalone · seaweed","イワシ・アワビ・ワカメ","鳀鱼·鲍鱼·海带","鯷魚·鮑魚·海帶"], a:["두미도 해안·천황봉·동백군락","Dumido coast · Cheonhwangbong peak · camellia grove","斗美島海岸・天皇峰・ツバキ群落","斗美岛海岸·天皇峰·山茶群落","斗美島海岸·天皇峰·山茶群落"], f:["해물칼국수·전복죽","Seafood noodle soup · abalone porridge","海鮮カルグクス・アワビ粥","海鲜刀削面·鲍鱼粥","海鮮刀削麵·鮑魚粥"] },
+  isudo: { s:["바지락·멍게·미역","Clams · sea squirt · seaweed","アサリ・ホヤ・ワカメ","蛤蜊·海鞘·海带","蛤蜊·海鞘·海帶"], a:["이수도 둘레길(3.7km)·방파제","Isudo coastal trail (3.7 km) · breakwater","梨水島の周回道(3.7km)・防波堤","梨水岛环岛步道(3.7km)·防波堤","梨水島環島步道(3.7km)·防波堤"], f:["1박3식 어촌밥상·해물칼국수","Fisherman's home-style table · seafood noodle soup","漁家の家庭料理・海鮮カルグクス","渔家一宿三餐·海鲜刀削面","漁家一泊三餐·海鮮刀削麵"] },
+  hwado: { s:["멍게·바지락·진달래","Sea squirt · clams · azalea","ホヤ・アサリ・ツツジ","海鞘·蛤蜊·杜鹃花","海鞘·蛤蜊·杜鵑花"], a:["화도 둘레길·와선산·목섬","Hwado trail · Waseonsan peaks · Mokseom","花島周回路・臥仙山・木島","花岛环岛路·卧仙山·木岛","花島環島路·臥仙山·木島"], f:["해물칼국수·멍게비빔밥","Seafood noodle soup · sea squirt bibimbap","海鮮カルグクス・ホヤビビンバ","海鲜刀削面·海鞘拌饭","海鮮刀削麵·海鞘拌飯"] },
+  taejongdae: { s:["어묵·생선구이","Fish cake · grilled fish","練り物・焼き魚","鱼糕·烤鱼","魚糕·烤魚"], a:["태종대 절벽·영도등대·오륙도","Taejongdae cliffs · Yeongdo lighthouse · Oryukdo","太宗台の断崖・影島灯台・五六島","太宗台悬崖·影岛灯塔·五六岛","太宗台懸崖·影島燈塔·五六島"], f:["어묵꼬치·조개구이","Fish cake skewers · grilled shellfish","練り物串・貝焼き","鱼糕串·烤贝","魚糕串·烤貝"] },
+  yonghoman: { s:["어묵·젓갈","Fish cake · salted seafood","練り物・塩辛","鱼糕·鱼酱","魚糕·魚醬"], a:["오륙도·광안대교·동백섬·해운대","Oryukdo · Gwangan Bridge · Dongbaekseom · Haeundae","五六島・広安大橋・冬柏島・海雲台","五六岛·广安大桥·冬柏岛·海云台","五六島·廣安大橋·冬柏島·海雲臺"], f:["돼지국밥·밀면","Pork rice soup · wheat noodles","テジクッパ・小麦麺","猪肉汤饭·小麦面","豬肉湯飯·小麥麵"] },
+  jagalchi: { s:["어묵·건어물","Fish cake · dried fish","練り物・干物","鱼糕·干鱼","魚糕·乾魚"], a:["자갈치시장·송도·태종대 해상","Jagalchi Market · Songdo · Taejongdae coast","チャガルチ市場・松島・太宗台の海","札嘎其市场·松岛·太宗台海面","札嘎其市場·松島·太宗台海面"], f:["생선회·돌판구이·씨앗호떡","Raw fish · hotplate grill · seed hotteok","刺身・鉄板焼き・種ホットク","生鱼片·石板烤·瓜子糖饼","生魚片·石板烤·瓜子糖餅"] },
+  gadeok: { s:["바지락·굴","Clams · oysters","アサリ・カキ","蛤蜊·牡蛎","蛤蜊·牡蠣"], a:["외양포 등대·가덕도 척화비·대항항","Oeyangpo lighthouse · Gadeokdo memorial · Daehang Port","外洋浦灯台・加徳島斥和碑・大項港","外洋浦灯塔·加德岛斥和碑·大项港","外洋浦燈塔·加德島斥和碑·大項港"], f:["조개구이·해물칼국수","Grilled shellfish · seafood noodle soup","貝焼き・海鮮カルグクス","烤贝·海鲜刀削面","烤貝·海鮮刀削麵"] }
 };
 
 /* 출발 항구 → 기본 해역(앞바다) 좌표 키 */
@@ -9266,7 +9316,8 @@ const KT_FPORT_ZONE = {
   tongyeong:"tongyeong", samdeok:"yokji", junghwa:"yokji", gaochi:"saryang", dara:"tongyeong", jeogu:"maemuldo", jangseungpo:"geoje", gabae:"geoje", gungnong:"geoje",
   sacheon:"sacheon", sacheonseo:"sacheon", mijo:"namhae", byeoknyeon:"namhae", jinhae:"jinhae", busan:"busan",
   pohang:"pohang", yeongilman:"pohang", hupo:"hupo", mukho:"mukho", gangneung:"gangneung", sokcho:"sokcho",
-  jeju:"jeju", seongsan:"seongsan", moseulpo:"moseulpo", songaksan:"moseulpo", hallim:"hallim", chuja_port:"chuja"
+  jeju:"jeju", seongsan:"seongsan", moseulpo:"moseulpo", songaksan:"moseulpo", hallim:"hallim", chuja_port:"chuja",
+  "gamji":"busan", "gujora":"geoje", "hogok":"tongyeong", "hwasun":"hwasun", "jagalchi":"busan", "jagu":"hangyeong", "jangseungpo_oedo":"geoje", "jiseppo":"geoje", "jongdal":"gujwa", "seogwipo":"seogwipo", "sibang":"geoje_n", "yeonmyeong":"tongyeong", "yonghoman":"busan"
 };
 
 
@@ -9392,7 +9443,28 @@ const FERRIES_DATA = [
   { r:"jeju", p:"moseulpo", to:"d_marado", tz:"marado", lc:"marado", fq:[4,2], tm:"09:40·11:10·13:50·15:10", du:30, sh:"블루레이2호", st:["reg","wx","pre","id"], tel:"064-794-5490", kw:"마라도 살레덕항 운진" },
   { r:"jeju", p:"songaksan", to:"d_marado", tz:"marado", lc:"marado", fq:[3,1], tm:"09:20~10:00", du:30, sh:"송악페리", st:["reg","wx","pre"], tel:"064-794-6661", kw:"마라도 송악산 산이수동" },
   { r:"jeju", p:"hallim", to:"d_biyang", tz:"hallim", lc:"hallim", fq:[4,2], tm:"09:00·12:00·14:00·16:00", du:15, sh:"천년호 · 비양도호", st:["reg","wx"], tel:"064-796-7522", kw:"비양도 한림" },
-  { r:"jeju", p:"chuja_port", to:"d_jeju", tz:"jeju", lc:"chuja", fq:[1,2], du:100, sh:"송림블루오션", st:["reg","wx","chk"], tel:"1688-2100", kw:"추자도 상추자 하추자 신양항 제주 완도" }
+  { r:"jeju", p:"chuja_port", to:"d_jeju", tz:"jeju", lc:"chuja", fq:[1,2], du:100, sh:"송림블루오션", st:["reg","wx","chk"], tel:"1688-2100", kw:"추자도 상추자 하추자 신양항 제주 완도" },
+
+  /* ── 2027-01-02 추가: 제주 주변(종달·차귀도·서귀포·화순·추자) · 남해(통영·거제·사천) · 부산 앞바다 19항로 ── */
+  { r:"jeju", p:"jongdal", to:"d_udo", tz:"seongsan", lc:"udo", fq:[4,2], tm:"09:30·11:30·13:30·15:30", du:15, sh:"우도 도항선(공동 운항)", st:["reg","wx","chk"], tel:"064-782-7719", kw:"종달항 두문포항 우도 하우목동항 우도 도항선 구좌" },
+  { r:"jeju", p:"jagu", to:"d_chagwido", tz:"hangyeong", lc:"chagwido", fq:[7,2], tm:"09:40~16:20", du:90, sh:"차귀도선셋크루즈 · 차귀도유람선", st:["tour","wx","resid","id"], tel:"064-738-5355", kw:"차귀도 자구내포구 한경 고산리 유람선 수월봉 죽도 지실이 와도" },
+  { r:"jeju", p:"seogwipo", to:"d_seogwipo_ise", tz:"seogwipo", lc:"seogwipo", fq:[3,2], tm:"11:00·14:00·15:20", du:60, sh:"서귀포유람선 뉴파라다이스호", st:["tour","wx","resid","id"], tel:"064-732-1717", kw:"서귀포 유람선 문섬 범섬 섶섬 새섬 새연교 정방폭포" },
+  { r:"jeju", p:"hwasun", to:"d_sanbangsan", tz:"hwasun", lc:"hwasun", fq:[3,2], tm:"11:00·14:10·15:20", du:60, sh:"산방산유람선", st:["tour","wx","resid"], tel:"064-792-1188", kw:"화순항 산방산 용머리해안 형제섬 송악산 주상절리 가파도 마라도" },
+  { r:"jeju", p:"jeju", to:"d_chuja_sinyang", tz:"chuja", lc:"chuja", fq:[1,2], tm:"08:00", du:120, sh:"송림블루오션호", st:["reg","wx","offday","chk"], tel:"064-758-8889", kw:"제주항 하추자 신양항 추자도 송림블루오션 완도" },
+  { r:"jeonnamW", p:"wando", to:"d_chuja_sinyang", tz:"chuja", lc:"chuja", fq:[1,2], tm:"13:40", du:160, sh:"송림블루오션호", st:["reg","wx","offday","chk"], tel:"064-758-8889", kw:"완도항 하추자 신양항 추자도 송림블루오션 제주" },
+  { r:"gyeongnam", p:"tongyeong", to:"d_yongchodo", tz:"tongyeong", lc:"yongchodo", fq:[2,2], tm:"07:00·14:30", du:37, sh:"한산농협카페리호", st:["reg","wx"], tel:"055-641-5366", kw:"용초도 호두 죽도 한산도 진두 통영" },
+  { r:"gyeongnam", p:"tongyeong", to:"d_chudo", tz:"yokji", lc:"chudo", fq:[2,2], tm:"06:51·14:30", du:75, sh:"한려카페리호", st:["reg","wx"], tel:"055-645-3717", kw:"추도 미조 대항 한목 통영" },
+  { r:"gyeongnam", p:"tongyeong", to:"d_dumido", tz:"yokji", lc:"dumido", fq:[2,2], tm:"06:51·14:00", du:80, sh:"바다누리호", st:["reg","wx","chk"], tel:"055-645-3717", kw:"두미도 노대도 산등 탄항 상노대 하노대 통영" },
+  { r:"gyeongnam", p:"yeonmyeong", to:"d_manjido", tz:"tongyeong", lc:"dara", fq:[8,2], du:15, sh:"연명항~만지도 직항 도선", st:["reg","wx","chk"], tel:"055-643-3443", kw:"만지도 연대도 연명항 출렁다리 도선 산양" },
+  { r:"gyeongnam", p:"sacheonseo", to:"d_suudo", tz:"saryang", lc:"saryang", fq:[2,2], tm:"06:30·14:30", du:30, sh:"사량산타호", st:["reg","wx","id"], tel:"055-832-5033", kw:"수우도 삼천포 서동 사량산타호 해골바위 사량도" },
+  { r:"gyeongnam", p:"sibang", to:"d_isudo", tz:"geoje_n", lc:"isudo", fq:[6,2], tm:"08:00·10:00·12:00·14:00·16:00·17:10", du:10, sh:"이수도 도선", st:["reg","wx","id"], tel:"010-9902-2605", kw:"이수도 시방선착장 장목 도선 둘레길 1박3식" },
+  { r:"gyeongnam", p:"hogok", to:"d_hwado", tz:"tongyeong", lc:"hwado", fq:[5,2], tm:"07:00·08:30·11:00·14:00·16:30", du:10, sh:"화도페리호(차도선)", st:["reg","wx","car"], tel:"010-4858-4371", kw:"화도 화도페리호 호곡항 둔덕면 술역리 차도선" },
+  { r:"gyeongnam", p:"gujora", to:"d_naedo", tz:"geoje", lc:"geoje", fq:[5,2], tm:"09:00·11:00·13:00·15:00·17:00", du:10, sh:"내도 도선", st:["reg","wx","id","pre"], tel:"055-681-1624", kw:"내도 구조라항 일운면 도선 내도팡팡" },
+  { r:"gyeongnam", p:"jiseppo", to:"d_jisimdo", tz:"geoje", lc:"jisimdo", fq:[5,2], tm:"08:45·10:45·12:45·14:45·16:45", du:20, sh:"지심도팡팡 도선", st:["reg","wx"], tel:"055-682-5572", kw:"지심도 지세포항 도선 동백숲 지심도팡팡" },
+  { r:"gyeongnam", p:"jangseungpo_oedo", to:"d_oedo", tz:"geoje", lc:"geoje", fq:[3,2], tm:"10:00·12:00·14:00", du:180, sh:"장승포외도유람선", st:["tour","wx","resid","id"], tel:"055-681-6565", kw:"외도 보타니아 해금강 장승포 유람선 와현 지세포 구조라 도장포" },
+  { r:"gyeongnam", p:"gamji", to:"d_taejongdae_sea", tz:"busan", lc:"taejongdae", fq:[0,0], tm:"11:00~15:00", du:40, sh:"은하수유람선", st:["tour","wx","id"], tel:"051-405-1700", kw:"태종대 유람선 오륙도 생도 감지해변 은하수" },
+  { r:"gyeongnam", p:"yonghoman", to:"d_yonghoman_sea", tz:"busan", lc:"yonghoman", fq:[0,0], tm:"15:30·16:30", du:50, sh:"마이다스722(다이아몬드베이)", st:["tour","wx","resid"], tel:"051-200-0002", kw:"용호만 유람선터미널 오륙도 광안대교 동백섬 해운대 요트 다이아몬드베이" },
+  { r:"gyeongnam", p:"jagalchi", to:"d_jagalchi_sea", tz:"busan", lc:"jagalchi", fq:[4,2], tm:"11:00·14:00·16:00·18:00", du:90, sh:"자갈치크루즈", st:["tour","wx","offday","id"], tel:"051-241-0909", kw:"자갈치크루즈 송도 암남공원 태종대 유람선 남항 영도대교" }
 ];
 
 /* ══ 항로 표기 도우미 (20개국) ══ */
@@ -9542,6 +9614,22 @@ const KT_FLODGING = {
   "d_gapa": ["limited", "가파도"],
   "d_marado": ["limited", "마라도"],
   "d_biyang": ["limited", "비양도"],
+  "d_chagwido": ["none", ""],
+  "d_seogwipo_ise": ["none", ""],
+  "d_sanbangsan": ["none", ""],
+  "d_chuja_sinyang": ["available", "추자도"],
+  "d_yongchodo": ["check", "용초도"],
+  "d_chudo": ["check", "통영 추도"],
+  "d_dumido": ["limited", "두미도"],
+  "d_manjido": ["limited", "만지도"],
+  "d_suudo": ["check", "수우도"],
+  "d_isudo": ["limited", "이수도"],
+  "d_hwado": ["check", "거제 화도"],
+  "d_naedo": ["limited", "거제 내도"],
+  "d_oedo": ["none", ""],
+  "d_taejongdae_sea": ["none", ""],
+  "d_yonghoman_sea": ["none", ""],
+  "d_jagalchi_sea": ["none", ""],
 };
 const KT_FREC_LODGING = {
   "ulleung": ["available", "울릉도"],
@@ -9599,7 +9687,8 @@ var KT_FWX = {
   tongyeong:"changwon", samdeok:"changwon", junghwa:"changwon", gaochi:"changwon", dara:"changwon", jeogu:"changwon", jangseungpo:"changwon", gabae:"changwon", gungnong:"changwon",
   sacheon:"changwon", sacheonseo:"changwon", mijo:"changwon", byeoknyeon:"changwon", jinhae:"changwon", busan:"busan",
   pohang:"pohang", yeongilman:"pohang", hupo:"gangwon", mukho:"gangwon", gangneung:"gangwon", sokcho:"sokcho",
-  jeju:"jeju", seongsan:"jeju", moseulpo:"jeju", songaksan:"jeju", hallim:"jeju", chuja_port:"jeju"
+  jeju:"jeju", seongsan:"jeju", moseulpo:"jeju", songaksan:"jeju", hallim:"jeju", chuja_port:"jeju",
+  jongdal:"jeju", jagu:"jeju", seogwipo:"jeju", hwasun:"jeju", yeonmyeong:"changwon", sibang:"changwon", hogok:"changwon", gujora:"changwon", jiseppo:"changwon", jangseungpo_oedo:"changwon", gamji:"busan", yonghoman:"busan", jagalchi:"busan"
 };
 function ktFSeaState(wh, ws) {
   if (wh >= 3.0 || ws >= 14) return "rough";
@@ -11204,7 +11293,7 @@ document.querySelectorAll("[data-jump]").forEach(btn => {
   btn.onclick = () => {
     const _j = btn.dataset.jump;
     if (_j === "ferry" || _j === "fishing") {
-      /* 2027-01-02: 상단 3×2 알약 — 🚢 배편·섬여행(여객선 99항로) · 🎣 바다낚시(8권역)는
+      /* 2027-01-02: 상단 3×2 알약 — 🚢 배편·섬여행(여객선 118항로) · 🎣 바다낚시(8권역)는
          공항·KTX 패널(panelAirSea)을 그 모드로 바로 연다 */
       activeTab = "airsea";
       activeAirSeaMode = (_j === "ferry") ? "ferry" : "fishing";
