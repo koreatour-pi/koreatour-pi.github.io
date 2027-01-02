@@ -17076,5 +17076,184 @@ document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
   sync();
 })();
 </script>
+<script id="kt-back-guard">
+/* ── 🔙 뒤로가기(‹) 보호 — 2027-01-02 ────────────────────────────────────────
+   안드로이드 뒤로가기 버튼을 한 번 눌렀을 때 앱이 바로 닫히지 않게:
+   ① 열린 모달·상세 패널이 있으면 그것만 닫는다
+   ② 홈 탭이 아니면 홈 탭으로 돌아간다
+   ③ 첫 화면이면 "한 번 더 누르면 종료됩니다"(20개국 · 2.2초)만 띄우고,
+      2초 안에 한 번 더 누를 때만 실제로 나간다
+   · 기록(history)은 가드 1개만 유지 · 주소·쿼리·해시는 건드리지 않는다 */
+(function () {
+  "use strict";
+  if (window.__ktBackGuardV1) return;
+  window.__ktBackGuardV1 = true;
+
+  var MSG = {
+    ko: "한 번 더 누르면 종료됩니다",
+    en: "Press back again to exit",
+    ja: "もう一度押すと終了します",
+    zh: "再按一次即可退出",
+    zhTW: "再按一次即可結束",
+    vi: "Nhấn thêm lần nữa để thoát",
+    id: "Tekan lagi untuk keluar",
+    ms: "Tekan sekali lagi untuk keluar",
+    th: "กดอีกครั้งเพื่อออก",
+    hi: "बाहर निकलने के लिए फिर से दबाएँ",
+    fil: "Pindutin muli para lumabas",
+    es: "Pulsa atrás otra vez para salir",
+    fr: "Appuyez à nouveau sur Retour pour quitter",
+    de: "Zum Beenden erneut Zurück drücken",
+    it: "Premi di nuovo Indietro per uscire",
+    pt: "Pressione Voltar novamente para sair",
+    ru: "Нажмите «Назад» ещё раз, чтобы выйти",
+    ar: "اضغط رجوع مرة أخرى للخروج",
+    tr: "Çıkmak için geri tuşuna bir kez daha basın",
+    nl: "Druk nog een keer op Terug om af te sluiten"
+  };
+  var TOAST_ID = "ktBackToast";
+  var GUARD_KEY = "__backGuard";
+  var TOK = String(Date.now()) + "." + Math.random().toString(36).slice(2, 8);
+
+  function curLang() {
+    var l = "";
+    try { l = String(document.documentElement.lang || "").toLowerCase(); } catch (e) {}
+    if (l === "zhtw") return "zhTW";
+    return MSG[l] ? l : "ko";
+  }
+
+  var toastEl = null, toastT = 0;
+  function showToast() {
+    try {
+      if (!toastEl || !toastEl.parentNode) {
+        toastEl = document.getElementById(TOAST_ID);
+        if (!toastEl) {
+          toastEl = document.createElement("div");
+          toastEl.id = TOAST_ID;
+          document.body.appendChild(toastEl);
+        }
+        toastEl.setAttribute("role", "status");
+        toastEl.setAttribute("aria-live", "polite");
+        toastEl.style.cssText =
+          "position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom,0px));" +
+          "transform:translate(-50%,10px);max-width:calc(100vw - 28px);box-sizing:border-box;width:max-content;" +
+          "padding:12px 20px;border-radius:999px;background:rgba(17,24,39,.94);color:#fff;" +
+          "font:700 15px/1.45 Pretendard,'Noto Sans KR',system-ui,-apple-system,sans-serif;" +
+          "text-align:center;letter-spacing:-.01em;word-break:keep-all;overflow-wrap:anywhere;" +
+          "box-shadow:0 10px 28px rgba(0,0,0,.3);z-index:2147483600;opacity:0;pointer-events:none;" +
+          "transition:opacity .16s ease,transform .16s ease;";
+      }
+      toastEl.textContent = MSG[curLang()] || MSG.ko;
+      toastEl.setAttribute("dir", "auto");
+      toastEl.style.opacity = "0";
+      void toastEl.offsetWidth;
+      toastEl.style.opacity = "1";
+      toastEl.style.transform = "translate(-50%,0)";
+      clearTimeout(toastT);
+      toastT = setTimeout(function () {
+        if (!toastEl) return;
+        toastEl.style.opacity = "0";
+        toastEl.style.transform = "translate(-50%,10px)";
+      }, 2200);
+    } catch (e) {}
+  }
+
+  /* ── 앱별 어댑터 (이 파일의 아래 APP 만 앱마다 다르다) ── */
+  var APP = {
+    tab: function () {
+      try { return String(activeTab || ""); } catch (e) { return "spots"; }
+    },
+    /* 열린 것 중 가장 위 레이어 하나만 닫는다 */
+    closeTop: function () {
+      var dm = document.getElementById("detailModal");
+      if (dm && !dm.classList.contains("hidden")) {
+        try { if (typeof closeModal === "function") closeModal(); } catch (e) {}
+        if (!dm.classList.contains("hidden")) dm.classList.add("hidden");
+        return true;
+      }
+      var km = document.getElementById("ktsModal");
+      if (km && !km.hidden) {
+        var kc = document.getElementById("ktsClose");
+        if (kc) kc.click();
+        if (!km.hidden) km.hidden = true;
+        return true;
+      }
+      var sp = document.getElementById("ktSearchPanel");
+      if (sp && !sp.hidden) {
+        var sx = document.getElementById("ktSearchClose");
+        if (sx) sx.click();
+        if (sp && !sp.hidden) { sp.hidden = true; sp.innerHTML = ""; }
+        return true;
+      }
+      return false;
+    },
+    /* 홈 탭 = 첫 탭 '명소'(spots) */
+    goHome: function () {
+      if (APP.tab() === "spots") return false;
+      var b = document.getElementById("tabSpots");
+      if (!b) return false;
+      b.click();
+      try { window.scrollTo(0, 0); } catch (e) {}
+      return true;
+    }
+  };
+
+  var atGuard = false;      /* 지금 위치가 우리가 쌓은 가드 기록인가 */
+  var armedUntil = 0;       /* 이 시각까지는 '두 번째 뒤로가기' = 나가기 */
+  var rearmT = 0;
+
+  function pushGuard() {
+    if (atGuard) return;
+    var st = {}; st[GUARD_KEY] = 1; st.t = TOK;
+    try { history.pushState(st, "", location.href); atGuard = true; return; }
+    catch (e) {
+      try { history.pushState(st, ""); atGuard = true; return; } catch (e2) { atGuard = false; }
+    }
+  }
+  function isGuardState(s) { return !!(s && s[GUARD_KEY] === 1); }
+
+  function onBack() {
+    var now = Date.now();
+    /* ① 열린 모달·상세 패널 닫기 */
+    try { if (APP.closeTop()) { armedUntil = 0; clearTimeout(rearmT); pushGuard(); return; } } catch (e) {}
+    /* ② 홈 탭으로 */
+    try { if (APP.goHome()) { armedUntil = 0; clearTimeout(rearmT); pushGuard(); return; } } catch (e) {}
+    /* ③ 첫 화면: 두 번째 뒤로가기면 그대로 나간다 */
+    if (armedUntil && now <= armedUntil) {
+      armedUntil = 0; clearTimeout(rearmT); atGuard = false;
+      return;
+    }
+    armedUntil = now + 2000;
+    showToast();
+    clearTimeout(rearmT);
+    rearmT = setTimeout(function () { armedUntil = 0; pushGuard(); }, 2080);
+  }
+
+  window.addEventListener("popstate", function () {
+    var s = history.state;
+    if (isGuardState(s)) {
+      if (s.t === TOK) { atGuard = true; return; }   /* 앞으로가기로 지금 가드에 다시 들어옴 */
+      /* 새로고침 전에 쌓아 둔 옛 가드 기록: 겹친 기록 하나를 접고 이어서 처리한다 */
+      try { history.back(); } catch (e) {}
+      return;
+    }
+    atGuard = false;                                 /* 가드가 벗겨졌다 = 뒤로가기 */
+    onBack();
+  });
+
+  /* 안내가 뜬 뒤 화면을 만지면 '계속 있을래요'라는 뜻 → 곧바로 가드를 다시 세운다 */
+  function keep() {
+    if (atGuard) return;
+    armedUntil = 0; clearTimeout(rearmT); pushGuard();
+  }
+  document.addEventListener("pointerdown", keep, true);
+  document.addEventListener("keydown", keep, true);
+
+  function init() { pushGuard(); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+
+</script>
 </body>
 </html>
