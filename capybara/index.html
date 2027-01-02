@@ -12324,6 +12324,140 @@ btnHome.addEventListener('click',function(){
   renderLimitUI();
 });
 
+/* ══════════════════ 🔙 전 화면 뒤로 가기 보호 (2027-01-02) ══════════════════
+   안드로이드 뒤로 가기(‹)를 앱 어느 화면에서 눌러도 바로 닫히지 않게 한다.
+   ① 상점·명예의 전당·가상 왕국·이야기 팝업이 열려 있으면 → 그 팝업만 닫는다
+   ② 게임오버·3패 대기 화면이면 → 첫 화면으로 돌아간다
+   ③ 플레이 중이면 → 기존 '잠깐 멈춤' 가드(아래 backGuard)가 그대로 맡는다
+      (게임 중 팝업을 연 채 뒤로 가면 그 팝업만 닫고 일시정지 배너는 띄우지 않는다)
+   ④ 첫 화면이면 → 20개국 토스트 "한 번 더 누르면 종료됩니다"(2.2초)만 띄우고
+      2초 안에 한 번 더 누를 때만 실제로 나간다
+   · 기록(history)은 가드 1개만 유지 · 주소·쿼리·해시는 건드리지 않는다
+   · 아래 기존 플레이 가드보다 먼저 popstate 를 받도록 그 앞에 둔다 */
+(function(){
+  if(window.__capyPageBackGuard) return;
+  window.__capyPageBackGuard=true;
+  var GKEY='capyPageGuard';
+  var TOK=String(Date.now())+'.'+Math.random().toString(36).slice(2,8);
+  var MSG={ko:"한 번 더 누르면 종료됩니다",en:"Press back again to exit",ja:"もう一度押すと終了します",zh:"再按一次即可退出",zhTW:"再按一次即可結束",vi:"Nhấn thêm lần nữa để thoát",id:"Tekan lagi untuk keluar",ms:"Tekan sekali lagi untuk keluar",th:"กดอีกครั้งเพื่อออก",hi:"बाहर निकलने के लिए फिर से दबाएँ",fil:"Pindutin muli para lumabas",es:"Pulsa atrás otra vez para salir",fr:"Appuyez à nouveau sur Retour pour quitter",de:"Zum Beenden erneut Zurück drücken",it:"Premi di nuovo Indietro per uscire",pt:"Pressione Voltar novamente para sair",ru:"Нажмите «Назад» ещё раз, чтобы выйти",ar:"اضغط رجوع مرة أخرى للخروج",tr:"Çıkmak için geri tuşuna bir kez daha basın",nl:"Druk nog een keer op Terug om af te sluiten"};
+  var toastEl=null, toastT=0, exitUntil=0, rearmT=0;
+
+  function isGuardSt(s){ return !!(s&&s[GKEY]===1); }
+  function curPanel(){
+    if(elOverlay.hidden) return 'none';
+    if(panelStart&&!panelStart.hidden) return 'start';
+    if(panelOver&&!panelOver.hidden) return 'over';
+    if(panelRank&&!panelRank.hidden) return 'rank';
+    if(panelShop&&!panelShop.hidden) return 'shop';
+    if(panelKingdom&&!panelKingdom.hidden) return 'kingdom';
+    if(panelStory&&!panelStory.hidden) return 'story';
+    if(panelWait&&!panelWait.hidden) return 'wait';
+    if(panelSector&&!panelSector.hidden) return 'sector';
+    return 'none';
+  }
+  function isMidPlay(){ return game.state==='play'||game.state==='clear'||game.state==='dying'; }
+  function isPopup(p){ return p==='shop'||p==='rank'||p==='kingdom'||p==='story'; }
+
+  function curLang(){
+    try{ if(typeof lang==='string'&&MSG[lang]) return lang; }catch(e){}
+    var l=''; try{ l=String(document.documentElement.lang||'').toLowerCase(); }catch(e){}
+    if(l==='zh-tw'||l==='zhtw') return 'zhTW';
+    l=l.split('-')[0];
+    return MSG[l]?l:'ko';
+  }
+  function showToast(){
+    try{
+      if(!toastEl||!toastEl.parentNode){
+        toastEl=document.getElementById('capyBackExitToast');
+        if(!toastEl){ toastEl=document.createElement('div'); toastEl.id='capyBackExitToast'; document.body.appendChild(toastEl); }
+        toastEl.setAttribute('role','status'); toastEl.setAttribute('aria-live','polite');
+        toastEl.style.cssText='position:fixed;left:50%;bottom:calc(124px + env(safe-area-inset-bottom,0px));transform:translate(-50%,10px);max-width:calc(100vw - 28px);box-sizing:border-box;width:max-content;padding:12px 20px;border-radius:999px;background:rgba(17,24,39,.94);color:#fff;font:700 15px/1.45 Pretendard,"Noto Sans KR",system-ui,-apple-system,sans-serif;text-align:center;letter-spacing:-.01em;word-break:keep-all;overflow-wrap:anywhere;box-shadow:0 10px 28px rgba(0,0,0,.3);z-index:2147483600;opacity:0;pointer-events:none;transition:opacity .16s ease,transform .16s ease;';
+      }
+      toastEl.textContent=MSG[curLang()]||MSG.ko;
+      toastEl.setAttribute('dir','auto');
+      toastEl.style.opacity='0'; void toastEl.offsetWidth;
+      toastEl.style.opacity='1'; toastEl.style.transform='translate(-50%,0)';
+      clearTimeout(toastT);
+      toastT=setTimeout(function(){ if(!toastEl) return; toastEl.style.opacity='0'; toastEl.style.transform='translate(-50%,10px)'; },2200);
+    }catch(e){}
+  }
+  function pushGuard(){
+    if(isGuardSt(history.state)) return;
+    var st={}; st[GKEY]=1; st.t=TOK;
+    try{ history.pushState(st,'',location.href); return; }catch(e){}
+    try{ history.pushState(st,''); }catch(e2){}
+  }
+  /* 팝업을 닫은 뒤 판이 이어지고 있으면 기존 플레이 가드를 다시 세운다 (기존 popstate 처리 뒤에 실행) */
+  function playRearmSoon(){
+    setTimeout(function(){
+      try{
+        if(!isMidPlay()||backGuard.paused) return;
+        var p=curPanel();
+        if(p==='none'||p==='sector'){ if(!backGuard.armed) backArm(); }
+      }catch(e){}
+    },0);
+  }
+  function onBackBase(){
+    var p=curPanel(), now=Date.now();
+    if(isPopup(p)){
+      try{ closePanel(); }catch(e){}
+      pushGuard();
+      playRearmSoon();
+      return;
+    }
+    if(p==='wait'){ try{ if(btnWaitHome) btnWaitHome.click(); else showPanel('start'); }catch(e){} pushGuard(); return; }
+    if(p==='over'){ try{ btnHome.click(); }catch(e){} pushGuard(); return; }
+    if(p==='sector'||p==='none'){
+      if(isMidPlay()){
+        /* 플레이 중: 기존 가드(잠깐 멈춤·두 번째엔 종료)에 맡긴다.
+           이미 '잠깐 멈춤' 상태에서 또 눌렀으면 예전처럼 그대로 나간다 */
+        if(backGuard.paused){ try{ history.back(); }catch(e){} }
+        return;
+      }
+    }
+    /* 첫 화면 */
+    if(exitUntil&&now<=exitUntil){ exitUntil=0; clearTimeout(rearmT); return; }
+    exitUntil=now+2000;
+    showToast();
+    clearTimeout(rearmT);
+    rearmT=setTimeout(function(){ exitUntil=0; pushGuard(); },2080);
+  }
+
+  window.addEventListener('popstate',function(){
+    var s=history.state;
+    if(isGuardSt(s)){
+      if(s.t!==TOK){ try{ history.back(); }catch(e){} return; }   /* 새로고침 전 옛 가드 기록 접기 */
+      if(isMidPlay()&&isPopup(curPanel())){
+        /* 게임 중 팝업을 연 채 뒤로 가기: 팝업만 닫고, 기존 가드가 일시정지를 띄우지 않게 넘긴다 */
+        try{ if(backGuard.armed) backGuard.armed=false; }catch(e){}
+        try{ closePanel(); }catch(e){}
+        playRearmSoon();
+      }
+      return;
+    }
+    if(s&&s.capyBack===1){ try{ history.back(); }catch(e){} return; }   /* 새로고침 전 남은 플레이 가드 기록 접기 */
+    onBackBase();
+  });
+
+  /* 안내가 뜬 뒤 화면을 만지면 '계속 있을래요' → 곧바로 가드를 다시 세운다 */
+  function keep(){
+    if(!exitUntil) return;
+    exitUntil=0; clearTimeout(rearmT); pushGuard();
+  }
+  document.addEventListener('pointerdown',keep,true);
+  document.addEventListener('keydown',keep,true);
+
+  function init(){
+    var s=history.state;
+    if(isGuardSt(s)){
+      if(s.t!==TOK){ var st={}; st[GKEY]=1; st.t=TOK; try{ history.replaceState(st,'',location.href); }catch(e){ try{ history.replaceState(st,''); }catch(e2){} } }
+      return;
+    }
+    pushGuard();
+  }
+  init();
+})();
+
 /* ══════════════════ 뒤로 가기 안전장치 ══════════════════
    안드로이드 폰의 좌우 가장자리 '뒤로 가기' 스와이프가 게임 도중 잘못 들어오면
    앱이 그대로 닫혀 팅겨 나간다. 게임을 시작할 때 현재 기록을 하나 쌓아 두어(pushState)
