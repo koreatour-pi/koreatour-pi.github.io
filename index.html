@@ -1988,14 +1988,30 @@
     font-family: "Pretendard", -apple-system, sans-serif;
     font-size: 10.5px; font-weight: 800; line-height: 1.2; letter-spacing: 0.01em; color: var(--jade);
   }
-  .kt-share-chips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; width: 100%; min-width: 0; }
-  .kt-share-row .kt-gb-train, .kt-share-row .kt-gb-capy, .kt-share-row .kt-gb-kid {
+  /* 2027-01-02: 공유링크 4칸 — 390px 에서도 20개국 이름이 안 잘리는 2×2 균등 그리드 (트레인투어·카피바라 / 키즈랜드·시투어) */
+  .kt-share-chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; width: 100%; min-width: 0; }
+  .kt-share-row .kt-gb-train, .kt-share-row .kt-gb-capy, .kt-share-row .kt-gb-kid, .kt-share-row .kt-gb-sea {
     min-width: 0; justify-content: center; margin-left: 0;
     padding: 5px 2px; gap: 0; font-size: 10.8px; border-radius: 999px; width: 100%; box-sizing: border-box;
   }
-  .kt-share-row .kt-gb-train-txt, .kt-share-row .kt-gb-capy-txt, .kt-share-row .kt-gb-kid-txt { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .kt-share-row .kt-gb-train-txt, .kt-share-row .kt-gb-capy-txt, .kt-share-row .kt-gb-kid-txt, .kt-share-row .kt-gb-sea-txt { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .kt-share-row .kt-gb-capy-logo { flex: 0 0 15px; width: 15px; height: 15px; }
-  .kt-share-row .kt-gb-train-ico, .kt-share-row .kt-gb-kid-ico { font-size: 13px; }
+  .kt-share-row .kt-gb-train-ico, .kt-share-row .kt-gb-kid-ico, .kt-share-row .kt-gb-sea-ico { font-size: 13px; }
+  /* 2027-01-02: 🌊 시투어(SeaTour) 알약 — 한국 항구·섬·여객선·낚시배·물때 가이드 (키즈랜드 알약과 같은 모양 · 바다빛) */
+  .kt-gb-sea {
+    flex: 0 0 auto; display: inline-flex; align-items: center; gap: 2px;
+    padding: 3px 7px 3px 5px; border-radius: 999px;
+    border: 1.5px solid rgba(14, 140, 176, 0.42);
+    background: #E0F6FC; color: #0B5E78;
+    font-family: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    font-size: 11px; font-weight: 700; line-height: 1.2;
+    text-decoration: none; white-space: nowrap;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  .kt-gb-sea:hover { border-color: #0E8CB0; background: rgba(14, 140, 176, 0.16); }
+  .kt-gb-sea:active { transform: translateY(1px); }
+  .kt-gb-sea-ico { font-size: 13px; line-height: 1; flex: 0 0 auto; }
+  .kt-gb-sea-go { font-size: 12px; font-weight: 700; line-height: 1; }
   /* 2026-12-30: 🧸 키즈랜드 알약 (KidLand · 하루에 한글 원리 마스터) */
   .kt-gb-kid {
     flex: 0 0 auto; display: inline-flex; align-items: center; gap: 2px;
@@ -2201,6 +2217,10 @@
       </a>
       <a class="kt-gb-kid" id="kidlandLink" href="https://kidland1878.pinet.com/" target="_top" rel="noopener noreferrer" aria-label="키즈랜드 · 하루에 한글 원리 마스터, 한글 놀이 앱 열기">
         <span class="kt-gb-kid-ico" aria-hidden="true">🧸</span><span class="kt-gb-kid-txt" id="kidlandLinkTxt">키즈랜드</span><span class="kt-gb-kid-go" aria-hidden="true">›</span>
+      </a>
+      <!-- 2027-01-02: 공유링크 넷째 칸 🌊 시투어코리아 · SeaTour (20개국 문구 · 호스트 분기 + ?lang=) -->
+      <a class="kt-gb-sea" id="seatourLink" href="https://seatourkorea9276.pinet.com/" target="_top" rel="noopener noreferrer" aria-label="시투어코리아(SeaTour) · 한국 항구·섬·여객선·낚시배·물때 여행 가이드 열기">
+        <span class="kt-gb-sea-ico" aria-hidden="true">🌊</span><span class="kt-gb-sea-txt" id="seatourLinkTxt">시투어</span><span class="kt-gb-sea-go" aria-hidden="true">›</span>
       </a>
       </div>
     </div>
@@ -6496,7 +6516,7 @@ function bgmResumeGesture(e) {
   /* 방문객이 BGM 버튼을 직접 눌렀을 때는 버튼 동작에 맡긴다 */
   const t = e && e.target;
   /* BGM 버튼·카피바라로 넘어가는 링크 터치는 이 손짓에서 제외한다 (링크를 누르며 BGM 이 켜지지 않게) */
-  if (t && t.closest && t.closest("#bgmBtn, #capyTopLink, #capyLink, #trainLink, #ktwVideoBox, #ktwVideoReopen, #ktwYtBox, #kidlandLink")) return;
+  if (t && t.closest && t.closest("#bgmBtn, #capyTopLink, #capyLink, #trainLink, #ktwVideoBox, #ktwVideoReopen, #ktwYtBox, #kidlandLink, #seatourLink")) return;
   if (!bgmOn || bgmSuspended || document.hidden) return;
   if (bgmVideoSoundActive()) return;   /* 영상 소리가 켜져 있으면 어떤 손짓(터치·클릭·키)으로도 BGM 을 다시 켜지 않는다 */
   if (!bgmAudio.paused && !bgmAudio.muted) { bgmDisarmResume(); return; }  /* 이미 소리 나는 중 */
@@ -6709,7 +6729,7 @@ bgmAudio.addEventListener("error", () => {
    · document.hidden === true · pagehide · beforeunload 에서도 즉시 멈춘다
    · 코리아투어로 다시 돌아오면(pageshow · !document.hidden) bgmOn === true 일 때만 재개 */
 (function bgmGuardInit() {
-  const capyLinks = ["capyTopLink", "capyLink", "trainLink", "kidlandLink"].map((id) => document.getElementById(id)).filter(Boolean);
+  const capyLinks = ["capyTopLink", "capyLink", "trainLink", "kidlandLink", "seatourLink"].map((id) => document.getElementById(id)).filter(Boolean);
   capyLinks.forEach((el) => {
     el.addEventListener("pointerdown", bgmSuspend, { capture: true, passive: true });
     el.addEventListener("click", bgmSuspend, true);
@@ -7757,7 +7777,9 @@ const I18N = {
     trainAria: "트레인투어 · 전국 기차역·지하철·관광열차 여행 가이드 열기",
     capyName: "카피바라",
     kidName: "키즈랜드",
-    kidAria: "키즈랜드(KidLand) · 하루에 한글 원리 마스터, 한글 놀이 앱 열기"
+    kidAria: "키즈랜드(KidLand) · 하루에 한글 원리 마스터, 한글 놀이 앱 열기",
+    seaName: "시투어",
+    seaAria: "시투어코리아(SeaTour) · 한국 항구·섬·여객선·낚시배·물때 여행 가이드 열기"
 
   },
   en: {
@@ -7789,7 +7811,9 @@ const I18N = {
     trainAria: "Open TrainTour · Korea rail travel guide",
     capyName: "Capybara",
     kidName: "KidLand",
-    kidAria: "Open KidLand · master Hangul basics in a day"
+    kidAria: "Open KidLand · master Hangul basics in a day",
+    seaName: "SeaTour",
+    seaAria: "Open SeaTour · Korea ports, islands, ferries and fishing boats guide"
 
   },
   ja: {
@@ -7821,7 +7845,9 @@ const I18N = {
     trainAria: "トレイントゥア · 韓国鉄道旅行ガイドを開く",
     capyName: "カピバラ",
     kidName: "キッズランド",
-    kidAria: "キッズランド(KidLand)を開く · 一日でハングルの原理をマスター"
+    kidAria: "キッズランド(KidLand)を開く · 一日でハングルの原理をマスター",
+    seaName: "SeaTour",
+    seaAria: "SeaTour を開く · 韓国の港・島・旅客船・釣り船ガイド"
 
   },
   zh: {
@@ -7853,7 +7879,9 @@ const I18N = {
     trainAria: "打开列车游 · 韩国铁路旅行指南",
     capyName: "水豚",
     kidName: "儿童乐园",
-    kidAria: "打开儿童乐园(KidLand) · 一天掌握韩文原理"
+    kidAria: "打开儿童乐园(KidLand) · 一天掌握韩文原理",
+    seaName: "SeaTour",
+    seaAria: "打开 SeaTour · 韩国港口·岛屿·客船·钓鱼船指南"
 
   },
   zhTW: {
@@ -7885,7 +7913,9 @@ const I18N = {
     trainAria: "開啟列車遊 · 韓國鐵道旅行指南",
     capyName: "水豚",
     kidName: "兒童樂園",
-    kidAria: "開啟兒童樂園(KidLand) · 一天掌握韓文原理"
+    kidAria: "開啟兒童樂園(KidLand) · 一天掌握韓文原理",
+    seaName: "SeaTour",
+    seaAria: "開啟 SeaTour · 韓國港口·島嶼·客船·釣魚船指南"
 
   },
   vi: {
@@ -7917,7 +7947,9 @@ const I18N = {
     trainAria: "Mở TrainTour · cẩm nang du lịch đường sắt Hàn Quốc",
     capyName: "Capybara",
     kidName: "KidLand",
-    kidAria: "Mở KidLand · học nguyên lý Hangul trong một ngày"
+    kidAria: "Mở KidLand · học nguyên lý Hangul trong một ngày",
+    seaName: "SeaTour",
+    seaAria: "Mở SeaTour · hướng dẫn cảng, đảo, phà và tàu câu cá Hàn Quốc"
 
   },
   id: {
@@ -7949,7 +7981,9 @@ const I18N = {
     trainAria: "Buka TrainTour · panduan wisata kereta Korea",
     capyName: "Capibara",
     kidName: "KidLand",
-    kidAria: "Buka KidLand · kuasai dasar Hangul dalam sehari"
+    kidAria: "Buka KidLand · kuasai dasar Hangul dalam sehari",
+    seaName: "SeaTour",
+    seaAria: "Buka SeaTour · panduan pelabuhan, pulau, feri, dan kapal pancing Korea"
 
   },
   ms: {
@@ -7981,7 +8015,9 @@ const I18N = {
     trainAria: "Buka TrainTour · panduan pelancongan rel Korea",
     capyName: "Kapibara",
     kidName: "KidLand",
-    kidAria: "Buka KidLand · kuasai asas Hangul dalam sehari"
+    kidAria: "Buka KidLand · kuasai asas Hangul dalam sehari",
+    seaName: "SeaTour",
+    seaAria: "Buka SeaTour · panduan pelabuhan, pulau, feri dan bot memancing Korea"
 
   },
   th: {
@@ -8013,7 +8049,9 @@ const I18N = {
     trainAria: "เปิด TrainTour · คู่มือเดินทางรถไฟเกาหลี",
     capyName: "คาปิบารา",
     kidName: "คิดส์แลนด์",
-    kidAria: "เปิด KidLand · เรียนหลักอักษรฮันกึลให้จบในวันเดียว"
+    kidAria: "เปิด KidLand · เรียนหลักอักษรฮันกึลให้จบในวันเดียว",
+    seaName: "SeaTour",
+    seaAria: "เปิด SeaTour · คู่มือท่าเรือ เกาะ เรือโดยสาร และเรือตกปลาเกาหลี"
 
   },
   hi: {
@@ -8045,7 +8083,9 @@ const I18N = {
     trainAria: "ट्रेनटूर खोलें · कोरिया रेल यात्रा गाइड",
     capyName: "कैपीबारा",
     kidName: "किड्सलैंड",
-    kidAria: "KidLand खोलें · एक दिन में हंगुल के सिद्धांत सीखें"
+    kidAria: "KidLand खोलें · एक दिन में हंगुल के सिद्धांत सीखें",
+    seaName: "SeaTour",
+    seaAria: "SeaTour खोलें · कोरिया के बंदरगाह, द्वीप, फ़ेरी और मछली पकड़ने की नावों की गाइड"
 
   },
   fil: {
@@ -8077,7 +8117,9 @@ const I18N = {
     trainAria: "Buksan ang TrainTour · gabay sa paglalakbay sa tren ng Korea",
     capyName: "Capybara",
     kidName: "KidLand",
-    kidAria: "Buksan ang KidLand · matutunan ang batayan ng Hangul sa isang araw"
+    kidAria: "Buksan ang KidLand · matutunan ang batayan ng Hangul sa isang araw",
+    seaName: "SeaTour",
+    seaAria: "Buksan ang SeaTour · gabay sa mga daungan, isla, ferry at bangkang pangingisda ng Korea"
 
   },
   es: {
@@ -8109,7 +8151,9 @@ const I18N = {
     trainAria: "Abrir TrainTour · guía de viaje en tren por Corea",
     capyName: "Capibara",
     kidName: "KidLand",
-    kidAria: "Abrir KidLand · domina los principios del hangul en un día"
+    kidAria: "Abrir KidLand · domina los principios del hangul en un día",
+    seaName: "SeaTour",
+    seaAria: "Abrir SeaTour · guía de puertos, islas, ferris y barcos de pesca de Corea"
 
   },
   fr: {
@@ -8141,7 +8185,9 @@ const I18N = {
     trainAria: "Ouvrir TrainTour · guide des voyages en train en Corée",
     capyName: "Capybara",
     kidName: "KidLand",
-    kidAria: "Ouvrir KidLand · maîtrisez les bases du hangul en un jour"
+    kidAria: "Ouvrir KidLand · maîtrisez les bases du hangul en un jour",
+    seaName: "SeaTour",
+    seaAria: "Ouvrir SeaTour · guide des ports, îles, ferries et bateaux de pêche de Corée"
 
   },
   de: {
@@ -8173,7 +8219,9 @@ const I18N = {
     trainAria: "TrainTour öffnen · Reiseführer für Bahnreisen in Korea",
     capyName: "Capybara",
     kidName: "KidLand",
-    kidAria: "KidLand öffnen · die Grundlagen von Hangeul an einem Tag lernen"
+    kidAria: "KidLand öffnen · die Grundlagen von Hangeul an einem Tag lernen",
+    seaName: "SeaTour",
+    seaAria: "SeaTour öffnen · Reiseführer für Häfen, Inseln, Fähren und Angelboote in Korea"
 
   },
   it: {
@@ -8205,7 +8253,9 @@ const I18N = {
     trainAria: "Apri TrainTour · guida ai viaggi in treno in Corea",
     capyName: "Capibara",
     kidName: "KidLand",
-    kidAria: "Apri KidLand · impara i fondamenti dell'hangul in un giorno"
+    kidAria: "Apri KidLand · impara i fondamenti dell'hangul in un giorno",
+    seaName: "SeaTour",
+    seaAria: "Apri SeaTour · guida ai porti, isole, traghetti e barche da pesca della Corea"
 
   },
   pt: {
@@ -8237,7 +8287,9 @@ const I18N = {
     trainAria: "Abrir TrainTour · guia de viagens de trem na Coreia",
     capyName: "Capivara",
     kidName: "KidLand",
-    kidAria: "Abrir KidLand · aprenda os princípios do hangul em um dia"
+    kidAria: "Abrir KidLand · aprenda os princípios do hangul em um dia",
+    seaName: "SeaTour",
+    seaAria: "Abrir SeaTour · guia de portos, ilhas, balsas e barcos de pesca da Coreia"
 
   },
   ru: {
@@ -8269,7 +8321,9 @@ const I18N = {
     trainAria: "Открыть ТрейнТур · путеводитель по железным дорогам Кореи",
     capyName: "Капибара",
     kidName: "Кидлэнд",
-    kidAria: "Открыть Кидлэнд (KidLand) · основы хангыля за один день"
+    kidAria: "Открыть Кидлэнд (KidLand) · основы хангыля за один день",
+    seaName: "SeaTour",
+    seaAria: "Открыть SeaTour · гид по портам, островам, паромам и рыболовным судам Кореи"
 
   },
   ar: {
@@ -8301,7 +8355,9 @@ const I18N = {
     trainAria: "افتح ترين تور · دليل السفر بالقطار في كوريا",
     capyName: "كابيبارا",
     kidName: "كيدلاند",
-    kidAria: "افتح كيدلاند (KidLand) · تعلّم أساسيات الهانغول في يوم واحد"
+    kidAria: "افتح كيدلاند (KidLand) · تعلّم أساسيات الهانغول في يوم واحد",
+    seaName: "SeaTour",
+    seaAria: "افتح SeaTour · دليل موانئ كوريا وجزرها وعباراتها وقوارب الصيد"
 
   },
   tr: {
@@ -8333,7 +8389,9 @@ const I18N = {
     trainAria: "TrainTour'u aç · Kore tren yolculuğu rehberi",
     capyName: "Kapibara",
     kidName: "KidLand",
-    kidAria: "KidLand'ı aç · Hangul'un temellerini bir günde öğren"
+    kidAria: "KidLand'ı aç · Hangul'un temellerini bir günde öğren",
+    seaName: "SeaTour",
+    seaAria: "SeaTour'u aç · Kore limanları, adaları, feribotları ve balıkçı tekneleri rehberi"
 
   },
   nl: {
@@ -8365,7 +8423,9 @@ const I18N = {
     trainAria: "TrainTour openen · reisgids voor treinreizen in Korea",
     capyName: "Capybara",
     kidName: "KidLand",
-    kidAria: "KidLand openen · leer de basis van Hangul in één dag"
+    kidAria: "KidLand openen · leer de basis van Hangul in één dag",
+    seaName: "SeaTour",
+    seaAria: "SeaTour openen · gids voor Koreaanse havens, eilanden, veerboten en vissersboten"
 
   }
 };
@@ -8379,12 +8439,12 @@ function withLangQuery(href) {
 /* 2026-12-30: 자매 앱 3칸(트레인투어·카피바라·키즈랜드) — 테스트넷↔테스트넷 · 메인넷↔메인넷 pinet 주소 + ?lang=
    · 메인넷 호스트(koreatour-main.pages.dev · koreatour3844.pinet.com 등) → 메인넷 pinet 주소
    · 그 밖(koreatour-pi.github.io · koreatour4226 · 미니앱 · 로컬) → 테스트넷 pinet 주소 */
-var SISTER_PINET_MAIN = { train: "https://traintour7183.pinet.com/", capy: "https://capybara5150.pinet.com/", kid: "https://kidland5116.pinet.com/" };
-var SISTER_PINET_TEST = { train: "https://traintour7491.pinet.com/", capy: "https://capybara3586.pinet.com/", kid: "https://kidland1878.pinet.com/" };
+var SISTER_PINET_MAIN = { train: "https://traintour7183.pinet.com/", capy: "https://capybara5150.pinet.com/", kid: "https://kidland5116.pinet.com/", sea: "https://seatourkorea1157.pinet.com/" };
+var SISTER_PINET_TEST = { train: "https://traintour7491.pinet.com/", capy: "https://capybara3586.pinet.com/", kid: "https://kidland1878.pinet.com/", sea: "https://seatourkorea9276.pinet.com/" };
 function sisterIsMainnet() {
   var h = "";
   try { h = String((location.hostname || "")).toLowerCase(); } catch (e) { h = ""; }
-  return /^(koreatour-main\.pages\.dev|koreatour3844\.pinet\.com|capybara-main\.pages\.dev|capybara5150\.pinet\.com|traintour-main\.pages\.dev|traintour7183\.pinet\.com|kidland-main\.pages\.dev|kidland5116\.pinet\.com)$/.test(h);
+  return /^(koreatour-main\.pages\.dev|koreatour3844\.pinet\.com|capybara-main\.pages\.dev|capybara5150\.pinet\.com|traintour-main\.pages\.dev|traintour7183\.pinet\.com|kidland-main\.pages\.dev|kidland5116\.pinet\.com|seatourkorea-main\.pages\.dev|seatourkorea1157\.pinet\.com)$/.test(h);
 }
 function sisterHref(kind) {
   var set = sisterIsMainnet() ? SISTER_PINET_MAIN : SISTER_PINET_TEST;
@@ -8535,6 +8595,14 @@ function render() {
     if (kidTxtEl && T.kidName) kidTxtEl.textContent = T.kidName;
     kidLink.setAttribute("aria-label", T.kidAria || T.kidName || "KidLand");
     kidLink.setAttribute("href", sisterHref("kid"));
+  }
+  /* 2027-01-02: 공유링크 넷째 칸 🌊 시투어 (20개국 문구 · 호스트 분기 + ?lang=) */
+  const seaLink = document.getElementById("seatourLink");
+  if (seaLink) {
+    const seaTxtEl = document.getElementById("seatourLinkTxt");
+    if (seaTxtEl && T.seaName) seaTxtEl.textContent = T.seaName;
+    seaLink.setAttribute("aria-label", T.seaAria || T.seaName || "SeaTour");
+    seaLink.setAttribute("href", sisterHref("sea"));
   }
 
   const pillEls = document.querySelectorAll("#hdrHighlights .hl-pill");
@@ -16112,7 +16180,7 @@ document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
     if (cl) cl.addEventListener("click", function (e) { if (e && e.preventDefault) e.preventDefault(); ktwVidClose(); });
     var re = ktwVidEl("ktwVideoReopen");
     if (re) re.addEventListener("click", function (e) { if (e && e.preventDefault) e.preventDefault(); ktwVidReopen(); });
-    var links = ["capyTopLink", "capyLink", "trainLink", "kidlandLink"].map(function (id) { return document.getElementById(id); }).filter(Boolean);
+    var links = ["capyTopLink", "capyLink", "trainLink", "kidlandLink", "seatourLink"].map(function (id) { return document.getElementById(id); }).filter(Boolean);
     links.forEach(function (el) {
       el.addEventListener("pointerdown", ktwVidPauseForHide, { capture: true, passive: true });
       el.addEventListener("click", ktwVidPauseForHide, true);
@@ -16150,7 +16218,7 @@ document.querySelectorAll(".tab-btn, [data-jump]").forEach(b => {
     var ktwVidFirstGesture = function (e) {
       try {
         var t = e && e.target;
-        if (t && t.closest && t.closest("#ktwVideoClose, #ktwVideoSound, #ktwVideoReopen, #bgmBtn, #capyTopLink, #capyLink, #trainLink, #ktwYtBox, #kidlandLink")) return;
+        if (t && t.closest && t.closest("#ktwVideoClose, #ktwVideoSound, #ktwVideoReopen, #bgmBtn, #capyTopLink, #capyLink, #trainLink, #ktwYtBox, #kidlandLink, #seatourLink")) return;
       } catch (err) {}
       if (ktwVidGestureDone) return;
       ktwVidGestureDone = true;
